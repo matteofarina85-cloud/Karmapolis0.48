@@ -375,7 +375,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.109.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.110.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -403,6 +403,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.110.0',d:'28/11/2026',t:['💧 Milanopolis: l\'acqua dei Navigli si muove (increspature che scorrono e riflessi che luccicano) e le barche lasciano la scia: la V di onde dietro, la schiuma dietro la poppa e l\'onda davanti alla prua, più forti quando vanno veloci.']},
  {v:'0.109.1',d:'28/11/2026',t:['🌳 Milanopolis: alberi tondi come a Borgo Karma, semafori più bassi.','🚋 Tram e ⛵ barche rifatti: tram con finestrini, porte, frontale con fari e numero, soffietti e pantografo; vaporetti con cabina, righe sullo scafo, ringhiere, panche e bandierina. Fermate del tram con banchina, tetto, vetri, panchina, pubblicità e palina; pontili galleggianti con ringhiera, pensilina blu, salvagente e bitte.','🚗🚶 Più vita: 110 auto (prima 70) e 90 passanti (60 sui telefoni; prima 34/20).','📱 Sul telefono la telecamera non zooma più da sola: un dito alzato sopra i pulsanti veniva scambiato per un pizzico.']},
  {v:'0.109.0',d:'28/11/2026',t:['🏙️ Milanopolis con la grafica di Borgo Karma: intonaco vissuto e sporco in basso, palazzi di mattoni rossi, tetti di coppi veri (a padiglione) disegnati a file, tetti piani di catrame con condizionatori, bocchette e torrini; asfalto e marciapiedi con la grana.','🕳️ Dettagli di strada: caditoie lungo i marciapiedi, tombini, segni di frenata vicino agli incroci, cassonetti e scatoloni sui marciapiedi.']},
  {v:'0.108.1',d:'28/11/2026',t:['🚦 Milanopolis: il traffico non si impalla più agli incroci (prima dopo qualche minuto erano ferme tutte le auto).','🌉 Ponti nuovi: arcata di pietra sotto, marciapiedi, balaustra a colonnine e lampioni; sui Navigli i parapetti non sbarrano più la strada.','🪑 Niente più panchine in strada; semafori fuori dalla circonvallazione tolti; la Galleria non sporge più sulla strada.','🚗 Guidando col joystick nelle curve tonde l\'auto non frena più da sola: continua ad accelerare.']},
@@ -1042,7 +1043,7 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     const shopTex=canvasTex(512,128,(g,w,h)=>{ const aw=['#c43c2b','#2f6b4f','#264b80','#d58a1f','#7a3b6b','#3b8a8a','#9a2f2f','#4a4f57']; for(let i=0;i<8;i++){ const x=i*64; g.fillStyle='#d6cfc3'; g.fillRect(x,0,64,128); g.fillStyle='#2d3440'; g.fillRect(x+6,46,36,74); g.fillStyle='#57708a'; g.fillRect(x+8,48,32,70); g.fillStyle='#3a3029'; g.fillRect(x+46,52,13,68); for(let k=0;k<6;k++){ g.fillStyle=k%2?'#f5efe4':aw[i]; g.fillRect(x+4+k*9.5,24,9.5,20); } g.fillStyle=aw[i]; g.fillRect(x+4,40,57,6); g.fillStyle='#efe6d6'; g.fillRect(x+6,6,52,13); g.fillStyle=aw[i]; g.fillRect(x+10,10,44,5); } });
     shopTex.wrapS=shopTex.wrapT=THREE.RepeatWrapping; shopTex.repeat.set(1/32,1/3.6); shopTex.offset.y=1-1/3.6;
     for(const k of ['wc','wm','wf','shop']){ if(!parts[k].length) continue; mkT(parts[k],toon({vertexColors:true,map:k==='shop'?shopTex:WIN[k],paint:k!=='shop'}),true,true,k!=='shop'); } } /* 28/11 sera: intonaco vissuto e mattoni come a Borgo Karma */
-  mk(parts.furn,false,false,false); mk(parts.green,true,true,false); const mkP=(list,cast,recv,ol)=>{ if(list.length) mkT(list,PAINTMAT,cast,recv,ol); }; mkP(parts.road,false,true,false); mkP(parts.lot,false,true,false); mk(parts.mark,false,false,false); mkP(parts.side,false,true,false); mk(parts.water,false,false,false); mkP(parts.b,true,true,true);
+  mk(parts.furn,false,false,false); mk(parts.green,true,true,false); const mkP=(list,cast,recv,ol)=>{ if(list.length) mkT(list,PAINTMAT,cast,recv,ol); }; mkP(parts.road,false,true,false); mkP(parts.lot,false,true,false); mk(parts.mark,false,false,false); mkP(parts.side,false,true,false); mkT(parts.water,milWaterMat(),false,true,false); /* 💧 acqua che si muove e scia delle barche (28/11 sera) */ mkP(parts.b,true,true,true);
   MIL.grid=new Map(); for(const o of MIL.solids){ const x0=o.r?o.x-o.r:o.x0, x1=o.r?o.x+o.r:o.x1, z0=o.r?o.z-o.r:o.z0, z1=o.r?o.z+o.r:o.z1; for(let ix=Math.floor((x0-2)/8);ix<=Math.floor((x1+2)/8);ix++) for(let iz=Math.floor((z0-2)/8);iz<=Math.floor((z1+2)/8);iz++){ const k=ix*4096+iz; let c=MIL.grid.get(k); if(!c) MIL.grid.set(k,c=[]); c.push(o); } }
   grp.visible=false; console.log('Milanopolis costruita in',Math.round(performance.now()-T0),'ms ·',nBlk,'isolati'); }
 // ======================= 🚗🚶 MILANOPOLIS, tappa 2: traffico che rispetta i semafori e passanti sui marciapiedi (28/11/2026) =======================
@@ -1124,6 +1125,31 @@ function milLifeHit(px,pz,r){ if(!MLIFE.ready) return false; for(const c of MLIF
 // Barche sulla Cerchia dei Navigli (più bassa della strada: passano sotto i ponti), con i pontili. Si sale a piedi vicino alla fermata.
 const TRANSIT={list:[],ready:false}, RIDE={on:null,next:false};
 const TRAM_PRICE=5, BOAT_PRICE=8;
+/* 💧 ACQUA VIVA DI MILANOPOLIS (Teo, 28/11 sera: "texture mobili sull'acqua, effetto ondine quando passa la barca")
+   Tutto nel disegno dell'acqua (nessun oggetto in più): increspature che scorrono piano, riflessi chiari che luccicano,
+   e per ogni barca la scia a V dietro, la schiuma dietro la poppa e l'onda davanti alla prua (più forti se va veloce). */
+const MWU={uBoat:{value:[new THREE.Vector4(0,0,0,0),new THREE.Vector4(0,0,0,0)]}};
+function milWaterMat(){ const m=toon({vertexColors:true}); const ob=m.onBeforeCompile;
+  m.onBeforeCompile=(sh,r)=>{ ob(sh,r); sh.uniforms.uT=wU.uTime; sh.uniforms.uBoat=MWU.uBoat;
+    sh.fragmentShader='uniform float uT; uniform vec4 uBoat[2];\nfloat wh(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }\nfloat wn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(wh(i),wh(i+vec2(1,0)),f.x),mix(wh(i+vec2(0,1)),wh(i+vec2(1,1)),f.x),f.y); }\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+  { vec2 p=vWP.xz; float t=uT;
+    float n1=wn(p*0.55+vec2(t*0.35,t*0.21)), n2=wn(p*1.3-vec2(t*0.28,-t*0.4)), n3=wn(p*3.1+vec2(-t*0.6,t*0.5));
+    float rip=n1*0.55+n2*0.35+n3*0.25;
+    diffuseColor.rgb*=0.9+0.18*rip;
+    float n4=wn(p*7.0+vec2(t*0.9,-t*0.7)); float glint=smoothstep(0.86,0.97,n3*0.5+n4*0.6)*smoothstep(0.3,0.7,n1); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.88,0.96,1.0),glint*0.45);
+    float bands=smoothstep(0.42,0.5,abs(fract(dot(p,vec2(0.55,0.35))*0.9+n1*1.6-t*0.25)-0.5)); diffuseColor.rgb+=vec3(0.035)*(1.0-bands);
+    float foam=0.0;
+    for(int i=0;i<2;i++){ vec4 b=uBoat[i]; if(b.w<0.05) continue; vec2 fw=vec2(sin(b.z),cos(b.z)), rt=vec2(fw.y,-fw.x); vec2 d=p-b.xy; float al=dot(d,fw), la=dot(d,rt), sp=clamp(b.w/4.0,0.0,1.0);
+      float back=-al-3.4; /* dalla poppa all'indietro */
+      if(back>-0.2 && back<26.0){ float fade=(1.0-back/26.0);
+        float arm=abs(abs(la)-(1.15+back*0.33)); float v=(1.0-smoothstep(0.0,0.35+back*0.03,arm))*fade; /* i due bracci della V */
+        float wav=0.5+0.5*sin(back*2.6-t*7.0); foam=max(foam,v*(0.55+0.45*wav)*sp);
+        float tr=(1.0-smoothstep(0.6,1.4+back*0.05,abs(la)))*(1.0-smoothstep(0.0,9.0,back)); /* schiuma dietro la poppa */
+        foam=max(foam,tr*smoothstep(0.35,0.75,n3+0.25*sin(back*3.0-t*9.0))*sp); }
+      float bow=al-3.6; if(bow>-1.2 && bow<1.4){ float ring=(1.0-smoothstep(0.0,0.45,abs(length(vec2(bow*1.4,la))-1.35)))*(1.0-smoothstep(1.2,2.0,abs(la))); foam=max(foam,ring*0.8*sp); } /* onda davanti alla prua */
+      float side=abs(la)-1.3; if(side>0.0 && side<0.6 && al>-3.4 && al<3.4) foam=max(foam,(1.0-side/0.6)*0.5*sp); }
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.94,0.98,1.0),clamp(foam,0.0,0.9)); }`); };
+  const ck=m.customProgramCacheKey; m.customProgramCacheKey=()=>ck()+'mw'; return m; }
 function milTransitBuild(){ if(TRANSIT.ready) return; TRANSIT.ready=true; const D=Math.PI/180, P=mPolarP;
   const RAD=MIL_RAD.map(a=>(a+360)%360).sort((a,b)=>a-b); const stopsT=[]; for(let i=0;i<RAD.length;i++){ const a0=RAD[i], a1=i===RAD.length-1?RAD[0]+360:RAD[i+1]; let m=((a0+a1)/2)%360; if(Math.abs(((m-127.8)%360+540)%360-180)<5) m+=7; stopsT.push(m); }
   const parts=[], add=(g,c)=>parts.push(paintGeo(g,c,true));
@@ -1174,7 +1200,7 @@ function milTransitBuild(){ if(TRANSIT.ready) return; TRANSIT.ready=true; const 
     { const g1=new THREE.BoxGeometry(0.05,0.9,0.05); g1.rotateX(0.6); g1.translate(0,3.8,0.2); a(g1,0x3a3d44); const g2=new THREE.BoxGeometry(0.05,0.9,0.05); g2.rotateX(-0.6); g2.translate(0,4.45,0.2); a(g2,0x3a3d44); Bx(1.2,0.05,0.12,0,4.82,0.2,0x2a2d33); Bx(0.8,0.12,0.5,0,3.5,0.2,0x6b7078); } /* pantografo */
     return mergeGeometries(p.map(g=>{ for(const k of Object.keys(g.attributes)) if(!['position','normal','color'].includes(k)) g.deleteAttribute(k); return g.index?g.toNonIndexed():g; })); };
   const boatGeo=()=>{ const p=[], a=(g,col)=>p.push(paintGeo(g,col,true)), Bx=(w,h,d,x,y,z,col)=>{ const g=new THREE.BoxGeometry(w,h,d); g.translate(x,y,z); a(g,col); };
-    Bx(2.4,0.7,6.4,0,0.3,-0.3,0x23466e); { const g=new THREE.CylinderGeometry(1.2,1.2,0.7,3,1); g.rotateY(Math.PI/2); g.scale(1,1,1.3); g.translate(0,0.3,3.7); a(g,0x23466e); }
+    Bx(2.4,0.7,6.4,0,0.3,-0.3,0x23466e); { const g=new THREE.CylinderGeometry(1.2,1.2,0.7,3,1); g.rotateY(Math.PI/2); g.scale(1,1,1.3); g.translate(0,0.3,3.7); a(g,0x23466e); const g2=new THREE.CylinderGeometry(1.22,1.22,0.14,3,1); g2.rotateY(Math.PI/2); g2.scale(1,1,1.3); g2.translate(0,0.58,3.7); a(g2,0xf6efe2); const g3=new THREE.CylinderGeometry(1.12,1.12,0.1,3,1); g3.rotateY(Math.PI/2); g3.scale(1,1,1.3); g3.translate(0,0.7,3.62); a(g3,0x9a7650); } /* prua con la riga e il ponte di legno */
     Bx(2.42,0.14,6.5,0,0.58,-0.3,0xf6efe2); Bx(2.44,0.1,6.5,0,0.1,-0.3,0xe0483e); /* righe sullo scafo */
     Bx(2.3,0.08,6.6,0,0.7,-0.2,0x9a7650);
     Bx(2.0,0.6,3.6,0,1.04,-0.6,0xf6efe2); Bx(2.02,0.42,3.4,0,1.15,-0.6,0x3d5a78); for(let k=-1.5;k<=1.5;k+=0.75) Bx(2.05,0.46,0.08,0,1.15,-0.6+k,0xf6efe2); /* cabina con i finestrini */
@@ -1191,7 +1217,7 @@ function milTransitBuild(){ if(TRANSIT.ready) return; TRANSIT.ready=true; const 
   for(const [d,a] of [[1,10],[1,190],[-1,100],[-1,280]]) mk('tram',d,a); mk('boat',1,40); mk('boat',-1,220);
   TRANSIT.shelters=shelters; TRANSIT.piers=piers; }
 function transitPlace(t){ const D=Math.PI/180; for(let i=0;i<t.segs.length;i++){ const a=t.a-t.dir*(i*9.2)/t.lr/D, [x,z]=mPolarP(t.lr,a), hx=-Math.sin(a*D)*t.dir, hz=Math.cos(a*D)*t.dir, s=t.segs[i]; s.position.set(x,t.y,z); s.rotation.set(0,Math.atan2(hx,hz),0); if(i===0){ t.x=x; t.z=z; t.yaw=Math.atan2(hx,hz); } } }
-function milTransit(dt){ if(!TRANSIT.ready) return; const D=Math.PI/180, PX=player.pos.x, PZ=player.pos.z, me=player.veh;
+function milTransit(dt){ if(!TRANSIT.ready) return; { let k=0; for(const t of TRANSIT.list){ if(t.kind!=='boat'||k>1) continue; MWU.uBoat.value[k++].set(t.x,t.z,t.yaw,Math.max(t.speed||0,0)); } } const D=Math.PI/180, PX=player.pos.x, PZ=player.pos.z, me=player.veh;
   for(const t of TRANSIT.list){ const vis=(t.x-PX)**2+(t.z-PZ)**2<200*200||RIDE.on===t; for(const s of t.segs) s.visible=vis;
     if(t.dwell>0){ t.dwell-=dt; t.speed=0; if(t.dwell<=0) t.lastStop=t.atStop; }
     else { // prossima fermata davanti
