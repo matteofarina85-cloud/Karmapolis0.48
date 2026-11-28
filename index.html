@@ -375,7 +375,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.108.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.109.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -403,6 +403,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.109.0',d:'28/11/2026',t:['🏙️ Milanopolis con la grafica di Borgo Karma: intonaco vissuto e sporco in basso, palazzi di mattoni rossi, tetti di coppi veri (a padiglione) disegnati a file, tetti piani di catrame con condizionatori, bocchette e torrini; asfalto e marciapiedi con la grana.','🕳️ Dettagli di strada: caditoie lungo i marciapiedi, tombini, segni di frenata vicino agli incroci, cassonetti e scatoloni sui marciapiedi.']},
  {v:'0.108.1',d:'28/11/2026',t:['🚦 Milanopolis: il traffico non si impalla più agli incroci (prima dopo qualche minuto erano ferme tutte le auto).','🌉 Ponti nuovi: arcata di pietra sotto, marciapiedi, balaustra a colonnine e lampioni; sui Navigli i parapetti non sbarrano più la strada.','🪑 Niente più panchine in strada; semafori fuori dalla circonvallazione tolti; la Galleria non sporge più sulla strada.','🚗 Guidando col joystick nelle curve tonde l\'auto non frena più da sola: continua ad accelerare.']},
  {v:'0.108.0',d:'28/11/2026',t:['🖋️ Tatuaggi nitidi: ora sono disegni veri sulla pelle (prima erano macchie sfocate). Vale per tutti i tatuaggi, anche quelli dei passanti.','💪 Antony ha una <b>testa di lupo con la scritta WOLF</b> sul braccio destro e tatuaggi colorati (rosa, rondini, stelle, cuori, fulmine) sul resto del corpo.','👕 Nell\'armadio c\'è il nuovo tatuaggio «lupo WOLF e colori».']},
  {v:'0.107.3',d:'28/11/2026',t:['📱 Gli avvisi di Carlo e Leo e del telefono («Carlo ti scrive…», «Arriva Leo!») non stanno più in alto al centro: compaiono in basso a destra, appena sopra i pulsanti, e scivolano via da soli.']},
@@ -849,16 +850,27 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
   // ---------- ISOLATI DI PALAZZI ----------
   const angs=RAD.concat([105,127.8]).map(a=>(a+360)%360).sort((a,b)=>a-b);
   const bands=[['c',[[25,47],[50,72]]],['m',[[90,110],[113,133],[136,155]]],['f',[[170,193],[196,220],[223,251]]]];
-  const COLS={c:[0xe3b98c,0xe8c79f,0xd9a679,0xefd2ad,0xd99a6c,0xf0cfa0,0xe2a77e],m:[0xf3dcc0,0xe9d3b6,0xf6e6cf,0xdcc6a8,0xead9c0,0xf0c9a0,0xcfe0e8,0xe7c3b0],f:[0xd3d4d8,0xc9ccd3,0xdcdde1,0xcfd8df,0xe6d8c8,0xd8cfc4]};
+  const COLS={c:[0xe3b98c,0xe8c79f,0xd9a679,0xefd2ad,0xd99a6c,0xf0cfa0,0xe2a77e,0xa9553b],m:[0xf3dcc0,0xe9d3b6,0xf6e6cf,0xdcc6a8,0xead9c0,0xf0c9a0,0xcfe0e8,0xe7c3b0,0xa5523a,0x9c4a36,0xb05e44],f:[0xd3d4d8,0xc9ccd3,0xdcdde1,0xcfd8df,0xe6d8c8,0xd8cfc4,0xa04f39]}; /* 28/11 sera: anche palazzi di mattoni, come a Borgo Karma */
   const HGT={c:[10,16],m:[12,20],f:[14,27]}, SWK=2.4;
   const uvGeo=(g,col,key)=>{ const pg=paintGeo(g.clone(),col,true); pg.setAttribute('uv',g.attributes.uv); parts[key].push(pg); };
+  /* tetto a padiglione sopra un settore (facciate dritte): quattro angoli, colmo lungo il lato più lungo */
+  const hipRoof=(i0,i1,qa0,qa1,y0)=>{ const p=(r,a)=>{ const t=T(a); return new THREE.Vector3(CX+Math.cos(t)*r,y0,CZ+Math.sin(t)*r); }; const A=p(i0,qa0), B=p(i0,qa1), C=p(i1,qa1), Dd=p(i1,qa0);
+    const wq=A.distanceTo(B), dq=A.distanceTo(Dd), rise=Math.min(wq,dq)*0.32; const cen=A.clone().add(B).add(C).add(Dd).multiplyScalar(0.25); cen.y=y0+rise;
+    let r1,r2; if(wq>=dq){ const ax=B.clone().sub(A).normalize().multiplyScalar((wq-dq)/2); r1=cen.clone().sub(ax); r2=cen.clone().add(ax); } else { const ax=Dd.clone().sub(A).normalize().multiplyScalar((dq-wq)/2); r1=cen.clone().sub(ax); r2=cen.clone().add(ax); }
+    const tri=[]; const T3=(a,b,c)=>{ const ny=(b.z-a.z)*(c.x-a.x)-(b.x-a.x)*(c.z-a.z); if(ny<0){ const t=b; b=c; c=t; } tri.push(a.x,a.y,a.z,b.x,b.y,b.z,c.x,c.y,c.z); };
+    if(wq>=dq){ T3(A,B,r2); T3(A,r2,r1); T3(C,Dd,r1); T3(C,r1,r2); T3(B,C,r2); T3(Dd,A,r1); } else { T3(A,r1,B); T3(B,r1,r2); T3(Dd,C,r2); T3(Dd,r2,r1); T3(A,Dd,r1); T3(B,r2,C); }
+    const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(tri,3)); g.computeVertexNormals(); return g; };
   const building=(zone,i0,i1,qa0,qa1,h)=>{ const jt=(rnd2()-0.5)*0.7; i0+=Math.max(0,jt); i1-=Math.max(0,-jt); const col=pick(COLS[zone]), dark=new THREE.Color(col).multiplyScalar(0.8).getHex();
     const shop=zone!=='f'?rnd2()<0.8:rnd2()<0.35, base=shop?3.6:0;
     uvGeo(sectorGeo(i0,i1,qa0,qa1,h-base,0.15+base,1),col,'w'+zone);
     if(shop) uvGeo(sectorGeo(i0-0.12,i1+0.12,qa0-0.02,qa1+0.02,3.6,0.15,1),0xffffff,'shop');
     parts.b.push(paintGeo(sectorGeo(i0-0.3,i1+0.3,qa0-0.04,qa1+0.04,0.45,h+0.15,1),dark,true));
-    if(zone==='c'||(zone==='m'&&rnd2()<0.5)){ const rr=(i1-i0)/2; for(let k2=0;k2<4;k2++){ const t0=k2/4; parts.b.push(paintGeo(sectorGeo(i0+rr*t0*0.9,i1-rr*t0*0.9,qa0+0.05,qa1-0.05,0.55,h+0.6+k2*0.55,1),pick([0xc0603f,0xb5583a,0xc76d48]),true)); } }
-    else { parts.b.push(paintGeo(sectorGeo(i0+0.4,i1-0.4,qa0+0.05,qa1-0.05,0.25,h+0.6,1),0x8f8d8a,true)); if(rnd2()<0.6){ const tm=T((qa0+qa1)/2), tr=(i0+i1)/2+(rnd2()-0.5)*3; box(1.6,1.1,1.6,CX+Math.cos(tm)*tr,h+1.4,CZ+Math.sin(tm)*tr,0xa9adb4); } } };
+    if(zone==='c'||(zone==='m'&&rnd2()<0.5)){ parts.b.push(paintGeo(hipRoof(i0-0.1,i1+0.1,qa0+0.01,qa1-0.01,h+0.6,pick([0xa94f34,0x9e4a33,0xb3593c]),1),pick([0xa94f34,0x9e4a33,0xb3593c]),true)); } /* tetto di coppi vero (a padiglione), disegnato a file come a Borgo Karma */
+    else { parts.b.push(paintGeo(sectorGeo(i0+0.35,i1-0.35,qa0+0.04,qa1-0.04,0.06,h+0.55,1),0x57534f,true)); /* catrame scuro dentro il bordo */
+      const tm=(qa0+qa1)/2, rm2=(i0+i1)/2, wq=T(qa1-qa0)*rm2, dq=i1-i0; const nac=1+Math.floor(rnd2()*2);
+      for(let k2=0;k2<nac;k2++){ const tr=rm2+(rnd2()-0.5)*(dq-3), ta=tm+((rnd2()-0.5)*(wq-3))/rm2/D, x=CX+Math.cos(T(ta))*tr, z=CZ+Math.sin(T(ta))*tr, yw=-T(ta); box(1.25,0.75,1.0,x,h+0.98,z,0xc9ccd2,yw); cyl(0.36,0.36,0.04,x,h+1.37,z,0x3a3d44,12); box(0.7,0.03,0.06,x,h+1.4,z,0x8a8f98,yw); }
+      if(rnd2()<0.7){ const tr=rm2+(rnd2()-0.5)*(dq-2), ta=tm+((rnd2()-0.5)*(wq-2))/rm2/D, x=CX+Math.cos(T(ta))*tr, z=CZ+Math.sin(T(ta))*tr; cyl(0.14,0.14,0.7,x,h+0.95,z,0x8a8f98,8); cyl(0.22,0.14,0.12,x,h+1.35,z,0x6e737c,8); }
+      if(rnd2()<0.35){ const tr=rm2+(rnd2()-0.5)*(dq-4), x=CX+Math.cos(T(tm))*tr, z=CZ+Math.sin(T(tm))*tr; box(1.8,1.3,1.8,x,h+1.25,z,0xb9b4ab,-T(tm)); } } };
   let nBlk=0;
   for(const [zone,rings] of bands) for(const [r0,r1] of rings){ const rm=(r0+r1)/2;
     const AG=zone!=='c'?angs:(r0<30?[0,1,2,3,4,5].map(i=>((-120+i*60)%360+360)%360):[...Array(12).keys()].map(i=>((-105+i*30)%360+360)%360)).sort((a,b)=>a-b); // dentro la Cerchia niente viali: isolati regolari con vie strette
@@ -979,6 +991,15 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     for(let i=0;i<160;i++){ const a=rnd2()*360, r=275+rnd2()*185, [x,z]=P(r,a); if(inCountry(x,z,3)) tree(x,z,1.6+rnd2()*0.9); }
     // l'autostrada: pioppi ai lati
     for(let x=CX-275;x>CX-460;x-=14) for(const sg of [-1,1]){ const z=CZ+sg*11; cyl(0.18,0.22,2,x,1,z,0x7a5034,5,'furn'); const g=new THREE.CylinderGeometry(0.2,1.1,6.5,6); g.translate(x,5,z); parts.green.push(paintGeo(g,0x5e9a48,true)); } }
+  // ---------- DETTAGLI DI STRADA come a Borgo Karma (28/11 sera): caditoie lungo i marciapiedi, tombini, segni di frenata, cassonetti e scatoloni ----------
+  { const dec=(w,d,x,y,z,yaw,col)=>box(w,0.02,d,x,y,z,col,yaw,'mark');
+    const drain=(r,a)=>{ const [x,z]=P(r,a), yw=-T(a)+Math.PI/2; dec(0.85,0.42,x,0.045,z,yw,0x2c2f36); for(let q=0;q<4;q++){ const o=-0.3+q*0.2, c=Math.cos(-yw), s2=Math.sin(-yw); dec(0.06,0.34,x+c*o,0.05,z+s2*o,yw,0x5b606b); } };
+    let k=0; for(const b of MIL.bside){ for(const [rr,sg] of [[b.r1,1],[b.r0,-1]]){ const r=rr+sg*0.35, L=T(b.a1-b.a0)*r, n=Math.floor(L/13); for(let i=1;i<n;i++){ if((k++)%2) continue; const a=b.a0+(b.a1-b.a0)*i/n; if(nearRad(r,a,6)) continue; drain(r,a); } } }
+    for(const [R,w] of RINGS){ if(R<70) continue; const n=Math.round(2*Math.PI*R/38); for(let i=0;i<n;i++){ const a=(i+0.3)/n*360; if(nearRad(R,a,9)) continue; const [x,z]=P(R+(i%2?1.3:-1.3),a); if(inSite(x,z,0)||milSector(MIL.wet,x,z,1)) continue; const g=new THREE.CylinderGeometry(0.34,0.34,0.03,14); g.translate(x,0.045,z); parts.mark.push(paintGeo(g,0x3a3d44,false)); const g2=new THREE.CylinderGeometry(0.26,0.26,0.035,14); g2.translate(x,0.05,z); parts.mark.push(paintGeo(g2,0x4c5058,false)); } }
+    for(let i=0;i<16;i++){ const ra=RAD[i%RAD.length], RR=RINGS.filter(([R])=>R>=72), [R]=RR[(i*3+1)%RR.length]; const [cx,cz]=P(R+(rnd2()-0.5)*4,ra+(rnd2()-0.5)*3); const a0=rnd2()*Math.PI*2, rad=5+rnd2()*3; for(const off of [-0.8,0.8]) for(let q=0;q<9;q++){ const a=a0+q*0.12; dec(0.22,0.8,cx+Math.cos(a)*(rad+off),0.043,cz+Math.sin(a)*(rad+off),-a,0x3a3d46); } }
+    for(const b of MIL.bside){ if(rnd2()>0.3) continue; const r=b.r1-0.9, a=b.a0+(b.a1-b.a0)*(0.2+rnd2()*0.6), [x,z]=P(r,a), yw=-T(a)+Math.PI/2; if(milHit(x,z,0.9)) continue;
+      if(rnd2()<0.6){ box(1.5,1.0,0.9,x,0.65,z,pick([0x3f7a52,0x4a5563,0xc7a43a]),yw,'furn'); box(1.55,0.12,0.95,x,1.21,z,0x2f3a33,yw,'furn'); MIL.solids.push({x,z,r:0.8}); }
+      else { for(let q=0;q<3;q++){ const o=-0.3+(q%2)*0.55; box(0.5,0.38,0.5,x+Math.cos(-yw)*o,0.34+(q===2?0.38:0),z+Math.sin(-yw)*o,0xb88a55,yw+rnd2()*0.5,'furn'); } MIL.solids.push({x,z,r:0.5}); } } }
   // ---------- SEMAFORI agli incroci viale/anello (gruppo A = chi va sul viale, gruppo B = chi gira sull'anello) ----------
   { const lens={A:{r:[],y:[],g:[]},B:{r:[],y:[],g:[]}}; MIL.lights=[];
     const head=(x,z,fx,fz,grp2)=>{ const yaw=Math.atan2(fx,fz); box(0.42,1.15,0.34,x,4.3,z,0x2a2d33,yaw,'furn'); ['r','y','g'].forEach((c,i)=>{ const g=new THREE.BoxGeometry(0.24,0.24,0.06); g.rotateY(yaw); g.translate(x+fx*0.19,4.66-i*0.36,z+fz*0.19); lens[grp2][c].push(g); }); };
@@ -1017,8 +1038,8 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
       wf:tile((g,w,h)=>{ g.fillStyle='#fff'; g.fillRect(0,0,w,h); g.fillStyle='#7f9bb8'; g.fillRect(8,24,112,62); g.fillStyle='#c9d8e6'; g.fillRect(8,24,112,10); g.fillStyle='#fff'; g.fillRect(62,24,4,62); g.fillStyle='rgba(0,0,0,.12)'; g.fillRect(0,96,w,6); },3.2,3.0) };
     const shopTex=canvasTex(512,128,(g,w,h)=>{ const aw=['#c43c2b','#2f6b4f','#264b80','#d58a1f','#7a3b6b','#3b8a8a','#9a2f2f','#4a4f57']; for(let i=0;i<8;i++){ const x=i*64; g.fillStyle='#d6cfc3'; g.fillRect(x,0,64,128); g.fillStyle='#2d3440'; g.fillRect(x+6,46,36,74); g.fillStyle='#57708a'; g.fillRect(x+8,48,32,70); g.fillStyle='#3a3029'; g.fillRect(x+46,52,13,68); for(let k=0;k<6;k++){ g.fillStyle=k%2?'#f5efe4':aw[i]; g.fillRect(x+4+k*9.5,24,9.5,20); } g.fillStyle=aw[i]; g.fillRect(x+4,40,57,6); g.fillStyle='#efe6d6'; g.fillRect(x+6,6,52,13); g.fillStyle=aw[i]; g.fillRect(x+10,10,44,5); } });
     shopTex.wrapS=shopTex.wrapT=THREE.RepeatWrapping; shopTex.repeat.set(1/32,1/3.6); shopTex.offset.y=1-1/3.6;
-    for(const k of ['wc','wm','wf','shop']){ if(!parts[k].length) continue; mkT(parts[k],toon({vertexColors:true,map:k==='shop'?shopTex:WIN[k]}),true,true,k!=='shop'); } }
-  mk(parts.furn,false,false,false); mk(parts.green,true,true,false); mk(parts.road,false,true,false); mk(parts.lot,false,true,false); mk(parts.mark,false,false,false); mk(parts.side,false,true,false); mk(parts.water,false,false,false); mk(parts.b,true,true,true);
+    for(const k of ['wc','wm','wf','shop']){ if(!parts[k].length) continue; mkT(parts[k],toon({vertexColors:true,map:k==='shop'?shopTex:WIN[k],paint:k!=='shop'}),true,true,k!=='shop'); } } /* 28/11 sera: intonaco vissuto e mattoni come a Borgo Karma */
+  mk(parts.furn,false,false,false); mk(parts.green,true,true,false); const mkP=(list,cast,recv,ol)=>{ if(list.length) mkT(list,PAINTMAT,cast,recv,ol); }; mkP(parts.road,false,true,false); mkP(parts.lot,false,true,false); mk(parts.mark,false,false,false); mkP(parts.side,false,true,false); mk(parts.water,false,false,false); mkP(parts.b,true,true,true);
   MIL.grid=new Map(); for(const o of MIL.solids){ const x0=o.r?o.x-o.r:o.x0, x1=o.r?o.x+o.r:o.x1, z0=o.r?o.z-o.r:o.z0, z1=o.r?o.z+o.r:o.z1; for(let ix=Math.floor((x0-2)/8);ix<=Math.floor((x1+2)/8);ix++) for(let iz=Math.floor((z0-2)/8);iz<=Math.floor((z1+2)/8);iz++){ const k=ix*4096+iz; let c=MIL.grid.get(k); if(!c) MIL.grid.set(k,c=[]); c.push(o); } }
   grp.visible=false; console.log('Milanopolis costruita in',Math.round(performance.now()-T0),'ms ·',nBlk,'isolati'); }
 // ======================= 🚗🚶 MILANOPOLIS, tappa 2: traffico che rispetta i semafori e passanti sui marciapiedi (28/11/2026) =======================
