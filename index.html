@@ -375,7 +375,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.110.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.111.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -403,6 +403,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.111.0',d:'28/11/2026',t:['🌊 Milanopolis: i Navigli e la Darsena ora hanno le sponde vere: l\'acqua è in basso tra muri di pietra, con il parapetto lungo le alzaie. La Cerchia è più profonda e le arcate dei ponti più alte: le barche passano sotto senza toccare.','⛵ Prua delle barche rifatta a punta (prima era deformata).','🏠 Case più dettagliate: comignoli, antenne, parabole, pannelli solari, zoccolo di pietra e cornice sopra i negozi; capannoni con vetrate nel tetto, finestre e portoni a serranda.','📱 Più leggera sul telefono: i passanti lontani si animano meno spesso e auto e passanti molto lontani non si disegnano.']},
  {v:'0.110.1',d:'28/11/2026',t:['🌊 Il mare di Borgo Karma era coperto dal prato intorno al pontile (le barchette sembravano sull\'erba): ora c\'è l\'acqua.','💧 Anche a Borgo Karma l\'acqua è più viva: cerchi d\'onda intorno alle barchette che dondolano al pontile, il laghetto del parco che si increspa e luccica, e nella fontana della piazza (prima l\'acqua era nascosta sotto il bordo) i cerchi dove cade lo zampillo.']},
  {v:'0.110.0',d:'28/11/2026',t:['💧 Milanopolis: l\'acqua dei Navigli si muove (increspature che scorrono e riflessi che luccicano) e le barche lasciano la scia: la V di onde dietro, la schiuma dietro la poppa e l\'onda davanti alla prua, più forti quando vanno veloci.']},
  {v:'0.109.1',d:'28/11/2026',t:['🌳 Milanopolis: alberi tondi come a Borgo Karma, semafori più bassi.','🚋 Tram e ⛵ barche rifatti: tram con finestrini, porte, frontale con fari e numero, soffietti e pantografo; vaporetti con cabina, righe sullo scafo, ringhiere, panche e bandierina. Fermate del tram con banchina, tetto, vetri, panchina, pubblicità e palina; pontili galleggianti con ringhiera, pensilina blu, salvagente e bitte.','🚗🚶 Più vita: 110 auto (prima 70) e 90 passanti (60 sui telefoni; prima 34/20).','📱 Sul telefono la telecamera non zooma più da sola: un dito alzato sopra i pulsanti veniva scambiato per un pizzico.']},
@@ -826,17 +827,24 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
   MIL.sites=SITES; MIL.bside=[];
   const inSite=(x,z,m=0)=>{ const [r,a]=milPolar(x,z); return SITES.some(s=>r>s.r0-m&&r<s.r1+m&&milAngIn(a,s.a0-m/Math.max(r,1)/D,s.a1+m/Math.max(r,1)/D)) || r<23+m; };
   // ---------- TERRENO E STRADE ----------
-  { const g=new THREE.RingGeometry(266,470,96); g.rotateX(-Math.PI/2); g.translate(CX,0.01,CZ); parts.green.push(paintGeo(g,0xb7d08a,false));
-    const c=new THREE.RingGeometry(85,266,160); c.rotateX(-Math.PI/2); c.translate(CX,0.02,CZ); parts.road.push(paintGeo(c,0x6a6e76,false)); const c2=new THREE.CircleGeometry(77,96); c2.rotateX(-Math.PI/2); c2.translate(CX,0.02,CZ); parts.road.push(paintGeo(c2,0x6a6e76,false));
+  { /* 28/11 sera (Teo: "il naviglio non ha le sponde"): i Navigli e la Darsena ora sono più bassi della strada, con i muri di pietra.
+       Il terreno ha i "buchi" dove passa l'acqua: anelli fatti a fettine radiali, con un taglio dove c'è un canale */
+    const HOLES=[{a:127.8,r0:86.8,r1:172.4},{a:127.8,r0:190.6,r1:330},{a:105,r0:190.6,r1:330}], DAR={r0:172.4,r1:190.6,a0:103.9,a1:128.9};
+    const holeRing=(ri,ro,y,col,key)=>{ const st=2; for(let r=ri;r<ro-0.01;r+=st){ const r2=Math.min(ro,r+st), rm=(r+r2)/2; const cuts=[];
+        for(const h of HOLES) if(rm>h.r0&&rm<h.r1){ const da=3.5/rm/D; cuts.push([h.a-da,h.a+da]); }
+        if(rm>DAR.r0&&rm<DAR.r1) cuts.push([DAR.a0,DAR.a1]);
+        cuts.sort((p,q)=>p[0]-q[0]); let a=cuts.length?cuts[cuts.length-1][1]-360:0; const span=[]; if(!cuts.length) span.push([0,360]); else for(const c of cuts){ span.push([a,c[0]]); a=c[1]; }
+        for(const [a0,a1] of span){ if(a1-a0<0.01) continue; const g=new THREE.RingGeometry(r,r2,Math.max(2,Math.ceil((a1-a0)/2.2)),1,-T(a1),T(a1-a0)); g.rotateX(-Math.PI/2); g.translate(CX,y,CZ); parts[key].push(paintGeo(g,col,false)); } } };
+    MIL.holeRing=holeRing; holeRing(266,470,0.01,0xb7d08a,'green'); holeRing(85,266,0.02,0x6a6e76,'road'); const c2=new THREE.CircleGeometry(77,96); c2.rotateX(-Math.PI/2); c2.translate(CX,0.02,CZ); parts.road.push(paintGeo(c2,0x6a6e76,false));
     // muri della Cerchia (2 m) e acqua in basso
-    const wm=toon({color:0xcfc3a8,side:THREE.DoubleSide}); for(const R of [77,85]){ const w=new THREE.CylinderGeometry(R,R,1.75,160,1,true); w.translate(CX,-0.75,CZ); const m=new THREE.Mesh(w,wm); m.receiveShadow=true; grp.add(m); }
-    const wg=new THREE.RingGeometry(77,85,160); wg.rotateX(-Math.PI/2); wg.translate(CX,-1.6,CZ); parts.water.push(paintGeo(wg,0x3f8fc0,false)); }
+    const wm=toon({color:0xcfc3a8,side:THREE.DoubleSide}); for(const R of [77,85]){ const w=new THREE.CylinderGeometry(R,R,2.75,160,1,true); w.translate(CX,-1.25,CZ); /* più profondo: le barche passano sotto i ponti */ const m=new THREE.Mesh(w,wm); m.receiveShadow=true; grp.add(m); }
+    const wg=new THREE.RingGeometry(77,85,160); wg.rotateX(-Math.PI/2); wg.translate(CX,-2.5,CZ); parts.water.push(paintGeo(wg,0x3f8fc0,false)); }
   const ring=(r,w,col,key,y=0.03)=>{ const g=new THREE.RingGeometry(r-w/2,r+w/2,160); g.rotateX(-Math.PI/2); g.translate(CX,y,CZ); parts[key].push(paintGeo(g,col,false)); };
   ring(258,14,0x5c6068,'road',0.035); ring(258,0.35,0xfffaf0,'mark',0.05); ring(162,10,0x5c6068,'road',0.035); ring(162,0.3,0xfffaf0,'mark',0.05);
   ring(76,1.6,0xd8cdb6,'side',0.12); ring(86,1.6,0xd8cdb6,'side',0.12); // la Cerchia: canale con le sponde
   for(const a of RAD){ const t=T(a), r0=70, r1=a===-152.1?300:265, L=r1-r0, g=new THREE.PlaneGeometry(L,7); g.rotateX(-Math.PI/2); g.rotateY(-t); g.translate(CX+Math.cos(t)*(r0+L/2),0.036,CZ+Math.sin(t)*(r0+L/2)); parts.road.push(paintGeo(g,0x5c6068,false));
     const bm=new THREE.BoxGeometry(10.4,0.14,10.2); bm.rotateY(-t); bm.translate(CX+Math.cos(t)*81,0.075,CZ+Math.sin(t)*81); parts.road.push(paintGeo(bm,0x5c6068,true)); // ponti sulla Cerchia: carreggiata, e sotto l'arcata di pietra
-    { const sh=new THREE.Shape(); sh.moveTo(-5.2,-2.3); sh.lineTo(5.2,-2.3); sh.lineTo(5.2,0); sh.lineTo(-5.2,0); sh.lineTo(-5.2,-2.3); const ho=new THREE.Path(); ho.moveTo(-3.9,-2.3); ho.lineTo(-3.9,-1.2); ho.quadraticCurveTo(0,-0.15,3.9,-1.2); ho.lineTo(3.9,-2.3); ho.lineTo(-3.9,-2.3); sh.holes.push(ho);
+    { const sh=new THREE.Shape(); sh.moveTo(-5.2,-2.6); sh.lineTo(5.2,-2.6); sh.lineTo(5.2,0); sh.lineTo(-5.2,0); sh.lineTo(-5.2,-2.6); const ho=new THREE.Path(); ho.moveTo(-3.9,-2.6); ho.lineTo(-3.9,-1.05); ho.quadraticCurveTo(0,0.25,3.9,-1.05); ho.lineTo(3.9,-2.6); ho.lineTo(-3.9,-2.6); sh.holes.push(ho);
       const ag=new THREE.ExtrudeGeometry(sh,{depth:10.2,bevelEnabled:false,curveSegments:10}); ag.translate(0,0,-5.1); ag.rotateY(-t); ag.translate(CX+Math.cos(t)*81,0,CZ+Math.sin(t)*81); parts.b.push(paintGeo(ag,0xcfc3a8,true)); }
     bridgeDeco(CX+Math.cos(t)*81,CZ+Math.sin(t)*81,t,10.4,10.2); }
   { const g=new THREE.PlaneGeometry(220,16); g.rotateX(-Math.PI/2); g.translate(CX-262-100,0.036,CZ); parts.road.push(paintGeo(g,0x55595f,false)); // autostrada da Borgo Karma
@@ -846,12 +854,12 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
   // ---------- CANALI: il canale verso la Darsena, la Darsena, il Naviglio Grande e il Naviglio Pavese (dritti nei loro corridoi, con le alzaie e i ponti) ----------
   const canal=(a,r0,r1)=>{ const t=T(a), c=Math.cos(t), s=Math.sin(t), br=RINGS.filter(([R])=>R>r0&&R<r1); MIL.canals.push({a,r0,r1,bridges:br});
     const strip=(ra,rb,w,off,y,col,key,h=0)=>{ const L=rb-ra; if(L<=0.2) return; const m=(ra+rb)/2, x=CX+c*m-s*off, z=CZ+s*m+c*off; if(h){ box(L,h,w,x,y+h/2,z,col,-t,key); } else { const g=new THREE.PlaneGeometry(L,w); g.rotateX(-Math.PI/2); g.rotateY(-t); g.translate(x,y,z); parts[key].push(paintGeo(g,col,false)); } };
-    strip(r0,r1,7,0,0.05,0x4f9fd0,'water');
+    const WL=-1.3; strip(r0,r1,7,0,WL,0x4f9fd0,'water'); for(const sg of [-1,1]){ strip(r0,r1,0.3,sg*3.65,WL-0.2,0xc9bda2,'b',0.35-WL); } /* acqua in basso e muri di pietra */
     let cur=r0; const cuts=br.map(([R,w])=>[R-w/2,R+w/2]).concat([[r1,r1]]);
-    for(const [ca,cb] of cuts){ for(const sg of [-1,1]){ strip(cur,ca,2.6,sg*4.8,0,0xd3c7b0,'side',0.15); strip(cur,ca,0.25,sg*3.6,0.15,0xb9b2a6,'side',0.12); }
-      if(cb>ca){ strip(ca,cb,13.2,0,0.04,0x5c6068,'road',0.1); /* 28/11: prima i parapetti erano messi DI TRAVERSO alla strada; ora il ponte segue la strada (lungo l'anello) */ const mm=(ca+cb)/2; bridgeDeco(CX+c*mm,CZ+s*mm,t+Math.PI/2,9.6,cb-ca+2.8); } cur=cb; }
+    for(const [ca,cb] of cuts){ for(const sg of [-1,1]){ strip(cur,ca,2.6,sg*4.8,0,0xd3c7b0,'side',0.15); if(ca-cur>1.2){ strip(cur+0.3,ca-0.3,0.3,sg*3.65,0.15,0xe9e1cf,'b',0.5); strip(cur+0.3,ca-0.3,0.4,sg*3.65,0.65,0xd8cdb6,'b',0.08); } } /* parapetto lungo l'alzaia */
+      if(cb>ca){ strip(ca,cb,13.2,0,-0.4,0x5c6068,'road',0.54); /* 28/11: prima i parapetti erano messi DI TRAVERSO alla strada; ora il ponte segue la strada (lungo l'anello) */ const mm=(ca+cb)/2; bridgeDeco(CX+c*mm,CZ+s*mm,t+Math.PI/2,9.6,cb-ca+2.8); } cur=cb; }
     for(let r=Math.max(r0+6,270);r<r1-3;r+=9){ if(br.some(([R,w])=>Math.abs(r-R)<w/2+2)) continue; for(const sg of [-1,1]){ const x=CX+c*r-s*sg*5.6, z=CZ+s*r+c*sg*5.6; tree(x,z,1.5); } } };
-  canal(127.8,86.8,172.4); { const t=T(127.8); box(0.9,2.1,8,CX+Math.cos(t)*86.2,-0.65,CZ+Math.sin(t)*86.2,0x6b4a32,-t); box(0.2,0.6,8,CX+Math.cos(t)*86.9,0.5,CZ+Math.sin(t)*86.9,0x3a3d44,-t); } canal(127.8,190.6,330); canal(105,190.6,330);
+  canal(127.8,86.8,172.4); { const t=T(127.8); box(0.9,3.0,8,CX+Math.cos(t)*86.2,-1.1,CZ+Math.sin(t)*86.2,0x6b4a32,-t); box(0.2,0.6,8,CX+Math.cos(t)*86.9,0.5,CZ+Math.sin(t)*86.9,0x3a3d44,-t); } canal(127.8,190.6,330); canal(105,190.6,330);
   // ---------- ISOLATI DI PALAZZI ----------
   const angs=RAD.concat([105,127.8]).map(a=>(a+360)%360).sort((a,b)=>a-b);
   const bands=[['c',[[25,47],[50,72]]],['m',[[90,110],[113,133],[136,155]]],['f',[[170,193],[196,220],[223,251]]]];
@@ -868,14 +876,21 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
   const building=(zone,i0,i1,qa0,qa1,h)=>{ const jt=(rnd2()-0.5)*0.7; i0+=Math.max(0,jt); i1-=Math.max(0,-jt); const col=pick(COLS[zone]), dark=new THREE.Color(col).multiplyScalar(0.8).getHex();
     const shop=zone!=='f'?rnd2()<0.8:rnd2()<0.35, base=shop?3.6:0;
     uvGeo(sectorGeo(i0,i1,qa0,qa1,h-base,0.15+base,1),col,'w'+zone);
-    if(shop) uvGeo(sectorGeo(i0-0.12,i1+0.12,qa0-0.02,qa1+0.02,3.6,0.15,1),0xffffff,'shop');
+    if(shop) uvGeo(sectorGeo(i0-0.12,i1+0.12,qa0-0.02,qa1+0.02,3.6,0.15,1),0xffffff,'shop'); else parts.b.push(paintGeo(sectorGeo(i0-0.08,i1+0.08,qa0-0.015,qa1+0.015,0.75,0.15,1),0x9a9288,true)); /* zoccolo di pietra */
+    if(shop) parts.b.push(paintGeo(sectorGeo(i0-0.2,i1+0.2,qa0-0.03,qa1+0.03,0.18,3.75,1),new THREE.Color(col).multiplyScalar(0.85).getHex(),true)); /* cornice sopra i negozi */
     parts.b.push(paintGeo(sectorGeo(i0-0.3,i1+0.3,qa0-0.04,qa1+0.04,0.45,h+0.15,1),dark,true));
+    { const tm=(qa0+qa1)/2, rm2=(i0+i1)/2, at=(dr,dq)=>{ const a=tm+dq/rm2/D, r=rm2+dr; return [CX+Math.cos(T(a))*r, CZ+Math.sin(T(a))*r]; }; const wq=T(qa1-qa0)*rm2, dq=i1-i0;
+      if(zone==='c'||zone==='m'){ const nch=1+Math.floor(rnd2()*3); for(let k2=0;k2<nch;k2++){ const [x,z]=at((rnd2()-0.5)*dq*0.5,(rnd2()-0.5)*wq*0.6); box(0.6,1.6,0.6,x,h+1.6,z,0xb5583a,-T(tm)); box(0.8,0.12,0.8,x,h+2.45,z,0x8f8d8a,-T(tm)); } } /* comignoli */
+      if(rnd2()<0.45){ const [x,z]=at((rnd2()-0.5)*dq*0.4,(rnd2()-0.5)*wq*0.4); cyl(0.03,0.03,2.2,x,h+2.2,z,0x6e737c,4); box(1.2,0.04,0.04,x,h+2.9,z,0x6e737c,rnd2()*3); box(0.8,0.04,0.04,x,h+2.6,z,0x6e737c,rnd2()*3); } /* antenna */
+    }
     if(zone==='c'||(zone==='m'&&rnd2()<0.5)){ parts.b.push(paintGeo(hipRoof(i0-0.1,i1+0.1,qa0+0.01,qa1-0.01,h+0.6,pick([0xa94f34,0x9e4a33,0xb3593c]),1),pick([0xa94f34,0x9e4a33,0xb3593c]),true)); } /* tetto di coppi vero (a padiglione), disegnato a file come a Borgo Karma */
     else { parts.b.push(paintGeo(sectorGeo(i0+0.35,i1-0.35,qa0+0.04,qa1-0.04,0.06,h+0.55,1),0x57534f,true)); /* catrame scuro dentro il bordo */
       const tm=(qa0+qa1)/2, rm2=(i0+i1)/2, wq=T(qa1-qa0)*rm2, dq=i1-i0; const nac=1+Math.floor(rnd2()*2);
       for(let k2=0;k2<nac;k2++){ const tr=rm2+(rnd2()-0.5)*(dq-3), ta=tm+((rnd2()-0.5)*(wq-3))/rm2/D, x=CX+Math.cos(T(ta))*tr, z=CZ+Math.sin(T(ta))*tr, yw=-T(ta); box(1.25,0.75,1.0,x,h+0.98,z,0xc9ccd2,yw); cyl(0.36,0.36,0.04,x,h+1.37,z,0x3a3d44,12); box(0.7,0.03,0.06,x,h+1.4,z,0x8a8f98,yw); }
       if(rnd2()<0.7){ const tr=rm2+(rnd2()-0.5)*(dq-2), ta=tm+((rnd2()-0.5)*(wq-2))/rm2/D, x=CX+Math.cos(T(ta))*tr, z=CZ+Math.sin(T(ta))*tr; cyl(0.14,0.14,0.7,x,h+0.95,z,0x8a8f98,8); cyl(0.22,0.14,0.12,x,h+1.35,z,0x6e737c,8); }
-      if(rnd2()<0.35){ const tr=rm2+(rnd2()-0.5)*(dq-4), x=CX+Math.cos(T(tm))*tr, z=CZ+Math.sin(T(tm))*tr; box(1.8,1.3,1.8,x,h+1.25,z,0xb9b4ab,-T(tm)); } } };
+      if(rnd2()<0.35){ const tr=rm2+(rnd2()-0.5)*(dq-4), x=CX+Math.cos(T(tm))*tr, z=CZ+Math.sin(T(tm))*tr; box(1.8,1.3,1.8,x,h+1.25,z,0xb9b4ab,-T(tm)); }
+      if(rnd2()<0.4){ const ta=tm+((rnd2()-0.5)*(wq-3))/rm2/D, tr=rm2+(rnd2()-0.5)*(dq-3), x=CX+Math.cos(T(ta))*tr, z=CZ+Math.sin(T(ta))*tr; const g=new THREE.SphereGeometry(0.45,10,6,0,Math.PI*2,0,Math.PI/2.6); g.rotateX(-1.1); g.rotateY(rnd2()*6); g.translate(x,h+1.2,z); parts.furn.push(paintGeo(g,0xe6e8ec,true)); cyl(0.04,0.04,0.6,x,h+0.9,z,0x8a8f98,4); } /* parabola */
+      if(zone==='f'&&rnd2()<0.3){ const tr=rm2+(rnd2()-0.5)*(dq-3), ta=tm+((rnd2()-0.5)*(wq-3))/rm2/D, x=CX+Math.cos(T(ta))*tr, z=CZ+Math.sin(T(ta))*tr; for(let q=0;q<3;q++) box(1.6,0.05,0.9,x+q*0.2,h+0.95+q*0.02,z+q*1.0,0x2d3e5c,-T(ta)+0.0); } /* pannelli solari */ } };
   let nBlk=0;
   for(const [zone,rings] of bands) for(const [r0,r1] of rings){ const rm=(r0+r1)/2;
     const AG=zone!=='c'?angs:(r0<30?[0,1,2,3,4,5].map(i=>((-120+i*60)%360+360)%360):[...Array(12).keys()].map(i=>((-105+i*30)%360+360)%360)).sort((a,b)=>a-b); // dentro la Cerchia niente viali: isolati regolari con vie strette
@@ -891,7 +906,10 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
         parts.side.push(paintGeo(sectorGeo(b0,b1,a0,a1,0.15),0xd9d2c4,true)); curb(b0,b1,a0,a1); MIL.side.push({r0:b0,r1:b1,a0,a1}); MIL.bside.push({r0:b0,r1:b1,a0,a1}); nBlk++;
         const ia0=a0+SWK/b0/D, ia1=a1-SWK/b0/D, i0=b0+SWK, i1=b1-SWK; MIL.blocks.push({r0:i0-0.2,r1:i1+0.2,a0:ia0-0.2,a1:ia1+0.2});
         if(ind){ const h=7+rnd2()*2; parts.b.push(paintGeo(sectorGeo(i0,i1,ia0,ia1,h,0.15),pick([0xc3c6cc,0xb8bcc4,0xcfc9b8]),true));
-          const n=Math.max(2,Math.round((i1-i0)/4)); for(let t=0;t<n;t++){ const ra=i0+(i1-i0)*t/n, rb=i0+(i1-i0)*(t+1)/n; parts.b.push(paintGeo(sectorGeo(ra,rb-0.2,ia0,ia1,1.4,h+0.15),0x8d939c,true)); } continue; }
+          const n=Math.max(2,Math.round((i1-i0)/4)); for(let t=0;t<n;t++){ const ra=i0+(i1-i0)*t/n, rb=i0+(i1-i0)*(t+1)/n; parts.b.push(paintGeo(sectorGeo(ra,rb-0.2,ia0,ia1,1.4,h+0.15),0x8d939c,true)); parts.b.push(paintGeo(sectorGeo(rb-0.5,rb-0.2,ia0+0.05,ia1-0.05,1.1,h+0.25),0x9fc3d8,true)); } /* tetto a shed con le vetrate */
+          { const rr=i1+0.06; parts.b.push(paintGeo(sectorGeo(i1,i1+0.08,ia0+0.1,ia1-0.1,1.2,h-2.2),0x8fb2c8,true)); /* fila di finestre in alto */
+            const nd=Math.max(1,Math.floor(T(ia1-ia0)*rr/12)); for(let q=0;q<nd;q++){ const am=ia0+(ia1-ia0)*(q+0.5)/nd, dw=2.2/rr/D; parts.b.push(paintGeo(sectorGeo(i1,i1+0.1,am-dw,am+dw,4.2,0.15,1),0x6b7280,true)); for(let k=1;k<7;k++) parts.b.push(paintGeo(sectorGeo(i1+0.1,i1+0.13,am-dw,am+dw,0.05,0.15+k*0.6,1),0x565c66,true)); parts.b.push(paintGeo(sectorGeo(i1,i1+0.5,am-dw*1.15,am+dw*1.15,0.12,4.4,1),0xe0483e,true)); } } /* portoni a serranda con la pensilina rossa */
+          continue; }
         // corte interna (come i palazzi milanesi) negli isolati profondi: si vede dall'alto il cortile verde
         const deep=i1-i0>13 && rnd2()<0.7, arc=T(ia1-ia0)*rm, nb=Math.max(1,Math.round(arc/(6+rnd2()*5)));
         for(let q=0;q<nb;q++){ const qa0=ia0+(ia1-ia0)*q/nb, qa1=ia0+(ia1-ia0)*(q+1)/nb, h=HGT[zone][0]+rnd2()*(HGT[zone][1]-HGT[zone][0]);
@@ -899,7 +917,7 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
           else building(zone,i0,i1,qa0,qa1,h); }
         if(deep && nb>2){ const ca0=ia0+(ia1-ia0)/nb, ca1=ia0+(ia1-ia0)*(nb-1)/nb; parts.green.push(paintGeo(sectorGeo(i0+5.6,i1-5.6,ca0+0.1,ca1-0.1,0.1,0.15),0x93c46f,true)); } } } }
   // ---------- LOTTI SPECIALI: terreno con cordolo e quello che ci sta sopra ----------
-  for(const s of SITES){ const q0=s.r0+2.4, q1=s.r1-2.4; parts.lot.push(paintGeo(sectorGeo(q0,q1,s.a0,s.a1,0.15),s.g,true)); curb(q0,q1,s.a0,s.a1); MIL.side.push({r0:q0,r1:q1,a0:s.a0,a1:s.a1}); }
+  for(const s of SITES){ const q0=s.r0+2.4, q1=s.r1-2.4; if(s.k!=='darsena') parts.lot.push(paintGeo(sectorGeo(q0,q1,s.a0,s.a1,0.15),s.g,true)); curb(q0,q1,s.a0,s.a1); MIL.side.push({r0:q0,r1:q1,a0:s.a0,a1:s.a1}); }
   const S=k=>SITES.find(s=>s.k===k), mid=s=>[(s.r0+s.r1)/2,(s.a0+s.a1)/2];
   
   const treesIn=(s,n,mar=4,avoid=()=>false)=>{ for(let i=0;i<n;i++){ const r=s.r0+mar+rnd2()*(s.r1-s.r0-2*mar), a=s.a0+(mar/r)/D+rnd2()*(s.a1-s.a0-2*mar/r/D), [x,z]=P(r,a); if(avoid(x,z)) continue; tree(x,z,1.4+rnd2()*0.8); } };
@@ -939,8 +957,12 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
   // giardini con la fontana
   { const s=S('giardini'); treesIn(s,22,3.5); }
   // 12 Darsena (vasca grande) con le alzaie
-  { const s=S('darsena'), w={r0:172.4,r1:190.6,a0:103.9,a1:128.9}; parts.water.push(paintGeo(sectorGeo(w.r0,w.r1,w.a0,w.a1,0.05,0.12),0x4f9fd0,false)); MIL.wet.push(w); 
-    for(let i=0;i<4;i++){ const [x,z]=P(181.5,110+i*4.5); box(1.4,0.5,3.6,x,0.35,z,pick([0xe0483e,0xfffaf0,0x2f7de1]),-T(110+i*4.5)); } } // barchette ormeggiate
+  { const s=S('darsena'), w={r0:172.4,r1:190.6,a0:103.9,a1:128.9}; parts.water.push(paintGeo(sectorGeo(w.r0,w.r1,w.a0,w.a1,0.05,-1.3),0x4f9fd0,false)); MIL.wet.push(w);
+    /* muri della Darsena con le aperture dei canali, e parapetto */ const gapA=[[127.8,3.6]]; const arcWall=(r,inner)=>{ const cuts=(inner?[127.8]:[105,127.8]).map(a=>[a-3.6/r/D,a+3.6/r/D]).sort((p,q)=>p[0]-q[0]); let a=w.a0; const seg=[]; for(const c of cuts){ seg.push([a,c[0]]); a=c[1]; } seg.push([a,w.a1]);
+      for(const [a0,a1] of seg){ if(a1-a0<0.05) continue; const r0=inner?r-0.3:r, r1=inner?r:r+0.3; parts.b.push(paintGeo(sectorGeo(r0,r1,a0,a1,1.65,-1.5),0xc9bda2,true)); parts.b.push(paintGeo(sectorGeo(inner?r-0.6:r,inner?r:r+0.6,a0,a1,0.5,0.15),0xe9e1cf,true)); parts.b.push(paintGeo(sectorGeo(inner?r-0.65:r-0.05,inner?r+0.05:r+0.65,a0,a1,0.08,0.65),0xd8cdb6,true)); } };
+    arcWall(w.r0,true); arcWall(w.r1,false); for(const a of [w.a0,w.a1]){ const din=a===w.a0?-0.3/180*Math.PI:0; parts.b.push(paintGeo(sectorGeo(w.r0,w.r1,a-(a===w.a0?0.12:0),a+(a===w.a1?0.12:0),1.65,-1.5),0xc9bda2,true)); }
+    
+    for(let i=0;i<4;i++){ const [x,z]=P(181.5,110+i*4.5); box(1.4,0.5,3.6,x,-1.05,z,pick([0xe0483e,0xfffaf0,0x2f7de1]),-T(110+i*4.5)); } } // barchette ormeggiate
   // 13 Università Bocconcina
   { const f=F(208,68); boxF(f,0,2,26,12,9,6.15,0xf3d9a8); boxF(f,-11,-3,6,12,4,6.15,0xead1a0); solidF(f,0,2,26,9); solidF(f,-11,-3,6,4); }
   // 14 concessionario (vetrine, auto in esposizione) e zona industriale
@@ -1109,12 +1131,12 @@ function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, 
     else { const K=c.curve; c.speed=THREE.MathUtils.damp(c.speed,target,target<c.speed?6:2,dt); c.k=Math.min(1,c.k+c.speed*dt/K.len);
       const p=mBez(K.p0,K.p1,K.p2,c.k), q=mBez(K.p0,K.p1,K.p2,Math.min(1,c.k+0.03)); c.x=p.x; c.z=p.z; if(Math.hypot(q.x-p.x,q.z-p.z)>1e-4) c.yaw=Math.atan2(q.x-p.x,q.z-p.z);
       if(c.k>=1){ if(lock[K.key]===c) delete lock[K.key]; c.e=K.next; c.u=0; c.mode='lane'; let a=byE.get(c.e); if(!a) byE.set(c.e,a=[]); a.unshift(c); } }
-    const d2=(c.x-PX)**2+(c.z-PZ)**2, vis=d2<170*170; c.m.visible=vis; if(!vis) continue;
+    const d2=(c.x-PX)**2+(c.z-PZ)**2, vis=d2<(ECO?125*125:170*170); c.m.visible=vis; if(!vis) continue;
     { const fw=c.m.userData.fw; if(fw&&fw.length) for(const f of fw) f.w.rotation.x+=c.speed*dt/f.r; }
     try{ trafficHits(c); }catch(e){}
     c.m.position.set(c.x,0,c.z); c.m.rotation.set(-THREE.MathUtils.clamp((target-c.speed)*0.004,-0.03,0.03),c.yaw,0,'YXZ'); if(c.m.userData.rider&&!c.m.userData.rider.posed) poseMotoRider(c.m); }
   // passanti: girano intorno al loro isolato sul marciapiede; si fermano se gli passi davanti
-  for(const p of MLIFE.peds){ const d2=(p.x-PX)**2+(p.z-PZ)**2, near=d2<90*90; p.g.visible=d2<140*140; if(!p.g.visible&&mFrame%8) continue;
+  for(const p of MLIFE.peds){ const d2=(p.x-PX)**2+(p.z-PZ)**2, near=d2<(ECO?35*35:90*90); p.g.visible=d2<(ECO?95*95:140*140); /* telefono: passanti lontani animati 1 volta ogni 3 e nascosti oltre 95 m */ if(!p.g.visible&&mFrame%8) continue;
     const [nx,nz]=mPedPos(p,p.t+p.dir*0.6); let sp=p.speed; const tx=me?me.x:PX, tz=me?me.z:PZ; if(Math.hypot(nx-tx,nz-tz)<(me?3:1.3)) sp=0;
     p.cur=THREE.MathUtils.damp(p.cur||0,sp,5,dt); p.t+=p.dir*p.cur*dt*(p.g.visible?1:8); const [x,z]=mPedPos(p,p.t); const yaw=Math.atan2(nx-x,nz-z);
     p.x=x; p.z=z; if(Math.abs(nx-x)+Math.abs(nz-z)>0.01) p.yaw=THREE.MathUtils.damp(p.yaw,p.yaw+Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw)),10,dt);
@@ -1174,8 +1196,8 @@ function milTransitBuild(){ if(TRANSIT.ready) return; TRANSIT.ready=true; const 
   // pontili sulla Cerchia: scaletta, pontone galleggiante con ringhiera, pensilina, salvagente, bitte
   const stopsB=[150,-120,-35,70].map(a=>(a+360)%360), piers=[];
   for(const a of stopsB) for(const [rb,lr] of [[76.4,79.6],[85.6,82.4]]){ const [x,z]=P(rb,a), yaw=-a*D+Math.PI/2, inward=rb<81?1:-1;
-    for(let k=0;k<4;k++){ const g=new THREE.BoxGeometry(1.6,0.18,0.55); g.rotateY(yaw); const [sx,sz]=P(rb+inward*(0.2+k*0.5),a); g.translate(sx,0.02-k*0.42,sz); add(g,0x8a6a48); }
-    const [px,pz]=P(rb+inward*1.55,a), py=-1.42;
+    for(let k=0;k<6;k++){ const g=new THREE.BoxGeometry(1.6,0.18,0.42); g.rotateY(yaw); const [sx,sz]=P(rb+inward*(0.15+k*0.23),a); g.translate(sx,0.02-k*0.42,sz); add(g,0x8a6a48); }
+    const [px,pz]=P(rb+inward*1.55,a), py=-2.32;
     B3(5.2,0.3,1.0,0,py,0,yaw,px,pz,0x6b7078); B3(5.2,0.06,1.0,0,py+0.18,0,yaw,px,pz,0x9a7650); for(let q=-2.3;q<=2.3;q+=0.6) B3(0.05,0.07,1.0,q,py+0.22,0,yaw,px,pz,0x7d5f40);
     for(const q of [-2.55,2.55]){ C3(0.04,0.04,1.0,q,py+0.7,0,yaw,px,pz,0x3a3d44,6); }
     B3(5.2,0.06,0.06,0,py+1.15,0.47*inward,yaw,px,pz,0xe6e8ec); B3(5.2,0.06,0.06,0,py+0.7,0.47*inward,yaw,px,pz,0xe6e8ec); for(let q=-2.5;q<=2.5;q+=1.25) C3(0.035,0.035,1.0,q,py+0.65,0.47*inward,yaw,px,pz,0xe6e8ec,6);
@@ -1201,19 +1223,20 @@ function milTransitBuild(){ if(TRANSIT.ready) return; TRANSIT.ready=true; const 
     { const g1=new THREE.BoxGeometry(0.05,0.9,0.05); g1.rotateX(0.6); g1.translate(0,3.8,0.2); a(g1,0x3a3d44); const g2=new THREE.BoxGeometry(0.05,0.9,0.05); g2.rotateX(-0.6); g2.translate(0,4.45,0.2); a(g2,0x3a3d44); Bx(1.2,0.05,0.12,0,4.82,0.2,0x2a2d33); Bx(0.8,0.12,0.5,0,3.5,0.2,0x6b7078); } /* pantografo */
     return mergeGeometries(p.map(g=>{ for(const k of Object.keys(g.attributes)) if(!['position','normal','color'].includes(k)) g.deleteAttribute(k); return g.index?g.toNonIndexed():g; })); };
   const boatGeo=()=>{ const p=[], a=(g,col)=>p.push(paintGeo(g,col,true)), Bx=(w,h,d,x,y,z,col)=>{ const g=new THREE.BoxGeometry(w,h,d); g.translate(x,y,z); a(g,col); };
-    Bx(2.4,0.7,6.4,0,0.3,-0.3,0x23466e); { const g=new THREE.CylinderGeometry(1.2,1.2,0.7,3,1); g.rotateY(Math.PI/2); g.scale(1,1,1.3); g.translate(0,0.3,3.7); a(g,0x23466e); const g2=new THREE.CylinderGeometry(1.22,1.22,0.14,3,1); g2.rotateY(Math.PI/2); g2.scale(1,1,1.3); g2.translate(0,0.58,3.7); a(g2,0xf6efe2); const g3=new THREE.CylinderGeometry(1.12,1.12,0.1,3,1); g3.rotateY(Math.PI/2); g3.scale(1,1,1.3); g3.translate(0,0.7,3.62); a(g3,0x9a7650); } /* prua con la riga e il ponte di legno */
+    Bx(2.4,0.7,6.4,0,0.3,-0.3,0x23466e); { const bow=(w,h,y0,z0,col,len=2.0)=>{ const sh=new THREE.Shape(); sh.moveTo(-w,0); sh.quadraticCurveTo(-w*0.98,len*0.62,0,len); sh.quadraticCurveTo(w*0.98,len*0.62,w,0); sh.lineTo(-w,0); const g=new THREE.ExtrudeGeometry(sh,{depth:h,bevelEnabled:false,curveSegments:8}); g.rotateX(Math.PI/2); g.translate(0,y0+h,z0); a(g,col); };
+      bow(1.2,0.7,-0.05,2.88,0x23466e); bow(1.21,0.14,0.51,2.88,0xf6efe2,2.0); bow(1.22,0.1,0.05,2.88,0xe0483e,2.0); bow(1.12,0.08,0.66,2.88,0x9a7650,1.86); } /* prua a punta vera (28/11 sera: prima era deformata) */
     Bx(2.42,0.14,6.5,0,0.58,-0.3,0xf6efe2); Bx(2.44,0.1,6.5,0,0.1,-0.3,0xe0483e); /* righe sullo scafo */
     Bx(2.3,0.08,6.6,0,0.7,-0.2,0x9a7650);
     Bx(2.0,0.6,3.6,0,1.04,-0.6,0xf6efe2); Bx(2.02,0.42,3.4,0,1.15,-0.6,0x3d5a78); for(let k=-1.5;k<=1.5;k+=0.75) Bx(2.05,0.46,0.08,0,1.15,-0.6+k,0xf6efe2); /* cabina con i finestrini */
     Bx(2.2,0.1,4.0,0,1.42,-0.6,0x2f7de1); Bx(0.9,0.06,0.5,0,1.5,-0.6,0xfff6e4);
     for(const sx of [-1.12,1.12]){ Bx(0.04,0.04,1.6,sx,1.1,2.1,0xe6e8ec); Bx(0.04,0.04,1.2,sx,1.1,-3.1,0xe6e8ec); for(const z of [1.4,2.1,2.8,-2.6,-3.4]) Bx(0.04,0.4,0.04,sx,0.9,z,0xe6e8ec); }
     for(const z of [1.5,2.4]) Bx(1.6,0.28,0.42,0,0.85,z,0x8a5a3c); /* panche a prua */
-    { const g=new THREE.CylinderGeometry(0.02,0.02,1.2,5); g.translate(0,2.0,-2.5); a(g,0x3a3d44); Bx(0.5,0.3,0.02,0.25,2.45,-2.5,0xe0483e); } /* bandierina */
+    { const g=new THREE.CylinderGeometry(0.02,0.02,0.6,5); g.translate(0,1.75,-2.5); a(g,0x3a3d44); Bx(0.4,0.22,0.02,0.2,1.95,-2.5,0xe0483e); } /* bandierina (bassa: passa sotto i ponti) */
     { const g=new THREE.TorusGeometry(0.22,0.06,6,12); g.rotateY(Math.PI/2); g.translate(1.24,0.85,0.6); a(g,0xe0483e); }
     return mergeGeometries(p.map(g=>{ for(const k of Object.keys(g.attributes)) if(!['position','normal','color'].includes(k)) g.deleteAttribute(k); return g.index?g.toNonIndexed():g; })); };
   const TG=tramGeo(false), TF=tramGeo(true), BG=boatGeo(), TM=toon({vertexColors:true}), BM=toon({vertexColors:true});
   const mk=(kind,dir,a)=>{ const n=kind==='tram'?3:1, segs=[]; for(let i=0;i<n;i++){ const s=new THREE.Mesh(kind==='tram'?(i===0?TF:TG):BG,kind==='tram'?TM:BM); s.castShadow=true; if(!ECO) withOutline(s,0.03); scene.add(s); segs.push(s); }
-    const lr=kind==='tram'?(dir>0?159.8:164.2):(dir>0?79.6:82.4); /* corsie delle barche un po' più verso il centro: di lato ci sono i pontili */ const t={kind,dir,a,lr,segs,speed:0,vmax:kind==='tram'?8.5:4.2,dwell:0,stops:kind==='tram'?stopsT:stopsB,y:kind==='tram'?0.05:-1.66,len:kind==='tram'?8.6:7.2,w:2.4,x:0,z:0,yaw:0,lastStop:null};
+    const lr=kind==='tram'?(dir>0?159.8:164.2):(dir>0?79.6:82.4); /* corsie delle barche un po' più verso il centro: di lato ci sono i pontili */ const t={kind,dir,a,lr,segs,speed:0,vmax:kind==='tram'?8.5:4.2,dwell:0,stops:kind==='tram'?stopsT:stopsB,y:kind==='tram'?0.05:-2.56,len:kind==='tram'?8.6:7.2,w:2.4,x:0,z:0,yaw:0,lastStop:null};
     TRANSIT.list.push(t); return t; };
   for(const [d,a] of [[1,10],[1,190],[-1,100],[-1,280]]) mk('tram',d,a); mk('boat',1,40); mk('boat',-1,220);
   TRANSIT.shelters=shelters; TRANSIT.piers=piers; }
@@ -4716,7 +4739,7 @@ function adaptRes(dt){ if(!window.__ready || window.__pause) return; fAcc+=dt; f
   if(settle-->0) return;
   let np=PR; if(fps<FPS_CAP*0.93 && PR>PR_MIN) np=Math.max(PR_MIN,PR-0.1); else if(fps>FPS_CAP*0.99 && PR<PR_MAX) np=Math.min(PR_MAX,PR+0.05);
   if(np!==PR){ PR=np; renderer.setPixelRatio(PR); resize(); settle=1; } }
-window.__frame=()=>{ window.__pause=true; loop(); }; window.__dbg={pondInfo:()=>[pond.x,pond.z,SEA_Z,fountainWater.getWorldPosition(new THREE.Vector3()).toArray()],milTransit,TRANSIT,THREE,TATC,milGround,milPolar,milSector,MLIFE,milLife,milLights,vehPts,knockPlayer,get AUD(){return AUD;},get AC(){return AC;},get soundOn(){return soundOn;},MIL,MLIFE,TRANSIT,RIDE,rideClick,milHit,renderer,scene,buildMilanopolis,travelTo,askExit,camera,matchScore,BOARD,staRefillFx,openDoni,DONI_MESH,staCap,get hurt(){return G.hurt;},greyInfo:(x,z)=>{ const c=gCell(x,z); return {c,act:ACT[c],v:GF.map(f=>+f[c].toFixed(2)),pct:colorPct(),started:G.started,emit:LC.emit}; },TR,TRS,trainStart,trainStop,trGo,cure,giveCandy,openShop,setDay:t=>{ dayT=t; dayAcc=9; updateDayCycle(0); },antH:()=>ANTH.h?ANTH.h.g.position:{x:0,z:0},get LEOVOX(){return LEOVOX;},TRAFFIC,player,controls,holder,G,LEO,CARLO,LV,PEDS,openEditor,OBST,hitBox,callTow,askExit,carV,HOME,goHome,goTown,startTread,treadSpeed,T,goFuel,openTV,sleepBed,takeShower,HSPOTS,HP,vehCircles,openShop,staCap,CANDY_STALLS,arrestPlayer,get POLICE2(){return POLICE;},carProfile,CARTYPES,walkPath,VICTIMS,knockPlayer,whistle,boardTaxi,startRide,askStop,leaveTaxi,tlState,TLN,ZONES,get taxiHailed(){return taxiHailed;},roadRoute,zoneEdge,clickAt,pickAt,get TGT(){return TGT;},occluded,cure,useThing,THINGS,BENCHES,setRadio,EXA,startAct,THREE,G,GF,KINDS,giveCandy,provoke,updateGrigio,shoot,bones,get gameOver(){return gameOver;},knockPed,GARAGES,WANT,crash,repair,vehFree,OBST,BOXES,inBlock,POLICE,renderer,scene,player,chars,camera,controls,holder,veh,enter,exit,TRAFFIC,PEDS,step:(n,dt)=>{ for(let i=0;i<n;i++) updateWorld(dt); },lock};
+window.__frame=()=>{ window.__pause=true; loop(); }; window.__dbg={transitPlace,pondInfo:()=>[pond.x,pond.z,SEA_Z,fountainWater.getWorldPosition(new THREE.Vector3()).toArray()],milTransit,TRANSIT,THREE,TATC,milGround,milPolar,milSector,MLIFE,milLife,milLights,vehPts,knockPlayer,get AUD(){return AUD;},get AC(){return AC;},get soundOn(){return soundOn;},MIL,MLIFE,TRANSIT,RIDE,rideClick,milHit,renderer,scene,buildMilanopolis,travelTo,askExit,camera,matchScore,BOARD,staRefillFx,openDoni,DONI_MESH,staCap,get hurt(){return G.hurt;},greyInfo:(x,z)=>{ const c=gCell(x,z); return {c,act:ACT[c],v:GF.map(f=>+f[c].toFixed(2)),pct:colorPct(),started:G.started,emit:LC.emit}; },TR,TRS,trainStart,trainStop,trGo,cure,giveCandy,openShop,setDay:t=>{ dayT=t; dayAcc=9; updateDayCycle(0); },antH:()=>ANTH.h?ANTH.h.g.position:{x:0,z:0},get LEOVOX(){return LEOVOX;},TRAFFIC,player,controls,holder,G,LEO,CARLO,LV,PEDS,openEditor,OBST,hitBox,callTow,askExit,carV,HOME,goHome,goTown,startTread,treadSpeed,T,goFuel,openTV,sleepBed,takeShower,HSPOTS,HP,vehCircles,openShop,staCap,CANDY_STALLS,arrestPlayer,get POLICE2(){return POLICE;},carProfile,CARTYPES,walkPath,VICTIMS,knockPlayer,whistle,boardTaxi,startRide,askStop,leaveTaxi,tlState,TLN,ZONES,get taxiHailed(){return taxiHailed;},roadRoute,zoneEdge,clickAt,pickAt,get TGT(){return TGT;},occluded,cure,useThing,THINGS,BENCHES,setRadio,EXA,startAct,THREE,G,GF,KINDS,giveCandy,provoke,updateGrigio,shoot,bones,get gameOver(){return gameOver;},knockPed,GARAGES,WANT,crash,repair,vehFree,OBST,BOXES,inBlock,POLICE,renderer,scene,player,chars,camera,controls,holder,veh,enter,exit,TRAFFIC,PEDS,step:(n,dt)=>{ for(let i=0;i<n;i++) updateWorld(dt); },lock};
 window.__stage&&window.__stage('scarico i personaggi','Scarico i personaggi…');
 Promise.all([loadChar('xbot','xbot.json',{idle:'idle',walk:'walk',run:'run'},{yes:'agree',no:'headShake'}),loadChar('xlo','xbot_vlo.json',{idle:'idle',walk:'walk',run:'run'}),qhLoad('teste/').catch(e=>console.warn('teste vere non caricate, uso quelle disegnate',e)),umLoad('gente/').catch(e=>{ console.warn('gente non caricata, uso i corpi disegnati',e); window.__umErr=String(e&&e.message||e); }),carsLoad('auto/').catch(e=>console.warn('auto nuove non caricate, uso quelle di prima',e))]).then(()=>{
   if(!UM.ready) setTimeout(()=>{ try{ msg.innerHTML='⚠️ <b>Persone nuove non caricate</b> ('+(window.__umErr||'?')+'): mandami uno screenshot di questo messaggio.'; }catch(e){} },4000);
