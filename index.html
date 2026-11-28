@@ -375,7 +375,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.111.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.112.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -403,6 +403,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.112.0',d:'28/11/2026',t:['💡 Milanopolis: lampioni che si accendono di notte, con la luce per terra, su tutti e due i lati delle strade e sui ponti.','🚋 Non si passa più attraverso il tram a piedi.','⛵ Fermate delle barche rifatte: dalla strada si scende con una scaletta lungo il muro fino a una passerella di legno appena sopra l\'acqua, con ringhiera, pensilina, salvagente e bitte.','🚶🚗 Ancora più vita: 140 auto e 130 passanti (90 sul telefono).','📱 Sul telefono, quando la risoluzione si abbassa per andare fluido, i bordi a scalini vengono ammorbiditi (anti-aliasing).']},
  {v:'0.111.0',d:'28/11/2026',t:['🌊 Milanopolis: i Navigli e la Darsena ora hanno le sponde vere: l\'acqua è in basso tra muri di pietra, con il parapetto lungo le alzaie. La Cerchia è più profonda e le arcate dei ponti più alte: le barche passano sotto senza toccare.','⛵ Prua delle barche rifatta a punta (prima era deformata).','🏠 Case più dettagliate: comignoli, antenne, parabole, pannelli solari, zoccolo di pietra e cornice sopra i negozi; capannoni con vetrate nel tetto, finestre e portoni a serranda.','📱 Più leggera sul telefono: i passanti lontani si animano meno spesso e auto e passanti molto lontani non si disegnano.']},
  {v:'0.110.1',d:'28/11/2026',t:['🌊 Il mare di Borgo Karma era coperto dal prato intorno al pontile (le barchette sembravano sull\'erba): ora c\'è l\'acqua.','💧 Anche a Borgo Karma l\'acqua è più viva: cerchi d\'onda intorno alle barchette che dondolano al pontile, il laghetto del parco che si increspa e luccica, e nella fontana della piazza (prima l\'acqua era nascosta sotto il bordo) i cerchi dove cade lo zampillo.']},
  {v:'0.110.0',d:'28/11/2026',t:['💧 Milanopolis: l\'acqua dei Navigli si muove (increspature che scorrono e riflessi che luccicano) e le barche lasciano la scia: la V di onde dietro, la schiuma dietro la poppa e l\'onda davanti alla prua, più forti quando vanno veloci.']},
@@ -784,13 +785,15 @@ function milHit(x,z,m){ const [r,a]=milPolar(x,z), dx=x-MIL.X, dz=z-MIL.Z;
   if(milSector(MIL.wet,x,z,m)) return true;
   for(const b of MIL.blocks){ if(r<b.r0-m||r>b.r1+m) continue; const da=(m/Math.max(r,1))*180/Math.PI; if(milAngIn(a,b.a0-da,b.a1+da)) return true; }
   const cell=MIL.grid?MIL.grid.get(Math.floor(x/8)*4096+Math.floor(z/8)):MIL.solids; if(cell) for(const s of cell){ if(s.r){ if(Math.hypot(x-s.x,z-s.z)<s.r+m) return true; } else if(x>s.x0-m&&x<s.x1+m&&z>s.z0-m&&z<s.z1+m) return true; }
+  if(MIL.on && typeof TRANSIT!=='undefined' && TRANSIT.ready && !RIDE.on && transitHit(x,z,m)) return true; /* 28/11 Teo: a piedi si passava attraverso il tram */
   return false; }
 function milSector(list,x,z,m=0){ const [r,a]=milPolar(x,z); for(const b of list){ if(r<b.r0-m||r>b.r1+m) continue; const da=(m/Math.max(r,1))*180/Math.PI; if(milAngIn(a,b.a0-da,b.a1+da)) return true; } return false; }
 const milGround=(x,z)=>(milSector(MIL.side,x,z)||MIL.sideC.some(c=>Math.hypot(x-c.x,z-c.z)<c.r))?0.15:0;
 const milOff=(x,z)=>{ const [r,a]=milPolar(x,z); if(r<266) return false; if(x<MIL.X&&Math.abs(z-MIL.Z)<8.5) return false; if(MIL.stadium&&Math.hypot(x-MIL.stadium[0],z-MIL.stadium[1])<52) return false; if(Math.abs(((a+152.1)%360+540)%360-180)*Math.PI/180*r<5 && r<300) return false; return true; }; // campagna = un po' più lenti
 function buildMilanopolis(){ if(MIL.built) return; MIL.built=true; const T0=performance.now();
   const grp=new THREE.Group(); MIL.group=grp; scene.add(grp); const CX=MIL.X, CZ=MIL.Z, RINGS=MIL_RINGS, RAD=MIL_RAD;
-  const parts={wc:[],wm:[],wf:[],shop:[],furn:[],b:[],road:[],mark:[],side:[],water:[],green:[],lot:[]};
+  const parts={wc:[],wm:[],wf:[],shop:[],furn:[],b:[],road:[],mark:[],side:[],water:[],green:[],lot:[],bulb:[],glow:[]}; /* bulb/glow: lampioni che si accendono di notte (come a Borgo Karma) */
+const lampLight=(x,y,z,big)=>{ const pg=new THREE.PlaneGeometry(big?7:5.5,big?7:5.5); pg.rotateX(-Math.PI/2); pg.translate(x,0.2,z); const uv=pg.attributes.uv.clone(); const q=paintGeo(pg.clone(),0xffffff,false); q.setAttribute('uv',new THREE.BufferAttribute(pg.toNonIndexed().attributes.uv.array,2)); parts.glow.push(q); };
   let seed=11; const rnd2=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; }; const pick=a=>a[Math.floor(rnd2()*a.length)];
   const D=Math.PI/180, T=a=>a*D, P=(r,a)=>[CX+Math.cos(T(a))*r, CZ+Math.sin(T(a))*r];
   const box=(w,h,d,x,y,z,col,ry=0,key='b')=>{ const g=new THREE.BoxGeometry(w,h,d); if(ry) g.rotateY(ry); g.translate(x,y,z); parts[key].push(paintGeo(g,col,true)); };
@@ -803,7 +806,7 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     const pv=sg*(W/2-0.15), [px,pz]=at(0,pv); box(L,0.12,0.34,px,1.02,pz,0xece4d2,-t,'b'); box(L,0.2,0.4,px,0.22,pz,0xcfc3a8,-t,'b');
     for(let u=-L/2+0.55;u<L/2-0.4;u+=0.5){ const [bx,bz]=at(u,pv); cyl(0.07,0.1,0.72,bx,0.66,bz,0xece4d2,6,'b'); }
     for(const ue of [-L/2,L/2]){ const [qx,qz]=at(ue,pv); box(0.62,1.35,0.62,qx,0.68,qz,0xcfc3a8,-t,'b'); box(0.74,0.12,0.74,qx,1.41,qz,0xe9e1cf,-t,'b');
-      cyl(0.05,0.06,1.7,qx,2.3,qz,0x2a2d33,6,'furn'); const g=new THREE.BoxGeometry(0.3,0.4,0.3); g.translate(qx,3.3,qz); parts.furn.push(paintGeo(g,0xfff1b8,false)); box(0.42,0.08,0.42,qx,3.54,qz,0x2a2d33,0,'furn'); MIL.solids.push({x:qx,z:qz,r:0.4}); } } };
+      cyl(0.05,0.06,1.7,qx,2.3,qz,0x2a2d33,6,'furn'); const g=new THREE.BoxGeometry(0.3,0.4,0.3); g.translate(qx,3.3,qz); parts.bulb.push(paintGeo(g,0xffffff,false)); lampLight(qx,0,qz,false); box(0.42,0.08,0.42,qx,3.54,qz,0x2a2d33,0,'furn'); MIL.solids.push({x:qx,z:qz,r:0.4}); } } };
   const flat=(w,l,x,z,rot,col,key='mark',y=0.055)=>{ const g=new THREE.PlaneGeometry(w,l); g.rotateX(-Math.PI/2); g.rotateY(rot); g.translate(x,y,z); parts[key].push(paintGeo(g,col,false)); };
   // riferimento locale in un punto (r,a): dx lungo l'anello (tangente), dr verso l'esterno · th = rotazione per i box (x locale = tangente)
   const F=(r,a)=>{ const c=Math.cos(T(a)), s=Math.sin(T(a)); return { th:Math.atan2(-c,-s), at:(dx,dr)=>[CX+c*(r+dr)-s*dx, CZ+s*(r+dr)+c*dx] }; };
@@ -986,8 +989,8 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     for(const ra of RAD) for(const [R,w] of RINGS){ if(R<70) continue; for(const sg of [-1,1]){ const a=ra+(3.5+2.2)/R/D*sg, [cx,cz]=P(R,a); if(!okAt(cx,cz)&&R!==162&&R!==258) continue; for(let k=-w/2+0.6;k<=w/2-0.5;k+=1.1){ const [x,z]=P(R+k,a); flat(0.55,2.6,x,z,-T(a),0xf4f1ea,'mark',0.06); } }
       for(const sg of [-1,1]){ const r=R+sg*(w/2+2.0); if(r>252&&R!==258) continue; for(let k=-3.0;k<=3.0;k+=1.1){ const [x,z]=P(r,ra+k/r/D); flat(0.55,2.6,x,z,Math.PI/2-T(ra),0xf4f1ea,'mark',0.06); } } }
     const lamp=(x,z,yaw)=>{ const c=0x3a3d44; let g=new THREE.CylinderGeometry(0.07,0.1,4.6,6); g.translate(x,2.45,z); parts.furn.push(paintGeo(g,c,true)); g=new THREE.BoxGeometry(1.1,0.08,0.08); g.translate(0.5,0,0); g.rotateY(yaw); g.translate(x,4.7,z); parts.furn.push(paintGeo(g,c,true));
-      g=new THREE.BoxGeometry(0.5,0.16,0.26); g.translate(1.0,-0.05,0); g.rotateY(yaw); g.translate(x,4.7,z); parts.furn.push(paintGeo(g,0xfff1b8,false)); MIL.solids.push({x,z,r:0.15}); };
-    for(const [R,w] of RINGS){ if(R===258) continue; const rl=R-w/2-0.9, n=Math.round(2*Math.PI*rl/24); for(let i=0;i<n;i++){ const a=(i+0.5)/n*360; if(nearRad(rl,a,8)) continue; const [x,z]=P(rl,a); if(!milSector(MIL.side,x,z)||inSite(x,z,0.5)||milHit(x,z,0.6)) continue; lamp(x,z,-T(a)); } }
+      g=new THREE.BoxGeometry(0.5,0.16,0.26); g.translate(1.0,-0.05,0); g.rotateY(yaw); g.translate(x,4.7,z); parts.bulb.push(paintGeo(g,0xffffff,false)); { const lx=x+Math.cos(-yaw)*1.0, lz=z+Math.sin(-yaw)*1.0; lampLight(lx,0,lz,true); } MIL.solids.push({x,z,r:0.15}); };
+    for(const [R,w] of RINGS){ if(R===258) continue; for(const sg of [-1,1]){ const rl=R+sg*(w/2+0.9), n=Math.round(2*Math.PI*rl/24); for(let i=0;i<n;i++){ const a=(i+(sg>0?0.0:0.5))/n*360; if(nearRad(rl,a,8)) continue; const [x,z]=P(rl,a); if(!milSector(MIL.side,x,z)||inSite(x,z,0.5)||milHit(x,z,0.6)) continue; lamp(x,z,-T(a)+(sg>0?Math.PI:0)); } } } /* 28/11 sera: lampioni su tutti e due i lati */
     for(const ra of RAD) for(let r=100;r<250;r+=22){ const off=4.4, x=CX+Math.cos(T(ra))*r-Math.sin(T(ra))*off, z=CZ+Math.sin(T(ra))*r+Math.cos(T(ra))*off; if(RINGS.some(([R,w])=>Math.abs(r-R)<w/2+3)||!milSector(MIL.side,x,z)||milHit(x,z,0.6)) continue; lamp(x,z,Math.atan2(Math.cos(T(ra)),Math.sin(T(ra)))); }
     for(const rr of [154.9,169.5]){ const rs=[...RAD,127.8].map(a=>(a+360)%360).sort((a,b)=>a-b), gw=7.5/rr/D; for(let q=0;q<rs.length;q++){ const a0=rs[q]+gw, a1=(q===rs.length-1?rs[0]+360:rs[q+1])-gw; ringSeg(rr-2.1,rr+2.1,a0,a1,0.07,0x86b862,'green'); }
       const n=Math.round(2*Math.PI*rr/11); for(let i=0;i<n;i++){ const a=i/n*360; if(nearRad(rr,a,7)||Math.abs(((a-127.8)%360+540)%360-180)*D*rr<8) continue; const [x,z]=P(rr,a); tree(x,z,1.9); } } }
@@ -1066,7 +1069,7 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     const shopTex=canvasTex(512,128,(g,w,h)=>{ const aw=['#c43c2b','#2f6b4f','#264b80','#d58a1f','#7a3b6b','#3b8a8a','#9a2f2f','#4a4f57']; for(let i=0;i<8;i++){ const x=i*64; g.fillStyle='#d6cfc3'; g.fillRect(x,0,64,128); g.fillStyle='#2d3440'; g.fillRect(x+6,46,36,74); g.fillStyle='#57708a'; g.fillRect(x+8,48,32,70); g.fillStyle='#3a3029'; g.fillRect(x+46,52,13,68); for(let k=0;k<6;k++){ g.fillStyle=k%2?'#f5efe4':aw[i]; g.fillRect(x+4+k*9.5,24,9.5,20); } g.fillStyle=aw[i]; g.fillRect(x+4,40,57,6); g.fillStyle='#efe6d6'; g.fillRect(x+6,6,52,13); g.fillStyle=aw[i]; g.fillRect(x+10,10,44,5); } });
     shopTex.wrapS=shopTex.wrapT=THREE.RepeatWrapping; shopTex.repeat.set(1/32,1/3.6); shopTex.offset.y=1-1/3.6;
     for(const k of ['wc','wm','wf','shop']){ if(!parts[k].length) continue; mkT(parts[k],toon({vertexColors:true,map:k==='shop'?shopTex:WIN[k],paint:k!=='shop'}),true,true,k!=='shop'); } } /* 28/11 sera: intonaco vissuto e mattoni come a Borgo Karma */
-  mk(parts.furn,false,false,false); mk(parts.green,true,true,false); const mkP=(list,cast,recv,ol)=>{ if(list.length) mkT(list,PAINTMAT,cast,recv,ol); }; mkP(parts.road,false,true,false); mkP(parts.lot,false,true,false); mk(parts.mark,false,false,false); mkP(parts.side,false,true,false); mkT(parts.water,milWaterMat(),false,true,false); /* 💧 acqua che si muove e scia delle barche (28/11 sera) */ mkP(parts.b,true,true,true);
+  mk(parts.furn,false,false,false); if(parts.bulb.length) mkT(parts.bulb,bulbMat,false,false,false); if(parts.glow.length) mkT(parts.glow,glowMat,false,false,false); mk(parts.green,true,true,false); const mkP=(list,cast,recv,ol)=>{ if(list.length) mkT(list,PAINTMAT,cast,recv,ol); }; mkP(parts.road,false,true,false); mkP(parts.lot,false,true,false); mk(parts.mark,false,false,false); mkP(parts.side,false,true,false); mkT(parts.water,milWaterMat(),false,true,false); /* 💧 acqua che si muove e scia delle barche (28/11 sera) */ mkP(parts.b,true,true,true);
   MIL.grid=new Map(); for(const o of MIL.solids){ const x0=o.r?o.x-o.r:o.x0, x1=o.r?o.x+o.r:o.x1, z0=o.r?o.z-o.r:o.z0, z1=o.r?o.z+o.r:o.z1; for(let ix=Math.floor((x0-2)/8);ix<=Math.floor((x1+2)/8);ix++) for(let iz=Math.floor((z0-2)/8);iz<=Math.floor((z1+2)/8);iz++){ const k=ix*4096+iz; let c=MIL.grid.get(k); if(!c) MIL.grid.set(k,c=[]); c.push(o); } }
   grp.visible=false; console.log('Milanopolis costruita in',Math.round(performance.now()-T0),'ms ·',nBlk,'isolati'); }
 // ======================= 🚗🚶 MILANOPOLIS, tappa 2: traffico che rispetta i semafori e passanti sui marciapiedi (28/11/2026) =======================
@@ -1090,9 +1093,9 @@ function mEdgePos(e,u){ const D=Math.PI/180; let x,z,hx,hz; if(e.kind==='ring'){
   const lane=Math.min(2.2,e.w/4); return {x:x-hz*lane, z:z+hx*lane, hx, hz}; }
 function mBez(a,b,c,u){ const k=1-u; return {x:k*k*a.x+2*k*u*b.x+u*u*c.x, z:k*k*a.z+2*k*u*b.z+u*u*c.z}; }
 function milSpawnLife(){ if(MLIFE.ready) return; MLIFE.ready=true; milGraph(); const E=MLIFE.edges;
-  const NC=110; /* stesso numero su telefono e PC (multigiocatore); 28/11 sera Teo: "la città sembra vuota" (prima 70) */ for(let i=0;i<NC;i++){ const e=E[(i*37+11)%E.length]; const MF=['berlina','taxi','suv','wagon','citycar','sportiva','furgone','moto','berlina','taxi','camion','wagon','suv','citycar','bus','moto']; const V=makeTrafficVehicle(MF[i%MF.length],i+40);
+  const NC=140; /* stesso numero su telefono e PC (multigiocatore); 28/11 sera Teo: "la città sembra vuota" (prima 70) */ for(let i=0;i<NC;i++){ const e=E[(i*37+11)%E.length]; const MF=['berlina','taxi','suv','wagon','citycar','sportiva','furgone','moto','berlina','taxi','camion','wagon','suv','citycar','bus','moto']; const V=makeTrafficVehicle(MF[i%MF.length],i+40);
     MLIFE.cars.push({...V,e,u:0.1+((i*0.37)%0.8),mode:'lane',speed:0,x:0,z:0,yaw:0,lean:0,vmax:Math.min(V.vmax||8.5,9.5)}); }
-  const B=MIL.bside||[], NP=ECO?60:90; /* prima 20/34 */ for(let i=0;i<NP&&B.length;i++){ const b=B[(i*13+5)%B.length]; const av=avRandom(i+301); const h=makeHuman({av},null); h.A.walk.time=Math.random()*1.5;
+  const B=MIL.bside||[], NP=ECO?90:130; /* prima 20/34 */ for(let i=0;i<NP&&B.length;i++){ const b=B[(i*13+5)%B.length]; const av=avRandom(i+301); const h=makeHuman({av},null); h.A.walk.time=Math.random()*1.5;
     const rI=b.r0+1.2, rO=b.r1-1.2, D=Math.PI/180, aI0=b.a0+1.2/rI/D, aI1=b.a1-1.2/rI/D, aO0=b.a0+1.2/rO/D, aO1=b.a1-1.2/rO/D;
     const seg=[(aO1-aO0)*D*rO, rO-rI, (aI1-aI0)*D*rI, rO-rI]; const per=seg.reduce((a,b)=>a+b,0);
     MLIFE.peds.push({...h,b,rI,rO,aI0,aI1,aO0,aO1,seg,per,t:Math.random()*per,dir:i%2?1:-1,speed:1.1+Math.random()*0.35,x:0,z:0,yaw:0}); } }
@@ -1142,7 +1145,7 @@ function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, 
     p.x=x; p.z=z; if(Math.abs(nx-x)+Math.abs(nz-z)>0.01) p.yaw=THREE.MathUtils.damp(p.yaw,p.yaw+Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw)),10,dt);
     if(!p.g.visible) continue; p.g.position.set(x,0.15,z); p.g.rotation.set(0,p.yaw,0); if(near||mFrame%3===0) animHuman(p,p.cur,near?dt:dt*3,true); } }
 // la tua auto non passa attraverso le auto del traffico e i passanti
-function milLifeHit(px,pz,r){ if(!MLIFE.ready) return false; for(const c of MLIFE.cars) if(inVeh(c,px,pz,r)) return true; for(const p of MLIFE.peds) if((p.x-px)**2+(p.z-pz)**2<(r+0.35)**2) return true; return false; }
+function milLifeHit(px,pz,r){ if(!MLIFE.ready) return false;  for(const c of MLIFE.cars) if(inVeh(c,px,pz,r)) return true; for(const p of MLIFE.peds) if((p.x-px)**2+(p.z-pz)**2<(r+0.35)**2) return true; return false; }
 // ======================= 🚋⛵ TRAM SUI BASTIONI E BARCHE SULLA CERCHIA (Teo, 28/11/2026) =======================
 // Tram arancioni (come i "Ventotto" di Milano) a giro sui Bastioni nei due sensi, sui binari in mezzo alle auto; fermate con la pensilina.
 // Barche sulla Cerchia dei Navigli (più bassa della strada: passano sotto i ponti), con i pontili. Si sale a piedi vicino alla fermata.
@@ -1195,17 +1198,22 @@ function milTransitBuild(){ if(TRANSIT.ready) return; TRANSIT.ready=true; const 
     MIL.solids.push({x,z,r:0.9}); shelters.push({a,x,z,lr}); }
   // pontili sulla Cerchia: scaletta, pontone galleggiante con ringhiera, pensilina, salvagente, bitte
   const stopsB=[150,-120,-35,70].map(a=>(a+360)%360), piers=[];
-  for(const a of stopsB) for(const [rb,lr] of [[76.4,79.6],[85.6,82.4]]){ const [x,z]=P(rb,a), yaw=-a*D+Math.PI/2, inward=rb<81?1:-1;
-    for(let k=0;k<6;k++){ const g=new THREE.BoxGeometry(1.6,0.18,0.42); g.rotateY(yaw); const [sx,sz]=P(rb+inward*(0.15+k*0.23),a); g.translate(sx,0.02-k*0.42,sz); add(g,0x8a6a48); }
-    const [px,pz]=P(rb+inward*1.55,a), py=-2.32;
-    B3(5.2,0.3,1.0,0,py,0,yaw,px,pz,0x6b7078); B3(5.2,0.06,1.0,0,py+0.18,0,yaw,px,pz,0x9a7650); for(let q=-2.3;q<=2.3;q+=0.6) B3(0.05,0.07,1.0,q,py+0.22,0,yaw,px,pz,0x7d5f40);
-    for(const q of [-2.55,2.55]){ C3(0.04,0.04,1.0,q,py+0.7,0,yaw,px,pz,0x3a3d44,6); }
-    B3(5.2,0.06,0.06,0,py+1.15,0.47*inward,yaw,px,pz,0xe6e8ec); B3(5.2,0.06,0.06,0,py+0.7,0.47*inward,yaw,px,pz,0xe6e8ec); for(let q=-2.5;q<=2.5;q+=1.25) C3(0.035,0.035,1.0,q,py+0.65,0.47*inward,yaw,px,pz,0xe6e8ec,6);
-    for(const q of [-1.6,1.6]) for(const zz of [-0.4,0.4]) B3(0.08,2.1,0.08,q,py+1.2,zz,yaw,px,pz,0x3a3d44);
-    B3(3.8,0.1,1.3,0,py+2.3,0,yaw,px,pz,0x2f6fd6); B3(3.9,0.18,0.08,0,py+2.2,0.65,yaw,px,pz,0x24559e); B3(3.9,0.18,0.08,0,py+2.2,-0.65,yaw,px,pz,0x24559e);
-    { const g=new THREE.TorusGeometry(0.3,0.08,6,14); g.translate(-2.1,py+0.75,0.45*inward); g.rotateY(yaw); g.translate(px,0,pz); add(g,0xe0483e); }
-    for(const q of [-2.2,2.2]) C3(0.12,0.16,0.35,q,py+0.35,-0.35*inward,yaw,px,pz,0x2a2d33,8);
-    const [ix,iz]=P(rb-inward*0.6,a); const gi=new THREE.BoxGeometry(0.15,1.6,0.15); gi.translate(ix,0.95,iz); add(gi,0x3a3d44); const gt=new THREE.BoxGeometry(0.8,0.55,0.06); gt.rotateY(yaw); gt.translate(ix,1.9,iz); add(gt,0x2f7de1); const gw=new THREE.BoxGeometry(0.5,0.32,0.07); gw.rotateY(yaw); gw.translate(ix,1.9,iz); add(gw,0xfff6e4);
+  /* 28/11 sera (Teo: "le banchine sono troppo in basso, non realistiche: una piccola passerella con una scaletta di lato"):
+     scala lungo il muro dalla strada giù fino a una passerella appena sopra l'acqua, con ringhiera e pensilina */
+  for(const a of stopsB) for(const [rb,lr] of [[76.4,79.6],[85.6,82.4]]){ const [x,z]=P(rb,a), yaw=-a*D+Math.PI/2, inward=rb<81?1:-1, Rw=rb<81?77:85;
+    const at=(u,dr)=>{ const t=(a+u/Rw/D)*D, r=Rw+inward*dr; return [MIL.X+Math.cos(t)*r, MIL.Z+Math.sin(t)*r]; }, yw=u=>-(a+u/Rw/D)*D+Math.PI/2;
+    const BX=(w,h,d,u,dr,y,col)=>{ const [X,Z]=at(u,dr); const g=new THREE.BoxGeometry(w,h,d); g.translate(0,y,0); g.rotateY(yw(u)); g.translate(X,0,Z); add(g,col); };
+    const CY=(r,h,u,dr,y,col)=>{ const [X,Z]=at(u,dr); const g=new THREE.CylinderGeometry(r,r,h,6); g.translate(X,y,Z); add(g,col); };
+    const PY=-1.65; /* piano della passerella: appena sopra il ponte delle barche */
+    BX(4.6,0.18,1.3,0,0.65,PY-0.09,0x9a7650); for(let q=-2.1;q<=2.1;q+=0.42) BX(0.05,0.05,1.3,q,0.65,PY+0.01,0x7d5f40);
+    for(const q of [-2.1,2.1]) for(const d of [0.15,1.15]) CY(0.09,1.2,q,d,PY-0.75,0x6b4a32); /* pali nell'acqua */
+    for(let k=0;k<8;k++){ const u=-2.3-(k+0.5)*0.36, top=PY+(k+1)*0.2; BX(0.36,0.12,1.0,u,0.55,top-0.06,0xd3c7b0); BX(0.36,top-PY+0.1,0.06,u,1.02,top-(top-PY)/2,0xc9bda2); } /* scaletta lungo il muro */
+    { const u0=-2.3, u1=-5.18; for(const [u,yy] of [[u0,PY],[u1,0]]) CY(0.035,1.0,u,1.05,yy+0.5,0xe6e8ec); const L=Math.hypot(u1-u0,1.65), [X0,Z0]=at((u0+u1)/2,1.05); const g=new THREE.CylinderGeometry(0.03,0.03,L,5); g.rotateZ(Math.atan2(1.65,u0-u1)+Math.PI/2); g.rotateY(yw((u0+u1)/2)); g.translate(X0,PY/2+0.95,Z0); add(g,0xe6e8ec); } /* corrimano */
+    BX(4.6,0.05,0.05,0,1.28,PY+1.0,0xe6e8ec); BX(4.6,0.05,0.05,0,1.28,PY+0.55,0xe6e8ec); for(const q of [-2.25,-1.1,1.1,2.25]) CY(0.03,1.0,q,1.28,PY+0.5,0xe6e8ec); /* ringhiera verso l'acqua, aperta in mezzo per salire in barca */
+    for(const q of [-1.6,1.6]) BX(0.08,2.2,0.08,q,0.15,PY+1.1,0x3a3d44); BX(3.8,0.1,1.5,0,0.65,PY+2.25,0x2f6fd6); BX(3.9,0.16,0.08,0,1.38,PY+2.15,0x24559e); /* pensilina appoggiata al muro */
+    { const [X,Z]=at(1.9,1.25); const g=new THREE.TorusGeometry(0.28,0.07,6,14); g.rotateY(yw(1.9)); g.translate(X,PY+0.8,Z); add(g,0xe0483e); }
+    for(const q of [-1.9,1.9]) CY(0.12,0.3,q,1.15,PY+0.15,0x2a2d33);
+    { const [ix,iz]=at(-5.6,-0.6); const gi=new THREE.BoxGeometry(0.15,1.6,0.15); gi.translate(ix,0.95,iz); add(gi,0x3a3d44); const gt=new THREE.BoxGeometry(0.8,0.55,0.06); gt.rotateY(yw(-5.6)); gt.translate(ix,1.9,iz); add(gt,0x2f7de1); const gw=new THREE.BoxGeometry(0.5,0.32,0.07); gw.rotateY(yw(-5.6)); gw.translate(ix,1.9,iz); add(gw,0xfff6e4); } /* cartello in cima alla scala */
     const [bx,bz]=P(rb-inward*1.0,a); piers.push({a,x:bx,z:bz,lr}); }
   const m=new THREE.Mesh(mergeGeometries(parts.map(g=>g.index?g.toNonIndexed():g).map(g=>{ for(const k of Object.keys(g.attributes)) if(!['position','normal','color'].includes(k)) g.deleteAttribute(k); return g; })),VC); m.receiveShadow=true; m.castShadow=true; MIL.group.add(m);
   // veicoli: tram arancione a 3 casse (come i tram milanesi) e vaporetto
@@ -4718,10 +4726,33 @@ function loop(ts){ if(ts!==undefined && !window.__pause && ts-lastTs<1000/FPS_CA
   const dt=Math.min(clock.getDelta(),0.05), t=clock.elapsedTime; try{ pollPad(dt); }catch(e){} try{ updatePhone(dt); }catch(e){ console.warn('telefono',e); } try{ updateFsHint(); }catch(e){} wU.uTime.value=t; wU.uCam.value.copy(camera.position);
   updateLife(t); if(window.__ready && !PORTRAIT_MQ.matches) updateWorld(dt); // in verticale sul telefono il gioco resta in pausa
   if(ECO && ((++frameN)%2===0 || (player.veh?Math.abs(player.veh.speed)>3:player.speed>2.2))) renderer.shadowMap.needsUpdate=true; // sul telefono le ombre si ridisegnano a fotogrammi alterni, ma se corri o guidi ogni fotogramma: altrimenti l'ombra del corpo "salta" sulle gambe (le gambe che vibravano)
-  adaptRes(dt); controls.dt=dt; controls.update(); try{ phCam(dt); }catch(e){} try{ fitShadow(); }catch(e){} renderer.render(scene,camera); if(!window.__pause) requestAnimationFrame(loop); }
+  adaptRes(dt); controls.dt=dt; controls.update(); try{ phCam(dt); }catch(e){} try{ fitShadow(); }catch(e){} renderAA(); if(!window.__pause) requestAnimationFrame(loop); }
 // modalità leggera automatica: se il computer fatica (sotto i 45 fps per due controlli di fila) alleggerisce ombre, risoluzione e animazioni lontane
 let slowN=0; const fpsEl=document.getElementById('fps'); const FPSG={grace:8,t:0,every:40,trial:false,told:false};
 let GFX_MIN=false, minN=0;
+/* 🪄 ANTI-SCALETTE (28/11 sera, Teo: "abbassare la risoluzione è intelligente, ma va camuffato togliendo un po' di aliasing"):
+   sul telefono, quando la risoluzione è ridotta, la scena si disegna in un'immagine (con 4 campioni per pixel se il telefono li regge)
+   e poi un passaggio FXAA ammorbidisce i bordi rimasti a scalini. Sul PC e con la grafica minima non serve. */
+const AA={rt:null,mat:null,quad:null,cam:null,on:false,size:new THREE.Vector2()};
+function renderAA(){ const want=ECO && !GFX_MIN && GL2 && PR<Math.min(devicePixelRatio,2)-0.05 && !AA.fail;
+  if(!want){ renderer.render(scene,camera); return; }
+  try{ renderer.getDrawingBufferSize(AA.size); const w=AA.size.x|0, h=AA.size.y|0;
+    if(!AA.rt){ AA.rt=new THREE.WebGLRenderTarget(w,h,{samples:4,type:THREE.UnsignedByteType}); AA.rt.texture.colorSpace=THREE.SRGBColorSpace;
+      AA.mat=new THREE.ShaderMaterial({uniforms:{tDiffuse:{value:AA.rt.texture},res:{value:new THREE.Vector2(1/w,1/h)}},depthTest:false,depthWrite:false,
+        vertexShader:'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }',
+        fragmentShader:`uniform sampler2D tDiffuse; uniform vec2 res; varying vec2 vUv;
+          float L(vec3 c){ return dot(c,vec3(0.299,0.587,0.114)); }
+          void main(){ vec3 rgbM=texture2D(tDiffuse,vUv).rgb; vec3 rgbNW=texture2D(tDiffuse,vUv+vec2(-1.0,-1.0)*res).rgb, rgbNE=texture2D(tDiffuse,vUv+vec2(1.0,-1.0)*res).rgb, rgbSW=texture2D(tDiffuse,vUv+vec2(-1.0,1.0)*res).rgb, rgbSE=texture2D(tDiffuse,vUv+vec2(1.0,1.0)*res).rgb;
+            float lNW=L(rgbNW), lNE=L(rgbNE), lSW=L(rgbSW), lSE=L(rgbSE), lM=L(rgbM); float lMin=min(lM,min(min(lNW,lNE),min(lSW,lSE))), lMax=max(lM,max(max(lNW,lNE),max(lSW,lSE)));
+            vec2 dir=vec2(-((lNW+lNE)-(lSW+lSE)),((lNW+lSW)-(lNE+lSE))); float red=max((lNW+lNE+lSW+lSE)*0.03125,1.0/128.0); float rc=1.0/(min(abs(dir.x),abs(dir.y))+red); dir=clamp(dir*rc,vec2(-8.0),vec2(8.0))*res;
+            vec3 A=0.5*(texture2D(tDiffuse,vUv+dir*(1.0/3.0-0.5)).rgb+texture2D(tDiffuse,vUv+dir*(2.0/3.0-0.5)).rgb); vec3 B=A*0.5+0.25*(texture2D(tDiffuse,vUv-dir*0.5).rgb+texture2D(tDiffuse,vUv+dir*0.5).rgb);
+            float lB=L(B); gl_FragColor=vec4((lB<lMin||lB>lMax)?A:B,1.0);
+            #include <colorspace_fragment>
+          }`});
+      AA.quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),AA.mat); AA.quad.frustumCulled=false; AA.scene=new THREE.Scene(); AA.scene.add(AA.quad); AA.cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1); }
+    if(AA.rt.width!==w||AA.rt.height!==h){ AA.rt.setSize(w,h); AA.mat.uniforms.res.value.set(1/w,1/h); }
+    renderer.setRenderTarget(AA.rt); renderer.render(scene,camera); renderer.setRenderTarget(null); renderer.render(AA.scene,AA.cam);
+  }catch(e){ AA.fail=true; console.warn('anti-scalette',e); renderer.setRenderTarget(null); renderer.render(scene,camera); } }
 function setGfxMin(on){ GFX_MIN=on; try{ localStorage.setItem('karmapolis_gfxmin',on?'1':'0'); }catch(e){} if(on){ if(!ECO) goEco(); FPS_CAP=30; PR_MIN=0.6; PR=Math.min(PR,0.85); renderer.setPixelRatio(PR); resize(); }
   sun.castShadow=!on; for(const k in olCache) olCache[k].visible=!on; fpsEl.textContent=''; }
 function goEco(){ ECO=true; PR_MIN=0.75; renderer.shadowMap.autoUpdate=false; sun.shadow.mapSize.set(1024,1024); if(sun.shadow.map){ sun.shadow.map.dispose(); sun.shadow.map=null; } }
@@ -4739,7 +4770,7 @@ function adaptRes(dt){ if(!window.__ready || window.__pause) return; fAcc+=dt; f
   if(settle-->0) return;
   let np=PR; if(fps<FPS_CAP*0.93 && PR>PR_MIN) np=Math.max(PR_MIN,PR-0.1); else if(fps>FPS_CAP*0.99 && PR<PR_MAX) np=Math.min(PR_MAX,PR+0.05);
   if(np!==PR){ PR=np; renderer.setPixelRatio(PR); resize(); settle=1; } }
-window.__frame=()=>{ window.__pause=true; loop(); }; window.__dbg={transitPlace,pondInfo:()=>[pond.x,pond.z,SEA_Z,fountainWater.getWorldPosition(new THREE.Vector3()).toArray()],milTransit,TRANSIT,THREE,TATC,milGround,milPolar,milSector,MLIFE,milLife,milLights,vehPts,knockPlayer,get AUD(){return AUD;},get AC(){return AC;},get soundOn(){return soundOn;},MIL,MLIFE,TRANSIT,RIDE,rideClick,milHit,renderer,scene,buildMilanopolis,travelTo,askExit,camera,matchScore,BOARD,staRefillFx,openDoni,DONI_MESH,staCap,get hurt(){return G.hurt;},greyInfo:(x,z)=>{ const c=gCell(x,z); return {c,act:ACT[c],v:GF.map(f=>+f[c].toFixed(2)),pct:colorPct(),started:G.started,emit:LC.emit}; },TR,TRS,trainStart,trainStop,trGo,cure,giveCandy,openShop,setDay:t=>{ dayT=t; dayAcc=9; updateDayCycle(0); },antH:()=>ANTH.h?ANTH.h.g.position:{x:0,z:0},get LEOVOX(){return LEOVOX;},TRAFFIC,player,controls,holder,G,LEO,CARLO,LV,PEDS,openEditor,OBST,hitBox,callTow,askExit,carV,HOME,goHome,goTown,startTread,treadSpeed,T,goFuel,openTV,sleepBed,takeShower,HSPOTS,HP,vehCircles,openShop,staCap,CANDY_STALLS,arrestPlayer,get POLICE2(){return POLICE;},carProfile,CARTYPES,walkPath,VICTIMS,knockPlayer,whistle,boardTaxi,startRide,askStop,leaveTaxi,tlState,TLN,ZONES,get taxiHailed(){return taxiHailed;},roadRoute,zoneEdge,clickAt,pickAt,get TGT(){return TGT;},occluded,cure,useThing,THINGS,BENCHES,setRadio,EXA,startAct,THREE,G,GF,KINDS,giveCandy,provoke,updateGrigio,shoot,bones,get gameOver(){return gameOver;},knockPed,GARAGES,WANT,crash,repair,vehFree,OBST,BOXES,inBlock,POLICE,renderer,scene,player,chars,camera,controls,holder,veh,enter,exit,TRAFFIC,PEDS,step:(n,dt)=>{ for(let i=0;i<n;i++) updateWorld(dt); },lock};
+window.__frame=()=>{ window.__pause=true; loop(); }; window.__dbg={AA,get PR(){return PR;},transitPlace,pondInfo:()=>[pond.x,pond.z,SEA_Z,fountainWater.getWorldPosition(new THREE.Vector3()).toArray()],milTransit,TRANSIT,THREE,TATC,milGround,milPolar,milSector,MLIFE,milLife,milLights,vehPts,knockPlayer,get AUD(){return AUD;},get AC(){return AC;},get soundOn(){return soundOn;},MIL,MLIFE,TRANSIT,RIDE,rideClick,milHit,renderer,scene,buildMilanopolis,travelTo,askExit,camera,matchScore,BOARD,staRefillFx,openDoni,DONI_MESH,staCap,get hurt(){return G.hurt;},greyInfo:(x,z)=>{ const c=gCell(x,z); return {c,act:ACT[c],v:GF.map(f=>+f[c].toFixed(2)),pct:colorPct(),started:G.started,emit:LC.emit}; },TR,TRS,trainStart,trainStop,trGo,cure,giveCandy,openShop,setDay:t=>{ dayT=t; dayAcc=9; updateDayCycle(0); },antH:()=>ANTH.h?ANTH.h.g.position:{x:0,z:0},get LEOVOX(){return LEOVOX;},TRAFFIC,player,controls,holder,G,LEO,CARLO,LV,PEDS,openEditor,OBST,hitBox,callTow,askExit,carV,HOME,goHome,goTown,startTread,treadSpeed,T,goFuel,openTV,sleepBed,takeShower,HSPOTS,HP,vehCircles,openShop,staCap,CANDY_STALLS,arrestPlayer,get POLICE2(){return POLICE;},carProfile,CARTYPES,walkPath,VICTIMS,knockPlayer,whistle,boardTaxi,startRide,askStop,leaveTaxi,tlState,TLN,ZONES,get taxiHailed(){return taxiHailed;},roadRoute,zoneEdge,clickAt,pickAt,get TGT(){return TGT;},occluded,cure,useThing,THINGS,BENCHES,setRadio,EXA,startAct,THREE,G,GF,KINDS,giveCandy,provoke,updateGrigio,shoot,bones,get gameOver(){return gameOver;},knockPed,GARAGES,WANT,crash,repair,vehFree,OBST,BOXES,inBlock,POLICE,renderer,scene,player,chars,camera,controls,holder,veh,enter,exit,TRAFFIC,PEDS,step:(n,dt)=>{ for(let i=0;i<n;i++) updateWorld(dt); },lock};
 window.__stage&&window.__stage('scarico i personaggi','Scarico i personaggi…');
 Promise.all([loadChar('xbot','xbot.json',{idle:'idle',walk:'walk',run:'run'},{yes:'agree',no:'headShake'}),loadChar('xlo','xbot_vlo.json',{idle:'idle',walk:'walk',run:'run'}),qhLoad('teste/').catch(e=>console.warn('teste vere non caricate, uso quelle disegnate',e)),umLoad('gente/').catch(e=>{ console.warn('gente non caricata, uso i corpi disegnati',e); window.__umErr=String(e&&e.message||e); }),carsLoad('auto/').catch(e=>console.warn('auto nuove non caricate, uso quelle di prima',e))]).then(()=>{
   if(!UM.ready) setTimeout(()=>{ try{ msg.innerHTML='⚠️ <b>Persone nuove non caricate</b> ('+(window.__umErr||'?')+'): mandami uno screenshot di questo messaggio.'; }catch(e){} },4000);
