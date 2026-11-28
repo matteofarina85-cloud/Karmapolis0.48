@@ -316,11 +316,11 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
   #hp{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:560px){#greyHud{max-width:calc(100% - 230px);font-size:12px;border-radius:14px;line-height:1.35}.top .card p{display:none}.card h1{font-size:18px}button{font-size:14px;padding:6px 12px}}
-/* 📱 28/11 Teo: sul telefono la barra del livello non sta più sopra la levetta ma in alto a sinistra, in colonna; «Sei in piazza» e i messaggi vanno sotto la bussola */
+/* 📱 28/11 Teo: sul telefono la barra del livello non sta più sopra la levetta ma in alto a sinistra, in colonna; sotto di lei «Sei in piazza» e i messaggi */
 @media (pointer:coarse){
   #greyHud{top:calc(6px + env(safe-area-inset-top,0px))!important;bottom:auto!important;left:max(8px,env(safe-area-inset-left,0px))!important;max-width:none!important;padding:4px 9px!important;border-radius:12px!important;font-size:12px!important;line-height:1.45;box-shadow:2px 2px 0 var(--line)}
   #greyHud .sep{display:none}#greyHud .gi{display:block;white-space:nowrap}
-  body:not(:has(#compass[hidden])) #msg{position:fixed!important;left:50%!important;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top,0px));max-width:min(46vw,360px)!important;text-align:center;z-index:4}
+  body:not(:has(#compass[hidden])) #msg{position:fixed!important;left:max(8px,env(safe-area-inset-left,0px))!important;top:calc(78px + env(safe-area-inset-top,0px));max-width:min(36vw,300px)!important;text-align:left;z-index:4} /* 18:37 Teo: «Sei in piazza» a sinistra, appena sotto la barra del livello */
 }
 </style>
 
@@ -365,7 +365,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.107.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.107.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -393,6 +393,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.107.1',d:'28/11/2026',t:['📱 «Sei in piazza» (e i messaggi) ora stanno a sinistra, appena sotto la barra del livello, e non più in mezzo allo schermo.']},
  {v:'0.107.0',d:'28/11/2026',t:['🎓 Addestramento: 3 passi nuovi su <b>Leo e Carlo</b> (che arrivano nei livelli avanzati, dal 10). Vedi Leo che rende di nuovo nervoso chi hai guarito, chiami Carlo dal telefono e lo guardi spingere a terra Leo e rimettere a posto le persone.']},
  {v:'0.106.6',d:'28/11/2026',t:['🏠 A casa si parte più dentro il soggiorno, lontano dalla porta: premendo «Gioca» non si esce più per sbaglio.']},
  {v:'0.106.5',d:'28/11/2026',t:['😵 Quando ti investono resti stordito a terra con le stelline per 5 secondi, poi ti rialzi.']},
