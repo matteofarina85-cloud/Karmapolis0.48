@@ -375,7 +375,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.110.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.110.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -403,6 +403,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.110.1',d:'28/11/2026',t:['🌊 Il mare di Borgo Karma era coperto dal prato intorno al pontile (le barchette sembravano sull\'erba): ora c\'è l\'acqua.','💧 Anche a Borgo Karma l\'acqua è più viva: cerchi d\'onda intorno alle barchette che dondolano al pontile, il laghetto del parco che si increspa e luccica, e nella fontana della piazza (prima l\'acqua era nascosta sotto il bordo) i cerchi dove cade lo zampillo.']},
  {v:'0.110.0',d:'28/11/2026',t:['💧 Milanopolis: l\'acqua dei Navigli si muove (increspature che scorrono e riflessi che luccicano) e le barche lasciano la scia: la V di onde dietro, la schiuma dietro la poppa e l\'onda davanti alla prua, più forti quando vanno veloci.']},
  {v:'0.109.1',d:'28/11/2026',t:['🌳 Milanopolis: alberi tondi come a Borgo Karma, semafori più bassi.','🚋 Tram e ⛵ barche rifatti: tram con finestrini, porte, frontale con fari e numero, soffietti e pantografo; vaporetti con cabina, righe sullo scafo, ringhiere, panche e bandierina. Fermate del tram con banchina, tetto, vetri, panchina, pubblicità e palina; pontili galleggianti con ringhiera, pensilina blu, salvagente e bitte.','🚗🚶 Più vita: 110 auto (prima 70) e 90 passanti (60 sui telefoni; prima 34/20).','📱 Sul telefono la telecamera non zooma più da sola: un dito alzato sopra i pulsanti veniva scambiato per un pizzico.']},
  {v:'0.109.0',d:'28/11/2026',t:['🏙️ Milanopolis con la grafica di Borgo Karma: intonaco vissuto e sporco in basso, palazzi di mattoni rossi, tetti di coppi veri (a padiglione) disegnati a file, tetti piani di catrame con condizionatori, bocchette e torrini; asfalto e marciapiedi con la grana.','🕳️ Dettagli di strada: caditoie lungo i marciapiedi, tombini, segni di frenata vicino agli incroci, cassonetti e scatoloni sui marciapiedi.']},
@@ -1297,7 +1298,7 @@ const flat=(w,d,tex,x,y,z,rep,mat)=>{ const g=new THREE.PlaneGeometry(w,d); g.ro
   const m=new THREE.Mesh(g,mat||toon({map:t})); m.position.set(x,y,z); m.receiveShadow=true; scene.add(m); return m; };
 
 // prato di base, spiaggia, carreggiate, incroci, strisce pedonali
-flat(320,320,grassTex,0,-0.01,-20,[60,60]);
+flat(320,(SEA_Z-4)+180,grassTex,0,-0.01,((SEA_Z-4)-180)/2,[60,60*((SEA_Z-4)+180)/320]); /* 28/11: il prato arrivava fin dentro il mare e copriva l'acqua intorno al pontile (le barche sembravano sull'erba) */
 flat(320,14,sandTex,0,0.005,SEA_Z+3,[60,3]).geometry.translate(0,0,0);
 for(const vx of VX) flat(SW*2,112,roadTex,vx,0.02,-4,[1,112/7]);
 for(const hz of HZ){ const m=flat(SW*2,120,roadTex,0,0.021,hz,[1,120/7]); m.rotation.y=Math.PI/2; }
@@ -1386,7 +1387,10 @@ const PZ=BLOCKS.find(b=>b.i===1&&b.j===1);
   put('stone',new THREE.CylinderGeometry(3.4,3.6,0.7,28),mat4(cx,0.5,cz),0xd9d2c5,ROCK); put('stone',new THREE.CylinderGeometry(0.5,0.7,2.2,14),mat4(cx,1.6,cz),0xd9d2c5);
   put('stone',new THREE.CylinderGeometry(1.4,0.9,0.35,20),mat4(cx,2.6,cz),0xd9d2c5); put('stone',new THREE.SphereGeometry(0.35,12,8),mat4(cx,3.0,cz),0xd9d2c5);
   OBST.push({x:cx,z:cz,r:3.6}); }
-const fountainWater=new THREE.Mesh(new THREE.CircleGeometry(3.1,28),new THREE.MeshBasicMaterial({color:0x6fd3e8})); fountainWater.rotation.x=-Math.PI/2; fountainWater.position.set(0,0.8,0); scene.add(fountainWater);
+const WTIME={value:0}; /* 💧 28/11: tempo dell'acqua (lo stesso del mare) */
+const WVS='varying vec2 vP; varying vec2 vL; void main(){ vec4 w=modelMatrix*vec4(position,1.0); vP=w.xz; vL=position.xy; gl_Position=projectionMatrix*viewMatrix*w; }';
+const fountainWater=new THREE.Mesh(new THREE.CircleGeometry(3.1,28),new THREE.ShaderMaterial({uniforms:{uTime:WTIME},vertexShader:WVS,
+  fragmentShader:'uniform float uTime; varying vec2 vP; float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); } float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); } varying vec2 vL; void main(){ float r=length(vL); float a=n(vP*1.5+vec2(uTime*0.4,uTime*0.3)); vec3 col=vec3(0.435,0.827,0.91)*(0.9+0.15*a); float ring=smoothstep(0.8,0.95,sin(r*7.0-uTime*5.0)*0.5+0.5)*(1.0-smoothstep(0.4,3.0,r)); col=mix(col,vec3(0.92,0.98,1.0),max(ring*0.7,(1.0-smoothstep(0.25,0.55,r))*0.85)); gl_FragColor=vec4(col,1.0); }'})); /* cerchi d'onda dove cade lo zampillo */ fountainWater.rotation.x=-Math.PI/2; fountainWater.position.set(0,0.87,0); /* prima sotto il bordo della vasca: non si vedeva */ scene.add(fountainWater);
 { // chiesa sul lato nord della piazza
   const cz=PZ.z0+7, w=12, d=11, H=9; put('church',new THREE.BoxGeometry(w,H,d),mat4(0,0.15+H/2,cz),0xf6efe2);
   const gable=new THREE.CylinderGeometry(w/2/0.866,w/2/0.866,d+0.4,3); gable.rotateX(-Math.PI/2); put('church',gable,mat4r(0,0.15+H+w*0.2,cz,0,0,1,0.55,1),0xf6efe2);
@@ -1420,7 +1424,9 @@ flush('stone',{outline:0.04});
 const PK=BLOCKS.find(b=>b.i===2&&b.j===0);
 flat(PK.x1-PK.x0-3,PK.z1-PK.z0-3,grassTex,(PK.x0+PK.x1)/2,0.16,(PK.z0+PK.z1)/2,[8,8]);
 const pond={x:(PK.x0+PK.x1)/2+4,z:(PK.z0+PK.z1)/2+3,r:6};
-{ const pw=new THREE.Mesh(new THREE.CircleGeometry(pond.r,32),new THREE.MeshBasicMaterial({color:0x58b8d8})); pw.rotation.x=-Math.PI/2; pw.position.set(pond.x,0.215,pond.z); /* acqua sopra il pavimento (prima alla stessa altezza: strisce bianche) */ scene.add(pw);
+{ const pw=new THREE.Mesh(new THREE.CircleGeometry(pond.r,32),new THREE.ShaderMaterial({uniforms:{uTime:WTIME}, /* 💧 28/11: laghetto che si increspa */
+  vertexShader:'varying vec2 vP; void main(){ vec4 w=modelMatrix*vec4(position,1.0); vP=w.xz; gl_Position=projectionMatrix*viewMatrix*w; }',
+  fragmentShader:'uniform float uTime; varying vec2 vP; float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); } float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); } void main(){ float a=n(vP*0.8+vec2(uTime*0.3,uTime*0.2)), b=n(vP*2.2-vec2(uTime*0.25,-uTime*0.35)), c=n(vP*6.0+vec2(-uTime*0.7,uTime*0.5)); vec3 col=vec3(0.345,0.722,0.847)*(0.88+0.2*(a*0.6+b*0.4)); col=mix(col,vec3(0.9,0.97,1.0),smoothstep(0.86,0.97,b*0.5+c*0.6)*0.5); gl_FragColor=vec4(col,1.0); }'})); pw.rotation.x=-Math.PI/2; pw.position.set(pond.x,0.215,pond.z); /* acqua sopra il pavimento (prima alla stessa altezza: strisce bianche) */ scene.add(pw);
   for(let k=0;k<22;k++){ const a=k/22*Math.PI*2; put('stone',BLOB[k%3],mat4(pond.x+Math.cos(a)*pond.r,0.2,pond.z+Math.sin(a)*pond.r,0.55,rnd()*6,0.7,0.4,0.6),0xb1a89c,ROCK); }
   OBST.push({x:pond.x,z:pond.z,r:pond.r-0.5}); flush('stone',{outline:0.03});
   for(let k=0;k<3;k++){ const p=new THREE.Mesh(new THREE.CircleGeometry(0.6,10),toon({color:0x5cb85c})); p.rotation.x=-Math.PI/2; p.position.set(pond.x-2+k*1.8,0.235,pond.z+1-k); scene.add(p); } }
@@ -1553,14 +1559,15 @@ for(let x=-56;x<=56;x+=16){ put('trunks',new THREE.CylinderGeometry(0.16,0.25,5,
 for(let d=0;d<26;d+=0.6) put('pier',new THREE.BoxGeometry(3,0.12,0.52),mat4(0,0.55,SEA_Z+d),d%1.2<0.6?0xb98a5a:0xa97b4e,BARK);
 for(let d=1;d<26;d+=3) for(const s of [1,-1]) put('pier',new THREE.CylinderGeometry(0.13,0.13,3,8),mat4(s*1.4,-0.9,SEA_Z+d),0x8a5a3c,BARK);
 flush('rail',{outline:0.015}); flush('pier',{outline:0.025});
-const boats=[]; for(const [x,z,c] of [[4.5,SEA_Z+10,0xe0483e],[-4.5,SEA_Z+16,0x2f7de1],[5,SEA_Z+22,0x3fa66b]]){ const b=new THREE.Group();
+const boats=[]; for(const [x,z,c] of [[4.5,SEA_Z+14,0xe0483e],[-4.5,SEA_Z+18,0x2f7de1],[5,SEA_Z+23,0x3fa66b]]){ const b=new THREE.Group();
   const hull=new THREE.Mesh(new THREE.SphereGeometry(1,20,10,0,Math.PI*2,Math.PI/2,Math.PI/2),toon({color:0xfff6ea,side:THREE.DoubleSide})); hull.scale.set(1,0.6,2.6); withOutline(hull,0.03);
   const st=new THREE.Mesh(new THREE.TorusGeometry(1,0.07,6,28),toon({color:c})); st.rotation.x=Math.PI/2; st.scale.set(1,2.6,1); b.add(hull,st); b.position.set(x,0.1,z); b.userData.ph=rnd()*6; scene.add(b); boats.push(b); }
 // mare cartone con schiuma sulla battigia
-const wU={uTime:{value:0},uDeep:{value:new THREE.Color(0x1e8fd0)},uShallow:{value:new THREE.Color(0x4fdbd6)},uFoam:{value:new THREE.Color(0xffffff)},uFog:{value:new THREE.Color()},uCam:{value:new THREE.Vector3()},uSpark:{value:1},uSun:{value:new THREE.Vector3(0,1,0)},uSunCol:{value:new THREE.Color()}};
+const wU={uTime:WTIME,uDeep:{value:new THREE.Color(0x1e8fd0)},uShallow:{value:new THREE.Color(0x4fdbd6)},uFoam:{value:new THREE.Color(0xffffff)},uFog:{value:new THREE.Color()},uCam:{value:new THREE.Vector3()},uSpark:{value:1},uSun:{value:new THREE.Vector3(0,1,0)},uSunCol:{value:new THREE.Color()}};
+wU.uBK={value:boats.map(b=>new THREE.Vector3(b.position.x,b.position.z,b.userData.ph))}; /* 💧 28/11: cerchi d'onda intorno alle barchette che dondolano */
 const water=new THREE.Mesh(new THREE.PlaneGeometry(600,300),new THREE.ShaderMaterial({uniforms:wU,fog:false,
   vertexShader:'varying vec3 vW; void main(){ vW=(modelMatrix*vec4(position,1.0)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.0); }',
-  fragmentShader:`uniform float uTime; uniform vec3 uDeep,uShallow,uFoam,uFog,uCam,uSun,uSunCol; uniform float uSpark; varying vec3 vW;
+  fragmentShader:`uniform float uTime; uniform vec3 uDeep,uShallow,uFoam,uFog,uCam,uSun,uSunCol; uniform float uSpark; uniform vec3 uBK[3]; varying vec3 vW;
   float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
   float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
   void main(){ float d=vW.z-${(SEA_Z+7).toFixed(1)}; float wob=n(vW.xz*0.3+vec2(uTime*0.25,uTime*0.18));
@@ -1569,7 +1576,8 @@ const water=new THREE.Mesh(new THREE.PlaneGeometry(600,300),new THREE.ShaderMate
     float rings=step(0.86,sin((d+wob*1.4)*1.3-uTime*1.5)*0.5+0.5)*(1.0-smoothstep(1.0,9.0,d));
     float sp=step(0.965,n(vW.xz*0.5+vec2(uTime*0.6,-uTime*0.35)))*uSpark;
     vec3 V=normalize(uCam-vW); vec3 R=vec3(-V.x,V.y,-V.z); float gl=dot(R,normalize(uSun))+(n(vW.xz*2.0+vec2(uTime,uTime*0.6))-0.5)*0.03;
-    col=mix(col,uFoam,max(max(foam,rings*0.9),sp*0.7)); col=mix(col,uSunCol*1.1+0.2,step(0.993,gl)*uSpark);
+    float bk=0.0; for(int i=0;i<3;i++){ vec2 q=(vW.xz-uBK[i].xy)*vec2(1.0,0.4); float r=length(q); if(r>1.05 && r<4.2){ float w=sin(r*4.5-uTime*2.0-uBK[i].z)*0.5+0.5; bk=max(bk,smoothstep(0.9,0.98,w+wob*0.08)*(1.0-smoothstep(1.2,4.2,r))*0.55); } if(r<1.15 && r>0.95) bk=max(bk,0.6); }
+    col=mix(col,uFoam,max(max(max(foam,rings*0.9),sp*0.7),bk*0.8)); col=mix(col,uSunCol*1.1+0.2,step(0.993,gl)*uSpark);
     col=mix(col,uFog,smoothstep(90.0,300.0,length(vW-uCam)));
     gl_FragColor=vec4(col,1.0);
     #include <colorspace_fragment>
@@ -1587,7 +1595,7 @@ const gulls=[]; { const gm2=toon({color:0xffffff}), gt=toon({color:0x9aa0a8});
 function updateLife(t){ for(const q of gulls){ const a=q.ph+t*q.sp; q.g.position.set(q.cx+Math.cos(a)*q.r,q.h+Math.sin(t*0.7+q.ph)*1.2,q.cz+Math.sin(a)*q.r);
     q.g.rotation.set(0,Math.atan2(-Math.sin(a)*Math.sign(q.sp),Math.cos(a)*Math.sign(q.sp)),-0.35*Math.sign(q.sp)); const f=Math.sin(t*6+q.ph)*0.5; q.wings[0].rotation.z=f; q.wings[1].rotation.z=-f; }
   for(const b of boats){ b.position.y=0.05+Math.sin(t*1.3+b.userData.ph)*0.07; b.rotation.z=Math.sin(t*1.1+b.userData.ph)*0.05; }
-  fountainWater.material.color.setHSL(0.53,0.6,0.62+Math.sin(t*3)*0.03); }
+  /* l'acqua della fontana ora si muove da sola nel disegno */ }
 
 // ---------- personaggi (animazioni Mixamo da motion capture) ----------
 const msg=document.getElementById('msg');
@@ -4708,7 +4716,7 @@ function adaptRes(dt){ if(!window.__ready || window.__pause) return; fAcc+=dt; f
   if(settle-->0) return;
   let np=PR; if(fps<FPS_CAP*0.93 && PR>PR_MIN) np=Math.max(PR_MIN,PR-0.1); else if(fps>FPS_CAP*0.99 && PR<PR_MAX) np=Math.min(PR_MAX,PR+0.05);
   if(np!==PR){ PR=np; renderer.setPixelRatio(PR); resize(); settle=1; } }
-window.__frame=()=>{ window.__pause=true; loop(); }; window.__dbg={milTransit,TRANSIT,THREE,TATC,milGround,milPolar,milSector,MLIFE,milLife,milLights,vehPts,knockPlayer,get AUD(){return AUD;},get AC(){return AC;},get soundOn(){return soundOn;},MIL,MLIFE,TRANSIT,RIDE,rideClick,milHit,renderer,scene,buildMilanopolis,travelTo,askExit,camera,matchScore,BOARD,staRefillFx,openDoni,DONI_MESH,staCap,get hurt(){return G.hurt;},greyInfo:(x,z)=>{ const c=gCell(x,z); return {c,act:ACT[c],v:GF.map(f=>+f[c].toFixed(2)),pct:colorPct(),started:G.started,emit:LC.emit}; },TR,TRS,trainStart,trainStop,trGo,cure,giveCandy,openShop,setDay:t=>{ dayT=t; dayAcc=9; updateDayCycle(0); },antH:()=>ANTH.h?ANTH.h.g.position:{x:0,z:0},get LEOVOX(){return LEOVOX;},TRAFFIC,player,controls,holder,G,LEO,CARLO,LV,PEDS,openEditor,OBST,hitBox,callTow,askExit,carV,HOME,goHome,goTown,startTread,treadSpeed,T,goFuel,openTV,sleepBed,takeShower,HSPOTS,HP,vehCircles,openShop,staCap,CANDY_STALLS,arrestPlayer,get POLICE2(){return POLICE;},carProfile,CARTYPES,walkPath,VICTIMS,knockPlayer,whistle,boardTaxi,startRide,askStop,leaveTaxi,tlState,TLN,ZONES,get taxiHailed(){return taxiHailed;},roadRoute,zoneEdge,clickAt,pickAt,get TGT(){return TGT;},occluded,cure,useThing,THINGS,BENCHES,setRadio,EXA,startAct,THREE,G,GF,KINDS,giveCandy,provoke,updateGrigio,shoot,bones,get gameOver(){return gameOver;},knockPed,GARAGES,WANT,crash,repair,vehFree,OBST,BOXES,inBlock,POLICE,renderer,scene,player,chars,camera,controls,holder,veh,enter,exit,TRAFFIC,PEDS,step:(n,dt)=>{ for(let i=0;i<n;i++) updateWorld(dt); },lock};
+window.__frame=()=>{ window.__pause=true; loop(); }; window.__dbg={pondInfo:()=>[pond.x,pond.z,SEA_Z,fountainWater.getWorldPosition(new THREE.Vector3()).toArray()],milTransit,TRANSIT,THREE,TATC,milGround,milPolar,milSector,MLIFE,milLife,milLights,vehPts,knockPlayer,get AUD(){return AUD;},get AC(){return AC;},get soundOn(){return soundOn;},MIL,MLIFE,TRANSIT,RIDE,rideClick,milHit,renderer,scene,buildMilanopolis,travelTo,askExit,camera,matchScore,BOARD,staRefillFx,openDoni,DONI_MESH,staCap,get hurt(){return G.hurt;},greyInfo:(x,z)=>{ const c=gCell(x,z); return {c,act:ACT[c],v:GF.map(f=>+f[c].toFixed(2)),pct:colorPct(),started:G.started,emit:LC.emit}; },TR,TRS,trainStart,trainStop,trGo,cure,giveCandy,openShop,setDay:t=>{ dayT=t; dayAcc=9; updateDayCycle(0); },antH:()=>ANTH.h?ANTH.h.g.position:{x:0,z:0},get LEOVOX(){return LEOVOX;},TRAFFIC,player,controls,holder,G,LEO,CARLO,LV,PEDS,openEditor,OBST,hitBox,callTow,askExit,carV,HOME,goHome,goTown,startTread,treadSpeed,T,goFuel,openTV,sleepBed,takeShower,HSPOTS,HP,vehCircles,openShop,staCap,CANDY_STALLS,arrestPlayer,get POLICE2(){return POLICE;},carProfile,CARTYPES,walkPath,VICTIMS,knockPlayer,whistle,boardTaxi,startRide,askStop,leaveTaxi,tlState,TLN,ZONES,get taxiHailed(){return taxiHailed;},roadRoute,zoneEdge,clickAt,pickAt,get TGT(){return TGT;},occluded,cure,useThing,THINGS,BENCHES,setRadio,EXA,startAct,THREE,G,GF,KINDS,giveCandy,provoke,updateGrigio,shoot,bones,get gameOver(){return gameOver;},knockPed,GARAGES,WANT,crash,repair,vehFree,OBST,BOXES,inBlock,POLICE,renderer,scene,player,chars,camera,controls,holder,veh,enter,exit,TRAFFIC,PEDS,step:(n,dt)=>{ for(let i=0;i<n;i++) updateWorld(dt); },lock};
 window.__stage&&window.__stage('scarico i personaggi','Scarico i personaggi…');
 Promise.all([loadChar('xbot','xbot.json',{idle:'idle',walk:'walk',run:'run'},{yes:'agree',no:'headShake'}),loadChar('xlo','xbot_vlo.json',{idle:'idle',walk:'walk',run:'run'}),qhLoad('teste/').catch(e=>console.warn('teste vere non caricate, uso quelle disegnate',e)),umLoad('gente/').catch(e=>{ console.warn('gente non caricata, uso i corpi disegnati',e); window.__umErr=String(e&&e.message||e); }),carsLoad('auto/').catch(e=>console.warn('auto nuove non caricate, uso quelle di prima',e))]).then(()=>{
   if(!UM.ready) setTimeout(()=>{ try{ msg.innerHTML='⚠️ <b>Persone nuove non caricate</b> ('+(window.__umErr||'?')+'): mandami uno screenshot di questo messaggio.'; }catch(e){} },4000);
