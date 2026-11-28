@@ -375,7 +375,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.109.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.109.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -403,6 +403,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.109.1',d:'28/11/2026',t:['🌳 Milanopolis: alberi tondi come a Borgo Karma, semafori più bassi.','🚋 Tram e ⛵ barche rifatti: tram con finestrini, porte, frontale con fari e numero, soffietti e pantografo; vaporetti con cabina, righe sullo scafo, ringhiere, panche e bandierina. Fermate del tram con banchina, tetto, vetri, panchina, pubblicità e palina; pontili galleggianti con ringhiera, pensilina blu, salvagente e bitte.','🚗🚶 Più vita: 110 auto (prima 70) e 90 passanti (60 sui telefoni; prima 34/20).','📱 Sul telefono la telecamera non zooma più da sola: un dito alzato sopra i pulsanti veniva scambiato per un pizzico.']},
  {v:'0.109.0',d:'28/11/2026',t:['🏙️ Milanopolis con la grafica di Borgo Karma: intonaco vissuto e sporco in basso, palazzi di mattoni rossi, tetti di coppi veri (a padiglione) disegnati a file, tetti piani di catrame con condizionatori, bocchette e torrini; asfalto e marciapiedi con la grana.','🕳️ Dettagli di strada: caditoie lungo i marciapiedi, tombini, segni di frenata vicino agli incroci, cassonetti e scatoloni sui marciapiedi.']},
  {v:'0.108.1',d:'28/11/2026',t:['🚦 Milanopolis: il traffico non si impalla più agli incroci (prima dopo qualche minuto erano ferme tutte le auto).','🌉 Ponti nuovi: arcata di pietra sotto, marciapiedi, balaustra a colonnine e lampioni; sui Navigli i parapetti non sbarrano più la strada.','🪑 Niente più panchine in strada; semafori fuori dalla circonvallazione tolti; la Galleria non sporge più sulla strada.','🚗 Guidando col joystick nelle curve tonde l\'auto non frena più da sola: continua ad accelerare.']},
  {v:'0.108.0',d:'28/11/2026',t:['🖋️ Tatuaggi nitidi: ora sono disegni veri sulla pelle (prima erano macchie sfocate). Vale per tutti i tatuaggi, anche quelli dei passanti.','💪 Antony ha una <b>testa di lupo con la scritta WOLF</b> sul braccio destro e tatuaggi colorati (rosa, rondini, stelle, cuori, fulmine) sul resto del corpo.','👕 Nell\'armadio c\'è il nuovo tatuaggio «lupo WOLF e colori».']},
@@ -729,11 +730,11 @@ const zoom=f=>{ controls.zoom=THREE.MathUtils.clamp(controls.zoom*f,0.1,ZOOM_MAX
 document.getElementById('zin').onclick=()=>zoom(0.8); document.getElementById('zout').onclick=()=>zoom(1.25);
 canvas.addEventListener('wheel',e=>{ e.preventDefault(); zoom(e.deltaY>0?1.1:0.9); },{passive:false});
 // trascina per girare la città, pizzica per lo zoom
-{ const pts=new Map(); let d0=0; canvas.addEventListener('pointerdown',e=>{ pts.set(e.pointerId,[e.clientX,e.clientY]); if(pts.size===2){ const [a,b]=[...pts.values()]; d0=Math.hypot(a[0]-b[0],a[1]-b[1]); } });
+{ const pts=new Map(); let d0=0; canvas.addEventListener('pointerdown',e=>{ if(e.isPrimary||e.pointerType==='mouse') pts.clear(); /* 28/11 Teo: «la telecamera zooma da sola»: un dito alzato fuori dal gioco (sui pulsanti, sulla levetta) restava qui dentro, e il dito dopo veniva letto come un pizzico → zoom */ pts.set(e.pointerId,[e.clientX,e.clientY]); if(pts.size===2){ const [a,b]=[...pts.values()]; d0=Math.hypot(a[0]-b[0],a[1]-b[1]); } });
   canvas.addEventListener('pointermove',e=>{ if(!pts.has(e.pointerId)) return; const old=pts.get(e.pointerId); pts.set(e.pointerId,[e.clientX,e.clientY]);
     if(pts.size===2){ const [a,b]=[...pts.values()]; const d=Math.hypot(a[0]-b[0],a[1]-b[1]); if(d0>0){ zoom(d0/d); d0=d; } } else { if(e.pointerType==='mouse' && !(e.buttons&6)) return; if(HOLD.active) return; controls.azT-=(e.clientX-old[0])*0.008; controls.userT=0; } });
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
-  const up=e=>{ pts.delete(e.pointerId); d0=0; }; canvas.addEventListener('pointerup',up); canvas.addEventListener('pointercancel',up); }
+  const up=e=>{ pts.delete(e.pointerId); d0=0; }; addEventListener('pointerup',up,true); addEventListener('pointercancel',up,true); canvas.addEventListener('lostpointercapture',up); }
 // chi è abbastanza vicino da essere animato (dall'alto si vede un'area più grande)
 const HOLD={active:false,x:0,y:0};
 const _frus=new THREE.Frustum(), _pm=new THREE.Matrix4(), _vs=new THREE.Sphere(new THREE.Vector3(),1.3); let frusF=-1, wFrame=0;
@@ -791,6 +792,8 @@ function buildMilanopolis(){ if(MIL.built) return; MIL.built=true; const T0=perf
   const D=Math.PI/180, T=a=>a*D, P=(r,a)=>[CX+Math.cos(T(a))*r, CZ+Math.sin(T(a))*r];
   const box=(w,h,d,x,y,z,col,ry=0,key='b')=>{ const g=new THREE.BoxGeometry(w,h,d); if(ry) g.rotateY(ry); g.translate(x,y,z); parts[key].push(paintGeo(g,col,true)); };
   const cyl=(r1,r2,h,x,y,z,col,seg=16,key='b')=>{ const g=new THREE.CylinderGeometry(r1,r2,h,seg); g.translate(x,y,z); parts[key].push(paintGeo(g,col,true)); };
+const tree=(x,z,sz=1.7)=>{ cyl(0.2,0.3,2.4,x,1.35,z,0x8a5a3c,8,'furn'); const col=pick(GREENS), k=sz/1.7; /* 28/11 Teo: alberi tondi come a Borgo Karma (prima erano icosaedri spigolosi) */
+    for(const [i,dx,dy,dz,sc] of [[0,0,3.0,0,1.55],[1,0.8,2.6,0.3,1.05],[2,-0.6,2.7,-0.5,1.1]]){ const g=BLOB[i].clone(); g.scale(sc*k,sc*k,sc*k); g.rotateY(rnd2()*6); g.translate(x+dx*k,dy*k+0.2,z+dz*k); parts.green.push(paintGeo(g,col,true)); } MIL.solids.push({x,z,r:0.35}); };
 /* 🌉 ponte "vero" (28/11 sera, Teo: "i ponti"): t = direzione della strada, L = lunghezza del ponte, W = larghezza. Marciapiedi, balaustra a colonnine, pilastri con i lampioni */
 const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>[cx+c*u-s*v, cz+s*u+c*v];
   for(const sg of [-1,1]){ { const [x,z]=at(0,sg*(W/2-0.75)); box(L,0.2,1.3,x,0.1,z,0xd8cdb6,-t,'side'); }
@@ -845,7 +848,7 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     let cur=r0; const cuts=br.map(([R,w])=>[R-w/2,R+w/2]).concat([[r1,r1]]);
     for(const [ca,cb] of cuts){ for(const sg of [-1,1]){ strip(cur,ca,2.6,sg*4.8,0,0xd3c7b0,'side',0.15); strip(cur,ca,0.25,sg*3.6,0.15,0xb9b2a6,'side',0.12); }
       if(cb>ca){ strip(ca,cb,13.2,0,0.04,0x5c6068,'road',0.1); /* 28/11: prima i parapetti erano messi DI TRAVERSO alla strada; ora il ponte segue la strada (lungo l'anello) */ const mm=(ca+cb)/2; bridgeDeco(CX+c*mm,CZ+s*mm,t+Math.PI/2,9.6,cb-ca+2.8); } cur=cb; }
-    for(let r=Math.max(r0+6,270);r<r1-3;r+=9){ if(br.some(([R,w])=>Math.abs(r-R)<w/2+2)) continue; for(const sg of [-1,1]){ const x=CX+c*r-s*sg*5.6, z=CZ+s*r+c*sg*5.6; cyl(0.2,0.25,2.2,x,1.25,z,0x7a5034,5,'furn'); const g=new THREE.IcosahedronGeometry(1.6,0); g.translate(x,3.4,z); parts.green.push(paintGeo(g,pick([0x4fa64a,0x5cb85c,0x3f9a52]),true)); MIL.solids.push({x,z,r:0.3}); } } };
+    for(let r=Math.max(r0+6,270);r<r1-3;r+=9){ if(br.some(([R,w])=>Math.abs(r-R)<w/2+2)) continue; for(const sg of [-1,1]){ const x=CX+c*r-s*sg*5.6, z=CZ+s*r+c*sg*5.6; tree(x,z,1.5); } } };
   canal(127.8,86.8,172.4); { const t=T(127.8); box(0.9,2.1,8,CX+Math.cos(t)*86.2,-0.65,CZ+Math.sin(t)*86.2,0x6b4a32,-t); box(0.2,0.6,8,CX+Math.cos(t)*86.9,0.5,CZ+Math.sin(t)*86.9,0x3a3d44,-t); } canal(127.8,190.6,330); canal(105,190.6,330);
   // ---------- ISOLATI DI PALAZZI ----------
   const angs=RAD.concat([105,127.8]).map(a=>(a+360)%360).sort((a,b)=>a-b);
@@ -896,7 +899,7 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
   // ---------- LOTTI SPECIALI: terreno con cordolo e quello che ci sta sopra ----------
   for(const s of SITES){ const q0=s.r0+2.4, q1=s.r1-2.4; parts.lot.push(paintGeo(sectorGeo(q0,q1,s.a0,s.a1,0.15),s.g,true)); curb(q0,q1,s.a0,s.a1); MIL.side.push({r0:q0,r1:q1,a0:s.a0,a1:s.a1}); }
   const S=k=>SITES.find(s=>s.k===k), mid=s=>[(s.r0+s.r1)/2,(s.a0+s.a1)/2];
-  const tree=(x,z,sz=1.7)=>{ cyl(0.22,0.28,2.2,x,1.25,z,0x7a5034,5,'furn'); const g=new THREE.IcosahedronGeometry(sz,0); g.translate(x,1.3+sz*1.15,z); parts.green.push(paintGeo(g,pick([0x4fa64a,0x5cb85c,0x3f9a52,0x6aae4c]),true)); MIL.solids.push({x,z,r:0.35}); };
+  
   const treesIn=(s,n,mar=4,avoid=()=>false)=>{ for(let i=0;i<n;i++){ const r=s.r0+mar+rnd2()*(s.r1-s.r0-2*mar), a=s.a0+(mar/r)/D+rnd2()*(s.a1-s.a0-2*mar/r/D), [x,z]=P(r,a); if(avoid(x,z)) continue; tree(x,z,1.4+rnd2()*0.8); } };
   // 1 Duomone (al centro della piazza, facciata verso sud-ovest) e la Madonnina
   { const f=F(0.01,90), c=0xf6f2ea; boxF(f,0,-2,9,12,30,6,c); boxF(f,0,-2,22,12,9,6,c); boxF(f,0,12,12,15,7,7.5,0xfffaf0); boxF(f,0,-16,10,11,6,5.5,c);
@@ -1002,10 +1005,10 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
       else { for(let q=0;q<3;q++){ const o=-0.3+(q%2)*0.55; box(0.5,0.38,0.5,x+Math.cos(-yw)*o,0.34+(q===2?0.38:0),z+Math.sin(-yw)*o,0xb88a55,yw+rnd2()*0.5,'furn'); } MIL.solids.push({x,z,r:0.5}); } } }
   // ---------- SEMAFORI agli incroci viale/anello (gruppo A = chi va sul viale, gruppo B = chi gira sull'anello) ----------
   { const lens={A:{r:[],y:[],g:[]},B:{r:[],y:[],g:[]}}; MIL.lights=[];
-    const head=(x,z,fx,fz,grp2)=>{ const yaw=Math.atan2(fx,fz); box(0.42,1.15,0.34,x,4.3,z,0x2a2d33,yaw,'furn'); ['r','y','g'].forEach((c,i)=>{ const g=new THREE.BoxGeometry(0.24,0.24,0.06); g.rotateY(yaw); g.translate(x+fx*0.19,4.66-i*0.36,z+fz*0.19); lens[grp2][c].push(g); }); };
+    const head=(x,z,fx,fz,grp2)=>{ const yaw=Math.atan2(fx,fz); box(0.42,1.15,0.34,x,2.95,z,0x2a2d33,yaw,'furn'); /* 28/11 Teo: semafori più bassi (prima a 4,3 m) */ ['r','y','g'].forEach((c,i)=>{ const g=new THREE.BoxGeometry(0.24,0.24,0.06); g.rotateY(yaw); g.translate(x+fx*0.19,3.31-i*0.36,z+fz*0.19); lens[grp2][c].push(g); }); };
     for(const ra of RAD) for(const [R,w] of RINGS){ if(R<70) continue; const [cx,cz]=P(R,ra); if(inSite(cx,cz,-1)) continue; const c=Math.cos(T(ra)), s=Math.sin(T(ra));
       for(const sg of [-1,1]){ const r=R-sg*(w/2+1.1), off=sg*4.9, x=CX+c*r-s*off, z=CZ+s*r+c*off; if(r>252&&R!==258) continue; if(r>258) continue; /* fuori dalla circonvallazione c'è il prato: niente semaforo nel campo */ if(!milSector(MIL.side,x,z)&&R!==258&&R!==162) continue;
-        cyl(0.08,0.1,4.4,x,2.35,z,0x2a2d33,6,'furn'); MIL.solids.push({x,z,r:0.18}); head(x,z,-c*sg,-s*sg,'A'); head(x,z,s*sg,-c*sg,'B'); MIL.lights.push({x,z,ra,R}); } }
+        cyl(0.08,0.1,3.1,x,1.7,z,0x2a2d33,6,'furn'); MIL.solids.push({x,z,r:0.18}); head(x,z,-c*sg,-s*sg,'A'); head(x,z,s*sg,-c*sg,'B'); MIL.lights.push({x,z,ra,R}); } }
     MIL.lens={}; for(const gk of ['A','B']) for(const c of ['r','y','g']){ if(!lens[gk][c].length) continue; const m=new THREE.Mesh(mergeGeometries(lens[gk][c]),new THREE.MeshBasicMaterial({color:0x333333})); grp.add(m); MIL.lens[gk+c]=m.material; } MIL.lightT=0; }
   // ---------- PANCHINE, CESTINI, FONTANE, STATUA ----------
   { const bench=(x,z,yaw,force)=>{ if(!force && !(inSite(x,z,-3.0)||milSector(MIL.side,x,z,-0.7))) return; /* 28/11 Teo: panchine in strada → solo dentro il lotto o sul marciapiede */ const c=0x6b4a32, k=0x3a3d44; box(1.7,0.1,0.5,x,0.6,z,c,yaw,'furn'); const bx=x-Math.sin(yaw)*0.22, bz=z-Math.cos(yaw)*0.22; box(1.7,0.45,0.08,bx,0.95,bz,c,yaw,'furn');
@@ -1063,9 +1066,9 @@ function mEdgePos(e,u){ const D=Math.PI/180; let x,z,hx,hz; if(e.kind==='ring'){
   const lane=Math.min(2.2,e.w/4); return {x:x-hz*lane, z:z+hx*lane, hx, hz}; }
 function mBez(a,b,c,u){ const k=1-u; return {x:k*k*a.x+2*k*u*b.x+u*u*c.x, z:k*k*a.z+2*k*u*b.z+u*u*c.z}; }
 function milSpawnLife(){ if(MLIFE.ready) return; MLIFE.ready=true; milGraph(); const E=MLIFE.edges;
-  const NC=70; /* stesso numero su telefono e PC (multigiocatore) */ for(let i=0;i<NC;i++){ const e=E[(i*37+11)%E.length]; const MF=['berlina','taxi','suv','wagon','citycar','sportiva','furgone','moto','berlina','taxi','camion','wagon','suv','citycar','bus','moto']; const V=makeTrafficVehicle(MF[i%MF.length],i+40);
+  const NC=110; /* stesso numero su telefono e PC (multigiocatore); 28/11 sera Teo: "la città sembra vuota" (prima 70) */ for(let i=0;i<NC;i++){ const e=E[(i*37+11)%E.length]; const MF=['berlina','taxi','suv','wagon','citycar','sportiva','furgone','moto','berlina','taxi','camion','wagon','suv','citycar','bus','moto']; const V=makeTrafficVehicle(MF[i%MF.length],i+40);
     MLIFE.cars.push({...V,e,u:0.1+((i*0.37)%0.8),mode:'lane',speed:0,x:0,z:0,yaw:0,lean:0,vmax:Math.min(V.vmax||8.5,9.5)}); }
-  const B=MIL.bside||[], NP=ECO?20:34; for(let i=0;i<NP&&B.length;i++){ const b=B[(i*13+5)%B.length]; const av=avRandom(i+301); const h=makeHuman({av},null); h.A.walk.time=Math.random()*1.5;
+  const B=MIL.bside||[], NP=ECO?60:90; /* prima 20/34 */ for(let i=0;i<NP&&B.length;i++){ const b=B[(i*13+5)%B.length]; const av=avRandom(i+301); const h=makeHuman({av},null); h.A.walk.time=Math.random()*1.5;
     const rI=b.r0+1.2, rO=b.r1-1.2, D=Math.PI/180, aI0=b.a0+1.2/rI/D, aI1=b.a1-1.2/rI/D, aO0=b.a0+1.2/rO/D, aO1=b.a1-1.2/rO/D;
     const seg=[(aO1-aO0)*D*rO, rO-rI, (aI1-aI0)*D*rI, rO-rI]; const per=seg.reduce((a,b)=>a+b,0);
     MLIFE.peds.push({...h,b,rI,rO,aI0,aI1,aO0,aO1,seg,per,t:Math.random()*per,dir:i%2?1:-1,speed:1.1+Math.random()*0.35,x:0,z:0,yaw:0}); } }
@@ -1127,28 +1130,63 @@ function milTransitBuild(){ if(TRANSIT.ready) return; TRANSIT.ready=true; const 
   // binari (due per senso) e pensiline
   for(const lr of [159.8,164.2]) for(const o of [-0.72,0.72]){ const g=new THREE.RingGeometry(lr+o-0.07,lr+o+0.07,256); g.rotateX(-Math.PI/2); g.translate(MIL.X,0.06,MIL.Z); parts.push(paintGeo(g,0xb9bcc4,false)); }
   const shelters=[];
+  /* 28/11 sera (Teo: "rendi dettagliati tram e barche con le varie pensiline") */
+  const B3=(w,h,d,x,y,z,yaw,X,Z,col)=>{ const g=new THREE.BoxGeometry(w,h,d); g.translate(x,y,z); g.rotateY(yaw); g.translate(X,0,Z); add(g,col); };
+  const C3=(r1,r2,h,x,y,z,yaw,X,Z,col,seg=8)=>{ const g=new THREE.CylinderGeometry(r1,r2,h,seg); g.translate(x,y,z); g.rotateY(yaw); g.translate(X,0,Z); add(g,col); };
   for(const a of stopsT) for(const [rr,lr] of [[156.4,159.8],[167.6,164.2]]){ const [x,z]=P(rr,a), yaw=-a*D+Math.PI/2, f=rr<162?1:-1;
-    const g1=new THREE.BoxGeometry(5,0.12,1.6); g1.rotateY(yaw); g1.translate(x,2.5,z); add(g1,0x2f6b4f); for(const s of [-2.2,2.2]){ const g=new THREE.BoxGeometry(0.12,2.4,0.12); g.translate(s,0,0.5*f); g.rotateY(yaw); g.translate(x,1.3,z); add(g,0x3a3d44); }
-    const gb=new THREE.BoxGeometry(4.6,1.5,0.06); gb.translate(0,0,-0.7*f); gb.rotateY(yaw); gb.translate(x,1.3,z); add(gb,0xbfe0ee); const gs=new THREE.BoxGeometry(3,0.1,0.5); gs.translate(0,0,-0.45*f); gs.rotateY(yaw); gs.translate(x,0.6,z); add(gs,0x6b4a32);
-    const gp=new THREE.BoxGeometry(0.5,0.5,0.06); gp.translate(2.4,0.4,0); gp.rotateY(yaw); gp.translate(x,2.4,z); add(gp,0xf0a030); MIL.solids.push({x,z,r:0.9}); shelters.push({a,x,z,lr}); }
-  // pontili sulla Cerchia
+    B3(8.5,0.18,1.9,0,0.09,0.05*f,yaw,x,z,0xd8cdb6); B3(8.5,0.04,0.25,0,0.19,0.9*f,yaw,x,z,0xf2d23a); /* banchina rialzata con la riga gialla */
+    B3(5.4,0.12,2.1,0,2.62,0,yaw,x,z,0x2f6b4f); B3(5.6,0.18,0.12,0,2.5,1.05*f,yaw,x,z,0x24553f); B3(5.2,0.06,1.9,0,2.53,0,yaw,x,z,0xf4f0e4); /* tetto con gronda */
+    for(const sx of [-2.5,2.5]) for(const sz of [-0.75,0.6]) B3(0.1,2.5,0.1,sx,1.3,sz*f,yaw,x,z,0x3a3d44);
+    B3(4.9,2.0,0.05,0,1.35,-0.75*f,yaw,x,z,0xbfe0ee); B3(4.9,0.08,0.08,0,2.36,-0.75*f,yaw,x,z,0x3a3d44); B3(4.9,0.08,0.08,0,0.34,-0.75*f,yaw,x,z,0x3a3d44); /* vetro dietro con la cornice */
+    for(const sx of [-2.5,2.5]) B3(0.05,1.8,1.2,sx,1.4,-0.15*f,yaw,x,z,0xcfe6f2); /* vetri ai lati */
+    B3(3.2,0.08,0.45,-0.3,0.62,-0.45*f,yaw,x,z,0x8a5a3c); for(const sx of [-1.6,1.0]) B3(0.08,0.55,0.4,sx,0.33,-0.45*f,yaw,x,z,0x3a3d44); B3(3.2,0.35,0.06,-0.3,0.95,-0.68*f,yaw,x,z,0x8a5a3c); /* panchina */
+    B3(1.1,1.7,0.14,2.0,1.25,-0.6*f,yaw,x,z,0x2a2d33); B3(0.95,1.5,0.02,2.0,1.25,-0.52*f,yaw,x,z,0xffe6a8); /* pannello pubblicità illuminato */
+    C3(0.05,0.05,3.3,-3.6,1.65,0.6*f,yaw,x,z,0x3a3d44); B3(0.6,0.6,0.06,-3.6,3.05,0.6*f,yaw,x,z,0xf0802a); B3(0.44,0.44,0.07,-3.6,3.05,0.6*f,yaw,x,z,0xfff6e4); B3(0.5,0.7,0.05,-3.6,1.9,0.6*f,yaw,x,z,0xf6efe2); /* palina della fermata con orari */
+    C3(0.22,0.2,0.75,3.4,0.55,0.5*f,yaw,x,z,0x3f7a52,10);
+    MIL.solids.push({x,z,r:0.9}); shelters.push({a,x,z,lr}); }
+  // pontili sulla Cerchia: scaletta, pontone galleggiante con ringhiera, pensilina, salvagente, bitte
   const stopsB=[150,-120,-35,70].map(a=>(a+360)%360), piers=[];
-  for(const a of stopsB) for(const [rb,lr] of [[76.4,79],[85.6,83]]){ const [x,z]=P(rb,a), yaw=-a*D+Math.PI/2, inward=rb<81?1:-1;
-    for(let k=0;k<4;k++){ const g=new THREE.BoxGeometry(3.2,0.18,0.55); g.translate(0,0,0); g.rotateY(yaw); const [sx,sz]=P(rb+inward*(0.2+k*0.5),a); g.translate(sx,0.02-k*0.42,sz); add(g,0x8a6a48); }
-    const [px,pz]=P(rb+inward*2.3,a); const gp=new THREE.BoxGeometry(3.4,0.2,1.6); gp.rotateY(yaw); gp.translate(px,-1.42,pz); add(gp,0x8a6a48); const [ix,iz]=P(rb-inward*0.6,a); const gi=new THREE.BoxGeometry(0.15,1.6,0.15); gi.translate(ix,0.95,iz); add(gi,0x3a3d44); const gt=new THREE.BoxGeometry(0.7,0.5,0.06); gt.rotateY(yaw); gt.translate(ix,1.9,iz); add(gt,0x2f7de1);
+  for(const a of stopsB) for(const [rb,lr] of [[76.4,79.6],[85.6,82.4]]){ const [x,z]=P(rb,a), yaw=-a*D+Math.PI/2, inward=rb<81?1:-1;
+    for(let k=0;k<4;k++){ const g=new THREE.BoxGeometry(1.6,0.18,0.55); g.rotateY(yaw); const [sx,sz]=P(rb+inward*(0.2+k*0.5),a); g.translate(sx,0.02-k*0.42,sz); add(g,0x8a6a48); }
+    const [px,pz]=P(rb+inward*1.55,a), py=-1.42;
+    B3(5.2,0.3,1.0,0,py,0,yaw,px,pz,0x6b7078); B3(5.2,0.06,1.0,0,py+0.18,0,yaw,px,pz,0x9a7650); for(let q=-2.3;q<=2.3;q+=0.6) B3(0.05,0.07,1.0,q,py+0.22,0,yaw,px,pz,0x7d5f40);
+    for(const q of [-2.55,2.55]){ C3(0.04,0.04,1.0,q,py+0.7,0,yaw,px,pz,0x3a3d44,6); }
+    B3(5.2,0.06,0.06,0,py+1.15,0.47*inward,yaw,px,pz,0xe6e8ec); B3(5.2,0.06,0.06,0,py+0.7,0.47*inward,yaw,px,pz,0xe6e8ec); for(let q=-2.5;q<=2.5;q+=1.25) C3(0.035,0.035,1.0,q,py+0.65,0.47*inward,yaw,px,pz,0xe6e8ec,6);
+    for(const q of [-1.6,1.6]) for(const zz of [-0.4,0.4]) B3(0.08,2.1,0.08,q,py+1.2,zz,yaw,px,pz,0x3a3d44);
+    B3(3.8,0.1,1.3,0,py+2.3,0,yaw,px,pz,0x2f6fd6); B3(3.9,0.18,0.08,0,py+2.2,0.65,yaw,px,pz,0x24559e); B3(3.9,0.18,0.08,0,py+2.2,-0.65,yaw,px,pz,0x24559e);
+    { const g=new THREE.TorusGeometry(0.3,0.08,6,14); g.translate(-2.1,py+0.75,0.45*inward); g.rotateY(yaw); g.translate(px,0,pz); add(g,0xe0483e); }
+    for(const q of [-2.2,2.2]) C3(0.12,0.16,0.35,q,py+0.35,-0.35*inward,yaw,px,pz,0x2a2d33,8);
+    const [ix,iz]=P(rb-inward*0.6,a); const gi=new THREE.BoxGeometry(0.15,1.6,0.15); gi.translate(ix,0.95,iz); add(gi,0x3a3d44); const gt=new THREE.BoxGeometry(0.8,0.55,0.06); gt.rotateY(yaw); gt.translate(ix,1.9,iz); add(gt,0x2f7de1); const gw=new THREE.BoxGeometry(0.5,0.32,0.07); gw.rotateY(yaw); gw.translate(ix,1.9,iz); add(gw,0xfff6e4);
     const [bx,bz]=P(rb-inward*1.0,a); piers.push({a,x:bx,z:bz,lr}); }
-  const m=new THREE.Mesh(mergeGeometries(parts),VC); m.receiveShadow=true; MIL.group.add(m);
-  // veicoli
-  const tramGeo=()=>{ const p=[], c=0xf0802a, cr=0xf6efe2; const a=(g,col)=>p.push(paintGeo(g,col,true));
-    let g=new THREE.BoxGeometry(2.3,1.5,8.6); g.translate(0,1.15,0); a(g,c); g=new THREE.BoxGeometry(2.32,0.9,8.2); g.translate(0,2.25,0); a(g,0x2d3440); g=new THREE.BoxGeometry(2.3,0.35,8.6); g.translate(0,2.85,0); a(g,cr);
-    g=new THREE.BoxGeometry(2.2,0.3,8.4); g.translate(0,3.15,0); a(g,0x9aa0a8); g=new THREE.BoxGeometry(0.05,0.9,1.6); g.translate(0,3.75,0); g.rotateZ(0.5); a(g,0x3a3d44); g=new THREE.BoxGeometry(2.35,0.25,8.7); g.translate(0,0.4,0); a(g,0x3a3d44);
-    for(const z of [-3.2,3.2]){ g=new THREE.BoxGeometry(2.0,0.35,1.2); g.translate(0,0.2,z); a(g,0x24242a); } return mergeGeometries(p); };
-  const boatGeo=()=>{ const p=[], a=(g,col)=>p.push(paintGeo(g,col,true));
-    let g=new THREE.BoxGeometry(2.4,0.6,7); g.translate(0,0.3,0); a(g,0x2f5f8a); g=new THREE.CylinderGeometry(1.2,1.2,0.6,3,1); g.rotateY(Math.PI/2); g.scale(1,1,1.3); g.translate(0,0.3,4.2); a(g,0x2f5f8a);
-    g=new THREE.BoxGeometry(2.45,0.12,7.1); g.translate(0,0.62,0); a(g,0xf6efe2); g=new THREE.BoxGeometry(2.1,0.42,4.2); g.translate(0,0.9,-0.6); a(g,0xdfe8f0); g=new THREE.BoxGeometry(2.2,0.08,4.4); g.translate(0,1.14,-0.6); a(g,0x2f7de1); return mergeGeometries(p); };
-  const TG=tramGeo(), BG=boatGeo(), TM=toon({vertexColors:true}), BM=toon({vertexColors:true});
-  const mk=(kind,dir,a)=>{ const n=kind==='tram'?3:1, segs=[]; for(let i=0;i<n;i++){ const s=new THREE.Mesh(kind==='tram'?TG:BG,kind==='tram'?TM:BM); s.castShadow=true; if(!ECO) withOutline(s,0.03); scene.add(s); segs.push(s); }
-    const lr=kind==='tram'?(dir>0?159.8:164.2):(dir>0?79:83); const t={kind,dir,a,lr,segs,speed:0,vmax:kind==='tram'?8.5:4.2,dwell:0,stops:kind==='tram'?stopsT:stopsB,y:kind==='tram'?0.05:-1.66,len:kind==='tram'?8.6:7.2,w:2.4,x:0,z:0,yaw:0,lastStop:null};
+  const m=new THREE.Mesh(mergeGeometries(parts.map(g=>g.index?g.toNonIndexed():g).map(g=>{ for(const k of Object.keys(g.attributes)) if(!['position','normal','color'].includes(k)) g.deleteAttribute(k); return g; })),VC); m.receiveShadow=true; m.castShadow=true; MIL.group.add(m);
+  // veicoli: tram arancione a 3 casse (come i tram milanesi) e vaporetto
+  const tramGeo=(front)=>{ const p=[], c=0xf0802a, cr=0xf6efe2, dk=0x2d3440; const a=(g,col)=>p.push(paintGeo(g,col,true)), Bx=(w,h,d,x,y,z,col)=>{ const g=new THREE.BoxGeometry(w,h,d); g.translate(x,y,z); a(g,col); };
+    Bx(2.3,1.3,8.6,0,1.05,0,c); Bx(2.32,0.12,8.6,0,1.74,0,cr); Bx(2.3,0.55,8.6,0,2.95,0,cr); Bx(2.2,0.25,8.4,0,3.33,0,0x9aa0a8);
+    for(let k=-3;k<=3;k++){ if(k===-1||k===2) continue; Bx(2.34,0.95,1.0,0,2.25,k*1.18,dk); } /* finestrini con i montanti */
+    Bx(2.3,0.95,8.6,0,2.25,0,c);
+    for(const z of [-1.18,2.36]){ for(const sx of [-1.16,1.16]){ Bx(0.04,1.95,1.05,sx,1.5,z,0x3a4250); Bx(0.045,1.8,0.04,sx,1.5,z,0xb9bcc4); } } /* porte a due ante */
+    for(const sx of [-1.16,1.16]) Bx(0.03,0.32,3.0,sx,1.35,-0.2,0xfff6e4); /* fascia con il numero */
+    for(const sx of [-1.17,1.17]) for(let k=-3;k<=3;k++){ if(k===-1||k===2) continue; Bx(0.03,0.85,0.9,sx,2.25,k*1.18,0x5a6f86); }
+    Bx(2.35,0.22,8.7,0,0.36,0,0x3a3d44); for(const z of [-3.0,3.0]){ Bx(2.0,0.4,1.4,0,0.25,z,0x24242a); for(const sx of [-0.7,0.7]){ const w=new THREE.CylinderGeometry(0.34,0.34,0.14,10); w.rotateZ(Math.PI/2); w.translate(sx,0.34,z); a(w,0x1c1c22); } }
+    if(front){ Bx(2.2,1.1,0.05,0,2.25,4.32,0x5a6f86); Bx(1.0,0.28,0.05,0,3.0,4.33,0x1c1c22); Bx(0.7,0.14,0.05,0,3.0,4.34,0xffb030); for(const sx of [-0.8,0.8]){ Bx(0.3,0.2,0.05,sx,1.0,4.32,0xfff6c8); Bx(0.22,0.14,0.05,sx,0.72,4.32,0xff5a4a); } Bx(2.3,0.2,0.3,0,0.55,4.4,0x2a2d33); }
+    else { Bx(2.2,1.6,0.3,0,1.7,4.4,0x1c1c22); } /* soffietto tra le casse */
+    Bx(2.2,1.6,0.3,0,1.7,-4.4,0x1c1c22);
+    { const g1=new THREE.BoxGeometry(0.05,0.9,0.05); g1.rotateX(0.6); g1.translate(0,3.8,0.2); a(g1,0x3a3d44); const g2=new THREE.BoxGeometry(0.05,0.9,0.05); g2.rotateX(-0.6); g2.translate(0,4.45,0.2); a(g2,0x3a3d44); Bx(1.2,0.05,0.12,0,4.82,0.2,0x2a2d33); Bx(0.8,0.12,0.5,0,3.5,0.2,0x6b7078); } /* pantografo */
+    return mergeGeometries(p.map(g=>{ for(const k of Object.keys(g.attributes)) if(!['position','normal','color'].includes(k)) g.deleteAttribute(k); return g.index?g.toNonIndexed():g; })); };
+  const boatGeo=()=>{ const p=[], a=(g,col)=>p.push(paintGeo(g,col,true)), Bx=(w,h,d,x,y,z,col)=>{ const g=new THREE.BoxGeometry(w,h,d); g.translate(x,y,z); a(g,col); };
+    Bx(2.4,0.7,6.4,0,0.3,-0.3,0x23466e); { const g=new THREE.CylinderGeometry(1.2,1.2,0.7,3,1); g.rotateY(Math.PI/2); g.scale(1,1,1.3); g.translate(0,0.3,3.7); a(g,0x23466e); }
+    Bx(2.42,0.14,6.5,0,0.58,-0.3,0xf6efe2); Bx(2.44,0.1,6.5,0,0.1,-0.3,0xe0483e); /* righe sullo scafo */
+    Bx(2.3,0.08,6.6,0,0.7,-0.2,0x9a7650);
+    Bx(2.0,0.6,3.6,0,1.04,-0.6,0xf6efe2); Bx(2.02,0.42,3.4,0,1.15,-0.6,0x3d5a78); for(let k=-1.5;k<=1.5;k+=0.75) Bx(2.05,0.46,0.08,0,1.15,-0.6+k,0xf6efe2); /* cabina con i finestrini */
+    Bx(2.2,0.1,4.0,0,1.42,-0.6,0x2f7de1); Bx(0.9,0.06,0.5,0,1.5,-0.6,0xfff6e4);
+    for(const sx of [-1.12,1.12]){ Bx(0.04,0.04,1.6,sx,1.1,2.1,0xe6e8ec); Bx(0.04,0.04,1.2,sx,1.1,-3.1,0xe6e8ec); for(const z of [1.4,2.1,2.8,-2.6,-3.4]) Bx(0.04,0.4,0.04,sx,0.9,z,0xe6e8ec); }
+    for(const z of [1.5,2.4]) Bx(1.6,0.28,0.42,0,0.85,z,0x8a5a3c); /* panche a prua */
+    { const g=new THREE.CylinderGeometry(0.02,0.02,1.2,5); g.translate(0,2.0,-2.5); a(g,0x3a3d44); Bx(0.5,0.3,0.02,0.25,2.45,-2.5,0xe0483e); } /* bandierina */
+    { const g=new THREE.TorusGeometry(0.22,0.06,6,12); g.rotateY(Math.PI/2); g.translate(1.24,0.85,0.6); a(g,0xe0483e); }
+    return mergeGeometries(p.map(g=>{ for(const k of Object.keys(g.attributes)) if(!['position','normal','color'].includes(k)) g.deleteAttribute(k); return g.index?g.toNonIndexed():g; })); };
+  const TG=tramGeo(false), TF=tramGeo(true), BG=boatGeo(), TM=toon({vertexColors:true}), BM=toon({vertexColors:true});
+  const mk=(kind,dir,a)=>{ const n=kind==='tram'?3:1, segs=[]; for(let i=0;i<n;i++){ const s=new THREE.Mesh(kind==='tram'?(i===0?TF:TG):BG,kind==='tram'?TM:BM); s.castShadow=true; if(!ECO) withOutline(s,0.03); scene.add(s); segs.push(s); }
+    const lr=kind==='tram'?(dir>0?159.8:164.2):(dir>0?79.6:82.4); /* corsie delle barche un po' più verso il centro: di lato ci sono i pontili */ const t={kind,dir,a,lr,segs,speed:0,vmax:kind==='tram'?8.5:4.2,dwell:0,stops:kind==='tram'?stopsT:stopsB,y:kind==='tram'?0.05:-1.66,len:kind==='tram'?8.6:7.2,w:2.4,x:0,z:0,yaw:0,lastStop:null};
     TRANSIT.list.push(t); return t; };
   for(const [d,a] of [[1,10],[1,190],[-1,100],[-1,280]]) mk('tram',d,a); mk('boat',1,40); mk('boat',-1,220);
   TRANSIT.shelters=shelters; TRANSIT.piers=piers; }
