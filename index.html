@@ -238,6 +238,15 @@ body.phoneOn #phone{transform:translate(-50%,0)}
 #phone .note{opacity:.65;font-size:.85em;margin-top:8px}
 #phoneToast{position:fixed;z-index:61;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-160%);transition:transform .3s cubic-bezier(.2,1.1,.35,1.12);background:#2c2a35;color:#fff;border:2.5px solid var(--line);border-radius:16px;box-shadow:3px 3px 0 var(--line);padding:8px 14px;font:600 15px var(--display);pointer-events:auto;cursor:pointer;white-space:nowrap}
 #phoneToast.show{transform:translate(-50%,0)}
+/* 28/11 Teo: avvisi di Carlo, Leo e del telefono in basso a destra, appena sopra i pulsanti */
+#sideToasts{position:fixed;z-index:61;right:max(12px,env(safe-area-inset-right,0px));bottom:90px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none;max-width:min(62vw,440px)}
+#sideToasts #phoneToast{position:static;transform:none;display:none;white-space:normal;text-align:right;font-size:14px;max-width:100%}
+#sideToasts #phoneToast.show{display:block;animation:sideIn .35s cubic-bezier(.2,1.1,.35,1.12)}
+#sideToasts .sideT{background:var(--paper);color:var(--ink);border:2.5px solid var(--line);border-radius:14px;box-shadow:3px 3px 0 var(--line);padding:6px 12px;font:500 13.5px/1.35 var(--body);text-align:right;animation:sideIn .35s cubic-bezier(.2,1.1,.35,1.12);pointer-events:none}
+#sideToasts .sideT.out{opacity:0;transform:translateX(30px);transition:all .3s}
+body.phoneOn #sideToasts .sideT{display:none}
+@keyframes sideIn{0%{transform:translateX(120%);opacity:0}100%{transform:none;opacity:1}}
+@media (pointer:coarse){#sideToasts{max-width:min(48vw,360px)}#sideToasts #phoneToast{font-size:12.5px;padding:6px 10px}#sideToasts .sideT{font-size:11.5px;padding:4px 9px}}
 @media (orientation:landscape) and (max-height:520px){#phone{height:200vh;bottom:-75vh;left:58%}} /* sul telefono lo schermo occupa quasi tutta l'altezza (Teo: "troppo piccolo, taglia il polso") */
 #fsHint{position:fixed;z-index:45;pointer-events:none;display:none;transform:translate(-50%,-100%)}
 #fsHint .tb{background:#ffd84d;border:2.5px solid var(--line);border-radius:14px;box-shadow:3px 3px 0 var(--line);padding:5px 10px;font:700 14px var(--display);white-space:nowrap;animation:tvbob 1.2s ease-in-out infinite}
@@ -366,7 +375,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.107.2</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.107.3</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -394,6 +403,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.107.3',d:'28/11/2026',t:['📱 Gli avvisi di Carlo e Leo e del telefono («Carlo ti scrive…», «Arriva Leo!») non stanno più in alto al centro: compaiono in basso a destra, appena sopra i pulsanti, e scivolano via da soli.']},
  {v:'0.107.2',d:'28/11/2026',t:['🏠 Premendo il pulsante della casa (o Start sul joypad) il gioco chiede prima: «Vuoi tornare a casa?» Sì / No.']},
  {v:'0.107.1',d:'28/11/2026',t:['📱 «Sei in piazza» (e i messaggi) ora stanno a sinistra, appena sotto la barra del livello, e non più in mezzo allo schermo.']},
  {v:'0.107.0',d:'28/11/2026',t:['🎓 Addestramento: 3 passi nuovi su <b>Leo e Carlo</b> (che arrivano nei livelli avanzati, dal 10). Vedi Leo che rende di nuovo nervoso chi hai guarito, chiami Carlo dal telefono e lo guardi spingere a terra Leo e rimettere a posto le persone.']},
@@ -4375,12 +4385,12 @@ function carloAvail(){ return LEO.on && !LEO.out && !CARLO.called; }
 function callCarlo(){ if(!carloAvail()) return; if(G.karma<CARLO.price){ copMsgT=3.5; msg.innerHTML='📞 Carlo costa <b>'+CARLO.price+' karma</b> e ne hai '+Math.round(G.karma)+'. Semina ancora un po\' di bene!'; return false; }
   G.karma-=CARLO.price; CARLO.called=true; if(!CARLO.h){ CARLO.h=mkSpecial(CARLO.code,null,'😄 Carlo','rgba(255,236,150,.95)'); const deck=new THREE.Group(); const b=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.05,0.8),toon({color:0x2a2a33})); b.position.y=0.1; const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.025,1.05,6),toon({color:0x9aa0a8})); pole.position.set(0,0.62,0.36); const bar=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.45,6),toon({color:0x2a2a33})); bar.rotation.z=Math.PI/2; bar.position.set(0,1.14,0.36); for(const zz of [-0.34,0.36]){ const w=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.08,0.05,10),toon({color:0x24242a})); w.rotation.z=Math.PI/2; w.position.set(0,0.08,zz); deck.add(w); } deck.add(b,pole,bar); CARLO.h.g.add(deck); CARLO.deck=deck; }
   const lp=LEO.h.g.position, n=TR.on?farNode(lp.x,lp.z,14,22):farNode(lp.x,lp.z,30,55); CARLO.h.g.position.set(n[0],0.15,n[1]); CARLO.h.g.rotation.set(0,0,0); CARLO.h.g.visible=true; CARLO.deck.visible=true; CARLO.state='go'; CARLO.replan=0;
-  copMsgT=4.5; msg.innerHTML='📞 <b>Carlo:</b> «Arrivo, arrivo! Prendo il monopattino…» 😄 Aspettalo: sta venendo da Leo.'; if(!voxPlay('voci/carlo2.mp3')){ carloLaugh(); setTimeout(()=>speak('Arrivo, arrivo!',1.3,1.1),800); } return true; } /* "Arrivo, arrivo!" registrato dal vero Carletto (26/11) */
+  copMsgT=4.5; sideToast('📞 <b>Carlo:</b> «Arrivo, arrivo! Prendo il monopattino…» 😄 Aspettalo: sta venendo da Leo.',6); if(!voxPlay('voci/carlo2.mp3')){ carloLaugh(); setTimeout(()=>speak('Arrivo, arrivo!',1.3,1.1),800); } return true; } /* "Arrivo, arrivo!" registrato dal vero Carletto (26/11) */
 function updateLeo(dt){ if(!UM.ready) return;
   if(!G.started || HOME.active || gameOver){ if(!G.started && (LEO.on||CARLO.state!=='off')) leoReset(); return; }
   if(LV.n<10 && !TR.leo) return;
   if(!LEO.on){ if(G.time<LEO.spawnAt && !TR.leo) return; if(!LEO.h) LEO.h=mkSpecial(LEO.code,null,'😠 Leo','rgba(255,190,180,.95)'); const n=TR.leo?farNode(player.pos.x,player.pos.z,9,15):farNode(player.pos.x,player.pos.z,28,50); LEO.h.g.position.set(n[0],0.15,n[1]); LEO.h.g.rotation.set(0,0,0); LEO.h.g.visible=true; LEO.on=true; leoGrowl(); setTimeout(()=>leoShout(1,'Mia mamma mi ha fatto due mani!'),600);
-    if(typeof showAlarm==='function'){ try{ showAlarm('😠 Arriva Leo!','rende di nuovo nervosi quelli che hai guarito'); }catch(e){} } copMsgT=6; msg.innerHTML='😠 <b>Arriva Leo!</b> Rende di nuovo nervosi quelli che hai guarito. Se hai '+CARLO.price+' karma, chiama <b>😄 Carlo</b> dal 📱 telefono.'; try{ phoneRing('Carlo','ti scrive: «Se Leo ti dà fastidio, chiamami!»'); }catch(e){} }
+    if(typeof showAlarm==='function'){ try{ showAlarm('😠 Arriva Leo!','rende di nuovo nervosi quelli che hai guarito'); }catch(e){} } copMsgT=6; sideToast('😠 <b>Arriva Leo!</b> Rende di nuovo nervosi quelli che hai guarito. Se hai '+CARLO.price+' karma, chiama <b>😄 Carlo</b> dal 📱 telefono.',6); try{ phoneRing('Carlo','ti scrive: «Se Leo ti dà fastidio, chiamami!»'); }catch(e){} }
   const L=LEO.h, lp=L.g.position;
   if(LEO.out){ if(LEO.ko>0){ LEO.ko-=dt; if(LEO.ko<=0){ anthPoof(lp); L.g.visible=false; } } }
   else { // Leo cerca chi hai guarito
@@ -4389,13 +4399,13 @@ function updateLeo(dt){ if(!UM.ready) return;
     if(LEO.tgt && !LEO.tgt.kind){ LEO.goal=[LEO.tgt.x,LEO.tgt.z]; }
     if(LEO.goal) stepTo(L,LEO.path,LEO.goal[0],LEO.goal[1],LEO.speed,dt);
     LEO.cd-=dt; if(LEO.cd<=0){ for(const p of PEDS){ if(p.kind||p.owner!=='me'||p.gone) continue; if(Math.hypot(p.x-lp.x,p.z-lp.z)<1.4){ p.good=0; p.immune=0; infect(p,'nervo',0.75); p.owner=null; p.leoHit=true; if(!LEO.victims.includes(p)) LEO.victims.push(p); floatText('😠',p.x,p.z); LEO.cd=1.2; LEO.replan=0; leoGrowl(); LEO.nv=(LEO.nv||0)+1; setTimeout(()=>{ const k=[2,3,1][LEO.nv%3]; leoShout(k,['','Mia mamma mi ha fatto due mani!','Porco diso!','Eh, ascolta, non rompere i co…'][k]); },400); /* frasi di Leo scelte da Teo (26/11) */
-          if(!LEO.told){ LEO.told=true; copMsgT=4; msg.innerHTML='😠 <b>Leo</b> ha fatto innervosire di nuovo qualcuno che avevi guarito!'; } break; } } }
+          if(!LEO.told){ LEO.told=true; copMsgT=4; sideToast('😠 <b>Leo</b> ha fatto innervosire di nuovo qualcuno che avevi guarito!',6); } break; } } }
     if(L.g.visible) animSpecial(L,'walk',dt); }
   if(CARLO.state==='off') return; const C=CARLO.h, cp=C.g.position;
   if(CARLO.state==='go'){ CARLO.replan-=dt; if(CARLO.replan<=0){ CARLO.replan=2; CARLO.path=walkPath(cp.x,cp.z,lp.x,lp.z)||[]; } stepTo(C,CARLO.path,lp.x,lp.z,5.5,dt); animSpecial(C,'idle',dt);
-    if(Math.hypot(cp.x-lp.x,cp.z-lp.z)<1.3){ LEO.out=true; LEO.ko=4; L.g.rotation.set(-Math.PI/2,L.g.rotation.y,0); L.g.position.y=0.3; animSpecial(L,'idle',0); sfx('hit'); leoGrowl(); setTimeout(carloLaugh,500); copMsgT=4.5; msg.innerHTML='😄 <b>Carlo ha spinto a terra Leo!</b> Leo è fuori gioco. Ora Carlo rimette a posto chi Leo aveva fatto innervosire…'; CARLO.state='cure'; CARLO.deck.visible=false; CARLO.target=null; } }
+    if(Math.hypot(cp.x-lp.x,cp.z-lp.z)<1.3){ LEO.out=true; LEO.ko=4; L.g.rotation.set(-Math.PI/2,L.g.rotation.y,0); L.g.position.y=0.3; animSpecial(L,'idle',0); sfx('hit'); leoGrowl(); setTimeout(carloLaugh,500); copMsgT=4.5; sideToast('😄 <b>Carlo ha spinto a terra Leo!</b> Leo è fuori gioco. Ora Carlo rimette a posto chi Leo aveva fatto innervosire…',6); CARLO.state='cure'; CARLO.deck.visible=false; CARLO.target=null; } }
   else if(CARLO.state==='cure'){ if(!CARLO.target){ let best=null,bd=1e9; for(const p of LEO.victims){ if(!p.kind||p.gone) continue; const d=Math.hypot(p.x-cp.x,p.z-cp.z); if(d<bd){ bd=d; best=p; } } CARLO.target=best; CARLO.work=0; CARLO.replan=0;
-      if(!best){ CARLO.state='bye'; CARLO.work=0; copMsgT=4; msg.innerHTML='😄 <b>Carlo:</b> «Fatto! Tutti di nuovo sereni. Ciao campione!»'; } }
+      if(!best){ CARLO.state='bye'; CARLO.work=0; copMsgT=4; sideToast('😄 <b>Carlo:</b> «Fatto! Tutti di nuovo sereni. Ciao campione!»',6); } }
     const p=CARLO.target; if(p){ const fx=p.x+Math.sin(p.yaw)*1.0, fz=p.z+Math.cos(p.yaw)*1.0, d=Math.hypot(fx-cp.x,fz-cp.z); // si mette DAVANTI alla persona
       if(d>0.45 && CARLO.work===0){ CARLO.replan-=dt; if(CARLO.replan<=0){ CARLO.replan=2; CARLO.path=walkPath(cp.x,cp.z,fx,fz)||[]; } stepTo(C,CARLO.path,fx,fz,2.4,dt); animSpecial(C,'walk',dt); }
       else { if(CARLO.work===0){ if(!voxPlay('voci/carlo1.mp3')){ carloLaugh(); speak('Che spettacolo!',1.35,1.1); } try{ startAct(p,'talk',2.6); }catch(e){} } CARLO.work+=dt; animSpecial(C,'idle',dt); const yw=Math.atan2(p.x-cp.x,p.z-cp.z); C.g.rotation.y=yw; carloArmsOpen(C); if(CARLO.work>2.4){ healOnly(p); p.leoHit=false; p.owner='me'; floatText('😄',p.x,p.z); addKarma(2,p.x,p.z); CARLO.target=null; CARLO.work=0; } } } }
@@ -4450,6 +4460,9 @@ function phoneOpen(app){ if(HOME.editor) return; PHC.head=null; try{ audioInit()
 function phoneClose(){ if(!PH.on) return; PH.on=false; document.body.classList.remove('phoneOn'); PH.el.setAttribute('aria-hidden','true'); }
 function phWhoosh(){ if(!AC||!soundOn||!AUD.white) return; try{ const t=AC.currentTime, n=AC.createBufferSource(); n.buffer=AUD.white; const f=AC.createBiquadFilter(); f.type='bandpass'; f.frequency.setValueAtTime(600,t); f.frequency.exponentialRampToValueAtTime(2600,t+0.18); const g=AC.createGain(); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.25,t+0.05); g.gain.exponentialRampToValueAtTime(0.0001,t+0.22); n.connect(f); f.connect(g); g.connect(AUD.master); n.start(t); n.stop(t+0.25); }catch(e){} }
 function phRingSound(){ if(!AC||!soundOn||!AUD.master) return; try{ for(let k=0;k<2;k++){ const t0=AC.currentTime+k*1.2; for(let i=0;i<8;i++){ const t=t0+i*0.07, o=AC.createOscillator(), g=AC.createGain(); o.type='triangle'; o.frequency.value=i%2?1320:1760; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.12,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+0.065); o.connect(g); g.connect(AUD.master); o.start(t); o.stop(t+0.07); } } }catch(e){} }
+const sideBox=(()=>{ const d=document.createElement('div'); d.id='sideToasts'; document.body.appendChild(d); d.appendChild(document.getElementById('phoneToast')); return d; })();
+function sideToast(html,sec){ const e=document.createElement('div'); e.className='sideT'; e.innerHTML=html; sideBox.appendChild(e); while(sideBox.querySelectorAll('.sideT').length>3) sideBox.querySelector('.sideT').remove(); setTimeout(()=>{ e.classList.add('out'); setTimeout(()=>e.remove(),320); },(sec||5)*1000); }
+function placeSide(){ if(!sideBox.children.length) return; const r=document.querySelector('.right'); const top=r?r.getBoundingClientRect().top:innerHeight-80; sideBox.style.bottom=Math.max(70,innerHeight-top+8)+'px'; }
 function hideToast(){ PH.toast.classList.remove('show'); }
 function phoneRing(who,txt){ [0,600].forEach(t=>setTimeout(()=>rumble(0,0.7,350),t)); PH.btn.classList.add('ring'); PH.toast.textContent='📱 '+who+' '+txt; PH.toast.classList.add('show'); phRingSound(); clearTimeout(PH.ringT); PH.ringT=setTimeout(()=>{ hideToast(); PH.btn.classList.remove('ring'); },9000); }
 PH.btn.addEventListener('click',()=>{ if(PH.on) phoneClose(); else phoneOpen(PH.btn.classList.contains('ring')?(carloAvail()?'carlo':'friends'):'home'); });
@@ -4462,7 +4475,7 @@ PH.body.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)
   else if(d==='ready'){ PH.lobby.me=!PH.lobby.me; phRender(); }
   else if(d==='carlo'){ if(callCarlo()) phoneClose(); else phRender(); } else if(d==='go'){ phoneClose(); if(HOME.active && !HOME.busy) askExit(); } });
 addEventListener('keydown',e=>{ if(window.__newsOpen) return; if(e.code==='KeyP' && !e.repeat && !/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')){ PH.on?phoneClose():phoneOpen(); } else if(e.code==='Escape' && PH.on){ phoneClose(); } });
-function updatePhone(dt){
+function updatePhone(dt){ placeSide();
   if(PH.on && PH.sig!==phSig()){ const st=PH.body.scrollTop; phRender(); PH.body.scrollTop=st; } // aggiorna solo se cambia qualcosa (lobby, karma)
   // squillo di prova: una volta sola, dopo un po' che sei in casa (Teo: "quando un tuo amico ti invita a giocare squilla il telefono")
   if(!PH.rang && window.__ready && HOME.active && !HOME.busy && !PH.on && !window.__newsOpen){ PH.home=(PH.home||0)+dt; if(PH.home>25){ PH.rang=true; phoneRing('Antony','ti invita a giocare! (prova)'); } }
