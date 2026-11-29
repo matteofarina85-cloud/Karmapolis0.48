@@ -407,7 +407,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.122.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.122.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -436,6 +436,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.122.1',d:'29/11/2026',t:['🔎 Risoluzione di nuovo nitida: a 30 fps fissi il gioco abbassava la risoluzione e non la rialzava quasi mai. Ora scende solo se il telefono fa davvero fatica e risale subito, e non va mai sotto un livello nitido (anche con la grafica minima).']},
  {v:'0.122.0',d:'29/11/2026',t:['👁️ <b>Prima persona ufficiale</b>: zoomi al massimo sul personaggio (＋, rotella o pizzico) e un altro po\' ancora, e sei nei suoi occhi. Allontana lo zoom (−) per tornare indietro. Tre visuali in un gioco: dall\'alto, in terza persona e in prima persona.','🙌 In prima persona si vede il tuo corpo (non la testa): guardando in basso trovi braccia e gambe, in auto le mani sul volante. Trascinando su e giù guardi in alto e in basso.','💥 Se ti investono in prima persona vedi il mondo girare dagli occhi del personaggio e poi da terra.']},
  {v:'0.121.0',d:'29/11/2026',t:['👁️ <b>Prima persona</b> (nascosta): 📱 → Opzioni → Prima persona, solo in città. A piedi avanti e indietro cammini, destra e sinistra giri lo sguardo (o trascini col dito o col mouse, o la levetta destra del joypad). In auto vedi dal posto di guida. Si spegne dallo stesso pulsante o tornando a casa.']},
  {v:'0.120.2',d:'29/11/2026',t:['🎥 A piedi la telecamera non fa più lo zoom avanti e indietro quando corri: prima ti inseguiva con un piccolo ritardo che cambiava con la velocità, ora ti segue ferma alla stessa distanza.']},
@@ -4971,7 +4972,7 @@ function loop(ts){ if(ts!==undefined && !window.__pause && ts-lastTs<1000/FPS_CA
   adaptRes(dt); controls.dt=dt; controls.update(); try{ phCam(dt); }catch(e){} try{ fitShadow(); }catch(e){} renderAA(); if(!window.__pause) requestAnimationFrame(loop); }
 // modalità leggera automatica: se il computer fatica (sotto i 45 fps per due controlli di fila) alleggerisce ombre, risoluzione e animazioni lontane
 let slowN=0; const fpsEl=document.getElementById('fps'); const FPSG={grace:8,t:0,every:40,trial:false,told:false};
-let GFX_MIN=false, minN=0;
+let GFX_MIN=false, minN=0, lowN=0;
 /* 🪄 ANTI-SCALETTE (28/11 sera, Teo: "abbassare la risoluzione è intelligente, ma va camuffato togliendo un po' di aliasing"):
    sul telefono, quando la risoluzione è ridotta, la scena si disegna in un'immagine (con 4 campioni per pixel se il telefono li regge)
    e poi un passaggio FXAA ammorbidisce i bordi rimasti a scalini. Sul PC e con la grafica minima non serve. */
@@ -4995,9 +4996,9 @@ function renderAA(){ const want=ECO && !GFX_MIN && GL2 && PR<Math.min(devicePixe
     if(AA.rt.width!==w||AA.rt.height!==h){ AA.rt.setSize(w,h); AA.mat.uniforms.res.value.set(1/w,1/h); }
     renderer.setRenderTarget(AA.rt); renderer.render(scene,camera); renderer.setRenderTarget(null); renderer.render(AA.scene,AA.cam);
   }catch(e){ AA.fail=true; console.warn('anti-scalette',e); renderer.setRenderTarget(null); renderer.render(scene,camera); } }
-function setGfxMin(on){ GFX_MIN=on; try{ localStorage.setItem('karmapolis_gfxmin',on?'1':'0'); }catch(e){} if(on){ if(!ECO) goEco(); FPS_CAP=30; PR_MIN=0.6; PR=Math.min(PR,0.85); renderer.setPixelRatio(PR); resize(); }
+function setGfxMin(on){ GFX_MIN=on; try{ localStorage.setItem('karmapolis_gfxmin',on?'1':'0'); }catch(e){} if(on){ if(!ECO) goEco(); FPS_CAP=30; PR_MIN=Math.min(PR_MAX,0.9); PR=Math.max(PR_MIN,Math.min(PR,1.2)); renderer.setPixelRatio(PR); resize(); } /* 29/11: anche al minimo la risoluzione non scende più sotto 0,9 (prima arrivava a 0,6: tutto sgranato) */
   sun.castShadow=true; { const ms=on?1024:(ECO?1024:2048); if(sun.shadow.mapSize.x!==ms){ sun.shadow.mapSize.set(ms,ms); if(sun.shadow.map){ sun.shadow.map.dispose(); sun.shadow.map=null; } } } /* 29/11 Teo: "non vedo le ombre" → anche con la grafica minima le ombre restano (più leggere) */ for(const k in olCache) olCache[k].visible=!on; fpsEl.textContent=''; }
-function goEco(){ ECO=true; PR_MIN=0.75; renderer.shadowMap.autoUpdate=false; sun.shadow.mapSize.set(1024,1024); if(sun.shadow.map){ sun.shadow.map.dispose(); sun.shadow.map=null; } }
+function goEco(){ ECO=true; PR_MIN=Math.min(PR_MAX,1.1); /* 29/11 Teo: "prima era nitidissimo": in modalità leggera la risoluzione resta alta (prima poteva scendere a 0,75) */ renderer.shadowMap.autoUpdate=false; sun.shadow.mapSize.set(1024,1024); if(sun.shadow.map){ sun.shadow.map.dispose(); sun.shadow.map=null; } }
 function adaptRes(dt){ if(!window.__ready || window.__pause) return; fAcc+=dt; fN++; if(fAcc<1.5) return; const fps=fN/fAcc; fAcc=0; fN=0;
   fpsEl.textContent=Math.round(fps)+' fps'+(FPS_CAP===30?' fissi':'')+(ECO?' · leggera':'');
   // 1) sotto i 52 fps: modalità leggera · 2) se anche così non tiene i 60 (o parte già sotto i 40): 30 fps FISSI
@@ -5010,7 +5011,8 @@ function adaptRes(dt){ if(!window.__ready || window.__pause) return; fAcc+=dt; f
   // 3) telefoni deboli (es. Xiaomi di fascia bassa): se anche a 30 fps fissi non ce la fa, grafica MINIMA: niente ombre, niente contorni, risoluzione più bassa
   if(FPS_CAP===30 && !GFX_MIN){ if(fps<25) minN++; else minN=0; if(minN>=3){ setGfxMin(true); copMsgT=3; msg.innerHTML='⚙️ Telefono in affanno: passo alla <b>grafica minima</b> (niente contorni, ombre più leggere) per restare fluido.'; } }
   if(settle-->0) return;
-  let np=PR; if(fps<FPS_CAP*0.93 && PR>PR_MIN) np=Math.max(PR_MIN,PR-0.1); else if(fps>FPS_CAP*0.99 && PR<PR_MAX) np=Math.min(PR_MAX,PR+0.05);
+  /* 29/11 Teo: "si è abbassata di brutto la risoluzione": a 30 fps fissi il gioco misura al massimo ~30, quindi la regola "risali sopra il 99%" non scattava quasi mai e la risoluzione poteva solo scendere. Ora: scende solo se è proprio lento due volte di fila, risale appena tiene il ritmo */
+  if(fps<FPS_CAP*0.85) lowN=(lowN||0)+1; else lowN=0; let np=PR; if(lowN>=2 && PR>PR_MIN){ np=Math.max(PR_MIN,PR-0.1); lowN=0; } else if(fps>=FPS_CAP*0.95 && PR<PR_MAX) np=Math.min(PR_MAX,PR+0.1);
   if(np!==PR){ PR=np; renderer.setPixelRatio(PR); resize(); settle=1; } }
 /* 🖐️ la manina si anima anche sopra persone e veicoli vicini nel mondo 3D */
 { const _hp=new THREE.Vector3(); let _ht=0,_hv=false; window.__curHot=(mx,my)=>{ const now=performance.now(); if(now-_ht<80) return _hv; _ht=now; _hv=false; try{ const r=canvas.getBoundingClientRect(), list=[];
