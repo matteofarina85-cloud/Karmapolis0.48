@@ -406,7 +406,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.115.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.116.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -434,6 +434,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.116.0',d:'29/11/2026',t:['⛪ Duomo con texture di marmo vero: venature, costoloni gotici, nicchie a punta, fasce e tetto a lastre. Sistemati anche i timpani sopra i portali.','🏛️ Niente più "effetto cerchio" intorno a Piazza Duomo: il centro è ricostruito con palazzi che seguono la curva, negozi al piano terra e vie pedonali di accesso.','🚧 Paletti a ogni ingresso della piazza: in auto non si entra, solo a piedi o col monopattino.','👮 Poliziotti di guardia agli ingressi e due di pattuglia in piazza.','🚋 Traffico: le auto non restano più bloccate davanti al tram quando il tram sta aspettando proprio loro.']},
  {v:'0.115.0',d:'29/11/2026',t:['🚗 Cruscotto in basso al centro: tachimetro con la lancetta e i km/h quando guidi, e l\'indicatore della benzina, sempre visibile quando l\'auto è fuori casa (lampeggia rosso in riserva, sotto il 15%).','🪜 Ai pontili della Cerchia si scende a piedi dalla scaletta fino alla passerella.']},
  {v:'0.114.3',d:'29/11/2026',t:['🖐️ Il cursore è una manina bianca girata di 45° a sinistra, che "picchietta" quando la punti su qualcosa che si può toccare (pulsanti, persone, oggetti) e si stringe quando clicchi.']},
  {v:'0.114.2',d:'29/11/2026',t:['🪜 Ai pontili della Cerchia ora si scende davvero a piedi: dal marciapiede alla scaletta e giù fino alla passerella sull\'acqua.']},
@@ -835,11 +836,11 @@ function pierAt(x,z){ const dx=x-MIL.X, dz=z-MIL.Z, r=Math.hypot(dx,dz); if(r<75
     if(u>=-6.2&&u<-2.35&&dr<=1.08){ if(u<-5.18) return dr<0.05?null:0; const k=Math.floor((-2.3-u)/0.36-0.5); return Math.min(0,PIER_Y+(Math.max(0,k)+1)*0.2); } }
   return null; }
 const milGround=(x,z)=>{ const ph=pierAt(x,z); if(ph!==null) return ph; return milGround0(x,z); };
-const milGround0=(x,z)=>(inDZ(x,z)||milSector(MIL.side,x,z)||MIL.sideC.some(c=>Math.hypot(x-c.x,z-c.z)<c.r))?0.15:0;
+const milGround0=(x,z)=>(inDZ(x,z)||(x-MIL.X)**2+(z-MIL.Z)**2<69.4*69.4||milSector(MIL.side,x,z)||MIL.sideC.some(c=>Math.hypot(x-c.x,z-c.z)<c.r))?0.15:0;
 const milOff=(x,z)=>{ const [r,a]=milPolar(x,z); if(r<266) return false; if(x<MIL.X&&Math.abs(z-MIL.Z)<8.5) return false; if(MIL.stadium&&Math.hypot(x-MIL.stadium[0],z-MIL.stadium[1])<52) return false; if(Math.abs(((a+152.1)%360+540)%360-180)*Math.PI/180*r<5 && r<300) return false; return true; }; // campagna = un po' più lenti
 function buildMilanopolis(){ if(MIL.built) return; MIL.built=true; const T0=performance.now();
   const grp=new THREE.Group(); MIL.group=grp; scene.add(grp); const CX=MIL.X, CZ=MIL.Z, RINGS=MIL_RINGS, RAD=MIL_RAD;
-  const parts={wc:[],wm:[],wf:[],shop:[],furn:[],b:[],road:[],mark:[],side:[],water:[],green:[],lot:[],bulb:[],glow:[]}; /* bulb/glow: lampioni che si accendono di notte (come a Borgo Karma) */
+  const parts={duo:[],wc:[],wm:[],wf:[],shop:[],furn:[],b:[],road:[],mark:[],side:[],water:[],green:[],lot:[],bulb:[],glow:[]}; /* bulb/glow: lampioni che si accendono di notte (come a Borgo Karma) */
 const lampLight=(x,y,z,big)=>{ const pg=new THREE.PlaneGeometry(big?7:5.5,big?7:5.5); pg.rotateX(-Math.PI/2); pg.translate(x,0.2,z); const uv=pg.attributes.uv.clone(); const q=paintGeo(pg.clone(),0xffffff,false); q.setAttribute('uv',new THREE.BufferAttribute(pg.toNonIndexed().attributes.uv.array,2)); parts.glow.push(q); };
   let seed=11; const rnd2=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; }; const pick=a=>a[Math.floor(rnd2()*a.length)];
   const D=Math.PI/180, T=a=>a*D, P=(r,a)=>[CX+Math.cos(T(a))*r, CZ+Math.sin(T(a))*r];
@@ -947,7 +948,7 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
       if(rnd2()<0.4){ const ta=tm+((rnd2()-0.5)*(wq-3))/rm2/D, tr=rm2+(rnd2()-0.5)*(dq-3), x=CX+Math.cos(T(ta))*tr, z=CZ+Math.sin(T(ta))*tr; const g=new THREE.SphereGeometry(0.45,10,6,0,Math.PI*2,0,Math.PI/2.6); g.rotateX(-1.1); g.rotateY(rnd2()*6); g.translate(x,h+1.2,z); parts.furn.push(paintGeo(g,0xe6e8ec,true)); cyl(0.04,0.04,0.6,x,h+0.9,z,0x8a8f98,4); } /* parabola */
       if(zone==='f'&&rnd2()<0.3){ const tr=rm2+(rnd2()-0.5)*(dq-3), ta=tm+((rnd2()-0.5)*(wq-3))/rm2/D, x=CX+Math.cos(T(ta))*tr, z=CZ+Math.sin(T(ta))*tr; for(let q=0;q<3;q++) box(1.6,0.05,0.9,x+q*0.2,h+0.95+q*0.02,z+q*1.0,0x2d3e5c,-T(ta)+0.0); } /* pannelli solari */ } };
   let nBlk=0;
-  for(const [zone,rings] of bands) for(const [r0,r1] of rings){ const rm=(r0+r1)/2;
+  for(const [zone,rings] of bands) for(const [r0,r1] of rings){ if(zone==='c') continue; /* 29/11: il centro dentro i Bastioni interni è ricostruito intorno a piazza del Duomo */ const rm=(r0+r1)/2;
     const AG=zone!=='c'?angs:(r0<30?[0,1,2,3,4,5].map(i=>((-120+i*60)%360+360)%360):[...Array(12).keys()].map(i=>((-105+i*30)%360+360)%360)).sort((a,b)=>a-b); // dentro la Cerchia niente viali: isolati regolari con vie strette
     for(let k=0;k<AG.length;k++){ const A0=AG[k], A1=k===AG.length-1?AG[0]+360:AG[k+1], span=A1-A0, len=T(span)*rm, m=zone==='c'?1:Math.max(1,Math.round(len/36));
       const swOf=A=>zone==='c'?1.5:([105,127.8].some(c=>Math.abs(((A-c)%360+540)%360-180)<0.01)?4.2:1.1);
@@ -987,6 +988,7 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     bx(122,0.15,58,1,0.075,0,0xe6dfd2,'lot'); for(const [w,d,u,v] of [[122,0.3,1,-29],[122,0.3,1,29],[0.3,58,-60,0],[0.3,58,62,0]]) bx(w,0.2,d,u,0.1,v,0xb9b2a6,'side');
     for(let u=-54;u<=4;u+=6) flat(0.22,46,U+u,V,0,0xd3cab9,'mark',0.156); for(let v=-18;v<=18;v+=6) flat(62,0.22,U-25,V+v,0,0xd3cab9,'mark',0.156);
     for(const v of [-21.5,21.5]) flat(62,0.6,U-25,V+v,0,0xc9bfae,'mark',0.157);
+    const _pb=parts.b; parts.b=parts.duo; /* il Duomo ha il suo materiale di marmo gotico */
     // --- il Duomo (facciata a u=8, verso ovest)
     bx(46,14,22,31,7.15,0,M1); for(const sg of [-1,1]) bx(42,10,4.2,32,5.15,sg*13.1,M2); bx(10,14,42,41,7.15,0,M1); cy(9,9,14,54,7.15,0,M1,18);
     prism(46,22.4,2.6,31,14.15,0,0xe9e2d8); prism(42.4,10,2.6,41,14.15,0,0xe9e2d8,false); cy(0.2,9.2,2.6,54,15.45,0,0xe9e2d8,18);
@@ -1001,11 +1003,11 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     { const sh=new THREE.Shape(); for(const [x,y] of [[-15,0],[15,0],[15,11],[11,12.5],[7,14.5],[7,16],[0,22],[-7,16],[-7,14.5],[-11,12.5],[-15,11]]) (x===-15&&y===0)?sh.moveTo(x,y):sh.lineTo(x,y); sh.lineTo(-15,0);
       const g=new THREE.ExtrudeGeometry(sh,{depth:1.4,bevelEnabled:false}); g.rotateY(Math.PI/2); g.translate(U+6.8,0,V); parts.b.push(paintGeo(g,M2,true)); } /* facciata a gradoni con il timpano */
     for(const [v,h] of [[-15,13],[-9.2,15.5],[-3.4,19.5],[3.4,19.5],[9.2,15.5],[15,13]]){ bx(1.4,h,1.4,6.2,h/2+0.15,v,M1); spire(6.2,v,h+0.15,5,0.45); for(let y=3;y<h-1;y+=3.2) bx(0.2,0.25,1.6,5.45,y,v,SP); } /* i 6 contrafforti con le guglie */
-    for(const [v,w,h] of [[-12.1,2.6,4.8],[-6.3,2.6,4.8],[0,3.8,6.6],[6.3,2.6,4.8],[12.1,2.6,4.8]]){ bx(0.14,h,w,6.72,h/2+0.15,v,0x5a4632); bx(0.5,0.35,w+0.9,6.5,h+0.45,v,SP); prism(0.5,w+0.6,1.1,6.5,h+0.6,v,SP,false);
+    for(const [v,w,h] of [[-12.1,2.6,4.8],[-6.3,2.6,4.8],[0,3.8,6.6],[6.3,2.6,4.8],[12.1,2.6,4.8]]){ bx(0.14,h,w,6.72,h/2+0.15,v,0x5a4632); bx(0.5,0.35,w+0.9,6.5,h+0.45,v,SP); prism(0.5,w+0.6,1.1,6.5,h+0.6,v,SP,true);
       if(Math.abs(v)>1){ bx(0.12,3.2,1.9,6.72,9.2,v,BLU); bx(0.3,0.3,2.3,6.6,10.95,v,SP); } } /* 5 portali con il timpano e le finestre */
-    bx(0.12,6,3.4,6.72,14,0,BLU); prism(0.12,3.4,1.7,6.72,17,0,BLU,false); bx(0.3,0.3,30,6.6,10.5,0,SP); for(const v of [-11,-7,7,11]) spire(7.5,v,v>0?(v>9?12.5:14.5):(v<-9?12.5:14.5),2.6,0.26); spire(7.5,0,22,4,0.36);
+    bx(0.12,6,3.4,6.72,14,0,BLU); prism(0.12,3.4,1.7,6.72,17,0,BLU,true); bx(0.3,0.3,30,6.6,10.5,0,SP); for(const v of [-11,-7,7,11]) spire(7.5,v,v>0?(v>9?12.5:14.5):(v<-9?12.5:14.5),2.6,0.26); spire(7.5,0,22,4,0.36);
     bx(1.8,0.25,32,5.0,0.27,0,0xe1d9cc,'side'); bx(1.2,0.25,32,5.6,0.52,0,0xe1d9cc,'side'); /* gradini */
-    MIL.solids.push({x0:U+4.6,x1:U+54,z0:V-15.9,z1:V+15.9},{x0:U+36,x1:U+46,z0:V-21.8,z1:V+21.8},{x:U+54,z:V,r:9.3});
+    parts.b=_pb; MIL.solids.push({x0:U+4.6,x1:U+54,z0:V-15.9,z1:V+15.9},{x0:U+36,x1:U+46,z0:V-21.8,z1:V+21.8},{x:U+54,z:V,r:9.3});
     // --- statua equestre al centro della piazza
     { const u=-30, BR=0x48574e; bx(7,1.2,4.6,u,0.75,0,0xd6cfc3); bx(5.6,3.2,3.2,u,3.15,0,0xe4ddd1); bx(6.2,0.45,3.8,u,4.95,0,0xd6cfc3); for(const sg of [-1,1]) bx(4.2,1.8,0.08,u,3.2,sg*1.62,BR);
       bx(3.4,1.3,1.1,u,6.7,0,BR); const nk=new THREE.BoxGeometry(0.9,1.5,0.7); nk.rotateZ(-0.6); nk.translate(U+u+1.9,7.6,V); parts.b.push(paintGeo(nk,BR,true)); bx(1.2,0.55,0.55,u+2.6,8.2,0,BR);
@@ -1023,7 +1025,29 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     // --- lampioni a candelabro, chioschi, alberelli in vaso
     for(const v of [-19.5,19.5]) for(let u=-54;u<=0;u+=11){ cy(0.12,0.18,4.4,u,2.35,v,0x2a3a32,8,'furn'); bx(1.6,0.08,0.08,u,4.3,v,0x2a3a32,'furn'); for(const du of [-0.75,0,0.75]){ const g=new THREE.BoxGeometry(0.32,0.45,0.32); g.translate(U+u+du,du?4.55:4.85,V+v); parts.bulb.push(paintGeo(g,0xffffff,false)); } lampLight(U+u,0,V+v,true); MIL.solids.push({x:U+u,z:V+v,r:0.2}); }
     for(const [u,v] of [[-52,-17],[-52,17]]){ box(2.4,2.4,1.8,U+u,1.35,V+v,0x2f6b4f); box(2.8,0.25,2.2,U+u,2.7,V+v,0x24533d); MIL.solids.push({x:U+u,z:V+v,r:1.5}); }
-    MIL.plazaPigeons={x0:U-56,x1:U+4,z0:V-21,z1:V+21}; }
+    MIL.plazaPigeons={x0:U-56,x1:U+4,z0:V-21,z1:V+21};
+    // --- ⛪ 29/11: niente più "effetto cerchio" intorno alla piazza: tutto il centro dentro i Bastioni interni è pedonale,
+    //     con palazzi che hanno la facciata dritta verso la piazza e il retro che segue la curva dell'anello; tra i palazzi le vie pedonali con i paletti.
+    { const RO=66.4, GAPS=[180,150,-150,112,35,-35,-8], GW=5.2, gal=S('galleria'), sca=S('scala');
+      const rIn=a=>{ const c=Math.cos(T(a)), s=Math.sin(T(a)); let t=1e9; if(c>1e-6) t=Math.min(t,(62+0.7)/c); if(c<-1e-6) t=Math.min(t,(-60-0.7)/c); if(s>1e-6) t=Math.min(t,(29+0.7)/s); if(s<-1e-6) t=Math.min(t,(-29-0.7)/s); return t; };
+      const inG=a=>milAngIn(a,gal.a0-1,gal.a1+1), inS=a=>milAngIn(a,sca.a0-1.5,sca.a1+1.5);
+      const gapAt=a=>GAPS.find(g=>Math.abs(((a-g)%360+540)%360-180)*D*RO<GW/2+0.3);
+      const COLS2=[0xe3b98c,0xe8c79f,0xd9a679,0xefd2ad,0xd99a6c,0xf0cfa0,0xa9553b,0xe6d6bd];
+      let segs=[], cur=null; for(let a=-180;a<180;a+=0.5){ const ok=!gapAt(a)&&!inS(a)&&RO-(inG(a)?49.5:rIn(a))>4.5; if(ok){ if(!cur) cur=[a,a]; cur[1]=a+0.5; } else if(cur){ segs.push(cur); cur=null; } } if(cur) segs.push(cur);
+      if(segs.length>1&&segs[0][0]===-180&&segs[segs.length-1][1]>=180){ segs[0][0]=segs[segs.length-1][0]-360; segs.pop(); }
+      for(const [s0,s1] of segs){ const n=Math.max(1,Math.round((s1-s0)*D*RO/13)); for(let k=0;k<n;k++){ const a0=s0+(s1-s0)*k/n+(k?0.25:0), a1=s0+(s1-s0)*(k+1)/n-(k<n-1?0.25:0);
+          const pts=[]; const N=Math.max(3,Math.ceil(a1-a0)); for(let i=0;i<=N;i++){ const a=a0+(a1-a0)*i/N, r=inG(a)?49.5:rIn(a); pts.push([Math.cos(T(a))*r,Math.sin(T(a))*r]); }
+          for(let i=N;i>=0;i--){ const a=a0+(a1-a0)*i/N; pts.push([Math.cos(T(a))*RO,Math.sin(T(a))*RO]); }
+          const h=13+rnd2()*6, col=pick(COLS2), sh=new THREE.Shape(); pts.forEach(([x,z],i)=>i?sh.lineTo(x,-z):sh.moveTo(x,-z));
+          const mkx=(hh,y0,cc,key)=>{ let g=new THREE.ExtrudeGeometry(sh,{depth:hh,bevelEnabled:false}); g.rotateX(-Math.PI/2); g.translate(CX,y0,CZ); if(g.index) g=g.toNonIndexed(); const uv=g.attributes.uv; const pg=paintGeo(g,cc,true); if(key!=='b'&&uv){ pg.setAttribute('uv',uv); } parts[key].push(pg); };
+          mkx(3.6,0.15,0xffffff,'shop'); mkx(h-3.6,3.75,col,'wc'); mkx(0.5,h+0.15,new THREE.Color(col).multiplyScalar(0.8).getHex(),'b'); mkx(0.25,h+0.6,rnd2()<0.5?0x57534f:0xa94f34,'b'); /* negozi a piano terra e finestre con le persiane, come gli altri palazzi del centro */
+          const rr=[]; for(const [x,z] of pts.slice(0,N+1)) rr.push(Math.hypot(x,z)); MIL.blocks.push({r0:Math.min(...rr)+0.15,r1:RO+0.1,a0,a1});
+          { const am=(a0+a1)/2, rm2=((inG(am)?49.5:rIn(am))+RO)/2, [x,z]=P(rm2,am); box(0.6,1.6,0.6,x,h+1.6,z,0xb5583a,-T(am)); box(1.25,0.75,1.0,x+1.5,h+1.0,z,0xc9ccd2,-T(am)); } } }
+      /* vetrine/finestre: una fascia scura a piano terra e file di finestre sulle facciate verso la piazza (disegnate sopra) */
+      // paletti all'ingresso di ogni via pedonale e una volante parcheggiata con gli agenti
+      MIL.bollards=[]; for(const g of GAPS){ const rr=RO+1.2; for(let k=-2;k<=2;k++){ const [x,z]=P(rr,g+k*1.25/rr/D); cyl(0.13,0.15,0.9,x,0.6,z,0x3a3d44,8,'furn'); cyl(0.135,0.135,0.12,x,0.82,z,0xf4f1ea,8,'furn'); cyl(0.16,0.16,0.08,x,1.08,z,0x3a3d44,8,'furn'); MIL.solids.push({x,z,r:0.17}); } MIL.bollards.push(g); }
+      { const g=new THREE.CylinderGeometry(69.6,69.6,0.13,96); g.translate(CX,0.065,CZ); parts.lot.push(paintGeo(g,0xd9d2c4,true)); } }
+  }
   // 2 Galleria (a croce, si attraversa a piedi) · 3 Teatro alla Scaletta con la sua piazzetta
   { const f=F(35.5,-90); for(const [dx,dr] of [[-5.5,-4.6],[5.5,-4.6],[-5.5,4.6],[5.5,4.6]]){ boxF(f,dx,dr,6.6,9.5,5.6,4.9,0xf0dcb8); boxF(f,dx,dr,7,0.5,6,9.9,0xd8c09a); solidF(f,dx,dr,6.6,5.6); } /* 28/11: palazzi d'angolo un po' più piccoli, prima sporgevano in strada */
     boxF(f,0,0,19,0.35,3.6,9.8,0xbfdcef); boxF(f,0,0,4.4,0.35,16,9.8,0xbfdcef); const [x,z]=f.at(0,0); cyl(3.2,3.4,3,x,11.3,z,0xcfe6f2,12); }
@@ -1077,7 +1101,7 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     for(let i=0;i<10;i++){ const [qx,qz]=f.at(-36+i*8,-38); flat(0.2,5,qx,qz,-f.th,0xfffaf0,'mark',0.17); } }
   // ---------- STRADE: mezzerie, strisce pedonali, lampioni, viale alberato sui Bastioni ----------
   { const okAt=(x,z)=>!inSite(x,z,1) && !MIL.canals.some(c=>{ const [r,a]=milPolar(x,z); return r>c.r0-1&&r<c.r1+1&&Math.abs(Math.sin((((a-c.a)%360+540)%360-180)*D)*r)<7.5; });
-    for(const [R,w] of RINGS){ if(R===162||R===258||R===72.4||R===89.6) continue; const n=Math.round(2*Math.PI*R/6); for(let i=0;i<n;i++){ const a=i/n*360; if(nearRad(R,a,6)) continue; const [x,z]=P(R,a); if(!okAt(x,z)) continue; flat(0.25,3,x,z,-T(a),0xfffaf0); } }
+    for(const [R,w] of RINGS){ if(R===162||R===258||R===72.4||R===89.6||R===48.5) continue; const n=Math.round(2*Math.PI*R/6); for(let i=0;i<n;i++){ const a=i/n*360; if(nearRad(R,a,6)) continue; const [x,z]=P(R,a); if(!okAt(x,z)) continue; flat(0.25,3,x,z,-T(a),0xfffaf0); } }
     for(const ra of RAD){ for(let r=94;r<(ra===-152.1?296:252);r+=6){ if(RINGS.some(([R,w])=>Math.abs(r-R)<w/2+2.5)) continue; const [x,z]=P(r,ra); flat(0.25,3,x,z,Math.PI/2-T(ra),0xfffaf0); } }
     for(const ra of RAD) for(const [R,w] of RINGS){ if(R<70) continue; for(const sg of [-1,1]){ const a=ra+(3.5+2.2)/R/D*sg, [cx,cz]=P(R,a); if(!okAt(cx,cz)&&R!==162&&R!==258) continue; for(let k=-w/2+0.6;k<=w/2-0.5;k+=1.1){ const [x,z]=P(R+k,a); flat(0.55,2.6,x,z,-T(a),0xf4f1ea,'mark',0.06); } }
       for(const sg of [-1,1]){ const r=R+sg*(w/2+2.0); if(r>252&&R!==258) continue; for(let k=-3.0;k<=3.0;k+=1.1){ const [x,z]=P(r,ra+k/r/D); flat(0.55,2.6,x,z,Math.PI/2-T(ra),0xf4f1ea,'mark',0.06); } } }
@@ -1160,7 +1184,17 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     const shopTex=canvasTex(512,128,(g,w,h)=>{ const aw=['#c43c2b','#2f6b4f','#264b80','#d58a1f','#7a3b6b','#3b8a8a','#9a2f2f','#4a4f57']; for(let i=0;i<8;i++){ const x=i*64; g.fillStyle='#d6cfc3'; g.fillRect(x,0,64,128); g.fillStyle='#2d3440'; g.fillRect(x+6,46,36,74); g.fillStyle='#57708a'; g.fillRect(x+8,48,32,70); g.fillStyle='#3a3029'; g.fillRect(x+46,52,13,68); for(let k=0;k<6;k++){ g.fillStyle=k%2?'#f5efe4':aw[i]; g.fillRect(x+4+k*9.5,24,9.5,20); } g.fillStyle=aw[i]; g.fillRect(x+4,40,57,6); g.fillStyle='#efe6d6'; g.fillRect(x+6,6,52,13); g.fillStyle=aw[i]; g.fillRect(x+10,10,44,5); } });
     shopTex.wrapS=shopTex.wrapT=THREE.RepeatWrapping; shopTex.repeat.set(1/32,1/3.6); shopTex.offset.y=1-1/3.6;
     for(const k of ['wc','wm','wf','shop']){ if(!parts[k].length) continue; mkT(parts[k],toon({vertexColors:true,map:k==='shop'?shopTex:WIN[k],paint:k!=='shop'}),true,true,k!=='shop'); } } /* 28/11 sera: intonaco vissuto e mattoni come a Borgo Karma */
-  mk(parts.furn,false,false,false); if(parts.bulb.length) mkT(parts.bulb,bulbMat,false,false,false); if(parts.glow.length) mkT(parts.glow,glowMat,false,false,false); mk(parts.green,true,true,false); const mkP=(list,cast,recv,ol)=>{ if(list.length) mkT(list,PAINTMAT,cast,recv,ol); }; mkP(parts.road,false,true,false); mkP(parts.lot,false,true,false); mk(parts.mark,false,false,false); mkP(parts.side,false,true,false); mkT(parts.water,milWaterMat(),false,true,false); /* 💧 acqua che si muove e scia delle barche (28/11 sera) */ mkP(parts.b,true,true,true);
+  mk(parts.furn,false,false,false); if(parts.bulb.length) mkT(parts.bulb,bulbMat,false,false,false); if(parts.glow.length) mkT(parts.glow,glowMat,false,false,false); mk(parts.green,true,true,false); const mkP=(list,cast,recv,ol)=>{ if(list.length) mkT(list,PAINTMAT,cast,recv,ol); };
+  if(parts.duo.length){ const m=toon({vertexColors:true,paint:true}); const ob=m.onBeforeCompile; m.onBeforeCompile=(sh,r)=>{ ob(sh,r); sh.fragmentShader=sh.fragmentShader.replace('diffuseColor.rgb=paintDetail(diffuseColor.rgb,normalize(vWN),vWP);',`diffuseColor.rgb=paintDetail(diffuseColor.rgb,normalize(vWN),vWP);
+    { vec3 nn=normalize(vWN); float lum=dot(diffuseColor.rgb,vec3(0.3,0.59,0.11));
+      if(lum>0.62){ /* ⛪ marmo di Candoglia: venature rosa e grigie, e il ricamo gotico sulle pareti */
+        float vein=vn2(vWP.xz*0.35+vec2(vWP.y*0.9,0.0)); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.93,0.84,0.82),smoothstep(0.55,0.8,vein)*0.35);
+        if(abs(nn.y)<0.45){ float px=abs(nn.x)>abs(nn.z)?vWP.z:vWP.x, y=vWP.y;
+          float fr=fract(px/0.55); float rib=1.0-smoothstep(0.0,0.07,min(fr,1.0-fr));
+          vec2 c=vec2(fract(px/1.1),fract((y-1.2)/2.4)); float ax=abs(c.x-0.5); float niche=step(1.2,y)*step(ax,0.3)*step(c.y,0.72+0.24*(1.0-ax/0.3))*step(0.08,c.y);
+          float band=1.0-smoothstep(0.0,0.05,abs(fract(y/3.0)-0.5)-0.44);
+          diffuseColor.rgb*=1.0-0.10*rib-0.10*niche; diffuseColor.rgb+=vec3(0.05)*band*(1.0-niche); }
+        else if(nn.y>0.45){ vec2 g=fract(vWP.xz/vec2(1.4,0.9)); float j=1.0-smoothstep(0.0,0.05,min(min(g.x,1.0-g.x),min(g.y,1.0-g.y))); diffuseColor.rgb*=1.0-0.12*j; } } }`); }; const ck=m.customProgramCacheKey; m.customProgramCacheKey=()=>ck()+'duo'; mkT(parts.duo,m,true,true,true); } mkP(parts.road,false,true,false); mkP(parts.lot,false,true,false); mk(parts.mark,false,false,false); mkP(parts.side,false,true,false); mkT(parts.water,milWaterMat(),false,true,false); /* 💧 acqua che si muove e scia delle barche (28/11 sera) */ mkP(parts.b,true,true,true);
   MIL.grid=new Map(); for(const o of MIL.solids){ const x0=o.r?o.x-o.r:o.x0, x1=o.r?o.x+o.r:o.x1, z0=o.r?o.z-o.r:o.z0, z1=o.r?o.z+o.r:o.z1; for(let ix=Math.floor((x0-2)/8);ix<=Math.floor((x1+2)/8);ix++) for(let iz=Math.floor((z0-2)/8);iz<=Math.floor((z1+2)/8);iz++){ const k=ix*4096+iz; let c=MIL.grid.get(k); if(!c) MIL.grid.set(k,c=[]); c.push(o); } }
   grp.visible=false; console.log('Milanopolis costruita in',Math.round(performance.now()-T0),'ms ·',nBlk,'isolati'); }
 // ======================= 🚗🚶 MILANOPOLIS, tappa 2: traffico che rispetta i semafori e passanti sui marciapiedi (28/11/2026) =======================
@@ -1185,6 +1219,9 @@ function mEdgePos(e,u){ const D=Math.PI/180; let x,z,hx,hz; if(e.kind==='ring'){
 function mBez(a,b,c,u){ const k=1-u; return {x:k*k*a.x+2*k*u*b.x+u*u*c.x, z:k*k*a.z+2*k*u*b.z+u*u*c.z}; }
 function milSpawnLife(){ if(MLIFE.ready) return; MLIFE.ready=true; milGraph(); const E=MLIFE.edges;
   /* ⛪ turisti in piazza del Duomo e i piccioni (29/11) */ MLIFE.tour=[]; const PZ=MIL.plazaPigeons; if(PZ){ const NT=ECO?18:32; for(let i=0;i<NT;i++){ const h=makeHuman({av:avRandom(i+900)},null); const x=PZ.x0+Math.random()*(PZ.x1-PZ.x0), z=PZ.z0+Math.random()*(PZ.z1-PZ.z0); MLIFE.tour.push({...h,x,z,yaw:Math.random()*6,tx:x,tz:z,wait:Math.random()*4,cur:0}); }
+    /* 👮 vigili che sorvegliano gli ingressi pedonali e due che pattugliano la piazza (Teo, 29/11) */ const mkCop=k=>makeHuman({skin:SKINS[k%2?1:2],hair:HAIRS[1]},{skin:SKINS[k%2?1:2],top:0x23305c,pants:0x161b33,shoes:0x161616},0x161b33,(head)=>{ const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.09,18),toon({color:0x1f2a55})); cap.position.set(0,0.13,0); const brim=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,0.02,16,1,false,-Math.PI/2,Math.PI),toon({color:0x111522})); brim.position.set(0,0.1,0.12); const badge=new THREE.Mesh(new THREE.SphereGeometry(0.025,8,6),toon({color:0xffd84d})); badge.position.set(0,0.14,0.165); head.add(cap,brim,badge); });
+    for(const [k,g] of [180,150,-150,35].entries()){ const h=mkCop(k), D=Math.PI/180, r=64.5, x=MIL.X+Math.cos(g*D)*r+Math.sin(g*D)*1.6, z=MIL.Z+Math.sin(g*D)*r-Math.cos(g*D)*1.6; MLIFE.tour.push({...h,x,z,yaw:Math.atan2(Math.cos(g*D),Math.sin(g*D)),tx:x,tz:z,wait:1e9,cur:0,cop:true}); }
+    for(let k=0;k<2;k++){ const h=mkCop(k+5), x=PZ.x0+8+k*30, z=k?PZ.z1-3:PZ.z0+3; MLIFE.tour.push({...h,x,z,yaw:0,tx:x,tz:z,wait:3,cur:0,cop:true,patrol:true}); }
     const pg=new THREE.BoxGeometry(0.16,0.14,0.3); pg.translate(0,0.09,0); const hd=new THREE.BoxGeometry(0.09,0.09,0.1); hd.translate(0,0.2,0.15); const PG=mergeGeometries([pg,hd]); const NPg=ECO?40:70; const im=new THREE.InstancedMesh(PG,toon({color:0x8a8f99}),NPg); im.frustumCulled=false; MIL.group.add(im);
     MLIFE.pig={im,list:Array.from({length:NPg},()=>({x:PZ.x0+Math.random()*(PZ.x1-PZ.x0),z:PZ.z0+Math.random()*(PZ.z1-PZ.z0),y:0.15,yaw:Math.random()*6,fly:0,hop:Math.random()*3})),m:new THREE.Matrix4(),q:new THREE.Quaternion(),e:new THREE.Euler()}; }
   const NC=260; /* 28/11 sera: stress test chiesto da Teo, traffico "come Milano" */ /* stesso numero su telefono e PC (multigiocatore); 28/11 sera Teo: "la città sembra vuota" (prima 70) */ for(let i=0;i<NC;i++){ const e=E[(i*37+11)%E.length]; const MF=['berlina','taxi','suv','wagon','citycar','sportiva','furgone','moto','berlina','taxi','camion','wagon','suv','citycar','bus','moto']; const V=makeTrafficVehicle(MF[i%MF.length],i+40);
@@ -1205,9 +1242,9 @@ function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, 
   /* 28/11 sera (Teo: "le auto si impallano tutte"): nella prova di 10 minuti erano ferme tutte e 70. Causa: chi girava nell'incrocio si fermava per le auto in coda
      sulla strada laterale e intanto teneva occupato l'incrocio → blocco a catena. Ora: in corsia si segue chi sta davanti nella STESSA corsia;
      si entra nell'incrocio solo col verde, con l'incrocio libero e se nella strada dove si va c'è posto; chi è nell'incrocio non si ferma più (solo per te o per il tram). */
-  if(me&&me.name!=='monopattino'&&inDZ(me.x,me.z,5)&&!(MIL.dzT>0)){ MIL.dzT=8; copMsgT=4; msg.innerHTML='🚫 <b>Piazza del Duomo</b>: zona pedonale, in auto non si entra. Scendi e vai a piedi (o in monopattino).'; } if(MIL.dzT>0) MIL.dzT-=dt;
+  if(me&&me.name!=='monopattino'&&(me.x-MIL.X)**2+(me.z-MIL.Z)**2<73*73&&!(MIL.dzT>0)){ MIL.dzT=8; copMsgT=4; msg.innerHTML='🚫 <b>Piazza del Duomo</b>: zona pedonale, in auto non si entra. Scendi e vai a piedi (o in monopattino).'; } if(MIL.dzT>0) MIL.dzT-=dt;
   const byE=new Map(); for(const c of cars){ if(c.mode!=='lane') continue; let a=byE.get(c.e); if(!a) byE.set(c.e,a=[]); a.push(c); } for(const a of byE.values()) a.sort((p,q)=>p.u-q.u);
-  const tramNear=(n,rad)=>{ if(!TRANSIT.ready||n.R!==162) return false; const [nx,nz]=mPolarP(n.R,n.ra); for(const t of TRANSIT.list){ if(t.kind!=='tram') continue; for(const sg of t.segs){ if((sg.position.x-nx)**2+(sg.position.z-nz)**2<rad*rad) return true; } } return false; };
+  const tramNear=(n,rad,car)=>{ if(!TRANSIT.ready||n.R!==162) return false; const [nx,nz]=mPolarP(n.R,n.ra); for(const t of TRANSIT.list){ if(t.kind!=='tram') continue; if(car){ const fx=Math.sin(t.yaw), fz=Math.cos(t.yaw), dx=car.x-t.x, dz=car.z-t.z, f=dx*fx+dz*fz; if(f>-1&&f<16&&Math.abs(dx*fz-dz*fx)<2.2) continue; } /* il tram aspetta proprio questa auto: lei può passare (niente blocco a vicenda) */ for(const sg of t.segs){ if((sg.position.x-nx)**2+(sg.position.z-nz)**2<rad*rad) return true; } } return false; };
   const room=(e)=>{ const a=byE.get(e); if(!a||!a.length) return 1e9; return a[0].u*e.L-(a[0].len||4.2)/2; };
   for(const c of cars){ const fx=Math.sin(c.yaw), fz=Math.cos(c.yaw); let target=c.mode==='turn'?5:c.vmax, block=false, meBlock=false; const half=(c.len||4.2)/2;
     { const tx=me?me.x:PX, tz=me?me.z:PZ, dx=tx-c.x, dz=tz-c.z, f=dx*fx+dz*fz, l=Math.abs(dx*fz-dz*fx); if(f>0.3&&f<half+6&&l<(me?2.1:1.4)){ block=true; meBlock=true; } }
@@ -1218,7 +1255,7 @@ function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, 
       { const a=byE.get(e), i=a.indexOf(c), ld=a[i+1]; if(ld){ const gap=(ld.u-c.u)*e.L-((ld.len||4.2)/2+half); target=Math.min(target,Math.max(0,(gap-1.8)*1.2)); } }
       let red=false; if(node.light){ const myG=e.kind==='rad'?'A':'B'; red=!(ph===myG+'g') && !(ph===myG+'y' && remain<3+c.speed*0.3); }
       if(!c.nx||c.nx.from!==e.to){ const outs=MLIFE.out[e.to].filter(n=>n.to!==e.from); c.nx=outs.length?outs[Math.floor(Math.random()*outs.length)]:MLIFE.out[e.to][0]; }
-      const go=!red && !(lock[e.to]&&lock[e.to]!==c) && room(c.nx)>half+3.5 && !tramNear(node,13); /* 29/11 Teo: le auto che svoltavano passavano attraverso il tram */
+      const go=!red && !(lock[e.to]&&lock[e.to]!==c) && room(c.nx)>half+3.5 && !tramNear(node,13,c); /* 29/11 Teo: le auto che svoltavano passavano attraverso il tram */
       if(!go && remain<16) target=Math.min(target,Math.max(0,(remain-0.3)*1.5));
       c.speed=THREE.MathUtils.damp(c.speed,target,target<c.speed?6:1.4,dt); c.u=Math.min(1,c.u+c.speed*dt/Math.max(e.L,1)); if((1-c.u)*e.L<0.45) c.u=1; /* prima restava ferma a pochi centimetri dalla linea e non ripartiva più */
       if(c.u>=1){ if(!go){ c.speed=0; c.wait=(c.wait||0)+dt; if(c.wait>12){ const outs=MLIFE.out[e.to].filter(n=>n.to!==e.from&&room(n)>half+3.5); if(outs.length) c.nx=outs[Math.floor(Math.random()*outs.length)]; } }
@@ -1237,7 +1274,7 @@ function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, 
   if(MLIFE.tour&&MLIFE.tour.length){ const BB=MIL.plazaPigeons, near=Math.abs(PX-(BB.x0+BB.x1)/2)<130&&Math.abs(PZ-(BB.z0+BB.z1)/2)<110;
     for(const p of MLIFE.tour){ p.g.visible=near; if(!near) continue; let sp=0;
       if(p.wait>0){ p.wait-=dt; } else { const dx=p.tx-p.x, dz=p.tz-p.z, d=Math.hypot(dx,dz); if(d<0.4){ p.wait=2+Math.random()*7; p.tx=BB.x0+Math.random()*(BB.x1-BB.x0); p.tz=BB.z0+Math.random()*(BB.z1-BB.z0); if(milHit(p.tx,p.tz,0.6)){ p.tx=p.x; p.tz=p.z; } }
-        else { sp=0.9; const nx=p.x+dx/d*sp*dt, nz=p.z+dz/d*sp*dt; const tx=me?me.x:PX, tz=me?me.z:PZ; if(Math.hypot(nx-tx,nz-tz)<1.2||milHit(nx,nz,0.35)){ sp=0; p.wait=1.5; p.tx=p.x; p.tz=p.z; } else { p.x=nx; p.z=nz; p.yaw=THREE.MathUtils.damp(p.yaw,p.yaw+Math.atan2(Math.sin(Math.atan2(dx,dz)-p.yaw),Math.cos(Math.atan2(dx,dz)-p.yaw)),8,dt); } } }
+        else { sp=p.cop?0.7:0.9; const nx=p.x+dx/d*sp*dt, nz=p.z+dz/d*sp*dt; const tx=me?me.x:PX, tz=me?me.z:PZ; if(Math.hypot(nx-tx,nz-tz)<1.2||milHit(nx,nz,0.35)){ sp=0; p.wait=1.5; p.tx=p.x; p.tz=p.z; } else { p.x=nx; p.z=nz; p.yaw=THREE.MathUtils.damp(p.yaw,p.yaw+Math.atan2(Math.sin(Math.atan2(dx,dz)-p.yaw),Math.cos(Math.atan2(dx,dz)-p.yaw)),8,dt); } } }
       p.cur=THREE.MathUtils.damp(p.cur||0,sp,6,dt); p.g.position.set(p.x,0.15,p.z); p.g.rotation.set(0,p.yaw,0); animHuman(p,p.cur,dt,true); }
     const PG=MLIFE.pig; if(PG){ PG.im.visible=near; if(near){ const tx=me?me.x:PX, tz=me?me.z:PZ; PG.list.forEach((b,k)=>{ const d=Math.hypot(b.x-tx,b.z-tz);
         if(b.fly<=0 && d<(me?6:3.2)){ b.fly=2.2+Math.random(); b.vx=(b.x-tx)/(d||1)*4+Math.random()-0.5; b.vz=(b.z-tz)/(d||1)*4+Math.random()-0.5; }
@@ -1881,7 +1918,7 @@ function makeVehicle(cfg){ const v=Object.assign({group:new THREE.Group(),leanG:
 function addWheel(v,obj,parent,front,steerG){ const piv=new THREE.Group(); parent.add(piv); v.group.updateMatrixWorld(true);
   piv.position.copy(parent.worldToLocal(obj.getWorldPosition(new V3()))); piv.attach(obj); v.wheels.push({piv,obj,front,base:obj.quaternion.clone(),steerG}); }
 function vehCircles(v,x,z,yaw){ const s=Math.sin(yaw), c=Math.cos(yaw); return v.circles.map(([cx,cz,r])=>[x+cx*c+cz*s, z-cx*s+cz*c, r]); }
-function vehFree(v,x,z,yaw){ if(MIL.on){ for(const [px,pz,r] of vehCircles(v,x,z,yaw)) if(!inMap(px,pz)||milHit(px,pz,r)||(v.name!=='monopattino'&&inDZ(px,pz,r*0.5))||(v===player.veh&&(milLifeHit(px,pz,r)||transitHit(px,pz,r)))) return false; return true; } for(const [px,pz,r] of vehCircles(v,x,z,yaw)){
+function vehFree(v,x,z,yaw){ if(MIL.on){ for(const [px,pz,r] of vehCircles(v,x,z,yaw)) if(!inMap(px,pz)||milHit(px,pz,r)||(v.name!=='monopattino'&&(inDZ(px,pz,r*0.5)||(px-MIL.X)**2+(pz-MIL.Z)**2<68.2*68.2))||(v===player.veh&&(milLifeHit(px,pz,r)||transitHit(px,pz,r)))) return false; return true; } for(const [px,pz,r] of vehCircles(v,x,z,yaw)){
     if(height(px,pz)<-0.05 || !inMap(px,pz)) return false; for(const b of BOXES) if(boxDist(b,px,pz)<r) return false; for(const c of TRAFFIC) if(inVeh(c,px,pz,r) && (c.x-x)**2+(c.z-z)**2 <= (c.x-v.x)**2+(c.z-v.z)**2+1e-4) return false; for(const c of POLICE) if((c.x-px)**2+(c.z-pz)**2<(r+1.2)**2) return false;
     for(const o of OBST) if((o.x-px)**2+(o.z-pz)**2<(o.r+r)**2) return false;
     for(const w of veh) if(w!==v) for(const [qx,qz,qr] of vehCircles(w,w.group.position.x,w.group.position.z,w.yaw)) if((qx-px)**2+(qz-pz)**2<(qr+r)**2) return false; }
