@@ -183,10 +183,34 @@ body.gp #phoneBtn::after{content:'View ⧉'}body.gp #homeTown::after{content:'St
 /* 📋 Novità della versione (beta): compare all'avvio, prima di giocare */
 #news{position:fixed;top:0;right:0;bottom:0;left:0;z-index:150;display:grid;place-items:center;background:rgba(28,36,80,.55);padding:max(10px,env(safe-area-inset-top,0px)) 12px}
 #news[hidden]{display:none}
-/* 🖐️ 29/11 Teo: cursore creativo, una manina gialla col contorno a cartone (il dito indica il punto) */
-html,body,canvas,#c{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M8 3c1.4 0 2.4 1 2.4 2.4V14l1-.3V12c0-1.3 1-2.2 2.2-2.2s2.2 1 2.2 2.2v1.2c.4-.9 1.2-1.4 2.1-1.4 1.2 0 2.2 1 2.2 2.2v1c.4-.6 1.1-1 1.9-1 1.2 0 2.2 1 2.2 2.2v6.3c0 4.6-3.7 8.3-8.3 8.3h-1.6c-2.6 0-5-1.2-6.6-3.3l-4.6-6c-.8-1-.6-2.4.4-3.1.9-.7 2.2-.6 3 .2l1.1 1.2V5.4C5.6 4 6.6 3 8 3z' fill='%23ffd84d' stroke='%232a2233' stroke-width='1.8' stroke-linejoin='round'/><path d='M13.6 15.5v4M17.9 16v3.6M22 17v3' stroke='%232a2233' stroke-width='1.4' stroke-linecap='round'/></svg>") 8 3,auto}
-button,a,[role=button],.cbtn,summary,label,select{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M8 3c1.4 0 2.4 1 2.4 2.4V14l1-.3V12c0-1.3 1-2.2 2.2-2.2s2.2 1 2.2 2.2v1.2c.4-.9 1.2-1.4 2.1-1.4 1.2 0 2.2 1 2.2 2.2v1c.4-.6 1.1-1 1.9-1 1.2 0 2.2 1 2.2 2.2v6.3c0 4.6-3.7 8.3-8.3 8.3h-1.6c-2.6 0-5-1.2-6.6-3.3l-4.6-6c-.8-1-.6-2.4.4-3.1.9-.7 2.2-.6 3 .2l1.1 1.2V5.4C5.6 4 6.6 3 8 3z' fill='%23ffd84d' stroke='%232a2233' stroke-width='2.2' stroke-linejoin='round'/><path d='M13.6 15.5v4M17.9 16v3.6M22 17v3' stroke='%232a2233' stroke-width='1.4' stroke-linecap='round'/></svg>") 8 3,pointer!important}
-canvas:active,#c:active{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M8 3c1.4 0 2.4 1 2.4 2.4V14l1-.3V12c0-1.3 1-2.2 2.2-2.2s2.2 1 2.2 2.2v1.2c.4-.9 1.2-1.4 2.1-1.4 1.2 0 2.2 1 2.2 2.2v1c.4-.6 1.1-1 1.9-1 1.2 0 2.2 1 2.2 2.2v6.3c0 4.6-3.7 8.3-8.3 8.3h-1.6c-2.6 0-5-1.2-6.6-3.3l-4.6-6c-.8-1-.6-2.4.4-3.1.9-.7 2.2-.6 3 .2l1.1 1.2V5.4C5.6 4 6.6 3 8 3z' fill='%23ffe58f' stroke='%232a2233' stroke-width='1.8' stroke-linejoin='round'/><path d='M13.6 15.5v4M17.9 16v3.6M22 17v3' stroke='%232a2233' stroke-width='1.4' stroke-linecap='round'/></svg>") 8 3,grabbing}
+/* 🚗 29/11 Teo: contachilometri e benzina sempre sott'occhio */
+#dash{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:4;display:none;align-items:flex-end;gap:8px;pointer-events:none}
+#dash.on{display:flex}
+#dash .spd{width:118px;height:74px;background:var(--paper);border:2.5px solid var(--line);border-radius:60px 60px 14px 14px;box-shadow:3px 3px 0 var(--line);position:relative}
+#dash .spd svg{position:absolute;left:0;top:0}
+#dash .spd b{position:absolute;left:0;right:0;bottom:9px;text-align:center;font:800 19px var(--display);color:var(--ink);line-height:1}
+#dash .spd small{position:absolute;left:0;right:0;bottom:-1px;text-align:center;font:600 9px var(--body);opacity:.6}
+#dash .fuel{background:var(--paper);border:2.5px solid var(--line);border-radius:14px;box-shadow:3px 3px 0 var(--line);padding:4px 8px;display:flex;align-items:center;gap:6px;font:700 13px var(--display)}
+#dash .fuel .bar{width:74px;height:12px;border:2px solid var(--line);border-radius:999px;background:#fff;overflow:hidden;position:relative}
+#dash .fuel .bar i{position:absolute;left:0;top:0;bottom:0;background:#3fa66b;transition:width .3s}
+#dash .fuel .bar em{position:absolute;left:15%;top:0;bottom:0;width:2px;background:rgba(224,72,62,.6)}
+#dash .fuel.low .bar i{background:#e0483e}#dash .fuel.low{animation:fuelBlink .8s steps(2) infinite}
+@keyframes fuelBlink{50%{background:#ffd9d4}}
+#dash.foot .spd{display:none}
+@media (pointer:coarse){#dash{bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-72%)}#dash .spd{width:96px;height:60px}#dash .spd svg{width:96px;height:60px}#dash .spd b{font-size:15px;bottom:7px}#dash .fuel{font-size:11px;padding:3px 6px}#dash .fuel .bar{width:54px;height:10px}}
+#fps{bottom:2px!important}
+body.phoneOn #dash,body.editing #dash{display:none!important}
+
+/* 🖐️ 29/11 Teo: manina bianca, girata di 45° a sinistra, che si anima quando punti qualcosa (cursore disegnato dal gioco, solo con il mouse) */
+@media (hover:hover) and (pointer:fine){ html.ccur,html.ccur *{cursor:none!important} }
+#cur{position:fixed;left:0;top:0;width:40px;height:40px;z-index:100000;pointer-events:none;display:none;will-change:transform}
+html.ccur #cur{display:block}
+#cur .h{width:40px;height:40px;transform:rotate(-45deg);transform-origin:20px 20px;transition:transform .12s}
+#cur svg{display:block;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.35))}
+#cur.hot .h{animation:curTap .5s ease-in-out infinite}
+#cur.hot svg .hand{fill:#fff7d6}
+#cur.down .h{transform:rotate(-45deg) scale(.84)}
+@keyframes curTap{0%,100%{transform:rotate(-45deg) translateY(0)}50%{transform:rotate(-38deg) translateY(3px) scale(.92)}}
 
 #fuelOpts button:disabled{opacity:.45;filter:grayscale(.6)}
 #compatBlock{position:fixed;top:0;right:0;bottom:0;left:0;z-index:300;display:grid;place-items:center;background:#1c2450;padding:16px;overflow:auto}
@@ -382,7 +406,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.114.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.115.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -410,6 +434,9 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.115.0',d:'29/11/2026',t:['🚗 Cruscotto in basso al centro: tachimetro con la lancetta e i km/h quando guidi, e l\'indicatore della benzina, sempre visibile quando l\'auto è fuori casa (lampeggia rosso in riserva, sotto il 15%).','🪜 Ai pontili della Cerchia si scende a piedi dalla scaletta fino alla passerella.']},
+ {v:'0.114.3',d:'29/11/2026',t:['🖐️ Il cursore è una manina bianca girata di 45° a sinistra, che "picchietta" quando la punti su qualcosa che si può toccare (pulsanti, persone, oggetti) e si stringe quando clicchi.']},
+ {v:'0.114.2',d:'29/11/2026',t:['🪜 Ai pontili della Cerchia ora si scende davvero a piedi: dal marciapiede alla scaletta e giù fino alla passerella sull\'acqua.']},
  {v:'0.114.1',d:'29/11/2026',t:['🛡️ Milanopolis: lungo le sponde della Cerchia c\'è il parapetto di pietra con la ringhiera (aperto sui ponti e alle scalette dei pontili).']},
  {v:'0.114.0',d:'29/11/2026',t:['⛪ Milanopolis: <b>Duomo nuovo</b> come quello vero (facciata a gradoni con i 6 contrafforti e le guglie, 5 portali, vetrate, archi rampanti, tiburio, guglia maggiore con la Madonnina d\'oro) e <b>Piazza del Duomo</b> grande e rettangolare: statua equestre, portici, arco della Galleria, Arengario, Palazzo Reale, lampioni a candelabro, turisti e piccioni che volano via quando passi.','🚫🚗 In piazza del Duomo non si entra in auto: solo a piedi o in monopattino.','🖐️ Cursore nuovo: una manina gialla.','🚋 Le auto che svoltano non passano più attraverso il tram; banchine del tram arretrate.']},
  {v:'0.113.1',d:'28/11/2026',t:['⛽ Benzina a scelta: al benzinaio e dal garage di casa scegli fino a 1/4, metà, 3/4 o il pieno, con il prezzo di ognuno (o «Niente benzina»).']},
@@ -790,7 +817,7 @@ const MIL_RINGS=[[48.5,7.8],[72.4,5.6],[89.6,5.6],[111.5,7.8],[134.5,7.8],[162,1
 const MIL_RAD=[-90,-66.6,0,50.1,90,-152.1,180]; MIL.RAD=MIL_RAD; // viali a raggiera (gradi; z negativa = nord)
 const milPolar=(x,z)=>[Math.hypot(x-MIL.X,z-MIL.Z),Math.atan2(z-MIL.Z,x-MIL.X)*180/Math.PI];
 const milAngIn=(a,a0,a1)=>{ while(a<a0) a+=360; while(a>a0+360) a-=360; return a<=a1; };
-function milHit(x,z,m){ const [r,a]=milPolar(x,z), dx=x-MIL.X, dz=z-MIL.Z;
+function milHit(x,z,m){ if(pierAt(x,z)!==null && m<0.8) return false; const [r,a]=milPolar(x,z), dx=x-MIL.X, dz=z-MIL.Z;
   if(Math.abs(r-81)<4+m){ let br=false; for(const ra of MIL_RAD){ const t=ra*Math.PI/180; if(Math.abs(-Math.sin(t)*dx+Math.cos(t)*dz)<4.2 && Math.cos(t)*dx+Math.sin(t)*dz>0) br=true; } if(!br) return true; } // Cerchia: si passa solo sui ponti
   for(const c of MIL.canals){ if(r<c.r0-m||r>c.r1+m) continue; let d=((a-c.a)%360+540)%360-180; if(Math.abs(Math.sin(d*Math.PI/180)*r)<3.5+m && !c.bridges.some(([R,w])=>Math.abs(r-R)<w/2-0.2)) return true; }
   if(milSector(MIL.wet,x,z,m)) return true;
@@ -800,7 +827,15 @@ function milHit(x,z,m){ const [r,a]=milPolar(x,z), dx=x-MIL.X, dz=z-MIL.Z;
   return false; }
 function milSector(list,x,z,m=0){ const [r,a]=milPolar(x,z); for(const b of list){ if(r<b.r0-m||r>b.r1+m) continue; const da=(m/Math.max(r,1))*180/Math.PI; if(milAngIn(a,b.a0-da,b.a1+da)) return true; } return false; }
 const inDZ=(x,z,m=0)=>{ const u=x-MIL.X, v=z-MIL.Z; return u>-60-m&&u<62+m&&v>-29-m&&v<29+m; }; /* ⛪ zona di piazza del Duomo: pedonale */
-const milGround=(x,z)=>(inDZ(x,z)||milSector(MIL.side,x,z)||MIL.sideC.some(c=>Math.hypot(x-c.x,z-c.z)<c.r))?0.15:0;
+/* 🪜 29/11 Teo: si scende davvero a piedi dalle scalette dei pontili fino alla passerella */
+const MIL_PIERS=[150,-120,-35,70].flatMap(a=>[{a,Rw:77,inw:1},{a,Rw:85,inw:-1}]), PIER_Y=-1.65;
+function pierAt(x,z){ const dx=x-MIL.X, dz=z-MIL.Z, r=Math.hypot(dx,dz); if(r<75.5||r>86.5) return null; const a=Math.atan2(dz,dx)*180/Math.PI;
+  for(const p of MIL_PIERS){ const da=((a-p.a)%360+540)%360-180, u=da*Math.PI/180*p.Rw, dr=(r-p.Rw)*p.inw; if(dr<-0.9||dr>1.35) continue;
+    if(u>=-2.35&&u<=2.35&&dr>=-0.05) return PIER_Y; /* passerella */
+    if(u>=-6.2&&u<-2.35&&dr<=1.08){ if(u<-5.18) return dr<0.05?null:0; const k=Math.floor((-2.3-u)/0.36-0.5); return Math.min(0,PIER_Y+(Math.max(0,k)+1)*0.2); } }
+  return null; }
+const milGround=(x,z)=>{ const ph=pierAt(x,z); if(ph!==null) return ph; return milGround0(x,z); };
+const milGround0=(x,z)=>(inDZ(x,z)||milSector(MIL.side,x,z)||MIL.sideC.some(c=>Math.hypot(x-c.x,z-c.z)<c.r))?0.15:0;
 const milOff=(x,z)=>{ const [r,a]=milPolar(x,z); if(r<266) return false; if(x<MIL.X&&Math.abs(z-MIL.Z)<8.5) return false; if(MIL.stadium&&Math.hypot(x-MIL.stadium[0],z-MIL.stadium[1])<52) return false; if(Math.abs(((a+152.1)%360+540)%360-180)*Math.PI/180*r<5 && r<300) return false; return true; }; // campagna = un po' più lenti
 function buildMilanopolis(){ if(MIL.built) return; MIL.built=true; const T0=performance.now();
   const grp=new THREE.Group(); MIL.group=grp; scene.add(grp); const CX=MIL.X, CZ=MIL.Z, RINGS=MIL_RINGS, RAD=MIL_RAD;
@@ -1279,6 +1314,7 @@ function milTransitBuild(){ if(TRANSIT.ready) return; TRANSIT.ready=true; const 
     const PY=-1.65; /* piano della passerella: appena sopra il ponte delle barche */
     BX(4.6,0.18,1.3,0,0.65,PY-0.09,0x9a7650); for(let q=-2.1;q<=2.1;q+=0.42) BX(0.05,0.05,1.3,q,0.65,PY+0.01,0x7d5f40);
     for(const q of [-2.1,2.1]) for(const d of [0.15,1.15]) CY(0.09,1.2,q,d,PY-0.75,0x6b4a32); /* pali nell'acqua */
+    BX(0.75,0.16,1.05,-5.55,0.55,-0.08,0xd3c7b0); /* pianerottolo in cima: il pezzo che mancava per scendere dal marciapiede */
     for(let k=0;k<8;k++){ const u=-2.3-(k+0.5)*0.36, top=PY+(k+1)*0.2; BX(0.36,0.12,1.0,u,0.55,top-0.06,0xd3c7b0); BX(0.36,top-PY+0.1,0.06,u,1.02,top-(top-PY)/2,0xc9bda2); } /* scaletta lungo il muro */
     { const u0=-2.3, u1=-5.18; for(const [u,yy] of [[u0,PY],[u1,0]]) CY(0.035,1.0,u,1.05,yy+0.5,0xe6e8ec); const L=Math.hypot(u1-u0,1.65), [X0,Z0]=at((u0+u1)/2,1.05); const g=new THREE.CylinderGeometry(0.03,0.03,L,5); g.rotateZ(Math.atan2(1.65,u0-u1)+Math.PI/2); g.rotateY(yw((u0+u1)/2)); g.translate(X0,PY/2+0.95,Z0); add(g,0xe6e8ec); } /* corrimano */
     BX(4.6,0.05,0.05,0,1.28,PY+1.0,0xe6e8ec); BX(4.6,0.05,0.05,0,1.28,PY+0.55,0xe6e8ec); for(const q of [-2.25,-1.1,1.1,2.25]) CY(0.03,1.0,q,1.28,PY+0.5,0xe6e8ec); /* ringhiera verso l'acqua, aperta in mezzo per salire in barca */
@@ -1355,7 +1391,7 @@ function enterMilano(){ FPSG.grace=6; MIL.on=true; MIL.group.visible=true; try{ 
   document.getElementById('homeTown').hidden=false; compassEl.hidden=true; document.getElementById('greyHud').hidden=true; if(HOWTO_TOWN!==null) document.getElementById('howto').innerHTML=HOWTO_TOWN;
   controls.ready=false; controls.zoom=Math.min(0.74,ZOOM_DEF); syncCar(); const c=carV(); if(c){ c.x=MIL.X-330; c.z=MIL.Z+4; c.yaw=Math.PI/2; c.speed=0; c.lastG=null; c.group.position.set(c.x,0,c.z); c.group.rotation.set(0,c.yaw,0); c.group.visible=true; player.pos.set(c.x,0.15,c.z+1.6); holder.position.copy(player.pos); enter(c); }
   else { player.pos.set(MIL.X-330,0.15,MIL.Z+4); holder.position.copy(player.pos); }
-  copMsgT=7; msg.innerHTML='🏙️ <b>Benvenuto a Milanopolis!</b> È un\'anteprima: la città è ancora vuota (niente traffico, passanti e Grigio). Gira in auto o a piedi, cerca il Duomone, il Castello, le Tre Torri e i Navigli. 🏠 per tornare a casa.'; }
+  copMsgT=7; msg.innerHTML='🏙️ <b>Benvenuto a Milanopolis!</b> Gira in auto, in tram o in barca. In <b>piazza del Duomo</b> si entra solo a piedi o in monopattino. 🏠 per tornare a casa.'; }
 const MIL_FUEL=10, MIL_LV=15; // Milanopolis si sblocca al livello 15 (Teo, 27/11) // il viaggio costa il 10% di benzina (da tarare)
 function milLights(dt){ if(!MIL.lens) return; MIL.lightT=(MIL.lightT+dt)%24; const t=MIL.lightT, ph=t<10?'Ag':t<12?'Ay':t<22?'Bg':'By'; MIL.phase=ph; // 10 s verde, 2 s giallo per gruppo
   const on={Ar:ph[0]!=='A',Ay:ph==='Ay',Ag:ph==='Ag',Br:ph[0]!=='B',By:ph==='By',Bg:ph==='Bg'}, COL={r:0xff3b30,y:0xffc400,g:0x34d158};
@@ -4773,7 +4809,12 @@ PH.body.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)
   else if(d==='ready'){ PH.lobby.me=!PH.lobby.me; phRender(); }
   else if(d==='carlo'){ if(callCarlo()) phoneClose(); else phRender(); } else if(d==='go'){ phoneClose(); if(HOME.active && !HOME.busy) askExit(); } });
 addEventListener('keydown',e=>{ if(window.__newsOpen) return; if(e.code==='KeyP' && !e.repeat && !/INPUT|TEXTAREA/.test((e.target||{}).tagName||'')){ PH.on?phoneClose():phoneOpen(); } else if(e.code==='Escape' && PH.on){ phoneClose(); } });
-function updatePhone(dt){ placeSide();
+const DASH={el:document.getElementById('dash'),k:document.getElementById('dashKmh'),n:document.getElementById('dashNeedle'),a:document.getElementById('dashArc'),f:document.getElementById('dashFuel'),fb:document.getElementById('dashFuelBar'),fp:document.getElementById('dashFuelPct'),last:''};
+function updateDash(){ const v=player.veh, drive=!!(v&&!HOME.active&&!player.taxi&&window.__ready), showFuel=!HOME.active&&window.__ready&&(G.started||MIL.on)&&(drive?v.name==='auto':HOME.carOut);
+  const on=drive||showFuel; DASH.el.classList.toggle('on',on); if(!on) return; DASH.el.classList.toggle('foot',!drive); DASH.f.style.display=showFuel?'':'none';
+  if(drive){ const kmh=Math.round(Math.abs(v.speed)*3.6), max=v.bike?(v.name==='monopattino'?25:90):(v.name==='auto'?90:120), k=Math.min(1,kmh/max); if(DASH.k.textContent!==String(kmh)) DASH.k.textContent=kmh; const ang=(-90+180*k)*Math.PI/180; DASH.n.setAttribute('x2',(59+Math.sin(ang)*30).toFixed(1)); DASH.n.setAttribute('y2',(48-Math.cos(ang)*30).toFixed(1)); DASH.a.setAttribute('stroke-dasharray',(k*100).toFixed(1)+' 100'); }
+  if(showFuel){ const f=Math.round(HOME.fuel); if(DASH.last!==f){ DASH.last=f; DASH.fb.style.width=f+'%'; DASH.fp.textContent=f+'%'; DASH.f.classList.toggle('low',f<=15); } } }
+function updatePhone(dt){ try{ updateDash(); }catch(e){} placeSide();
   if(PH.on && PH.sig!==phSig()){ const st=PH.body.scrollTop; phRender(); PH.body.scrollTop=st; } // aggiorna solo se cambia qualcosa (lobby, karma)
   // squillo di prova: una volta sola, dopo un po' che sei in casa (Teo: "quando un tuo amico ti invita a giocare squilla il telefono")
   if(!PH.rang && window.__ready && HOME.active && !HOME.busy && !PH.on && !window.__newsOpen){ PH.home=(PH.home||0)+dt; if(PH.home>25){ PH.rang=true; phoneRing('Antony','ti invita a giocare! (prova)'); } }
@@ -4850,7 +4891,12 @@ function adaptRes(dt){ if(!window.__ready || window.__pause) return; fAcc+=dt; f
   if(settle-->0) return;
   let np=PR; if(fps<FPS_CAP*0.93 && PR>PR_MIN) np=Math.max(PR_MIN,PR-0.1); else if(fps>FPS_CAP*0.99 && PR<PR_MAX) np=Math.min(PR_MAX,PR+0.05);
   if(np!==PR){ PR=np; renderer.setPixelRatio(PR); resize(); settle=1; } }
-window.__frame=()=>{ window.__pause=true; loop(); }; window.__dbg={AA,get PR(){return PR;},transitPlace,pondInfo:()=>[pond.x,pond.z,SEA_Z,fountainWater.getWorldPosition(new THREE.Vector3()).toArray()],milTransit,TRANSIT,THREE,TATC,milGround,milPolar,milSector,MLIFE,milLife,milLights,vehPts,knockPlayer,get AUD(){return AUD;},get AC(){return AC;},get soundOn(){return soundOn;},MIL,MLIFE,TRANSIT,RIDE,rideClick,milHit,renderer,scene,buildMilanopolis,travelTo,askExit,camera,matchScore,BOARD,staRefillFx,openDoni,DONI_MESH,staCap,get hurt(){return G.hurt;},greyInfo:(x,z)=>{ const c=gCell(x,z); return {c,act:ACT[c],v:GF.map(f=>+f[c].toFixed(2)),pct:colorPct(),started:G.started,emit:LC.emit}; },TR,TRS,trainStart,trainStop,trGo,cure,giveCandy,openShop,setDay:t=>{ dayT=t; dayAcc=9; updateDayCycle(0); },antH:()=>ANTH.h?ANTH.h.g.position:{x:0,z:0},get LEOVOX(){return LEOVOX;},TRAFFIC,player,controls,holder,G,LEO,CARLO,LV,PEDS,openEditor,OBST,hitBox,callTow,askExit,carV,HOME,goHome,goTown,startTread,treadSpeed,T,goFuel,openTV,sleepBed,takeShower,HSPOTS,HP,vehCircles,openShop,staCap,CANDY_STALLS,arrestPlayer,get POLICE2(){return POLICE;},carProfile,CARTYPES,walkPath,VICTIMS,knockPlayer,whistle,boardTaxi,startRide,askStop,leaveTaxi,tlState,TLN,ZONES,get taxiHailed(){return taxiHailed;},roadRoute,zoneEdge,clickAt,pickAt,get TGT(){return TGT;},occluded,cure,useThing,THINGS,BENCHES,setRadio,EXA,startAct,THREE,G,GF,KINDS,giveCandy,provoke,updateGrigio,shoot,bones,get gameOver(){return gameOver;},knockPed,GARAGES,WANT,crash,repair,vehFree,OBST,BOXES,inBlock,POLICE,renderer,scene,player,chars,camera,controls,holder,veh,enter,exit,TRAFFIC,PEDS,step:(n,dt)=>{ for(let i=0;i<n;i++) updateWorld(dt); },lock};
+/* 🖐️ la manina si anima anche sopra persone e veicoli vicini nel mondo 3D */
+{ const _hp=new THREE.Vector3(); let _ht=0,_hv=false; window.__curHot=(mx,my)=>{ const now=performance.now(); if(now-_ht<80) return _hv; _ht=now; _hv=false; try{ const r=canvas.getBoundingClientRect(), list=[];
+    const add=(x,y,z)=>{ if((x-player.pos.x)**2+(z-player.pos.z)**2>45*45) return; _hp.set(x,y,z).project(camera); if(_hp.z>1) return; const sx=r.left+(_hp.x+1)/2*r.width, sy=r.top+(1-_hp.y)/2*r.height; if((sx-mx)**2+(sy-my)**2<34*34) _hv=true; };
+    if(MIL.on){ if(typeof MLIFE!=='undefined'){ for(const p of MLIFE.peds) add(p.x,1,p.z); for(const p of (MLIFE.tour||[])) add(p.x,1,p.z); } } else { for(const p of PEDS) if(!p.gone) add(p.x,1,p.z); }
+    for(const v of veh) add(v.x,0.8,v.z); }catch(e){} return _hv; }; }
+window.__frame=()=>{ window.__pause=true; loop(); }; window.__dbg={milHit,pierAt,AA,get PR(){return PR;},transitPlace,pondInfo:()=>[pond.x,pond.z,SEA_Z,fountainWater.getWorldPosition(new THREE.Vector3()).toArray()],milTransit,TRANSIT,THREE,TATC,milGround,milPolar,milSector,MLIFE,milLife,milLights,vehPts,knockPlayer,get AUD(){return AUD;},get AC(){return AC;},get soundOn(){return soundOn;},MIL,MLIFE,TRANSIT,RIDE,rideClick,milHit,renderer,scene,buildMilanopolis,travelTo,askExit,camera,matchScore,BOARD,staRefillFx,openDoni,DONI_MESH,staCap,get hurt(){return G.hurt;},greyInfo:(x,z)=>{ const c=gCell(x,z); return {c,act:ACT[c],v:GF.map(f=>+f[c].toFixed(2)),pct:colorPct(),started:G.started,emit:LC.emit}; },TR,TRS,trainStart,trainStop,trGo,cure,giveCandy,openShop,setDay:t=>{ dayT=t; dayAcc=9; updateDayCycle(0); },antH:()=>ANTH.h?ANTH.h.g.position:{x:0,z:0},get LEOVOX(){return LEOVOX;},TRAFFIC,player,controls,holder,G,LEO,CARLO,LV,PEDS,openEditor,OBST,hitBox,callTow,askExit,carV,HOME,goHome,goTown,startTread,treadSpeed,T,goFuel,openTV,sleepBed,takeShower,HSPOTS,HP,vehCircles,openShop,staCap,CANDY_STALLS,arrestPlayer,get POLICE2(){return POLICE;},carProfile,CARTYPES,walkPath,VICTIMS,knockPlayer,whistle,boardTaxi,startRide,askStop,leaveTaxi,tlState,TLN,ZONES,get taxiHailed(){return taxiHailed;},roadRoute,zoneEdge,clickAt,pickAt,get TGT(){return TGT;},occluded,cure,useThing,THINGS,BENCHES,setRadio,EXA,startAct,THREE,G,GF,KINDS,giveCandy,provoke,updateGrigio,shoot,bones,get gameOver(){return gameOver;},knockPed,GARAGES,WANT,crash,repair,vehFree,OBST,BOXES,inBlock,POLICE,renderer,scene,player,chars,camera,controls,holder,veh,enter,exit,TRAFFIC,PEDS,step:(n,dt)=>{ for(let i=0;i<n;i++) updateWorld(dt); },lock};
 window.__stage&&window.__stage('scarico i personaggi','Scarico i personaggi…');
 Promise.all([loadChar('xbot','xbot.json',{idle:'idle',walk:'walk',run:'run'},{yes:'agree',no:'headShake'}),loadChar('xlo','xbot_vlo.json',{idle:'idle',walk:'walk',run:'run'}),qhLoad('teste/').catch(e=>console.warn('teste vere non caricate, uso quelle disegnate',e)),umLoad('gente/').catch(e=>{ console.warn('gente non caricata, uso i corpi disegnati',e); window.__umErr=String(e&&e.message||e); }),carsLoad('auto/').catch(e=>console.warn('auto nuove non caricate, uso quelle di prima',e))]).then(()=>{
   if(!UM.ready) setTimeout(()=>{ try{ msg.innerHTML='⚠️ <b>Persone nuove non caricate</b> ('+(window.__umErr||'?')+'): mandami uno screenshot di questo messaggio.'; }catch(e){} },4000);
@@ -4875,5 +4921,14 @@ loop();
 })();
 </script>
 <script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<div id="dash" aria-hidden="true"><div class="spd"><svg width="118" height="74" viewBox="0 0 118 74"><path d="M21 48 A38 38 0 0 1 97 48" fill="none" stroke="#e8dfcf" stroke-width="7" stroke-linecap="round"/><path id="dashArc" d="M21 48 A38 38 0 0 1 97 48" fill="none" stroke="#ff6a4d" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-width="7" stroke-dasharray="0 100"/><line id="dashNeedle" x1="59" y1="48" x2="59" y2="18" stroke="#2a2233" stroke-width="3.5" stroke-linecap="round"/><circle cx="59" cy="48" r="4.5" fill="#2a2233"/></svg><b id="dashKmh">0</b><small>km/h</small></div><div class="fuel" id="dashFuel">⛽ <span class="bar"><i id="dashFuelBar"></i><em></em></span><span id="dashFuelPct">100%</span></div></div>
+<div id="cur" aria-hidden="true"><div class="h"><svg width="40" height="40" viewBox="0 0 40 40"><path class="hand" d="M17 3.5c1.7 0 3 1.3 3 3V17l1.2-.3v-2c0-1.6 1.2-2.7 2.7-2.7s2.7 1.2 2.7 2.7v1.4c.5-1 1.5-1.7 2.6-1.7 1.5 0 2.7 1.2 2.7 2.7v1.2c.5-.7 1.4-1.2 2.3-1.2 1.5 0 2.7 1.2 2.7 2.7v7.7c0 5.6-4.6 10.2-10.2 10.2h-2c-3.2 0-6.1-1.5-8-4l-5.6-7.4c-1-1.3-.7-3 .5-3.9 1.1-.8 2.7-.7 3.6.3l1.3 1.4V6.5c0-1.7 1.3-3 3-3z" fill="#ffffff" stroke="#2a2233" stroke-width="2.2" stroke-linejoin="round"/><path d="M23.8 19v5M29.1 19.5v4.5M34.1 20.6v3.7" stroke="#2a2233" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg></div></div>
+<script>/* 🖐️ cursore a manina: segue il mouse, si anima sopra le cose cliccabili e quando premi */
+(function(){ if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return; var c=document.getElementById('cur'); if(!c) return; document.documentElement.classList.add('ccur');
+  var HOT='button:not(:disabled),a,[role=button],summary,label,select,.cbtn,[data-do],#phoneBtn,.tog';
+  addEventListener('mousemove',function(e){ c.style.transform='translate('+(e.clientX-6)+'px,'+(e.clientY-10.5)+'px)'; var t=e.target, hot=!!(t&&t.closest&&t.closest(HOT)); if(!hot&&t&&t.id==='c'&&window.__curHot) hot=!!window.__curHot(e.clientX,e.clientY); c.classList.toggle('hot',hot); },{passive:true});
+  addEventListener('mousedown',function(){ c.classList.add('down'); },true); addEventListener('mouseup',function(){ c.classList.remove('down'); },true);
+  document.addEventListener('mouseleave',function(){ c.style.display='none'; }); document.addEventListener('mouseenter',function(){ c.style.display=''; });
+})();</script>
 </body>
 </html>
