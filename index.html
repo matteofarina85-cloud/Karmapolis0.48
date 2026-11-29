@@ -183,6 +183,11 @@ body.gp #phoneBtn::after{content:'View ⧉'}body.gp #homeTown::after{content:'St
 /* 📋 Novità della versione (beta): compare all'avvio, prima di giocare */
 #news{position:fixed;top:0;right:0;bottom:0;left:0;z-index:150;display:grid;place-items:center;background:rgba(28,36,80,.55);padding:max(10px,env(safe-area-inset-top,0px)) 12px}
 #news[hidden]{display:none}
+/* 🖐️ 29/11 Teo: cursore creativo, una manina gialla col contorno a cartone (il dito indica il punto) */
+html,body,canvas,#c{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M8 3c1.4 0 2.4 1 2.4 2.4V14l1-.3V12c0-1.3 1-2.2 2.2-2.2s2.2 1 2.2 2.2v1.2c.4-.9 1.2-1.4 2.1-1.4 1.2 0 2.2 1 2.2 2.2v1c.4-.6 1.1-1 1.9-1 1.2 0 2.2 1 2.2 2.2v6.3c0 4.6-3.7 8.3-8.3 8.3h-1.6c-2.6 0-5-1.2-6.6-3.3l-4.6-6c-.8-1-.6-2.4.4-3.1.9-.7 2.2-.6 3 .2l1.1 1.2V5.4C5.6 4 6.6 3 8 3z' fill='%23ffd84d' stroke='%232a2233' stroke-width='1.8' stroke-linejoin='round'/><path d='M13.6 15.5v4M17.9 16v3.6M22 17v3' stroke='%232a2233' stroke-width='1.4' stroke-linecap='round'/></svg>") 8 3,auto}
+button,a,[role=button],.cbtn,summary,label,select{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M8 3c1.4 0 2.4 1 2.4 2.4V14l1-.3V12c0-1.3 1-2.2 2.2-2.2s2.2 1 2.2 2.2v1.2c.4-.9 1.2-1.4 2.1-1.4 1.2 0 2.2 1 2.2 2.2v1c.4-.6 1.1-1 1.9-1 1.2 0 2.2 1 2.2 2.2v6.3c0 4.6-3.7 8.3-8.3 8.3h-1.6c-2.6 0-5-1.2-6.6-3.3l-4.6-6c-.8-1-.6-2.4.4-3.1.9-.7 2.2-.6 3 .2l1.1 1.2V5.4C5.6 4 6.6 3 8 3z' fill='%23ffd84d' stroke='%232a2233' stroke-width='2.2' stroke-linejoin='round'/><path d='M13.6 15.5v4M17.9 16v3.6M22 17v3' stroke='%232a2233' stroke-width='1.4' stroke-linecap='round'/></svg>") 8 3,pointer!important}
+canvas:active,#c:active{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M8 3c1.4 0 2.4 1 2.4 2.4V14l1-.3V12c0-1.3 1-2.2 2.2-2.2s2.2 1 2.2 2.2v1.2c.4-.9 1.2-1.4 2.1-1.4 1.2 0 2.2 1 2.2 2.2v1c.4-.6 1.1-1 1.9-1 1.2 0 2.2 1 2.2 2.2v6.3c0 4.6-3.7 8.3-8.3 8.3h-1.6c-2.6 0-5-1.2-6.6-3.3l-4.6-6c-.8-1-.6-2.4.4-3.1.9-.7 2.2-.6 3 .2l1.1 1.2V5.4C5.6 4 6.6 3 8 3z' fill='%23ffe58f' stroke='%232a2233' stroke-width='1.8' stroke-linejoin='round'/><path d='M13.6 15.5v4M17.9 16v3.6M22 17v3' stroke='%232a2233' stroke-width='1.4' stroke-linecap='round'/></svg>") 8 3,grabbing}
+
 #fuelOpts button:disabled{opacity:.45;filter:grayscale(.6)}
 #compatBlock{position:fixed;top:0;right:0;bottom:0;left:0;z-index:300;display:grid;place-items:center;background:#1c2450;padding:16px;overflow:auto}
 #compatBlock .cbox{background:#fffaf0;border:2.5px solid #2a2233;border-radius:18px;box-shadow:4px 4px 0 #2a2233;max-width:560px;padding:14px 18px;font:500 15px/1.4 system-ui,sans-serif;color:#2a2233}
@@ -377,7 +382,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.113.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.114.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -405,6 +410,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.114.0',d:'29/11/2026',t:['⛪ Milanopolis: <b>Duomo nuovo</b> come quello vero (facciata a gradoni con i 6 contrafforti e le guglie, 5 portali, vetrate, archi rampanti, tiburio, guglia maggiore con la Madonnina d\'oro) e <b>Piazza del Duomo</b> grande e rettangolare: statua equestre, portici, arco della Galleria, Arengario, Palazzo Reale, lampioni a candelabro, turisti e piccioni che volano via quando passi.','🚫🚗 In piazza del Duomo non si entra in auto: solo a piedi o in monopattino.','🖐️ Cursore nuovo: una manina gialla.','🚋 Le auto che svoltano non passano più attraverso il tram; banchine del tram arretrate.']},
  {v:'0.113.1',d:'28/11/2026',t:['⛽ Benzina a scelta: al benzinaio e dal garage di casa scegli fino a 1/4, metà, 3/4 o il pieno, con il prezzo di ognuno (o «Niente benzina»).']},
  {v:'0.113.0',d:'28/11/2026',t:['🧪 Stress test Milanopolis: 260 auto e 260 passanti (180 sul telefono), traffico da Milano vera. Dimmi quando il telefono va a scatti!','🛤️ I binari del tram ora passano anche sui ponti dei Navigli.','➖ Le righe bianche di mezzo degli anelli grandi non attraversano più gli incroci.']},
  {v:'0.112.0',d:'28/11/2026',t:['💡 Milanopolis: lampioni che si accendono di notte, con la luce per terra, su tutti e due i lati delle strade e sui ponti.','🚋 Non si passa più attraverso il tram a piedi.','⛵ Fermate delle barche rifatte: dalla strada si scende con una scaletta lungo il muro fino a una passerella di legno appena sopra l\'acqua, con ringhiera, pensilina, salvagente e bitte.','🚶🚗 Ancora più vita: 140 auto e 130 passanti (90 sul telefono).','📱 Sul telefono, quando la risoluzione si abbassa per andare fluido, i bordi a scalini vengono ammorbiditi (anti-aliasing).']},
@@ -792,7 +798,8 @@ function milHit(x,z,m){ const [r,a]=milPolar(x,z), dx=x-MIL.X, dz=z-MIL.Z;
   if(MIL.on && typeof TRANSIT!=='undefined' && TRANSIT.ready && !RIDE.on && transitHit(x,z,m)) return true; /* 28/11 Teo: a piedi si passava attraverso il tram */
   return false; }
 function milSector(list,x,z,m=0){ const [r,a]=milPolar(x,z); for(const b of list){ if(r<b.r0-m||r>b.r1+m) continue; const da=(m/Math.max(r,1))*180/Math.PI; if(milAngIn(a,b.a0-da,b.a1+da)) return true; } return false; }
-const milGround=(x,z)=>(milSector(MIL.side,x,z)||MIL.sideC.some(c=>Math.hypot(x-c.x,z-c.z)<c.r))?0.15:0;
+const inDZ=(x,z,m=0)=>{ const u=x-MIL.X, v=z-MIL.Z; return u>-60-m&&u<62+m&&v>-29-m&&v<29+m; }; /* ⛪ zona di piazza del Duomo: pedonale */
+const milGround=(x,z)=>(inDZ(x,z)||milSector(MIL.side,x,z)||MIL.sideC.some(c=>Math.hypot(x-c.x,z-c.z)<c.r))?0.15:0;
 const milOff=(x,z)=>{ const [r,a]=milPolar(x,z); if(r<266) return false; if(x<MIL.X&&Math.abs(z-MIL.Z)<8.5) return false; if(MIL.stadium&&Math.hypot(x-MIL.stadium[0],z-MIL.stadium[1])<52) return false; if(Math.abs(((a+152.1)%360+540)%360-180)*Math.PI/180*r<5 && r<300) return false; return true; }; // campagna = un po' più lenti
 function buildMilanopolis(){ if(MIL.built) return; MIL.built=true; const T0=performance.now();
   const grp=new THREE.Group(); MIL.group=grp; scene.add(grp); const CX=MIL.X, CZ=MIL.Z, RINGS=MIL_RINGS, RAD=MIL_RAD;
@@ -824,7 +831,7 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
   const nearRad=(r,a,w)=>RAD.some(ra=>Math.abs(((a-ra)%360+540)%360-180)*D*r<w);
   // ---------- LOTTI SPECIALI (al posto degli isolati) ----------
   const SITES=[
-    {k:'galleria',r0:22,r1:47,a0:-113.7,a1:-66.3,g:0xe6dccb}, {k:'scala',r0:50,r1:72,a0:-101.3,a1:-78.7,g:0xe6dccb},
+    {k:'galleria',r0:29,r1:47,a0:-113.7,a1:-66.3,g:0xe6dccb}, {k:'scala',r0:50,r1:72,a0:-101.3,a1:-78.7,g:0xe6dccb},
     {k:'castello',r0:92,r1:155,a0:-149.5,a1:-127,g:0x9ccc78}, {k:'sempione',r0:170,r1:252,a0:-150,a1:-117,g:0x8cc46e},
     {k:'torri',r0:196,r1:252,a0:-178.2,a1:-154.2,g:0xdcd6cc}, {k:'stazione',r0:170,r1:193,a0:-87.8,a1:-68.8,g:0xe2d9c6}, {k:'binari',r0:196,r1:252,a0:-88.3,a1:-68.3,g:0xa89f92},
     {k:'nuova',r0:170,r1:220,a0:-64.5,a1:-44,g:0xd8dde2}, {k:'giardini',r0:136,r1:155,a0:-40,a1:-22,g:0x8cc46e}, {k:'brera',r0:90,r1:110,a0:-122,a1:-110,g:0xe6dccb},
@@ -832,7 +839,7 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     {k:'concess',r0:223,r1:251,a0:26,a1:40,g:0x9a9ea6}, {k:'benzina',r0:196,r1:220,a0:160,a1:178.2,g:0x8f939a}];
   for(const s2 of SITES){ if(s2.k==='darsena') continue; const rin=s2.r0+2.4, mid=(s2.a0+s2.a1)/2; for(const k of ['a0','a1']){ for(const ra of RAD.concat([105,127.8])){ const d=((s2[k]-ra)%360+540)%360-180; if(Math.abs(d)<4.5){ const m=([105,127.8].includes(ra)?6.6:3.5)/rin/D, side=(((mid-ra)%360+540)%360-180)>=0?1:-1; let nv=ra+side*m; nv+=360*Math.round((s2[k]-nv)/360); s2[k]=nv; } } } }
   MIL.sites=SITES; MIL.bside=[];
-  const inSite=(x,z,m=0)=>{ const [r,a]=milPolar(x,z); return SITES.some(s=>r>s.r0-m&&r<s.r1+m&&milAngIn(a,s.a0-m/Math.max(r,1)/D,s.a1+m/Math.max(r,1)/D)) || r<23+m; };
+  const inSite=(x,z,m=0)=>{ const [r,a]=milPolar(x,z); return SITES.some(s=>r>s.r0-m&&r<s.r1+m&&milAngIn(a,s.a0-m/Math.max(r,1)/D,s.a1+m/Math.max(r,1)/D)) || inDZ(x,z,m); };
   // ---------- TERRENO E STRADE ----------
   { /* 28/11 sera (Teo: "il naviglio non ha le sponde"): i Navigli e la Darsena ora sono più bassi della strada, con i muri di pietra.
        Il terreno ha i "buchi" dove passa l'acqua: anelli fatti a fettine radiali, con un taglio dove c'è un canale */
@@ -857,8 +864,6 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     bridgeDeco(CX+Math.cos(t)*81,CZ+Math.sin(t)*81,t,10.4,10.2); }
   { const g=new THREE.PlaneGeometry(220,16); g.rotateX(-Math.PI/2); g.translate(CX-262-100,0.036,CZ); parts.road.push(paintGeo(g,0x55595f,false)); // autostrada da Borgo Karma
     for(let i=0;i<18;i++) flat(4,0.35,CX-272-i*11,CZ,0,0xffd84d); for(const s of [-1,1]) flat(214,0.25,CX-362,CZ+s*7.2,0,0xfffaf0); }
-  // piazza del Duomo (tonda, lastricata)
-  { const g=new THREE.CylinderGeometry(22.6,22.6,0.15,72); g.translate(CX,0.075,CZ); parts.lot.push(paintGeo(g,0xe9e1cf,true)); MIL.sideC.push({x:CX,z:CZ,r:22.6}); ring(22.6,0.5,0xb9b2a6,'side',0.16); }
   // ---------- CANALI: il canale verso la Darsena, la Darsena, il Naviglio Grande e il Naviglio Pavese (dritti nei loro corridoi, con le alzaie e i ponti) ----------
   const canal=(a,r0,r1)=>{ const t=T(a), c=Math.cos(t), s=Math.sin(t), br=RINGS.filter(([R])=>R>r0&&R<r1); MIL.canals.push({a,r0,r1,bridges:br});
     const strip=(ra,rb,w,off,y,col,key,h=0)=>{ const L=rb-ra; if(L<=0.2) return; const m=(ra+rb)/2, x=CX+c*m-s*off, z=CZ+s*m+c*off; if(h){ box(L,h,w,x,y+h/2,z,col,-t,key); } else { const g=new THREE.PlaneGeometry(L,w); g.rotateX(-Math.PI/2); g.rotateY(-t); g.translate(x,y,z); parts[key].push(paintGeo(g,col,false)); } };
@@ -929,13 +934,54 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
   const S=k=>SITES.find(s=>s.k===k), mid=s=>[(s.r0+s.r1)/2,(s.a0+s.a1)/2];
   
   const treesIn=(s,n,mar=4,avoid=()=>false)=>{ for(let i=0;i<n;i++){ const r=s.r0+mar+rnd2()*(s.r1-s.r0-2*mar), a=s.a0+(mar/r)/D+rnd2()*(s.a1-s.a0-2*mar/r/D), [x,z]=P(r,a); if(avoid(x,z)) continue; tree(x,z,1.4+rnd2()*0.8); } };
-  // 1 Duomone (al centro della piazza, facciata verso sud-ovest) e la Madonnina
-  { const f=F(0.01,90), c=0xf6f2ea; boxF(f,0,-2,9,12,30,6,c); boxF(f,0,-2,22,12,9,6,c); boxF(f,0,12,12,15,7,7.5,0xfffaf0); boxF(f,0,-16,10,11,6,5.5,c);
-    for(let i=0;i<11;i++) for(const sx of [-5,5]){ const [x,z]=f.at(sx,-15+i*2.7); cyl(0.05,0.45,3.6,x,13.8,z,0xfffaf0,6); }
-    for(let i=0;i<6;i++){ const [x,z]=f.at(-10+i*4,12+3.6); cyl(0.05,0.4,4,x,17,z,0xfffaf0,6); }
-    const [x,z]=f.at(0,-2); cyl(0.2,1.8,10,x,17,z,0xfffaf0,8); cyl(0.5,0.5,1.7,x,22.8,z,0xf0b23a,8);
-    for(let i=-15;i<=12;i+=3){ const [qx,qz]=f.at(0,i); MIL.solids.push({x:qx,z:qz,r:4.7}); } for(const dx of [-9,-5,5,9]){ const [qx,qz]=f.at(dx,-2); MIL.solids.push({x:qx,z:qz,r:4.6}); } for(const dx of [-4,4]){ const [qx,qz]=f.at(dx,12); MIL.solids.push({x:qx,z:qz,r:3.6}); }
-    for(let i=0;i<10;i++){ const a=i/10*360; if(milAngIn(a,60,120)) continue; const [tx,tz]=P(19.5,a); cyl(0.07,0.1,3.8,tx,1.9+0.15,tz,0x3a3d44,6,'furn'); box(0.45,0.3,0.45,tx,4.1,tz,0xfff1b8,0,'furn'); MIL.solids.push({x:tx,z:tz,r:0.15}); } }
+  // 1 ⛪ DUOMO E PIAZZA DEL DUOMO (28-29/11, Teo: "fallo uguale identico alla realtà, la piazza più grande, togli dei palazzi; in piazza solo a piedi e in monopattino")
+  //   Come a Milano: piazza rettangolare a ovest, facciata del Duomo verso ovest, la Galleria con l'arco trionfale sul lato nord (portici settentrionali),
+  //   portici meridionali e Arengario a sud, Palazzo Reale a fianco del Duomo, la statua equestre in mezzo. Duomo in scala ridotta (il vero è ~158×93 m, guglia 108 m).
+  { const U=CX, V=CZ, M1=0xf4ece4, M2=0xefe4da, SP=0xfbf7f1, BLU=0x2c3e66, DK=0x3a3530;
+    const bx=(w,h,d,u,y,v,col,key='b')=>box(w,h,d,U+u,y,V+v,col,0,key), cy=(r1,r2,h,u,y,v,col,seg=8,key='b')=>cyl(r1,r2,h,U+u,y,V+v,col,seg,key);
+    const spire=(u,v,y,h=4,r=0.32)=>{ cy(0.04,r,h,u,y+h/2,v,SP,6); cy(0.1,0.12,0.45,u,y+h+0.22,v,0xe8dfd2,5); cy(r*0.8,r*1.1,0.5,u,y+0.25,v,SP,6); };
+    const prism=(len,wid,hgt,u,y,v,col,alongX=true)=>{ const sh=new THREE.Shape(); sh.moveTo(-wid/2,0); sh.lineTo(wid/2,0); sh.lineTo(0,hgt); sh.lineTo(-wid/2,0); const g=new THREE.ExtrudeGeometry(sh,{depth:len,bevelEnabled:false}); g.translate(0,0,-len/2); if(alongX) g.rotateY(Math.PI/2); g.translate(U+u,y,V+v); parts.b.push(paintGeo(g,col,true)); };
+    // --- piazza: lastricato, fasce di granito, cordolo
+    bx(122,0.15,58,1,0.075,0,0xe6dfd2,'lot'); for(const [w,d,u,v] of [[122,0.3,1,-29],[122,0.3,1,29],[0.3,58,-60,0],[0.3,58,62,0]]) bx(w,0.2,d,u,0.1,v,0xb9b2a6,'side');
+    for(let u=-54;u<=4;u+=6) flat(0.22,46,U+u,V,0,0xd3cab9,'mark',0.156); for(let v=-18;v<=18;v+=6) flat(62,0.22,U-25,V+v,0,0xd3cab9,'mark',0.156);
+    for(const v of [-21.5,21.5]) flat(62,0.6,U-25,V+v,0,0xc9bfae,'mark',0.157);
+    // --- il Duomo (facciata a u=8, verso ovest)
+    bx(46,14,22,31,7.15,0,M1); for(const sg of [-1,1]) bx(42,10,4.2,32,5.15,sg*13.1,M2); bx(10,14,42,41,7.15,0,M1); cy(9,9,14,54,7.15,0,M1,18);
+    prism(46,22.4,2.6,31,14.15,0,0xe9e2d8); prism(42.4,10,2.6,41,14.15,0,0xe9e2d8,false); cy(0.2,9.2,2.6,54,15.45,0,0xe9e2d8,18);
+    for(const sg of [-1,1]){ for(let u=11;u<=53;u+=4){ if(u>35&&u<47) continue; bx(0.9,11.6,0.9,u,5.95,sg*15.4,M1); spire(u,sg*15.4,11.75,3.4,0.3); bx(0.85,14.2,0.85,u,7.25,sg*11.3,M1); spire(u,sg*11.3,14.35,4,0.32);
+        const g=new THREE.BoxGeometry(0.35,0.4,4.6); g.rotateX(sg*0.42); g.translate(U+u,12.9,V+sg*13.35); parts.b.push(paintGeo(g,SP,true)); /* archi rampanti */
+        if(u<51){ bx(0.12,5,1.8,u+2,5.3,sg*15.26,BLU); bx(0.12,0.4,1.9,u+2,8.0,sg*15.26,M1); bx(0.1,3,1.5,u+2,11.8,sg*11.16,BLU); } } /* vetrate */
+      for(const u of [36,41,46]){ bx(0.9,14.2,0.9,u,7.25,sg*21.3,M1); spire(u,sg*21.3,14.35,4.5,0.34); } bx(0.12,8,5,41,6.5,sg*21.06,BLU); spire(41,sg*21,16.7,3,0.3); }
+    for(let i=0;i<9;i++){ const a=-Math.PI/2+i/8*Math.PI; spire(54+Math.cos(a)*9.2,Math.sin(a)*9.2,14.15,4,0.32); }
+    cy(5.2,5.2,5,41,19.2,0,M1,8); for(let i=0;i<8;i++){ const a=i/8*Math.PI*2; spire(41+Math.cos(a)*5.3,Math.sin(a)*5.3,21.7,3,0.3); } /* tiburio */
+    cy(0.22,3.0,15,41,29.2,0,SP,8); cy(3.3,3.3,0.35,41,22.6,0,M1,8); for(let k=0;k<3;k++) cy(2.4-k*0.6,2.4-k*0.6,0.25,41,25.5+k*3.2,0,M1,8); /* guglia maggiore */
+    cy(0.12,0.32,1.4,41,37.4,0,0xf0b23a,8); cy(0.22,0.22,0.4,41,38.3,0,0xf0b23a,8); { const g=new THREE.TorusGeometry(0.34,0.05,5,12); g.translate(U+41,38.4,V); parts.b.push(paintGeo(g,0xf0b23a,true)); } /* la Madonnina */
+    { const sh=new THREE.Shape(); for(const [x,y] of [[-15,0],[15,0],[15,11],[11,12.5],[7,14.5],[7,16],[0,22],[-7,16],[-7,14.5],[-11,12.5],[-15,11]]) (x===-15&&y===0)?sh.moveTo(x,y):sh.lineTo(x,y); sh.lineTo(-15,0);
+      const g=new THREE.ExtrudeGeometry(sh,{depth:1.4,bevelEnabled:false}); g.rotateY(Math.PI/2); g.translate(U+6.8,0,V); parts.b.push(paintGeo(g,M2,true)); } /* facciata a gradoni con il timpano */
+    for(const [v,h] of [[-15,13],[-9.2,15.5],[-3.4,19.5],[3.4,19.5],[9.2,15.5],[15,13]]){ bx(1.4,h,1.4,6.2,h/2+0.15,v,M1); spire(6.2,v,h+0.15,5,0.45); for(let y=3;y<h-1;y+=3.2) bx(0.2,0.25,1.6,5.45,y,v,SP); } /* i 6 contrafforti con le guglie */
+    for(const [v,w,h] of [[-12.1,2.6,4.8],[-6.3,2.6,4.8],[0,3.8,6.6],[6.3,2.6,4.8],[12.1,2.6,4.8]]){ bx(0.14,h,w,6.72,h/2+0.15,v,0x5a4632); bx(0.5,0.35,w+0.9,6.5,h+0.45,v,SP); prism(0.5,w+0.6,1.1,6.5,h+0.6,v,SP,false);
+      if(Math.abs(v)>1){ bx(0.12,3.2,1.9,6.72,9.2,v,BLU); bx(0.3,0.3,2.3,6.6,10.95,v,SP); } } /* 5 portali con il timpano e le finestre */
+    bx(0.12,6,3.4,6.72,14,0,BLU); prism(0.12,3.4,1.7,6.72,17,0,BLU,false); bx(0.3,0.3,30,6.6,10.5,0,SP); for(const v of [-11,-7,7,11]) spire(7.5,v,v>0?(v>9?12.5:14.5):(v<-9?12.5:14.5),2.6,0.26); spire(7.5,0,22,4,0.36);
+    bx(1.8,0.25,32,5.0,0.27,0,0xe1d9cc,'side'); bx(1.2,0.25,32,5.6,0.52,0,0xe1d9cc,'side'); /* gradini */
+    MIL.solids.push({x0:U+4.6,x1:U+54,z0:V-15.9,z1:V+15.9},{x0:U+36,x1:U+46,z0:V-21.8,z1:V+21.8},{x:U+54,z:V,r:9.3});
+    // --- statua equestre al centro della piazza
+    { const u=-30, BR=0x48574e; bx(7,1.2,4.6,u,0.75,0,0xd6cfc3); bx(5.6,3.2,3.2,u,3.15,0,0xe4ddd1); bx(6.2,0.45,3.8,u,4.95,0,0xd6cfc3); for(const sg of [-1,1]) bx(4.2,1.8,0.08,u,3.2,sg*1.62,BR);
+      bx(3.4,1.3,1.1,u,6.7,0,BR); const nk=new THREE.BoxGeometry(0.9,1.5,0.7); nk.rotateZ(-0.6); nk.translate(U+u+1.9,7.6,V); parts.b.push(paintGeo(nk,BR,true)); bx(1.2,0.55,0.55,u+2.6,8.2,0,BR);
+      for(const [du,dv] of [[-1.3,-0.38],[-1.3,0.38],[1.2,-0.38],[1.2,0.38]]) cy(0.13,0.12,1.6,u+du,5.95,dv,BR,6); bx(0.25,1.2,0.25,u-1.85,6.3,0,BR);
+      bx(0.7,1.4,0.6,u+0.2,7.9,0,BR); cy(0.3,0.3,0.5,u+0.2,8.85,0,BR,8); cy(0.45,0.45,0.12,u+0.2,9.15,0,BR,8); for(const sg of [-1,1]) bx(0.3,0.9,0.25,u+0.3,7.0,sg*0.55,BR);
+      MIL.solids.push({x:U+u,z:V,r:3.8}); }
+    // --- portici settentrionali con l'arco della Galleria, portici meridionali, Arengario, Palazzo Reale
+    const portico=(u0,u1,v0,v1,h,col,face)=>{ const w=u1-u0, d=v1-v0, uc=(u0+u1)/2, vc=(v0+v1)/2; bx(w,h,d,uc,h/2+0.15,vc,col); bx(w+0.4,0.6,d+0.4,uc,h+0.45,vc,new THREE.Color(col).multiplyScalar(0.9).getHex());
+      const fv=face>0?v1+0.05:v0-0.05; bx(w,4.6,0.12,uc,2.45,fv,0x6f6658); for(let u=u0+1;u<=u1-0.6;u+=3.4){ bx(0.6,4.6,0.6,u,2.45,fv+face*0.25,0xf1e7d4); for(const y of [7,10.2,13.4]) if(y<h-1.5&&u+1.7<u1) bx(1.3,2.0,0.12,u+1.7,y,fv,0x5a6a7c); }
+      for(let u=u0+1;u<=u1-0.6;u+=2.4) bx(0.18,0.8,0.18,u,h+1.15,v0+(face>0?d-0.3:0.3),0xf1e7d4); MIL.solids.push({x0:U+u0,x1:U+u1,z0:V+v0,z1:V+v1}); };
+    portico(-58,-9,-29,-23.6,17,0xe8d9bd,1); portico(-58,-30,23.6,29,17,0xe8d9bd,-1); portico(-28,-12,23.6,29,19,0xd9c9a6,-1); portico(10,34,23.8,29,15,0xe3cfa8,-1);
+    { const u=-2, v0=-29, v1=-23.4; for(const [a,b] of [[-9,-5.5],[1.5,5]]){ bx(b-a,24,v1-v0,u+(a+b)/2,12.15,(v0+v1)/2,0xead7b4); MIL.solids.push({x0:U+u+a,x1:U+u+b,z0:V+v0,z1:V+v1}); }
+      bx(7,9,v1-v0,u-2,19.65,(v0+v1)/2,0xead7b4); { const g=new THREE.CylinderGeometry(3.5,3.5,v1-v0+0.1,20,1,false,0,Math.PI); g.rotateX(Math.PI/2); g.rotateZ(Math.PI/2); g.rotateY(0); g.translate(U+u-2,15.15,V+(v0+v1)/2); } bx(15,3,6.2,u-2,25.6,(v0+v1)/2,0xe2cfa9);
+      for(const du of [-6.4,-5.2,1.2,2.4]) bx(0.8,15,0.8,u+du,7.65,v1+0.35,0xf6ecd8); bx(14.6,0.7,0.9,u-2,15.5,v1+0.3,0xf6ecd8); for(const du of [-7,-2,3]) cy(0.25,0.3,1.6,u+du,27.9,v1-0.6,0xf6ecd8,6); }
+    // --- lampioni a candelabro, chioschi, alberelli in vaso
+    for(const v of [-19.5,19.5]) for(let u=-54;u<=0;u+=11){ cy(0.12,0.18,4.4,u,2.35,v,0x2a3a32,8,'furn'); bx(1.6,0.08,0.08,u,4.3,v,0x2a3a32,'furn'); for(const du of [-0.75,0,0.75]){ const g=new THREE.BoxGeometry(0.32,0.45,0.32); g.translate(U+u+du,du?4.55:4.85,V+v); parts.bulb.push(paintGeo(g,0xffffff,false)); } lampLight(U+u,0,V+v,true); MIL.solids.push({x:U+u,z:V+v,r:0.2}); }
+    for(const [u,v] of [[-52,-17],[-52,17]]){ box(2.4,2.4,1.8,U+u,1.35,V+v,0x2f6b4f); box(2.8,0.25,2.2,U+u,2.7,V+v,0x24533d); MIL.solids.push({x:U+u,z:V+v,r:1.5}); }
+    MIL.plazaPigeons={x0:U-56,x1:U+4,z0:V-21,z1:V+21}; }
   // 2 Galleria (a croce, si attraversa a piedi) · 3 Teatro alla Scaletta con la sua piazzetta
   { const f=F(35.5,-90); for(const [dx,dr] of [[-5.5,-4.6],[5.5,-4.6],[-5.5,4.6],[5.5,4.6]]){ boxF(f,dx,dr,6.6,9.5,5.6,4.9,0xf0dcb8); boxF(f,dx,dr,7,0.5,6,9.9,0xd8c09a); solidF(f,dx,dr,6.6,5.6); } /* 28/11: palazzi d'angolo un po' più piccoli, prima sporgevano in strada */
     boxF(f,0,0,19,0.35,3.6,9.8,0xbfdcef); boxF(f,0,0,4.4,0.35,16,9.8,0xbfdcef); const [x,z]=f.at(0,0); cyl(3.2,3.4,3,x,11.3,z,0xcfe6f2,12); }
@@ -1011,7 +1057,7 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     let nb=0; for(const [R,w] of RINGS){ if(R<100||R===162||R===258) continue; for(const sg of [-1,1]){ const rr=R+sg*(w/2+1.2), n=Math.round(2*Math.PI*rr/15); for(let i=0;i<n;i++){ const a=(i+0.25)/n*360; if(nearRad(rr,a,7)) continue; const [x,z]=P(rr,a); if(stree(x,z)&&(++nb)%4===0){ const [bx,bz]=P(rr,a+2.2/rr/D); if(!milHit(bx,bz,0.6)&&milSector(MIL.side,bx,bz)){ cyl(0.25,0.22,0.8,bx,0.55,bz,0x3f7a52,10,'furn'); MIL.solids.push({x:bx,z:bz,r:0.28}); } } } } }
     // edicole verdi nelle piazze
     const kiosk=(x,z,yaw)=>{ box(2.4,2.4,1.8,x,1.35,z,0x2f6b4f,yaw); box(2.8,0.25,2.2,x,2.7,z,0x24533d,yaw); box(2.2,0.9,0.1,x+Math.sin(yaw)*0.95,1.2,z+Math.cos(yaw)*0.95,0xf4efe6,yaw,'furn'); MIL.solids.push({x,z,r:1.5}); };
-    { const [x,z]=P(17,150); kiosk(x,z,-T(150)+Math.PI/2); const [x2,z2]=P(17,30); kiosk(x2,z2,-T(30)-Math.PI/2); }
+    
     for(const k of ['stazione','nuova','bocconi','scala']){ const s2=S(k), r=s2.r0+4.2, a=s2.a0+(s2.a1-s2.a0)*0.2, [x,z]=P(r,a); if(!milHit(x,z,2)) kiosk(x,z,-T(a)+Math.PI); }
     // campagna: campi coltivati a strisce, filari di pioppi, cascine con il tetto di coppi, alberi sparsi
     const farm=(x,z,yaw)=>{ const c=0xf1e3c4, rf=0xbf5f3e; box(16,5,7,x,2.5,z,c,yaw); box(7,5,12,x+Math.cos(yaw)*-4.5-Math.sin(yaw)*-9.5,2.5,z+Math.sin(yaw)*4.5+Math.cos(yaw)*-9.5,c,yaw);
@@ -1048,8 +1094,6 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     const bin=(x,z)=>{ cyl(0.25,0.22,0.8,x,0.55,z,0x3f7a52,10,'furn'); MIL.solids.push({x,z,r:0.28}); };
     const fountain=(x,z,R=3)=>{ if(!inSite(x,z,-(R+2.6))) return; /* dentro il lotto */ cyl(R,R+0.2,0.6,x,0.45,z,0xd8cdb6,24); const g=new THREE.CircleGeometry(R-0.3,24); g.rotateX(-Math.PI/2); g.translate(x,0.78,z); parts.water.push(paintGeo(g,0x7fc4ea,false)); cyl(0.35,0.5,1.8,x,1.5,z,0xd8cdb6,10); cyl(1.1,0.4,0.35,x,2.5,z,0xd8cdb6,14); cyl(0.12,0.12,0.9,x,3.1,z,0x9fd8f5,8); MIL.solids.push({x,z,r:R+0.2}); };
     const faceTo=(x,z,tx,tz)=>Math.atan2(tx-x,tz-z);
-    // piazza del Duomo: panchine tra i lampioni e la statua a cavallo davanti alla facciata
-    for(let i=0;i<10;i++){ const a=i/10*360+18; if(milAngIn(a,55,125)) continue; const [x,z]=P(20.6,a); bench(x,z,faceTo(x,z,CX,CZ)); }
     // Castello: la fontana davanti (la "torta degli sposi") con le panchine intorno
     { const f=F(124,-138.5), [x,z]=f.at(0,-24); fountain(x,z,4.2); for(let i=0;i<6;i++){ const a=i/6*Math.PI*2, bx=x+Math.cos(a)*7.5, bz=z+Math.sin(a)*7.5; bench(bx,bz,faceTo(bx,bz,x,z)); } }
     // Parco Semplicione: panchine e cestini lungo il vialetto
@@ -1098,6 +1142,9 @@ function mEdgePos(e,u){ const D=Math.PI/180; let x,z,hx,hz; if(e.kind==='ring'){
   const lane=Math.min(2.2,e.w/4); return {x:x-hz*lane, z:z+hx*lane, hx, hz}; }
 function mBez(a,b,c,u){ const k=1-u; return {x:k*k*a.x+2*k*u*b.x+u*u*c.x, z:k*k*a.z+2*k*u*b.z+u*u*c.z}; }
 function milSpawnLife(){ if(MLIFE.ready) return; MLIFE.ready=true; milGraph(); const E=MLIFE.edges;
+  /* ⛪ turisti in piazza del Duomo e i piccioni (29/11) */ MLIFE.tour=[]; const PZ=MIL.plazaPigeons; if(PZ){ const NT=ECO?18:32; for(let i=0;i<NT;i++){ const h=makeHuman({av:avRandom(i+900)},null); const x=PZ.x0+Math.random()*(PZ.x1-PZ.x0), z=PZ.z0+Math.random()*(PZ.z1-PZ.z0); MLIFE.tour.push({...h,x,z,yaw:Math.random()*6,tx:x,tz:z,wait:Math.random()*4,cur:0}); }
+    const pg=new THREE.BoxGeometry(0.16,0.14,0.3); pg.translate(0,0.09,0); const hd=new THREE.BoxGeometry(0.09,0.09,0.1); hd.translate(0,0.2,0.15); const PG=mergeGeometries([pg,hd]); const NPg=ECO?40:70; const im=new THREE.InstancedMesh(PG,toon({color:0x8a8f99}),NPg); im.frustumCulled=false; MIL.group.add(im);
+    MLIFE.pig={im,list:Array.from({length:NPg},()=>({x:PZ.x0+Math.random()*(PZ.x1-PZ.x0),z:PZ.z0+Math.random()*(PZ.z1-PZ.z0),y:0.15,yaw:Math.random()*6,fly:0,hop:Math.random()*3})),m:new THREE.Matrix4(),q:new THREE.Quaternion(),e:new THREE.Euler()}; }
   const NC=260; /* 28/11 sera: stress test chiesto da Teo, traffico "come Milano" */ /* stesso numero su telefono e PC (multigiocatore); 28/11 sera Teo: "la città sembra vuota" (prima 70) */ for(let i=0;i<NC;i++){ const e=E[(i*37+11)%E.length]; const MF=['berlina','taxi','suv','wagon','citycar','sportiva','furgone','moto','berlina','taxi','camion','wagon','suv','citycar','bus','moto']; const V=makeTrafficVehicle(MF[i%MF.length],i+40);
     MLIFE.cars.push({...V,e,u:0.1+((i*0.37)%0.8),mode:'lane',speed:0,x:0,z:0,yaw:0,lean:0,vmax:Math.min(V.vmax||8.5,9.5)}); }
   const B=MIL.bside||[], NP=ECO?180:260; /* prima 20/34 */ for(let i=0;i<NP&&B.length;i++){ const b=B[(i*13+5)%B.length]; const av=avRandom(i+301); const h=makeHuman({av},null); h.A.walk.time=Math.random()*1.5;
@@ -1110,24 +1157,26 @@ function mPedPos(p,t){ t=((t%p.per)+p.per)%p.per; const s=p.seg; let a,r;
   else if((t-=s[1])<s[2]){ const k=t/s[2]; r=p.rI; a=p.aI1+(p.aI0-p.aI1)*k; }
   else { t-=s[2]; const k=t/s[3]; r=p.rI+(p.rO-p.rI)*k; a=p.aI0+(p.aO0-p.aI0)*k; }
   return mPolarP(r,a); }
-function milLifeVisible(on){ for(const c of MLIFE.cars) c.m.visible=on; for(const p of MLIFE.peds) p.g.visible=on; }
+function milLifeVisible(on){ for(const c of MLIFE.cars) c.m.visible=on; for(const p of MLIFE.peds) p.g.visible=on; for(const p of (MLIFE.tour||[])) p.g.visible=on; if(MLIFE.pig) MLIFE.pig.im.visible=on; }
 let mFrame=0;
 function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, ph=MIL.phase||'Ag', lock=MLIFE.lock||(MLIFE.lock={}); const PX=player.pos.x, PZ=player.pos.z, me=player.veh;
   /* 28/11 sera (Teo: "le auto si impallano tutte"): nella prova di 10 minuti erano ferme tutte e 70. Causa: chi girava nell'incrocio si fermava per le auto in coda
      sulla strada laterale e intanto teneva occupato l'incrocio → blocco a catena. Ora: in corsia si segue chi sta davanti nella STESSA corsia;
      si entra nell'incrocio solo col verde, con l'incrocio libero e se nella strada dove si va c'è posto; chi è nell'incrocio non si ferma più (solo per te o per il tram). */
+  if(me&&me.name!=='monopattino'&&inDZ(me.x,me.z,5)&&!(MIL.dzT>0)){ MIL.dzT=8; copMsgT=4; msg.innerHTML='🚫 <b>Piazza del Duomo</b>: zona pedonale, in auto non si entra. Scendi e vai a piedi (o in monopattino).'; } if(MIL.dzT>0) MIL.dzT-=dt;
   const byE=new Map(); for(const c of cars){ if(c.mode!=='lane') continue; let a=byE.get(c.e); if(!a) byE.set(c.e,a=[]); a.push(c); } for(const a of byE.values()) a.sort((p,q)=>p.u-q.u);
+  const tramNear=(n,rad)=>{ if(!TRANSIT.ready||n.R!==162) return false; const [nx,nz]=mPolarP(n.R,n.ra); for(const t of TRANSIT.list){ if(t.kind!=='tram') continue; for(const sg of t.segs){ if((sg.position.x-nx)**2+(sg.position.z-nz)**2<rad*rad) return true; } } return false; };
   const room=(e)=>{ const a=byE.get(e); if(!a||!a.length) return 1e9; return a[0].u*e.L-(a[0].len||4.2)/2; };
   for(const c of cars){ const fx=Math.sin(c.yaw), fz=Math.cos(c.yaw); let target=c.mode==='turn'?5:c.vmax, block=false, meBlock=false; const half=(c.len||4.2)/2;
     { const tx=me?me.x:PX, tz=me?me.z:PZ, dx=tx-c.x, dz=tz-c.z, f=dx*fx+dz*fz, l=Math.abs(dx*fz-dz*fx); if(f>0.3&&f<half+6&&l<(me?2.1:1.4)){ block=true; meBlock=true; } }
-    if(!block&&TRANSIT.ready&&c.mode==='lane') for(const t of TRANSIT.list){ if(t.kind!=='tram') continue; for(const sg of t.segs){ const dx=sg.position.x-c.x, dz=sg.position.z-c.z, f=dx*fx+dz*fz, l=Math.abs(dx*fz-dz*fx); if(f>0.5&&f<half+9&&l<1.9){ block=true; break; } } if(block) break; }
+    if(!block&&TRANSIT.ready) for(const t of TRANSIT.list){ if(t.kind!=='tram') continue; for(const sg of t.segs){ const dx=sg.position.x-c.x, dz=sg.position.z-c.z, f=dx*fx+dz*fz, l=Math.abs(dx*fz-dz*fx); if(f>0.5&&f<half+(c.mode==='turn'?5:9)&&l<(c.mode==='turn'?2.6:1.9)){ block=true; break; } } if(block) break; }
     if(block) target=0;
     if(meBlock && c.speed<0.5){ c.meWait=(c.meWait||0)+dt; if(c.meWait>1.2 && !(c.honkT>0)){ try{ if(AUD.ready&&soundOn) horn(Math.random()-0.5); }catch(e){} c.honkT=3; } } else c.meWait=0; if(c.honkT>0) c.honkT-=dt;
     if(c.mode==='lane'){ const e=c.e, remain=(1-c.u)*e.L, node=MLIFE.nodes[e.to];
       { const a=byE.get(e), i=a.indexOf(c), ld=a[i+1]; if(ld){ const gap=(ld.u-c.u)*e.L-((ld.len||4.2)/2+half); target=Math.min(target,Math.max(0,(gap-1.8)*1.2)); } }
       let red=false; if(node.light){ const myG=e.kind==='rad'?'A':'B'; red=!(ph===myG+'g') && !(ph===myG+'y' && remain<3+c.speed*0.3); }
       if(!c.nx||c.nx.from!==e.to){ const outs=MLIFE.out[e.to].filter(n=>n.to!==e.from); c.nx=outs.length?outs[Math.floor(Math.random()*outs.length)]:MLIFE.out[e.to][0]; }
-      const go=!red && !(lock[e.to]&&lock[e.to]!==c) && room(c.nx)>half+3.5;
+      const go=!red && !(lock[e.to]&&lock[e.to]!==c) && room(c.nx)>half+3.5 && !tramNear(node,13); /* 29/11 Teo: le auto che svoltavano passavano attraverso il tram */
       if(!go && remain<16) target=Math.min(target,Math.max(0,(remain-0.3)*1.5));
       c.speed=THREE.MathUtils.damp(c.speed,target,target<c.speed?6:1.4,dt); c.u=Math.min(1,c.u+c.speed*dt/Math.max(e.L,1)); if((1-c.u)*e.L<0.45) c.u=1; /* prima restava ferma a pochi centimetri dalla linea e non ripartiva più */
       if(c.u>=1){ if(!go){ c.speed=0; c.wait=(c.wait||0)+dt; if(c.wait>12){ const outs=MLIFE.out[e.to].filter(n=>n.to!==e.from&&room(n)>half+3.5); if(outs.length) c.nx=outs[Math.floor(Math.random()*outs.length)]; } }
@@ -1143,6 +1192,16 @@ function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, 
     { const fw=c.m.userData.fw; if(fw&&fw.length) for(const f of fw) f.w.rotation.x+=c.speed*dt/f.r; }
     try{ trafficHits(c); }catch(e){}
     c.m.position.set(c.x,0,c.z); c.m.rotation.set(-THREE.MathUtils.clamp((target-c.speed)*0.004,-0.03,0.03),c.yaw,0,'YXZ'); if(c.m.userData.rider&&!c.m.userData.rider.posed) poseMotoRider(c.m); }
+  if(MLIFE.tour&&MLIFE.tour.length){ const BB=MIL.plazaPigeons, near=Math.abs(PX-(BB.x0+BB.x1)/2)<130&&Math.abs(PZ-(BB.z0+BB.z1)/2)<110;
+    for(const p of MLIFE.tour){ p.g.visible=near; if(!near) continue; let sp=0;
+      if(p.wait>0){ p.wait-=dt; } else { const dx=p.tx-p.x, dz=p.tz-p.z, d=Math.hypot(dx,dz); if(d<0.4){ p.wait=2+Math.random()*7; p.tx=BB.x0+Math.random()*(BB.x1-BB.x0); p.tz=BB.z0+Math.random()*(BB.z1-BB.z0); if(milHit(p.tx,p.tz,0.6)){ p.tx=p.x; p.tz=p.z; } }
+        else { sp=0.9; const nx=p.x+dx/d*sp*dt, nz=p.z+dz/d*sp*dt; const tx=me?me.x:PX, tz=me?me.z:PZ; if(Math.hypot(nx-tx,nz-tz)<1.2||milHit(nx,nz,0.35)){ sp=0; p.wait=1.5; p.tx=p.x; p.tz=p.z; } else { p.x=nx; p.z=nz; p.yaw=THREE.MathUtils.damp(p.yaw,p.yaw+Math.atan2(Math.sin(Math.atan2(dx,dz)-p.yaw),Math.cos(Math.atan2(dx,dz)-p.yaw)),8,dt); } } }
+      p.cur=THREE.MathUtils.damp(p.cur||0,sp,6,dt); p.g.position.set(p.x,0.15,p.z); p.g.rotation.set(0,p.yaw,0); animHuman(p,p.cur,dt,true); }
+    const PG=MLIFE.pig; if(PG){ PG.im.visible=near; if(near){ const tx=me?me.x:PX, tz=me?me.z:PZ; PG.list.forEach((b,k)=>{ const d=Math.hypot(b.x-tx,b.z-tz);
+        if(b.fly<=0 && d<(me?6:3.2)){ b.fly=2.2+Math.random(); b.vx=(b.x-tx)/(d||1)*4+Math.random()-0.5; b.vz=(b.z-tz)/(d||1)*4+Math.random()-0.5; }
+        if(b.fly>0){ b.fly-=dt; b.y=0.15+Math.sin(Math.min(1,(2.6-b.fly)/2.6)*Math.PI)*5; b.x=Math.min(BB.x1,Math.max(BB.x0,b.x+b.vx*dt)); b.z=Math.min(BB.z1,Math.max(BB.z0,b.z+b.vz*dt)); b.yaw=Math.atan2(b.vx,b.vz); if(b.fly<=0) b.y=0.15; }
+        else { b.hop-=dt; if(b.hop<0){ b.hop=0.6+Math.random()*2.5; b.yaw+=(Math.random()-0.5)*2; b.x+=Math.sin(b.yaw)*0.25; b.z+=Math.cos(b.yaw)*0.25; if(milHit(b.x,b.z,0.1)){ b.x-=Math.sin(b.yaw)*0.25; b.z-=Math.cos(b.yaw)*0.25; } } }
+        PG.e.set(0,b.yaw,0); PG.q.setFromEuler(PG.e); PG.m.compose(new THREE.Vector3(b.x,b.y+(b.fly>0?0:Math.max(0,Math.sin(b.hop*20))*0.04),b.z),PG.q,new THREE.Vector3(1,1,1)); PG.im.setMatrixAt(k,PG.m); }); PG.im.instanceMatrix.needsUpdate=true; } } }
   // passanti: girano intorno al loro isolato sul marciapiede; si fermano se gli passi davanti
   for(const p of MLIFE.peds){ const d2=(p.x-PX)**2+(p.z-PZ)**2, near=d2<(ECO?35*35:90*90); p.g.visible=d2<(ECO?95*95:140*140); /* telefono: passanti lontani animati 1 volta ogni 3 e nascosti oltre 95 m */ if(!p.g.visible&&mFrame%8) continue;
     const [nx,nz]=mPedPos(p,p.t+p.dir*0.6); let sp=p.speed; const tx=me?me.x:PX, tz=me?me.z:PZ; if(Math.hypot(nx-tx,nz-tz)<(me?3:1.3)) sp=0;
@@ -1191,7 +1250,7 @@ function milTransitBuild(){ if(TRANSIT.ready) return; TRANSIT.ready=true; const 
   /* 28/11 sera (Teo: "rendi dettagliati tram e barche con le varie pensiline") */
   const B3=(w,h,d,x,y,z,yaw,X,Z,col)=>{ const g=new THREE.BoxGeometry(w,h,d); g.translate(x,y,z); g.rotateY(yaw); g.translate(X,0,Z); add(g,col); };
   const C3=(r1,r2,h,x,y,z,yaw,X,Z,col,seg=8)=>{ const g=new THREE.CylinderGeometry(r1,r2,h,seg); g.translate(x,y,z); g.rotateY(yaw); g.translate(X,0,Z); add(g,col); };
-  for(const a of stopsT) for(const [rr,lr] of [[156.4,159.8],[167.6,164.2]]){ const [x,z]=P(rr,a), yaw=-a*D+Math.PI/2, f=rr<162?1:-1;
+  for(const a of stopsT) for(const [rr,lr] of [[155.5,159.8],[168.5,164.2]]){ /* 29/11: banchine un po' più indietro, prima sporgevano sulla strada */ const [x,z]=P(rr,a), yaw=-a*D+Math.PI/2, f=rr<162?1:-1;
     B3(8.5,0.18,1.9,0,0.09,0.05*f,yaw,x,z,0xd8cdb6); B3(8.5,0.04,0.25,0,0.19,0.9*f,yaw,x,z,0xf2d23a); /* banchina rialzata con la riga gialla */
     B3(5.4,0.12,2.1,0,2.62,0,yaw,x,z,0x2f6b4f); B3(5.6,0.18,0.12,0,2.5,1.05*f,yaw,x,z,0x24553f); B3(5.2,0.06,1.9,0,2.53,0,yaw,x,z,0xf4f0e4); /* tetto con gronda */
     for(const sx of [-2.5,2.5]) for(const sz of [-0.75,0.6]) B3(0.1,2.5,0.1,sx,1.3,sz*f,yaw,x,z,0x3a3d44);
@@ -1779,7 +1838,7 @@ function makeVehicle(cfg){ const v=Object.assign({group:new THREE.Group(),leanG:
 function addWheel(v,obj,parent,front,steerG){ const piv=new THREE.Group(); parent.add(piv); v.group.updateMatrixWorld(true);
   piv.position.copy(parent.worldToLocal(obj.getWorldPosition(new V3()))); piv.attach(obj); v.wheels.push({piv,obj,front,base:obj.quaternion.clone(),steerG}); }
 function vehCircles(v,x,z,yaw){ const s=Math.sin(yaw), c=Math.cos(yaw); return v.circles.map(([cx,cz,r])=>[x+cx*c+cz*s, z-cx*s+cz*c, r]); }
-function vehFree(v,x,z,yaw){ if(MIL.on){ for(const [px,pz,r] of vehCircles(v,x,z,yaw)) if(!inMap(px,pz)||milHit(px,pz,r)||(v===player.veh&&(milLifeHit(px,pz,r)||transitHit(px,pz,r)))) return false; return true; } for(const [px,pz,r] of vehCircles(v,x,z,yaw)){
+function vehFree(v,x,z,yaw){ if(MIL.on){ for(const [px,pz,r] of vehCircles(v,x,z,yaw)) if(!inMap(px,pz)||milHit(px,pz,r)||(v.name!=='monopattino'&&inDZ(px,pz,r*0.5))||(v===player.veh&&(milLifeHit(px,pz,r)||transitHit(px,pz,r)))) return false; return true; } for(const [px,pz,r] of vehCircles(v,x,z,yaw)){
     if(height(px,pz)<-0.05 || !inMap(px,pz)) return false; for(const b of BOXES) if(boxDist(b,px,pz)<r) return false; for(const c of TRAFFIC) if(inVeh(c,px,pz,r) && (c.x-x)**2+(c.z-z)**2 <= (c.x-v.x)**2+(c.z-v.z)**2+1e-4) return false; for(const c of POLICE) if((c.x-px)**2+(c.z-pz)**2<(r+1.2)**2) return false;
     for(const o of OBST) if((o.x-px)**2+(o.z-pz)**2<(o.r+r)**2) return false;
     for(const w of veh) if(w!==v) for(const [qx,qz,qr] of vehCircles(w,w.group.position.x,w.group.position.z,w.yaw)) if((qx-px)**2+(qz-pz)**2<(qr+r)**2) return false; }
