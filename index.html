@@ -384,6 +384,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="sta" aria-label="Stamina"><span>⚡</span><b class="hurtI" title="Sei stato investito: il fiato torna dormendo">🩹</b><span class="full">100% ⚡</span><div class="sbar"><div id="staFill"></div><div id="staCap" title="Più giochi senza pause, più la barra si accorcia"></div></div></div>
 <div id="fps" aria-hidden="true"></div>
 <div id="compass" hidden role="img" aria-label="Bussola con la direzione del focolaio"><div class="ctrack"><div class="cmid"></div></div><div id="cinfo"></div></div>
+<style>#droneOff{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 74px);transform:translateX(-50%);z-index:40;font:700 14px Fredoka,sans-serif;background:#ffd84d;color:#2a2233;border:3px solid #2a2233;border-radius:999px;padding:8px 16px;box-shadow:0 3px 0 #2a2233;cursor:pointer}</style>
 <div id="wanted" hidden aria-label="Livello di ricerca"></div>
 <div id="hp" hidden aria-label="Salute"><span>❤️</span><div class="bar"><div id="hpFill"></div></div></div>
 <div id="exitMenu" class="menuov" hidden><div class="card"><h3 id="exHead">🚪 Come esci?</h3><div class="exl"><button id="exWalk" type="button">🚶 A piedi <small>gratis, e ti tieni in forma</small></button><button id="exCar" type="button">🚗 In auto</button><button id="exMil" type="button">🏙️ Milanopolis <small>in auto</small></button></div><button id="exNo" class="ghost" type="button">Resto a casa</button></div></div>
@@ -406,7 +407,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.117.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.118.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -416,7 +417,8 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
   <div class="card seg tools bubble" id="talkCard" hidden><div id="bubNeed" hidden></div><button id="candy" type="button" title="Caramella (C)" aria-label="Dai una caramella"><span class="e">🍬</span><span class="n">5</span><span class="k">C</span></button><button id="c_joke" class="ghost" type="button" title="Battuta: contro il nervosismo (1)" aria-label="Fai una battuta"><span class="e">😄</span><span class="n">3</span><span class="k">1</span></button><button id="c_listen" class="ghost" type="button" title="Ascolta: contro la solitudine (2)" aria-label="Ascolta"><span class="e">👂</span><span class="n">3</span><span class="k">2</span></button><button id="c_breathe" class="ghost" type="button" title="Respira insieme: contro l'ansia (3)" aria-label="Respirate insieme"><span class="e">🌬️</span><span class="n">3</span><span class="k">3</span></button><button id="c_truth" class="ghost" type="button" title="La verità: contro il pettegolezzo (4)" aria-label="Dì la verità"><span class="e">🗣️</span><span class="n">3</span><span class="k">4</span></button></div>
   <div id="chMini" hidden></div>
   <div class="card seg" id="useCard" hidden><button id="use" type="button">Usa</button></div>
-  <div class="card seg" id="radioCard" hidden><button id="radio" class="ghost" type="button" aria-pressed="false">📻 Radio</button></div>
+  <div class="card seg" id="radioCard" hidden><button id="hornBtn" type="button" aria-label="Clacson">📯 Clacson</button><button id="radio" class="ghost" type="button" aria-pressed="false">📻 Radio</button></div>
+<button id="droneOff" type="button" hidden>🚁 Drone · tocca qui per tornare al personaggio</button>
   <div class="card seg" id="towCard" hidden><button id="towBtn" type="button">🚛 Carro attrezzi</button></div>
   <div class="card seg" id="homeCard" hidden><button id="homeBtn" type="button">🏠</button></div>
   <div class="card seg" id="buyCard" hidden><button id="buyBtn" type="button">🍬 Compra caramelle</button></div>
@@ -434,6 +436,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.118.0',d:'29/11/2026',t:['🚁 <b>Modalità drone</b>: 📱 → Opzioni → Modalità drone (solo in città, non in casa). Voli sopra la città con la levetta o le frecce, + e − per scendere e salire, ↻ per girare. Il pulsante giallo in alto ti riporta al personaggio.','📯 <b>Clacson</b> quando guidi (pulsante accanto alla radio, tasto H, o il clic della levetta sinistra del joypad): le auto che stanno per entrare nell\'incrocio aspettano e i pedoni davanti si spostano. A Borgo Karma e a Milanopolis.','🕊️ I piccioni sbattono le ali quando volano e ogni tanto le sgranchiscono a terra. Ora ci sono anche nella piazza di Borgo Karma.']},
  {v:'0.117.0',d:'29/11/2026',t:['🏙️ <b>A Milanopolis si gioca davvero!</b> Stesse regole di Borgo Karma: il Grigio nasce nei quartieri intorno al Duomo (Brera, Porta Nuova, Porta Venezia, San Babila, Porta Romana, i Navigli, Magenta), con focolai, bussola, tempo e stelle.','🚶 Passanti veri in tutta la zona di gioco e in piazza del Duomo: si ammalano, litigano e si curano con le 4 cure. 🍬 Due bancarelle delle caramelle in piazza.','🚓 Polizia: due volanti in piazza del Duomo, inseguimenti, multa o prigione. Le volanti escono dai vicoli seguendo i percorsi liberi.','💪 Antony si appoggia nei vicoletti che portano in piazza. 😠 Leo e 😄 Carlo dal livello 10. 🌧️ Pioggia e pozzanghere sulle strade della città.','🔄 Tornando a casa, Borgo Karma ricomincia da capo come prima.']},
  {v:'0.116.0',d:'29/11/2026',t:['⛪ Duomo con texture di marmo vero: venature, costoloni gotici, nicchie a punta, fasce e tetto a lastre. Sistemati anche i timpani sopra i portali.','🏛️ Niente più "effetto cerchio" intorno a Piazza Duomo: il centro è ricostruito con palazzi che seguono la curva, negozi al piano terra e vie pedonali di accesso.','🚧 Paletti a ogni ingresso della piazza: in auto non si entra, solo a piedi o col monopattino.','👮 Poliziotti di guardia agli ingressi e due di pattuglia in piazza.','🚋 Traffico: le auto non restano più bloccate davanti al tram quando il tram sta aspettando proprio loro.']},
  {v:'0.115.0',d:'29/11/2026',t:['🚗 Cruscotto in basso al centro: tachimetro con la lancetta e i km/h quando guidi, e l\'indicatore della benzina, sempre visibile quando l\'auto è fuori casa (lampeggia rosso in riserva, sotto il 15%).','🪜 Ai pontili della Cerchia si scende a piedi dalla scaletta fino alla passerella.']},
@@ -711,6 +714,8 @@ Object.assign(sun.shadow.camera,{left:-34,right:34,top:34,bottom:-34,near:1,far:
 // ---------- TELECAMERA ISOMETRICA "che respira": dall'alto per vedere il Grigio, zoom fino quasi alla terza persona,
 // e nei momenti importanti (caramella, panchina, campane…) si avvicina da sola per farti vedere la scena, poi torna su ----------
 const ZOOM_DEF=0.34; /* Teo 27/11: la telecamera era troppo lontana (prima 0.62-0.66) */
+/* 🚁 MODALITÀ DRONE (Teo, 29/11: "devo poter volare sopra la città per vedere se è tutto ok"): da 📱 → Opzioni, solo in città (non in casa). Il personaggio resta fermo, la levetta muove il drone, + e − alzano e abbassano */
+const DRONE={on:false,x:0,z:0,h:0.45,rd:false};
 const _edV=new THREE.Vector3(); const controls={target:new THREE.Vector3(),look:new THREE.Vector3(),az:Math.PI/4,azT:Math.PI/4,zoom:ZOOM_DEF,extra:0,dist:60,addEventListener(){},
   fk:0,focusT:0,focusDur:0,focusZoom:0.12,focus:new THREE.Vector3(),userT:9,dt:1/60,ready:false,z:0.66,
   // 🏠 IN CASA: telecamera da dietro le spalle (alla GTA), che non entra nei muri
@@ -737,8 +742,16 @@ const _edV=new THREE.Vector3(); const controls={target:new THREE.Vector3(),look:
     if(!this.inShop){ camera.position.copy(cam); this.inShop=true; } else camera.position.lerp(cam,Math.min(1,dt*6));
     this.look.set(v.x+fx*2.2,y+0.9,v.z+fz*2.2); camera.lookAt(this.look); if(Math.abs(camera.fov-62)>0.1||camera.far!==650){ camera.fov=62; camera.far=650; camera.updateProjectionMatrix(); }
     sun.target.position.set(v.x,0,v.z); sun.position.copy(sun.target.position).addScaledVector(sunDir,80); },
-  update(){ const dt=this.dt; if(typeof HOME!=='undefined'&&HOME.active){ this.tps(dt); return; }
-    if(typeof SHOP!=='undefined'&&SHOP.G&&player.veh){ this.shopCam(dt,player.veh); return; } if(this.inShop){ this.inShop=false; this.ready=false; } if(camera.far!==650){ camera.far=650; camera.updateProjectionMatrix(); } const v=player.veh; const px=v?v.x:player.pos.x, py=v?v.group.position.y:player.pos.y, pz=v?v.z:player.pos.z;
+  drone(dt){ DRONE.rd=true; const i=readInput(); DRONE.rd=false; const D=THREE.MathUtils.lerp(25,330,DRONE.h), el=1.0; this.userT+=dt;
+    const da=Math.atan2(Math.sin(this.azT-this.az),Math.cos(this.azT-this.az)); this.az+=da*Math.min(1,dt*8);
+    const fx=-Math.sin(this.az), fz=-Math.cos(this.az), rx=-fz, rz=fx, sp=18+D*0.85, fw=-(i.y||0), rt=i.x||0;
+    DRONE.x+=(fx*fw+rx*rt)*sp*dt; DRONE.z+=(fz*fw+rz*rt)*sp*dt;
+    if(MIL.on){ const dx=DRONE.x-MIL.X, dz=DRONE.z-MIL.Z, r=Math.hypot(dx,dz); if(r>470){ DRONE.x=MIL.X+dx/r*470; DRONE.z=MIL.Z+dz/r*470; } } else { DRONE.x=THREE.MathUtils.clamp(DRONE.x,-170,170); DRONE.z=THREE.MathUtils.clamp(DRONE.z,-180,200); }
+    this.look.set(DRONE.x,0,DRONE.z); const c=Math.cos(el)*D; camera.position.set(DRONE.x+Math.sin(this.az)*c,Math.sin(el)*D,DRONE.z+Math.cos(this.az)*c); camera.lookAt(this.look);
+    if(Math.abs(camera.fov-50)>0.1||camera.far!==1400){ camera.fov=50; camera.far=1400; camera.updateProjectionMatrix(); } scene.fog.near=D*1.2+120; scene.fog.far=D*2.6+520;
+    this.dist=D; sun.target.position.set(DRONE.x,0,DRONE.z); sun.position.copy(sun.target.position).addScaledVector(sunDir,80); },
+  update(){ const dt=this.dt; if(typeof HOME!=='undefined'&&HOME.active){ this.tps(dt); return; } if(DRONE.on){ this.drone(dt); return; }
+    if(typeof SHOP!=='undefined'&&SHOP.G&&player.veh){ this.shopCam(dt,player.veh); return; } if(this.inShop){ this.inShop=false; this.ready=false; } if(camera.far!==650||camera.fov===50&&this.wasDrone){ this.wasDrone=false; camera.far=650; camera.updateProjectionMatrix(); } const v=player.veh; const px=v?v.x:player.pos.x, py=v?v.group.position.y:player.pos.y, pz=v?v.z:player.pos.z;
     this.target.set(px,py,pz);
     // inquadratura del momento: entra in 0,4 s, resta, esce piano
     this.focusT=Math.max(0,this.focusT-dt); this.fk=THREE.MathUtils.damp(this.fk,this.focusT>0?1:0,this.focusT>0?5:2.2,dt);
@@ -770,7 +783,7 @@ function camFocus(x,z,dur=2.4,zoom=0.13){ controls.focus.set(x,1.1,z); controls.
 camera.near=0.3; camera.far=650; camera.updateProjectionMatrix();
 document.getElementById('rot').onclick=()=>{ controls.azT-=Math.PI/2; controls.userT=0; };
 const ZOOM_MAX=0.74; /* Teo 27/11: da troppo in alto si vedeva tutta la città e i focolai erano troppo facili da trovare */
-const zoom=f=>{ controls.zoom=THREE.MathUtils.clamp(controls.zoom*f,0.1,ZOOM_MAX); };
+const zoom=f=>{ if(DRONE.on){ DRONE.h=THREE.MathUtils.clamp(DRONE.h*f,0.04,1); return; } controls.zoom=THREE.MathUtils.clamp(controls.zoom*f,0.1,ZOOM_MAX); };
 document.getElementById('zin').onclick=()=>zoom(0.8); document.getElementById('zout').onclick=()=>zoom(1.25);
 canvas.addEventListener('wheel',e=>{ e.preventDefault(); zoom(e.deltaY>0?1.1:0.9); },{passive:false});
 // trascina per girare la città, pizzica per lo zoom
@@ -1223,8 +1236,7 @@ function milSpawnLife(){ if(MLIFE.ready) return; MLIFE.ready=true; milGraph(); c
     /* 👮 vigili che sorvegliano gli ingressi pedonali e due che pattugliano la piazza (Teo, 29/11) */ const mkCop=k=>makeHuman({skin:SKINS[k%2?1:2],hair:HAIRS[1]},{skin:SKINS[k%2?1:2],top:0x23305c,pants:0x161b33,shoes:0x161616},0x161b33,(head)=>{ const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.09,18),toon({color:0x1f2a55})); cap.position.set(0,0.13,0); const brim=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,0.02,16,1,false,-Math.PI/2,Math.PI),toon({color:0x111522})); brim.position.set(0,0.1,0.12); const badge=new THREE.Mesh(new THREE.SphereGeometry(0.025,8,6),toon({color:0xffd84d})); badge.position.set(0,0.14,0.165); head.add(cap,brim,badge); });
     for(const [k,g] of [180,150,-150,35].entries()){ const h=mkCop(k), D=Math.PI/180, r=64.5, x=MIL.X+Math.cos(g*D)*r+Math.sin(g*D)*1.6, z=MIL.Z+Math.sin(g*D)*r-Math.cos(g*D)*1.6; MLIFE.tour.push({...h,x,z,yaw:Math.atan2(Math.cos(g*D),Math.sin(g*D)),tx:x,tz:z,wait:1e9,cur:0,cop:true}); }
     for(let k=0;k<2;k++){ const h=mkCop(k+5), x=PZ.x0+8+k*30, z=k?PZ.z1-3:PZ.z0+3; MLIFE.tour.push({...h,x,z,yaw:0,tx:x,tz:z,wait:3,cur:0,cop:true,patrol:true}); }
-    const pg=new THREE.BoxGeometry(0.16,0.14,0.3); pg.translate(0,0.09,0); const hd=new THREE.BoxGeometry(0.09,0.09,0.1); hd.translate(0,0.2,0.15); const PG=mergeGeometries([pg,hd]); const NPg=ECO?40:70; const im=new THREE.InstancedMesh(PG,toon({color:0x8a8f99}),NPg); im.frustumCulled=false; MIL.group.add(im);
-    MLIFE.pig={im,list:Array.from({length:NPg},()=>({x:PZ.x0+Math.random()*(PZ.x1-PZ.x0),z:PZ.z0+Math.random()*(PZ.z1-PZ.z0),y:0.15,yaw:Math.random()*6,fly:0,hop:Math.random()*3})),m:new THREE.Matrix4(),q:new THREE.Quaternion(),e:new THREE.Euler()}; }
+    MLIFE.pig=makeFlock(MIL.group,PZ,ECO?40:70,(x,z)=>milHit(x,z,0.1)); }
   const NC=260; /* 28/11 sera: stress test chiesto da Teo, traffico "come Milano" */ /* stesso numero su telefono e PC (multigiocatore); 28/11 sera Teo: "la città sembra vuota" (prima 70) */ for(let i=0;i<NC;i++){ const e=E[(i*37+11)%E.length]; const MF=['berlina','taxi','suv','wagon','citycar','sportiva','furgone','moto','berlina','taxi','camion','wagon','suv','citycar','bus','moto']; const V=makeTrafficVehicle(MF[i%MF.length],i+40);
     MLIFE.cars.push({...V,e,u:0.1+((i*0.37)%0.8),mode:'lane',speed:0,x:0,z:0,yaw:0,lean:0,vmax:Math.min(V.vmax||8.5,9.5)}); }
   const B=(MIL.bside||[]).filter(b=>b.r0>=MIL_ZR), NP=ECO?80:120; /* 29/11: dentro la zona di gioco ci sono i passanti veri del gioco; questi fanno vita solo fuori */ /* prima 20/34 */ for(let i=0;i<NP&&B.length;i++){ const b=B[(i*13+5)%B.length]; const av=avRandom(i+301); const h=makeHuman({av},null); h.A.walk.time=Math.random()*1.5;
@@ -1237,9 +1249,26 @@ function mPedPos(p,t){ t=((t%p.per)+p.per)%p.per; const s=p.seg; let a,r;
   else if((t-=s[1])<s[2]){ const k=t/s[2]; r=p.rI; a=p.aI1+(p.aI0-p.aI1)*k; }
   else { t-=s[2]; const k=t/s[3]; r=p.rI+(p.rO-p.rI)*k; a=p.aI0+(p.aO0-p.aI0)*k; }
   return mPolarP(r,a); }
-function milLifeVisible(on){ for(const c of MLIFE.cars) c.m.visible=on; for(const p of MLIFE.peds) p.g.visible=on; for(const p of (MLIFE.tour||[])) p.g.visible=on; if(MLIFE.pig) MLIFE.pig.im.visible=on; }
+/* 🕊️ PICCIONI con le ali che sbattono (Teo, 29/11): in volo battono forte, a terra ogni tanto sgranchiscono le ali. In tutte le città (piazza del Duomo e piazza di Borgo Karma) */
+function makeFlock(parent,BB,n,hit){ const pg=new THREE.BoxGeometry(0.16,0.14,0.3); pg.translate(0,0.09,0); const hd=new THREE.BoxGeometry(0.09,0.09,0.1); hd.translate(0,0.2,0.15); const tl=new THREE.BoxGeometry(0.1,0.02,0.12); tl.translate(0,0.11,-0.2);
+  const im=new THREE.InstancedMesh(mergeGeometries([pg,hd,tl]),toon({color:0x8a8f99}),n); const wg=new THREE.BoxGeometry(0.2,0.015,0.13); wg.translate(0.1,0,0.01); const wm=toon({color:0x6f747e,side:THREE.DoubleSide});
+  const wl=new THREE.InstancedMesh(wg,wm,n), wr=new THREE.InstancedMesh(wg,wm,n); for(const m of [im,wl,wr]){ m.frustumCulled=false; parent.add(m); }
+  const list=[]; for(let k=0;k<n*4&&list.length<n;k++){ const x=BB.x0+Math.random()*(BB.x1-BB.x0), z=BB.z0+Math.random()*(BB.z1-BB.z0); if(hit(x,z)) continue; list.push({x,z,y:height(x,z),yaw:Math.random()*6,fly:0,hop:Math.random()*3,flut:0,ph:Math.random()*6}); }
+  return {im,wl,wr,BB,hit,list,t:0,m:new THREE.Matrix4(),w:new THREE.Matrix4(),a:new THREE.Matrix4(),q:new THREE.Quaternion(),e:new THREE.Euler(),v:new THREE.Vector3(),one:new THREE.Vector3(1,1,1)}; }
+function updateFlock(F,dt,tx,tz,near,scare){ F.im.visible=F.wl.visible=F.wr.visible=near; if(!near) return; F.t+=dt; const BB=F.BB;
+  F.list.forEach((b,k)=>{ const d=Math.hypot(b.x-tx,b.z-tz), gy=height(b.x,b.z);
+    if(b.fly<=0 && d<scare){ b.fly=2.2+Math.random(); b.vx=(b.x-tx)/(d||1)*4+Math.random()-0.5; b.vz=(b.z-tz)/(d||1)*4+Math.random()-0.5; }
+    if(b.fly>0){ b.fly-=dt; b.y=gy+Math.sin(Math.min(1,(2.6-b.fly)/2.6)*Math.PI)*5; b.x=Math.min(BB.x1,Math.max(BB.x0,b.x+b.vx*dt)); b.z=Math.min(BB.z1,Math.max(BB.z0,b.z+b.vz*dt)); b.yaw=Math.atan2(b.vx,b.vz); if(b.fly<=0){ b.y=height(b.x,b.z); if(F.hit(b.x,b.z)){ b.fly=0.6; } } }
+    else { b.y=gy; b.hop-=dt; if(b.hop<0){ b.hop=0.6+Math.random()*2.5; b.yaw+=(Math.random()-0.5)*2; b.x+=Math.sin(b.yaw)*0.25; b.z+=Math.cos(b.yaw)*0.25; if(F.hit(b.x,b.z)){ b.x-=Math.sin(b.yaw)*0.25; b.z-=Math.cos(b.yaw)*0.25; } if(Math.random()<0.2) b.flut=0.45; } }
+    if(b.flut>0) b.flut-=dt;
+    const flap=b.fly>0?0.15+Math.sin(F.t*26+b.ph)*0.95:b.flut>0?0.35+Math.sin(F.t*34+b.ph)*0.75:-1.4; /* a riposo le ali sono chiuse lungo i fianchi */ // in volo sbattono forte, a terra ogni tanto sgranchiscono le ali
+    F.e.set(b.fly>0?-0.12:0,b.yaw,0); F.q.setFromEuler(F.e); F.v.set(b.x,b.y+(b.fly>0?0:Math.max(0,Math.sin(b.hop*20))*0.04),b.z); F.m.compose(F.v,F.q,F.one); F.im.setMatrixAt(k,F.m);
+    F.w.copy(F.m).multiply(F.a.makeTranslation(0.07,0.15,0)).multiply(F.a.makeRotationZ(flap)); F.wl.setMatrixAt(k,F.w);
+    F.w.copy(F.m).multiply(F.a.makeTranslation(-0.07,0.15,0)).multiply(F.a.makeScale(-1,1,1)).multiply(F.a.makeRotationZ(flap)); F.wr.setMatrixAt(k,F.w); });
+  F.im.instanceMatrix.needsUpdate=F.wl.instanceMatrix.needsUpdate=F.wr.instanceMatrix.needsUpdate=true; }
+function milLifeVisible(on){ for(const c of MLIFE.cars) c.m.visible=on; for(const p of MLIFE.peds) p.g.visible=on; for(const p of (MLIFE.tour||[])) p.g.visible=on; if(MLIFE.pig) MLIFE.pig.im.visible=MLIFE.pig.wl.visible=MLIFE.pig.wr.visible=on; }
 let mFrame=0;
-function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, ph=MIL.phase||'Ag', lock=MLIFE.lock||(MLIFE.lock={}); const PX=player.pos.x, PZ=player.pos.z, me=player.veh;
+function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, ph=MIL.phase||'Ag', lock=MLIFE.lock||(MLIFE.lock={}); const PX=player.pos.x, PZ=player.pos.z, me=player.veh, VX=DRONE.on?DRONE.x:PX, VZ=DRONE.on?DRONE.z:PZ; /* col drone si vede la vita dove voli */
   /* 28/11 sera (Teo: "le auto si impallano tutte"): nella prova di 10 minuti erano ferme tutte e 70. Causa: chi girava nell'incrocio si fermava per le auto in coda
      sulla strada laterale e intanto teneva occupato l'incrocio → blocco a catena. Ora: in corsia si segue chi sta davanti nella STESSA corsia;
      si entra nell'incrocio solo col verde, con l'incrocio libero e se nella strada dove si va c'è posto; chi è nell'incrocio non si ferma più (solo per te o per il tram). */
@@ -1256,7 +1285,7 @@ function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, 
       { const a=byE.get(e), i=a.indexOf(c), ld=a[i+1]; if(ld){ const gap=(ld.u-c.u)*e.L-((ld.len||4.2)/2+half); target=Math.min(target,Math.max(0,(gap-1.8)*1.2)); } }
       let red=false; if(node.light){ const myG=e.kind==='rad'?'A':'B'; red=!(ph===myG+'g') && !(ph===myG+'y' && remain<3+c.speed*0.3); }
       if(!c.nx||c.nx.from!==e.to){ const outs=MLIFE.out[e.to].filter(n=>n.to!==e.from); c.nx=outs.length?outs[Math.floor(Math.random()*outs.length)]:MLIFE.out[e.to][0]; }
-      const go=!red && !(lock[e.to]&&lock[e.to]!==c) && room(c.nx)>half+3.5 && !tramNear(node,13,c); /* 29/11 Teo: le auto che svoltavano passavano attraverso il tram */
+      if(c.hornT>0) c.hornT-=dt; const go=!red && !(c.hornT>0) && !(lock[e.to]&&lock[e.to]!==c) && room(c.nx)>half+3.5 && !tramNear(node,13,c); /* 📯 hai suonato: aspetta prima di entrare nell'incrocio */ /* 29/11 Teo: le auto che svoltavano passavano attraverso il tram */
       if(!go && remain<16) target=Math.min(target,Math.max(0,(remain-0.3)*1.5));
       c.speed=THREE.MathUtils.damp(c.speed,target,target<c.speed?6:1.4,dt); c.u=Math.min(1,c.u+c.speed*dt/Math.max(e.L,1)); if((1-c.u)*e.L<0.45) c.u=1; /* prima restava ferma a pochi centimetri dalla linea e non ripartiva più */
       if(c.u>=1){ if(!go){ c.speed=0; c.wait=(c.wait||0)+dt; if(c.wait>12){ const outs=MLIFE.out[e.to].filter(n=>n.to!==e.from&&room(n)>half+3.5); if(outs.length) c.nx=outs[Math.floor(Math.random()*outs.length)]; } }
@@ -1268,22 +1297,18 @@ function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, 
     else { const K=c.curve; c.speed=THREE.MathUtils.damp(c.speed,target,target<c.speed?6:2,dt); c.k=Math.min(1,c.k+c.speed*dt/K.len);
       const p=mBez(K.p0,K.p1,K.p2,c.k), q=mBez(K.p0,K.p1,K.p2,Math.min(1,c.k+0.03)); c.x=p.x; c.z=p.z; if(Math.hypot(q.x-p.x,q.z-p.z)>1e-4) c.yaw=Math.atan2(q.x-p.x,q.z-p.z);
       if(c.k>=1){ if(lock[K.key]===c) delete lock[K.key]; c.e=K.next; c.u=0; c.mode='lane'; let a=byE.get(c.e); if(!a) byE.set(c.e,a=[]); a.unshift(c); } }
-    const d2=(c.x-PX)**2+(c.z-PZ)**2, vis=d2<(ECO?125*125:170*170); c.m.visible=vis; if(!vis) continue;
+    const d2=(c.x-VX)**2+(c.z-VZ)**2, vis=d2<(ECO?125*125:170*170); c.m.visible=vis; if(!vis) continue;
     { const fw=c.m.userData.fw; if(fw&&fw.length) for(const f of fw) f.w.rotation.x+=c.speed*dt/f.r; }
     try{ trafficHits(c); }catch(e){}
     c.m.position.set(c.x,0,c.z); c.m.rotation.set(-THREE.MathUtils.clamp((target-c.speed)*0.004,-0.03,0.03),c.yaw,0,'YXZ'); if(c.m.userData.rider&&!c.m.userData.rider.posed) poseMotoRider(c.m); }
-  if(MLIFE.tour&&MLIFE.tour.length){ const BB=MIL.plazaPigeons, near=Math.abs(PX-(BB.x0+BB.x1)/2)<130&&Math.abs(PZ-(BB.z0+BB.z1)/2)<110;
+  if(MLIFE.tour&&MLIFE.tour.length){ const BB=MIL.plazaPigeons, near=Math.abs(VX-(BB.x0+BB.x1)/2)<(DRONE.on?400:130)&&Math.abs(VZ-(BB.z0+BB.z1)/2)<(DRONE.on?400:110);
     for(const p of MLIFE.tour){ p.g.visible=near; if(!near) continue; let sp=0;
       if(p.wait>0){ p.wait-=dt; } else { const dx=p.tx-p.x, dz=p.tz-p.z, d=Math.hypot(dx,dz); if(d<0.4){ p.wait=2+Math.random()*7; p.tx=BB.x0+Math.random()*(BB.x1-BB.x0); p.tz=BB.z0+Math.random()*(BB.z1-BB.z0); if(milHit(p.tx,p.tz,0.6)){ p.tx=p.x; p.tz=p.z; } }
         else { sp=p.cop?0.7:0.9; const nx=p.x+dx/d*sp*dt, nz=p.z+dz/d*sp*dt; const tx=me?me.x:PX, tz=me?me.z:PZ; if(Math.hypot(nx-tx,nz-tz)<1.2||milHit(nx,nz,0.35)){ sp=0; p.wait=1.5; p.tx=p.x; p.tz=p.z; } else { p.x=nx; p.z=nz; p.yaw=THREE.MathUtils.damp(p.yaw,p.yaw+Math.atan2(Math.sin(Math.atan2(dx,dz)-p.yaw),Math.cos(Math.atan2(dx,dz)-p.yaw)),8,dt); } } }
       p.cur=THREE.MathUtils.damp(p.cur||0,sp,6,dt); p.g.position.set(p.x,0.15,p.z); p.g.rotation.set(0,p.yaw,0); animHuman(p,p.cur,dt,true); }
-    const PG=MLIFE.pig; if(PG){ PG.im.visible=near; if(near){ const tx=me?me.x:PX, tz=me?me.z:PZ; PG.list.forEach((b,k)=>{ const d=Math.hypot(b.x-tx,b.z-tz);
-        if(b.fly<=0 && d<(me?6:3.2)){ b.fly=2.2+Math.random(); b.vx=(b.x-tx)/(d||1)*4+Math.random()-0.5; b.vz=(b.z-tz)/(d||1)*4+Math.random()-0.5; }
-        if(b.fly>0){ b.fly-=dt; b.y=0.15+Math.sin(Math.min(1,(2.6-b.fly)/2.6)*Math.PI)*5; b.x=Math.min(BB.x1,Math.max(BB.x0,b.x+b.vx*dt)); b.z=Math.min(BB.z1,Math.max(BB.z0,b.z+b.vz*dt)); b.yaw=Math.atan2(b.vx,b.vz); if(b.fly<=0) b.y=0.15; }
-        else { b.hop-=dt; if(b.hop<0){ b.hop=0.6+Math.random()*2.5; b.yaw+=(Math.random()-0.5)*2; b.x+=Math.sin(b.yaw)*0.25; b.z+=Math.cos(b.yaw)*0.25; if(milHit(b.x,b.z,0.1)){ b.x-=Math.sin(b.yaw)*0.25; b.z-=Math.cos(b.yaw)*0.25; } } }
-        PG.e.set(0,b.yaw,0); PG.q.setFromEuler(PG.e); PG.m.compose(new THREE.Vector3(b.x,b.y+(b.fly>0?0:Math.max(0,Math.sin(b.hop*20))*0.04),b.z),PG.q,new THREE.Vector3(1,1,1)); PG.im.setMatrixAt(k,PG.m); }); PG.im.instanceMatrix.needsUpdate=true; } } }
+    if(MLIFE.pig) updateFlock(MLIFE.pig,dt,me?me.x:PX,me?me.z:PZ,near,me?6:3.2); }
   // passanti: girano intorno al loro isolato sul marciapiede; si fermano se gli passi davanti
-  for(const p of MLIFE.peds){ const d2=(p.x-PX)**2+(p.z-PZ)**2, near=d2<(ECO?35*35:90*90); p.g.visible=d2<(ECO?95*95:140*140); /* telefono: passanti lontani animati 1 volta ogni 3 e nascosti oltre 95 m */ if(!p.g.visible&&mFrame%8) continue;
+  for(const p of MLIFE.peds){ const d2=(p.x-VX)**2+(p.z-VZ)**2, near=d2<(ECO?35*35:90*90); p.g.visible=d2<(ECO?95*95:140*140); /* telefono: passanti lontani animati 1 volta ogni 3 e nascosti oltre 95 m */ if(!p.g.visible&&mFrame%8) continue;
     const [nx,nz]=mPedPos(p,p.t+p.dir*0.6); let sp=p.speed; const tx=me?me.x:PX, tz=me?me.z:PZ; if(Math.hypot(nx-tx,nz-tz)<(me?3:1.3)) sp=0;
     p.cur=THREE.MathUtils.damp(p.cur||0,sp,5,dt); p.t+=p.dir*p.cur*dt*(p.g.visible?1:8); const [x,z]=mPedPos(p,p.t); const yaw=Math.atan2(nx-x,nz-z);
     p.x=x; p.z=z; if(Math.abs(nx-x)+Math.abs(nz-z)>0.01) p.yaw=THREE.MathUtils.damp(p.yaw,p.yaw+Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw)),10,dt);
@@ -1890,6 +1915,7 @@ function pollPad(dt){ const gps=navigator.getGamepads?navigator.getGamepads():[]
   PAD.sel=-1; document.querySelectorAll('.gpsel').forEach(e=>e.classList.remove('gpsel'));
   PAD.x=DZ(g.axes[0]||0); PAD.y=DZ(g.axes[1]||0);
   const rx=DZ(g.axes[2]||0), ry=DZ(g.axes[3]||0); if(rx){ controls.azT-=rx*dt*2.4; controls.userT=0; } if(ry && typeof zoom==='function') zoom(1+ry*dt*1.2);
+  if(hit(10)&&player.veh&&typeof playerHorn==='function') playerHorn(); /* 📯 clacson: clic della levetta sinistra */
   // 28/11 Teo: con la nuvoletta aperta la croce sceglie la cura (A la usa); a nuvoletta chiusa la croce su/giù fa lo zoom (anche la levetta destra su/giù)
   const bubOpen=!talkCard.hidden;
   if(bubOpen){ const ids=['c_joke','c_listen','c_breathe','c_truth','candy'], POS={c_joke:[0,0],c_listen:[1,0],c_breathe:[0,1],c_truth:[1,1],candy:[1,-1]};
@@ -1905,7 +1931,7 @@ function pollPad(dt){ const gps=navigator.getGamepads?navigator.getGamepads():[]
   if(hit(9)){ const h=document.getElementById('homeTown'); if(h && !h.hidden) h.click(); }
   if(hit(10)) document.getElementById('rot').click();
   PAD.prev=g.buttons.map(b=>b.pressed); }
-function readInput(){ let x=input.x, y=input.y; if(PAD.on && (PAD.x||PAD.y)){ x=PAD.x; y=PAD.y; }
+function readInput(){ if(DRONE.on&&!DRONE.rd) return {x:0,y:0,m:0,kb:false,kx:0,ky:0}; /* col drone la levetta muove il drone, non il personaggio */ let x=input.x, y=input.y; if(PAD.on && (PAD.x||PAD.y)){ x=PAD.x; y=PAD.y; }
   if(PAD.drive && (PAD.drive.gas>0.05||PAD.drive.brake>0.05||Math.abs(PAD.x)>0.05)){ const ky=PAD.drive.brake-PAD.drive.gas, kx=PAD.x; return {x:kx,y:ky,m:1,kb:true,kx,ky}; }
   const kx=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0), ky=(keys.ArrowDown||keys.KeyS?1:0)-(keys.ArrowUp||keys.KeyW?1:0);
   if(kx||ky){ const l=Math.hypot(kx,ky), m=(keys.ShiftLeft||keys.ShiftRight)?0.45:1; x=kx/l*m; y=ky/l*m; }
@@ -2423,11 +2449,12 @@ function updateTraffic(dt,t){ for(const c of TRAFFIC){ let target=c.mode==='turn
       const remain=(1-c.s)*L; const nkey=key(c.B.x,c.B.z);
       c.wait=(c.speed<0.3&&!c.atRed)?(c.wait||0)+dt:0; if(c.wait>7 && lock[nkey] && lock[nkey]!==c){ delete lock[nkey]; c.wait=0; } // anti-ingorgo: dopo 7 s di attesa l'incrocio si libera
       if(remain<4 && lock[nkey] && lock[nkey]!==c) target=Math.min(target,Math.max(0,(remain-0.5)*2));
+      if(c.hornT>0){ c.hornT-=dt; if(remain<14) target=Math.min(target,Math.max(0,(remain-0.6)*1.6)); } /* 📯 clacson: aspetta prima dell'incrocio */
       if(!c.mission){ const ls=tlState(nkey,S.dx?'x':'z',t||0); c.atRed=false; if(ls!=='g' && remain<14 && !(ls==='y' && remain<2.5+c.speed*0.35 && c.speed>3)){ target=Math.min(target,Math.max(0,(remain-0.6)*1.6)); c.atRed=c.speed<0.5; } }
       c.speed=c.panic&&target<c.speed?Math.max(target,c.speed-9*dt):THREE.MathUtils.damp(c.speed,target,target<c.speed?6:1.5,dt); c.s+=c.speed*dt/L;
       c.x=S.a.x+(S.b.x-S.a.x)*c.s; c.z=S.a.z+(S.b.z-S.a.z)*c.s; c.yaw=Math.atan2(S.dx,S.dz);
       { const want=(c.passT>0 && remain>7)?-(c.bike?1.5:2.9):0; c.lat=THREE.MathUtils.damp(c.lat||0,want,want?1.6:1.2,dt); if(Math.abs(c.lat)>0.01){ c.x+=S.rx*c.lat; c.z+=S.rz*c.lat; c.yaw+=THREE.MathUtils.clamp(((want-c.lat)*(want?1.6:1.2))/Math.max(c.speed,1),-0.35,0.35)*-1; } }
-      if(c.s>=1){ if((lock[nkey] && lock[nkey]!==c) || (!c.mission && tlState(nkey,S.dx?'x':'z',t||0)==='r')){ c.s=1; c.speed=0; c.atRed=!lock[nkey]||lock[nkey]===c; } else { lock[nkey]=c; const nb=NB[nkey].filter(n=>!(n.x===c.A.x&&n.z===c.A.z)); const C=(c.route&&taxiNext(c,nb))||(nb.length?nb[Math.floor(Math.random()*nb.length)]:c.A);
+      if(c.s>=1){ if((lock[nkey] && lock[nkey]!==c) || c.hornT>0 || (!c.mission && tlState(nkey,S.dx?'x':'z',t||0)==='r')){ c.s=1; c.speed=0; c.atRed=!lock[nkey]||lock[nkey]===c; } else { lock[nkey]=c; const nb=NB[nkey].filter(n=>!(n.x===c.A.x&&n.z===c.A.z)); const C=(c.route&&taxiNext(c,nb))||(nb.length?nb[Math.floor(Math.random()*nb.length)]:c.A);
         const S2=laneSeg(c.B,C); const p1={x:c.B.x+S.rx*LANE+S2.rx*LANE, z:c.B.z+S.rz*LANE+S2.rz*LANE}; if((c.len||4)>6 && Math.hypot(p1.x-S.b.x,p1.z-S.b.z)<7){ p1.x+=1.2*(S.dx-S2.dx); p1.z+=1.2*(S.dz-S2.dz); } /* camion e autobus nelle curve strette si allargano prima di girare: non tagliano più l'angolo del marciapiede */
         const straight=S2.dx===S.dx&&S2.dz===S.dz; c.curve={p0:S.b,p1:straight?{x:(S.b.x+S2.a.x)/2,z:(S.b.z+S2.a.z)/2}:p1,p2:S2.a,next:{A:c.B,B:C,seg:S2},len:Math.hypot(S2.a.x-S.b.x,S2.a.z-S.b.z)*1.2,key:nkey}; c.mode='turn'; c.u=0; } } }
     else { const K=c.curve; c.speed=c.panic&&target<c.speed?Math.max(target,c.speed-9*dt):THREE.MathUtils.damp(c.speed,target,target<c.speed?6:2,dt); c.u=Math.min(1,c.u+c.speed*dt/K.len);
@@ -2982,6 +3009,7 @@ function updatePeds(dt){ const threats=[]; for(const v of veh) if(Math.abs(v.spe
       const ahead=dx*t.fx+dz*t.fz, lat=dx*t.fz-dz*t.fx;
       if(t.mine && d<t.r+3 && t.sp>4) nearMiss(p,t);
       if(ahead>-1 && ahead<2+t.sp*0.3 && Math.abs(lat)<t.r+0.6){ const side=Math.sign((-uz)*dx+ux*dz)||1, mx=t.sp<6?2.4:1.5; tgtOff=THREE.MathUtils.clamp(side*(t.r+1.4),-mx,mx); run=true; } /* piano si scansano, forte non fanno in tempo */ }
+    if(p.hornT>0){ p.hornT-=dt; tgtOff=p.hornSide*2.4; run=true; } /* 📯 hai suonato: si spostano di lato */
     p.offT=THREE.MathUtils.damp(p.offT,tgtOff,run?3.2:2.5,dt);
     const dme=Math.hypot(p.x-player.pos.x,p.z-player.pos.z), waits=!run && !player.veh && !player.taxi && (player.focusPed===p&&dme<30 || bubP===p&&dme<5.5); p.waitMe=waits; // ti ha visto arrivare: si ferma e ti aspetta
     p.speed=THREE.MathUtils.damp(p.speed,run?3.8:(waits||p.act||p.trStop?0:pedPace(p)),waits||p.trStop?9:6,dt);
@@ -4211,7 +4239,7 @@ function updateWeather(dt){ if(!G.started||gameOver||TR.on) return; W.t+=dt;
 function updateWorld(dt){ wFrame++; if(HOME.active){ if(!HOME._lit){ HOME._lit=true; dayAcc=9; updateDayCycle(0); } /* entrando in casa: lampadari e fari subito giusti */ updateHome(dt); return; } HOME._lit=false; if(gameOver) return; const raw=readInput();
   // PC (tastiera): guida classica, su = gas, giù = freno/retro, destra/sinistra = sterzo · telefono (joystick): guida "a direzione"
   for(const v of veh){ let inp=null; if(player.veh===v && SHOP.auto){ autoGarage(v,dt); updateVehicle(v,dt,null); continue; } if(player.veh===v){ const cd=(raw.kb||raw.m>=0.12)?(player.moveTo=null):clickDrive(v); if(cd){ inp=cd; } else if(raw.kb){ v.thr=-raw.ky; inp={x:raw.kx,y:raw.ky,m:1}; } else if(raw.m<0.12){ v.thr=0; inp={x:0,y:0,m:0}; } else if(controls.z>0.35 && !SHOP.G) inp=isoDriveInput(v,raw); else { v.thr=-raw.y; inp={x:raw.x,y:raw.y,m:raw.m}; } } updateVehicle(v,dt,inp); }
-  updateCarSpot();
+  updateCarSpot(); if(HORN.cd>0) HORN.cd-=dt;
   if(player.veh) controls.extra=THREE.MathUtils.damp(controls.extra||0,Math.min(34,Math.abs(player.veh.speed)*0.75),2,dt); else controls.extra=THREE.MathUtils.damp(controls.extra||0,0,2,dt);
   if(MIL.on){ milLights(dt); try{ milLife(dt); }catch(e){ console.warn('Milanopolis vita',e); } try{ milTransit(dt); }catch(e){ console.warn('Milanopolis tram',e); } } /* 29/11: a Milanopolis girano le stesse regole del gioco di Borgo Karma */
   updatePolice(dt,clock.elapsedTime); if(!MIL.on) updateShop(dt);
@@ -4219,7 +4247,7 @@ function updateWorld(dt){ wFrame++; if(HOME.active){ if(!HOME._lit){ HOME._lit=t
   try{ updateAnthony(dt); }catch(e){ console.warn('Anthony',e); } try{ updateLeo(dt); }catch(e){ console.warn('Leo',e); } try{ updateTrafficSound(dt); }catch(e){}
   if(player.mode!=='foot'||player.taxi||player.ko>0||player.arrestT>0) updateStamina(dt,'ride');
   if(MIL.on&&RIDE.on) updateStamina(dt,'ride'); else if(player.arrestT>0 && !player.taxi) updateArrest(dt); else if(player.taxi) updateTaxiRide(dt); else if(player.ko>0) updatePlayerKO(dt); else if(player.mode==='foot') updatePlayer(dt); else updateRider(dt);
-  TT+=dt; updateWeather(dt); updateDayCycle(dt); if(!MIL.on){ updateAmbulance(dt); updateLights(TT); updateTraffic(dt,TT); } updatePeds(dt); updateGrigio(dt); if(player.taxi||player.ko>0||player.arrestT>0){ talkCard.hidden=true; actCard.hidden=true; lastAct='-'; } else { if(MIL.on&&RIDE.on) talkCard.hidden=true; else updateTalkUI(dt); updateActionUI(); updateFuelUI(); } if(TR.on) updateTraining(dt); if(!MIL.on){ updateTaxiUI(); updateTowUI(); } updateCharges(dt); updateDust(dt); }
+  TT+=dt; updateWeather(dt); updateDayCycle(dt); if(!MIL.on){ try{ if(!window.__bkPig) window.__bkPig=makeFlock(scene,{x0:PZ.x0+1,x1:PZ.x1-1,z0:PZ.z0+1,z1:PZ.z1-1},ECO?18:30,(x,z)=>hitBox(x,z,0.1)||OBST.some(o=>(o.x-x)**2+(o.z-z)**2<(o.r+0.15)**2)); const pv=player.veh, tx=pv?pv.x:player.pos.x, tz=pv?pv.z:player.pos.z, vx=DRONE.on?DRONE.x:tx, vz=DRONE.on?DRONE.z:tz; updateFlock(window.__bkPig,dt,tx,tz,Math.hypot(vx-(PZ.x0+PZ.x1)/2,vz-(PZ.z0+PZ.z1)/2)<(DRONE.on?300:90),pv?6:3.2); }catch(e){ console.warn('piccioni',e); } updateAmbulance(dt); updateLights(TT); updateTraffic(dt,TT); } updatePeds(dt); updateGrigio(dt); if(player.taxi||player.ko>0||player.arrestT>0){ talkCard.hidden=true; actCard.hidden=true; lastAct='-'; } else { if(MIL.on&&RIDE.on) talkCard.hidden=true; else updateTalkUI(dt); updateActionUI(); updateFuelUI(); } if(TR.on) updateTraining(dt); if(!MIL.on){ updateTaxiUI(); updateTowUI(); } updateCharges(dt); updateDust(dt); }
 
 // ======================= 🏠 CASA = IL MENU DEL GIOCO (alla GTA): giri per casa e ogni oggetto è una voce =======================
 // TV = tutorial · tapis roulant = minigioco del cardio (stamina più lunga) · armadio = vestiti · doccia e letto = stamina · garage = pieno di benzina · porta = esci a giocare
@@ -4813,7 +4841,7 @@ function phRender(){ const a=PH.app, B=PH.body; let t='Karmapolis', h='';
   else if(a==='karma'){ t='Karma'; h='<div class="row"><span>🪃 Karma</span><b>'+Math.round(G.karma)+'</b></div><div class="row"><span>🍬 Caramelle</span><b>'+(G.candies|0)+'</b></div><div class="row"><span>⛽ Benzina</span><b>'+Math.round(HOME.fuel)+'%</b></div>'; }
   else if(a==='news'){ t='Novità'; const N=window.__NEWS||[]; h=N.map(n=>'<h4>'+n.v+' <small style="opacity:.6;font-weight:500">'+n.d+'</small></h4><ul>'+n.t.map(x=>'<li>'+x+'</li>').join('')+'</ul>').join(''); }
   else if(a==='help'){ t='Comandi'; h=document.getElementById('howto').innerHTML+'<p class="note">📱 Telefono: pulsante 📱, tasto P, joypad View.</p><p class="note">🎮 Joypad: levetta sinistra = muoversi · levetta destra = girare la visuale, su/giù = zoom · croce ⬆️⬇️ = zoom · vicino a una persona la croce sceglie la cura nella nuvoletta e <b>A</b> la usa (oppure X 😄 · Y 👂 · B 🌬️ · RB 🗣️ · LB 🍬).</p>'; }
-  else if(a==='set'){ t='Opzioni'; h='<div class="row"><span>🔊 Suoni</span><button type="button" class="tog'+(soundOn?' on':'')+'" data-do="snd">'+(soundOn?'Sì':'No')+'</button></div><div class="row"><span>🎵 Musica</span><button type="button" class="tog'+(AUD.music?' on':'')+'" data-do="mus">'+(AUD.music?'Sì':'No')+'</button></div><div class="row"><span>⛶ Schermo intero</span><button type="button" class="tog" data-do="full">Apri</button></div><div class="row"><span>📳 Vibrazione</span><button type="button" class="tog'+(VIB?' on':'')+'" data-do="vib">'+(VIB?'Sì':'No')+'</button></div><div class="row"><span>🎨 Grafica minima<br><small style="opacity:.6">per telefoni lenti</small></span><button type="button" class="tog'+(GFX_MIN?' on':'')+'" data-do="gfx">'+(GFX_MIN?'Sì':'No')+'</button></div><div class="note">'+((document.getElementById('devTitle')||{}).textContent||'')+' · versione di prova</div><div class="note" style="font-size:10px;opacity:.7;word-break:break-word">📱 '+(window.__devLine?window.__devLine():'').replace(/</g,'')+'</div>'; }
+  else if(a==='set'){ t='Opzioni'; h='<div class="row"><span>🔊 Suoni</span><button type="button" class="tog'+(soundOn?' on':'')+'" data-do="snd">'+(soundOn?'Sì':'No')+'</button></div><div class="row"><span>🎵 Musica</span><button type="button" class="tog'+(AUD.music?' on':'')+'" data-do="mus">'+(AUD.music?'Sì':'No')+'</button></div><div class="row"><span>⛶ Schermo intero</span><button type="button" class="tog" data-do="full">Apri</button></div><div class="row"><span>📳 Vibrazione</span><button type="button" class="tog'+(VIB?' on':'')+'" data-do="vib">'+(VIB?'Sì':'No')+'</button></div><div class="row"><span>🚁 Modalità drone<br><small style="opacity:.6">'+(HOME.active?'solo in città, non in casa':'voli sopra la città')+'</small></span><button type="button" class="tog'+(DRONE.on?' on':'')+'" data-do="drone"'+(HOME.active?' disabled':'')+'>'+(DRONE.on?'Sì':'No')+'</button></div><div class="row"><span>🎨 Grafica minima<br><small style="opacity:.6">per telefoni lenti</small></span><button type="button" class="tog'+(GFX_MIN?' on':'')+'" data-do="gfx">'+(GFX_MIN?'Sì':'No')+'</button></div><div class="note">'+((document.getElementById('devTitle')||{}).textContent||'')+' · versione di prova</div><div class="note" style="font-size:10px;opacity:.7;word-break:break-word">📱 '+(window.__devLine?window.__devLine():'').replace(/</g,'')+'</div>'; }
   else if(a==='friends'){ t='Amici'; const L=PH.lobby||(PH.lobby={me:false,t0:performance.now(),people:[['Antony','💪',1.2],['Carlo','😄',3.5],['Leo','😠',7]]}); const el=(performance.now()-L.t0)/1000;
     h='<h4>👥 Partita con gli amici</h4><div class="pl"><span class="av">🙂</span><b>Tu</b><span class="st'+(L.me?' ok':'')+'">'+(L.me?'PRONTO':'non pronto')+'</span></div>'+
       L.people.map(([n,e,d])=>'<div class="pl"><span class="av">'+e+'</span><b>'+n+'</b><span class="st'+(el>d?' ok':'')+'">'+(el>d?'PRONTO':(n==='Leo'?'sta arrivando…':'…'))+'</span></div>').join('');
@@ -4846,7 +4874,7 @@ PH.btn.addEventListener('click',()=>{ if(PH.on) phoneClose(); else phoneOpen(PH.
 PH.toast.addEventListener('click',()=>phoneOpen(carloAvail()?'carlo':'friends'));
 document.getElementById('phBack').addEventListener('click',()=>{ if(PH.app==='home'){ phoneClose(); return; } PH.app='home'; phRender(); });
 PH.body.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.app){ PH.app=b.dataset.app; if(PH.app==='friends') PH.lobby=null; phRender(); PH.body.scrollTop=0; return; }
-  const d=b.dataset.do; if(d==='snd'){ sndBtn.click(); phRender(); } else if(d==='mus'){ musBtn.click(); phRender(); } else if(d==='full'){ document.getElementById('full').click(); } else if(d==='vib'){ VIB=!VIB; try{ localStorage.setItem('karmapolis_vib',VIB?'1':'0'); }catch(e){} if(VIB) rumble(0.6,0.6,120); phRender(); } else if(d==='gfx'){ setGfxMin(!GFX_MIN); if(!GFX_MIN){ PR_MIN=LOW?0.9:1; } phRender(); }
+  const d=b.dataset.do; if(d==='drone'){ droneSet(!DRONE.on); if(DRONE.on) phoneClose(); else phRender(); } else if(d==='snd'){ sndBtn.click(); phRender(); } else if(d==='mus'){ musBtn.click(); phRender(); } else if(d==='full'){ document.getElementById('full').click(); } else if(d==='vib'){ VIB=!VIB; try{ localStorage.setItem('karmapolis_vib',VIB?'1':'0'); }catch(e){} if(VIB) rumble(0.6,0.6,120); phRender(); } else if(d==='gfx'){ setGfxMin(!GFX_MIN); if(!GFX_MIN){ PR_MIN=LOW?0.9:1; } phRender(); }
   else if(d==='lv'){ const n=+b.dataset.lv; LV.n=n; LV.best=Math.max(LV.best,n); saveLevels(); PH.resetAsk=false; if(HOME.active){ HOME.pendingLevel=true; copMsgT=4; msg.innerHTML='🎯 <b>Livello '+n+'</b> scelto: esci di casa per giocarlo.'; } else { document.getElementById('restart').click(); copMsgT=4; msg.innerHTML='🎯 <b>Livello '+n+'</b>: si riparte da qui!'; } phRender(); }
   else if(d==='lvreset'){ if(!PH.resetAsk){ PH.resetAsk=true; phRender(); return; } PH.resetAsk=false; LV.n=1; LV.best=1; LV.stars={}; saveLevels(); if(HOME.active) HOME.pendingLevel=true; else document.getElementById('restart').click(); copMsgT=4; msg.innerHTML='🔄 Livelli azzerati: si riparte dal livello 1.'; phRender(); }
   else if(d==='ready'){ PH.lobby.me=!PH.lobby.me; phRender(); }
@@ -5029,8 +5057,26 @@ function milAfterRestart(keep){ player.pos.set(MIL.X-40,0.15,MIL.Z+6); holder.po
   controls.ready=false; msg.innerHTML='🚪 <b>Si gioca a Milanopolis!</b> Il Grigio sta nascendo in qualche quartiere: guarda la bussola.'; copMsgT=4; }
 { const el=document.getElementById('restart'), fn=el.onclick; el.onclick=(e)=>{ const c=MIL.on?carV():null, keep=c?{x:c.x,z:c.z,yaw:c.yaw}:null; fn(e); if(MIL.on) milAfterRestart(keep); }; }
 
+
+// 🚁 drone: si accende solo in città; col drone acceso il personaggio resta fermo (l'auto si ferma)
+function droneSet(on){ if(on&&(HOME.active||!window.__ready)){ copMsgT=3; msg.innerHTML='🚁 Il drone si usa solo in città, non in casa.'; return; } if(on&&player.veh) player.veh.speed=0; DRONE.on=!!on;
+  if(on){ const v=player.veh; DRONE.x=v?v.x:player.pos.x; DRONE.z=v?v.z:player.pos.z; DRONE.h=0.45; copMsgT=6; msg.innerHTML='🚁 <b>Modalità drone</b>: la levetta (o le frecce) ti fa volare, <b>+ e −</b> scendi e sali, ↻ giri. Tocca il pulsante giallo in alto per tornare al personaggio.'; }
+  else { controls.ready=false; controls.wasDrone=true; copMsgT=2; msg.innerHTML='🚁 Drone spento: torni al personaggio.'; }
+  document.getElementById('droneOff').hidden=!DRONE.on; }
+document.getElementById('droneOff').onclick=()=>droneSet(false);
+addEventListener('keydown',e=>{ if(DRONE.on&&e.code==='Escape') droneSet(false); });
+// 📯 CLACSON (Teo, 29/11): serve agli incroci (ferma le auto che stanno per svoltare) e a far spostare i pedoni. In tutte le città.
+const HORN={cd:0};
+function playerHorn(){ const v=player.veh; if(!v||HORN.cd>0) return; HORN.cd=1.2; try{ audioInit(); if(AUD.ready&&soundOn){ horn(0); setTimeout(()=>horn(0),160); } }catch(e){} rumble(0.2,0.35,120);
+  const fx=Math.sin(v.yaw)*Math.sign(v.speed||1), fz=Math.cos(v.yaw)*Math.sign(v.speed||1); let nc=0, np=0;
+  if(MIL.on&&MLIFE.ready){ for(const c of MLIFE.cars){ if(c.mode!=='lane') continue; const n=MLIFE.nodes[c.e.to], [nx,nz]=mPolarP(n.R,n.ra); if(Math.hypot(nx-v.x,nz-v.z)<26&&(1-c.u)*c.e.L<30){ c.hornT=3; nc++; } } }
+  else for(const c of TRAFFIC){ if(c.mode!=='lane'||c.mission) continue; if(Math.hypot(c.B.x-v.x,c.B.z-v.z)<24){ c.hornT=3; nc++; } }
+  for(const p of PEDS){ if(p.ko>0||p.fly||p.goto||p.gone) continue; const dx=p.x-v.x, dz=p.z-v.z, f=dx*fx+dz*fz, l=dx*fz-dz*fx; if(f>-2&&f<16&&Math.abs(l)<4){ p.hornT=2.6; p.hornSide=Math.sign(l)||1; np++; if(!p.act&&p.reactCD<=0){ startAct(p,'startle',0.8,{x:v.x,z:v.z}); p.reactCD=3; } } }
+  copMsgT=2; msg.innerHTML='📯 <b>Biiip!</b>'+(nc?' Le auto all\'incrocio aspettano.':'')+(np?' I pedoni si spostano.':''); }
+document.getElementById('hornBtn').onclick=playerHorn;
+addEventListener('keydown',e=>{ if(e.code==='KeyH'&&!e.repeat) playerHorn(); });
 window.__frame=()=>{ window.__pause=true; loop(); }; window.__dbg={milHit,pierAt,AA,get PR(){return PR;},transitPlace,pondInfo:()=>[pond.x,pond.z,SEA_Z,fountainWater.getWorldPosition(new THREE.Vector3()).toArray()],milTransit,TRANSIT,THREE,TATC,milGround,milPolar,milSector,MLIFE,milLife,milLights,vehPts,knockPlayer,get AUD(){return AUD;},get AC(){return AC;},get soundOn(){return soundOn;},MIL,MLIFE,TRANSIT,RIDE,rideClick,milHit,renderer,scene,buildMilanopolis,travelTo,askExit,camera,matchScore,BOARD,staRefillFx,openDoni,DONI_MESH,staCap,get hurt(){return G.hurt;},greyInfo:(x,z)=>{ const c=gCell(x,z); return {c,act:ACT[c],v:GF.map(f=>+f[c].toFixed(2)),pct:colorPct(),started:G.started,emit:LC.emit}; },TR,TRS,trainStart,trainStop,trGo,cure,giveCandy,openShop,setDay:t=>{ dayT=t; dayAcc=9; updateDayCycle(0); },antH:()=>ANTH.h?ANTH.h.g.position:{x:0,z:0},get LEOVOX(){return LEOVOX;},TRAFFIC,player,controls,holder,G,LEO,CARLO,LV,PEDS,openEditor,OBST,hitBox,callTow,askExit,carV,HOME,goHome,goTown,startTread,treadSpeed,T,goFuel,openTV,sleepBed,takeShower,HSPOTS,HP,vehCircles,openShop,staCap,CANDY_STALLS,arrestPlayer,get POLICE2(){return POLICE;},carProfile,CARTYPES,walkPath,VICTIMS,knockPlayer,whistle,boardTaxi,startRide,askStop,leaveTaxi,tlState,TLN,ZONES,get taxiHailed(){return taxiHailed;},roadRoute,zoneEdge,clickAt,pickAt,get TGT(){return TGT;},occluded,cure,useThing,THINGS,BENCHES,setRadio,EXA,startAct,THREE,G,GF,KINDS,giveCandy,provoke,updateGrigio,shoot,bones,get gameOver(){return gameOver;},knockPed,GARAGES,WANT,crash,repair,vehFree,OBST,BOXES,inBlock,POLICE,renderer,scene,player,chars,camera,controls,holder,veh,enter,exit,TRAFFIC,PEDS,step:(n,dt)=>{ for(let i=0;i<n;i++) updateWorld(dt); },lock};
-{ const X={MILG,PEDS,ZONES,POLICE,ANTH,setWorld,walkPath,TOWN,ACT,GF,player,CANDY_STALLS,WALKN,zoneOf,gCell,TGT:()=>TGT,LC:()=>LC,over:()=>gameOver,goHome,goTown,copBlocked,milHit,milWalkPath,W,LEO,wantedUp,LV,exitV:exit,holder,controls,tp:(x,z)=>{ if(player.veh){ player.veh.speed=0; exit(); } player.pos.set(x,0.15,z); holder.position.copy(player.pos); controls.ready=false; }}; for(const k in X){ try{ Object.defineProperty(window.__dbg,'_'+k,{value:X[k],configurable:true}); }catch(e){} } }
+{ const X={MILG,PEDS,ZONES,POLICE,ANTH,setWorld,walkPath,TOWN,ACT,GF,player,CANDY_STALLS,WALKN,zoneOf,gCell,TGT:()=>TGT,LC:()=>LC,over:()=>gameOver,droneSet,DRONE,playerHorn,HORN,goHome,goTown,copBlocked,milHit,milWalkPath,W,LEO,wantedUp,LV,exitV:exit,holder,controls,tp:(x,z)=>{ if(player.veh){ player.veh.speed=0; exit(); } player.pos.set(x,0.15,z); holder.position.copy(player.pos); controls.ready=false; }}; for(const k in X){ try{ Object.defineProperty(window.__dbg,'_'+k,{value:X[k],configurable:true}); }catch(e){} } }
 window.__stage&&window.__stage('scarico i personaggi','Scarico i personaggi…');
 Promise.all([loadChar('xbot','xbot.json',{idle:'idle',walk:'walk',run:'run'},{yes:'agree',no:'headShake'}),loadChar('xlo','xbot_vlo.json',{idle:'idle',walk:'walk',run:'run'}),qhLoad('teste/').catch(e=>console.warn('teste vere non caricate, uso quelle disegnate',e)),umLoad('gente/').catch(e=>{ console.warn('gente non caricata, uso i corpi disegnati',e); window.__umErr=String(e&&e.message||e); }),carsLoad('auto/').catch(e=>console.warn('auto nuove non caricate, uso quelle di prima',e))]).then(()=>{
   if(!UM.ready) setTimeout(()=>{ try{ msg.innerHTML='⚠️ <b>Persone nuove non caricate</b> ('+(window.__umErr||'?')+'): mandami uno screenshot di questo messaggio.'; }catch(e){} },4000);
