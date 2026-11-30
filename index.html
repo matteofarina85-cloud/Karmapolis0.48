@@ -411,7 +411,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.127.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.128.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -440,6 +440,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.128.0',d:'30/11/2026',t:['💥 <b>Urti veri col traffico</b> (tranne il tram): se tamponi o prendi di lato un\'auto, la spingi e la fai girare in base a dove la colpisci e a quanto va forte; le moto volano via, camion e autobus si spostano appena e sei tu a rimbalzare. L\'auto colpita resta ferma un attimo, il guidatore suona e poi si rimette in corsia. I danni alla tua auto dipendono da cosa colpisci. Vale in tutte le città.']},
  {v:'0.127.1',d:'30/11/2026',t:['🅿️ Pulsante del freno a mano un po\' trasparente, per vedere la strada dietro.','🛞 Le gomme sgommano solo col freno a mano: nelle curve normali niente segni, fumo o stridio.']},
  {v:'0.127.0',d:'30/11/2026',t:['🅿️ <b>Freno a mano</b> per la tua auto: tienilo premuto in curva e il retro scivola di traverso; mollalo e l\'auto riprende presa (puoi controsterzare). Sul telefono c\'è il pulsante 🅿️ in basso a destra mentre guidi; sul PC <b>Spazio</b>; sul joypad <b>B</b>.','🛞 Sgommate vere: segni neri sull\'asfalto che restano, fumo bianco dalle gomme e stridio. Vale in tutte le città.']},
  {v:'0.126.0',d:'30/11/2026',t:['🧱 Città più vissute, a Borgo Karma e a Milanopolis: sui muri graffi, colature di sporco, umidità alla base e intonaco scrostato; sull\'asfalto macchie d\'olio, rattoppi e crepe; su marciapiedi e lastricato macchie e crepe sottili; prati con chiazze di terra e d\'erba secca; tetti scoloriti dal sole. Sono disegni calcolati dalla scheda grafica: non pesano.','🎨 Stile più a fumetto: luci e ombre in 3 toni netti su personaggi, auto e oggetti, e contorni neri un po\' più spessi.']},
@@ -1383,7 +1384,7 @@ function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, 
     for(const q of NPC){ const dx=q.x-c.x, dz=q.z-c.z, f=dx*fx+dz*fz; if(f>0.3&&f<half+6&&Math.abs(dx*fz-dz*fx)<1.5){ block=true; break; } }
     { const tx=me?me.x:PX, tz=me?me.z:PZ, dx=tx-c.x, dz=tz-c.z, f=dx*fx+dz*fz, l=Math.abs(dx*fz-dz*fx); if(f>0.3&&f<half+6&&l<(me?2.1:1.4)){ block=true; meBlock=true; } }
     if(!block&&TRANSIT.ready) for(const t of TRANSIT.list){ if(t.kind!=='tram') continue; for(const sg of t.segs){ const dx=sg.position.x-c.x, dz=sg.position.z-c.z, f=dx*fx+dz*fz, l=Math.abs(dx*fz-dz*fx); if(f>0.5&&f<half+(c.mode==='turn'?5:9)&&l<(c.mode==='turn'?2.6:1.9)){ block=true; break; } } if(block) break; }
-    if(block) target=0;
+    if(block||c.knT>0) target=0;
     if(meBlock && c.speed<0.5){ c.meWait=(c.meWait||0)+dt; if(c.meWait>1.2 && !(c.honkT>0)){ try{ if(AUD.ready&&soundOn) horn(Math.random()-0.5); }catch(e){} c.honkT=3; } } else c.meWait=0; if(c.honkT>0) c.honkT-=dt;
     if(c.mode==='lane'){ const e=c.e, remain=(1-c.u)*e.L, node=MLIFE.nodes[e.to];
       { const a=byE.get(e), i=a.indexOf(c), ld=a[i+1]; if(ld){ const gap=(ld.u-c.u)*e.L-((ld.len||4.2)/2+half); target=Math.min(target,Math.max(0,(gap-1.8)*1.2)); } }
@@ -1401,6 +1402,7 @@ function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, 
     else { const K=c.curve; c.speed=THREE.MathUtils.damp(c.speed,target,target<c.speed?6:2,dt); c.k=Math.min(1,c.k+c.speed*dt/K.len);
       const p=mBez(K.p0,K.p1,K.p2,c.k), q=mBez(K.p0,K.p1,K.p2,Math.min(1,c.k+0.03)); c.x=p.x; c.z=p.z; if(Math.hypot(q.x-p.x,q.z-p.z)>1e-4) c.yaw=Math.atan2(q.x-p.x,q.z-p.z);
       if(c.k>=1){ if(lock[K.key]===c) delete lock[K.key]; c.e=K.next; c.u=0; c.mode='lane'; let a=byE.get(c.e); if(!a) byE.set(c.e,a=[]); a.unshift(c); } }
+    knockApply(c,dt);
     const d2=(c.x-VX)**2+(c.z-VZ)**2, vis=d2<(ECO?125*125:170*170); c.m.visible=vis; if(!vis) continue;
     { const fw=c.m.userData.fw; if(fw&&fw.length) for(const f of fw) f.w.rotation.x+=c.speed*dt/f.r; }
     try{ trafficHits(c); }catch(e){}
@@ -2086,7 +2088,7 @@ function updateVehicle(v,dt,inp){
       const sc=Math.abs(Math.sin(slip)); v.speed-=Math.sign(v.speed)*Math.min(Math.abs(v.speed),sc*5.5*dt); } v.slipT=HB?0.9:Math.max(0,(v.slipT||0)-dt); }
   else v.vdir=ny;
   const nx=v.x+Math.sin(v.vdir)*v.speed*dt, nz=v.z+Math.cos(v.vdir)*v.speed*dt;
-  if(Math.abs(v.speed)>0.001){ let ok=vehFree(v,nx,nz,ny); if(!ok && v===player.veh){ const p0=vehPen(v,v.x,v.z,v.yaw); if(p0>0.01 && vehPen(v,nx,nz,ny)<=p0+0.0005 && !TRAFFIC.some(c=>vehCircles(v,nx,nz,ny).some(([px,pz,r])=>inVeh(c,px,pz,r)))) ok=true; } /* incastrato: si può uscire */ if(ok){ v.x=nx; v.z=nz; v.yaw=ny; } else { const imp=Math.abs(v.speed), dir=Math.sign(v.speed); v.pv+=dir*Math.min(3,imp)*0.6; v.speed*=-0.25; v.vdir=v.yaw; crash(v,imp,dir); if(v===player.veh) copRam(v,nx,nz,ny,imp); } }
+  if(Math.abs(v.speed)>0.001){ let ok=vehFree(v,nx,nz,ny); if(!ok && v===player.veh){ const p0=vehPen(v,v.x,v.z,v.yaw); if(p0>0.01 && vehPen(v,nx,nz,ny)<=p0+0.0005 && !TRAFFIC.some(c=>vehCircles(v,nx,nz,ny).some(([px,pz,r])=>inVeh(c,px,pz,r)))) ok=true; } /* incastrato: si può uscire */ if(ok){ v.x=nx; v.z=nz; v.yaw=ny; } else { const imp=Math.abs(v.speed), dir=Math.sign(v.speed); const tc=(v===player.veh&&v.name!=='monopattino')?trafficAt(v,nx,nz,ny):null; if(tc){ trafficKnock(v,tc,imp,dir); } else { v.pv+=dir*Math.min(3,imp)*0.6; v.speed*=-0.25; v.vdir=v.yaw; crash(v,imp,dir); } if(v===player.veh) copRam(v,nx,nz,ny,imp); } }
   // appoggio delle ruote sul terreno
   const H=v.contacts.map(([cx,cz])=>{ const [x,z]=toW(v,cx,cz); return height(x,z); });
   const hf=(H[0]+H[1])/2, hr=(H[2]+H[3])/2, hl=(H[0]+H[2])/2, hrt=(H[1]+H[3])/2, gy=(hf+hr)/2;
@@ -2539,6 +2541,28 @@ function wheelGeo(r,w){ const k=r+'_'+w; if(WGC[k]) return WGC[k]; const t=new T
   return WGC[k]=mergeGeometries([paintGeo(t,0x24242a,false),paintGeo(h,0xc9ccd2,false),paintGeo(sp,0x8a8f98,false)]); }
 const CROSS_TEX=canvasTex(64,64,(g)=>{ g.fillStyle='#e0483e'; g.fillRect(24,6,16,52); g.fillRect(6,24,52,16); }); CROSS_TEX.wrapS=CROSS_TEX.wrapT=THREE.ClampToEdgeWrapping;
 // punti occupati da un veicolo lungo (per non attraversarlo né tamponarlo)
+/* 💥 URTI COL TRAFFICO (Teo 30/11, tranne il tram): l'auto che colpisci viene spinta e gira su sé stessa in base a dove la prendi e a quanto pesa
+   (moto leggere, auto normali, camion e autobus pesanti); resta ferma un attimo (il guidatore suona), poi si rimette in corsia piano e riparte. */
+function trafficAt(v,x,z,yaw){ const L=MIL.on?(MLIFE.ready?MLIFE.cars:[]):TRAFFIC; const C=vehCircles(v,x,z,yaw); for(const c of L){ if(c.m&&!c.m.visible&&MIL.on) continue; for(const [px,pz,r] of C) if(inVeh(c,px,pz,r)) return c; } return null; }
+function trafficMass(c){ const L=c.len||4.2; return c.bike?0.35:L>6.5?4:L>5?1.6:1; }
+function trafficKnock(v,c,imp,dir){ const now=performance.now(); const mt=trafficMass(c), mp=1;
+  if(c.kcd&&now-c.kcd<250){ v.speed*=0.5; return; } c.kcd=now;
+  const tx=Math.sin(v.vdir??v.yaw)*dir, tz=Math.cos(v.vdir??v.yaw)*dir; let dx=c.x-v.x, dz=c.z-v.z; const dl=Math.hypot(dx,dz)||1; dx/=dl; dz/=dl;
+  let ex=tx*0.6+dx*0.4, ez=tz*0.6+dz*0.4; const el=Math.hypot(ex,ez)||1; ex/=el; ez/=el;
+  const vt=imp*2*mp/(mp+mt)*0.85; c.kvx=(c.kvx||0)+ex*vt; c.kvz=(c.kvz||0)+ez*vt;
+  const hx=v.x+tx*1.9-c.x, hz=v.z+tz*1.9-c.z; const tq=hx*ez-hz*ex; c.kw=(c.kw||0)+THREE.MathUtils.clamp(-tq*vt*0.32/mt,-3.5,3.5);
+  c.kx=c.kx||0; c.kz=c.kz||0; c.ky=c.ky||0; c.knT=Math.max(c.knT||0,1.4+imp*0.12); c.speed=0;
+  v.speed*=mt>=4?-0.3:Math.max(-0.2,0.5-0.4*mt); v.vdir=v.yaw; v.pv+=dir*Math.min(3,imp)*0.4;
+  crash(v,imp*Math.min(1.3,2*mt/(mp+mt)),dir);
+  if(imp>2.5){ try{ for(let k=0;k<4;k++) puff(c.x+(Math.random()-0.5)*1.5,0.8,c.z+(Math.random()-0.5)*1.5,false,0xcfcfcf); if(AUD.ready&&soundOn){ noiseHit(AC.currentTime+0.01,0.18,120,Math.min(0.5,0.12+imp*0.03),AUD.master||AC.destination); setTimeout(()=>{ try{ horn(Math.random()-0.5); }catch(e){} },650); } }catch(e){} } }
+function knockApply(c,dt){ if(!(c.knT>0)&&!c.kx&&!c.kz&&!c.ky) return;
+  if(c.knT>0){ c.knT-=dt; const ox=c.kx, oz=c.kz; c.kx+=c.kvx*dt; c.kz+=c.kvz*dt; c.ky+=c.kw*dt; const f=Math.exp(-3*dt); c.kvx*=f; c.kvz*=f; c.kw*=Math.exp(-2.4*dt);
+    const nx=c.x+c.kx, nz=c.z+c.kz, yy=c.yaw+c.ky, h=c.bike?0:Math.max(0,(c.len||4.2)/2-0.9), rr=c.bike?0.5:0.95; let bad=false;
+    for(const k of [-1,0,1]){ const px=nx+Math.sin(yy)*h*k, pz=nz+Math.cos(yy)*h*k; if(MIL.on?(milHit(px,pz,rr)||transitHit(px,pz,rr)):(height(px,pz)<-0.05||BOXES.some(b=>boxDist(b,px,pz)<rr)||OBST.some(o=>(o.x-px)**2+(o.z-pz)**2<(o.r+rr)**2))){ bad=true; break; } }
+    if(bad){ c.ky-=c.kw*dt; c.kw*=-0.3; c.kx=ox; c.kz=oz; c.kvx*=-0.2; c.kvz*=-0.2; } }
+  else { const f=Math.exp(-0.9*dt); c.kx*=f; c.kz*=f; c.ky*=f; if(Math.abs(c.kx)+Math.abs(c.kz)+Math.abs(c.ky)<0.02){ c.kx=c.kz=c.ky=0; } }
+  const L=Math.hypot(c.kx,c.kz); if(L>5){ c.kx*=5/L; c.kz*=5/L; c.kvx=c.kvz=0; } c.ky=THREE.MathUtils.clamp(c.ky,-1.7,1.7);
+  c.x+=c.kx; c.z+=c.kz; c.yaw+=c.ky; }
 function inVeh(c,x,z,m){ const fx=Math.sin(c.yaw), fz=Math.cos(c.yaw), dx=x-c.x, dz=z-c.z; return Math.abs(dx*fx+dz*fz)<(c.len||4.2)/2+m && Math.abs(dx*fz-dz*fx)<(c.bike?0.8:(c.w||1.8))/2+m; }
 function vehPts(c){ const fx=Math.sin(c.yaw), fz=Math.cos(c.yaw), h=(c.len||4.2)/2-1.1; if(h<0.4) return [[c.x,c.z]]; const pts=[]; for(let k=-h;k<=h+0.01;k+=Math.min(1.2,h)) pts.push([c.x+fx*k,c.z+fz*k]); return pts; }
 
@@ -2601,6 +2625,7 @@ function updateTraffic(dt,t){ for(const c of TRAFFIC){ let target=c.mode==='turn
     // ti sei piazzato davanti: suona e poi prova a passarti di fianco, piano, invadendo l'altra corsia
     if(soft==='me' && c.speed<0.6){ c.meWait=(c.meWait||0)+dt; if(c.meWait>0.6 && !(c.honkT>0)){ if(AUD.ready&&soundOn) horn((Math.random()-0.5)); c.honkT=2.6; if(!c.passT){ copMsgT=1.8; msg.innerHTML='📯 <b>Biiip!</b> Ti stai piazzando in mezzo alla strada…'; } } } else if(soft!=='me') c.meWait=0;
     if(c.mode==='lane' && c.meWait>1.4 && !c.mission){ c.passT=4; c.meWait=0; }
+    if(c.knT>0) target=0;
     if(c.passT>0){ c.passT-=dt; c.panic=false; target=Math.min(c.vmax||8.5,c.passT>0.5?3:6); if(softAhead(c,3.4)==='me') target=0; }
     c.stall=(c.speed<0.3&&!c.atRed&&!c.hail&&!c.waitDest&&!(c.carry&&c.arrivedT)&&!c.stopReq)?(c.stall||0)+dt*(obstacleAhead(c,(c.len||4.2)/2+5)?0.25:1):0; if(c.stall>8){ c.ghost=2.5; c.stall=0; } /* 28/11 Teo: in coda al semaforo le auto passavano una dentro l'altra (lo "sblocco ingorghi" scattava dopo 8 s di attesa): in coda ora aspettano 4 volte di più */ if(c.ghost>0) c.ghost-=dt; /* sblocco ingorghi: dopo 8 s fermo passa "di traverso" */
     if((c.ghost>0 ? (player.mode==='foot'&&!player.taxi&&Math.hypot(player.pos.x-c.x,player.pos.z-c.z)<3) : obstacleAhead(c,(c.mode==='turn'?5:7.5)+(c.len||4.2)/2-2))) target=0;
@@ -2621,6 +2646,7 @@ function updateTraffic(dt,t){ for(const c of TRAFFIC){ let target=c.mode==='turn
       if(c.u>=1){ delete lock[K.key]; c.A=K.next.A; c.B=K.next.B; c.seg=K.next.seg; c.s=0; c.mode='lane'; } }
     { const fw=c.m.userData.fw; if(fw&&fw.length){ const py0=c.prevYaw??c.yaw, yr0=Math.atan2(Math.sin(c.yaw-py0),Math.cos(c.yaw-py0))/Math.max(dt,1e-3); c.steer=THREE.MathUtils.damp(c.steer||0,THREE.MathUtils.clamp(yr0*c.m.userData.wb/Math.max(c.speed,1.5),-0.6,0.6),10,dt); for(const f of fw){ f.piv.rotation.y=c.steer; f.w.rotation.x+=c.speed*dt/f.r; } } }
     const py=c.prevYaw??c.yaw, yr=Math.atan2(Math.sin(c.yaw-py),Math.cos(c.yaw-py))/Math.max(dt,1e-3); c.prevYaw=c.yaw; c.lean=THREE.MathUtils.damp(c.lean,c.bike?THREE.MathUtils.clamp(-yr*c.speed*0.05,-0.45,0.45):0,6,dt);
+    knockApply(c,dt);
     trafficHits(c);
     c.m.position.set(c.x,0,c.z); c.m.rotation.set(-THREE.MathUtils.clamp((target-c.speed)*0.004,-0.03,0.03),c.yaw,c.lean,'YXZ'); if(c.m.userData.rider&&!c.m.userData.rider.posed) poseMotoRider(c.m);
     const lb=c.m.userData.lb; if(lb){ const on=!!c.mission||c.sirenT>0||Math.sin((t||0)*0.25+c.x)>0.85, bl=Math.floor((t||0)*5)%2; lb.a.color.set(on&&bl?0xff2a2a:0x551010); lb.b.color.set(on&&!bl?0x3a6bff:0x112255); } } }
