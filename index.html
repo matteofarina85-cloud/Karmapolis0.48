@@ -16,6 +16,16 @@
 #hbBtn[hidden]{display:none}
 #hbBtn b{font-size:24px;line-height:1}
 #hbBtn.on{background:rgba(255,216,77,.75);opacity:1;transform:translateY(3px);box-shadow:0 1px 0 #2a2233}
+#flare{position:fixed;inset:0;pointer-events:none;z-index:5;display:none;mix-blend-mode:screen}
+#flare i{position:absolute;left:0;top:0;border-radius:50%;display:block}
+#flare .fc{width:46vmin;height:46vmin;background:radial-gradient(circle,rgba(255,253,235,.95) 0,rgba(255,240,190,.6) 9%,rgba(255,214,140,.22) 28%,rgba(255,200,120,0) 62%)}
+#flare .fs{width:120vmin;height:2.2vmin;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,248,220,.75) 0,rgba(255,230,180,.25) 35%,rgba(255,230,180,0) 70%)}
+#flare .fg{width:7vmin;height:7vmin;border:1px solid rgba(255,255,255,.12)}
+#flare .g0{background:radial-gradient(circle,rgba(160,255,200,.25),rgba(160,255,200,0) 70%);width:5vmin;height:5vmin}
+#flare .g1{background:radial-gradient(circle,rgba(255,170,90,.22) 40%,rgba(255,170,90,0) 72%);width:10vmin;height:10vmin}
+#flare .g2{background:radial-gradient(circle,rgba(140,190,255,.28),rgba(140,190,255,0) 70%);width:4vmin;height:4vmin}
+#flare .g3{background:radial-gradient(circle,rgba(255,120,200,.12) 55%,rgba(255,120,200,0) 72%);width:16vmin;height:16vmin}
+#flare .g4{background:radial-gradient(circle,rgba(255,235,140,.2),rgba(255,235,140,0) 70%);width:8vmin;height:8vmin}
 </style>
 </head>
 <body>
@@ -411,7 +421,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.128.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.129.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -440,6 +450,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.129.0',d:'30/11/2026',t:['☁️ <b>Nuvole</b> in cielo, a cartone, che si spostano piano col vento (di notte diventano scure). Leggerissime, anche in prima persona.','☀️ In <b>prima persona</b>, se guardi verso il sole: bagliore con alone, raggio e cerchietti colorati. Se il sole è dietro un palazzo, niente bagliore.','✨ <b>Riflessi del sole</b> sulle carrozzerie: dove un\'auto riflette il sole verso di te compare una stellina luminosa che brilla.','🚶 Il traffico frena per i passanti e loro si scansano: un investimento ora è un evento raro (al massimo uno ogni minuto e mezzo).','🧱 I passanti che si spostano di lato per evitare un\'auto non entrano più nei muri dei palazzi: si scansano dall\'altra parte.']},
  {v:'0.128.0',d:'30/11/2026',t:['💥 <b>Urti veri col traffico</b> (tranne il tram): se tamponi o prendi di lato un\'auto, la spingi e la fai girare in base a dove la colpisci e a quanto va forte; le moto volano via, camion e autobus si spostano appena e sei tu a rimbalzare. L\'auto colpita resta ferma un attimo, il guidatore suona e poi si rimette in corsia. I danni alla tua auto dipendono da cosa colpisci. Vale in tutte le città.']},
  {v:'0.127.1',d:'30/11/2026',t:['🅿️ Pulsante del freno a mano un po\' trasparente, per vedere la strada dietro.','🛞 Le gomme sgommano solo col freno a mano: nelle curve normali niente segni, fumo o stridio.']},
  {v:'0.127.0',d:'30/11/2026',t:['🅿️ <b>Freno a mano</b> per la tua auto: tienilo premuto in curva e il retro scivola di traverso; mollalo e l\'auto riprende presa (puoi controsterzare). Sul telefono c\'è il pulsante 🅿️ in basso a destra mentre guidi; sul PC <b>Spazio</b>; sul joypad <b>B</b>.','🛞 Sgommate vere: segni neri sull\'asfalto che restano, fumo bianco dalle gomme e stridio. Vale in tutte le città.']},
@@ -1383,6 +1394,7 @@ function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, 
   for(const c of cars){ const fx=Math.sin(c.yaw), fz=Math.cos(c.yaw); let target=c.mode==='turn'?5:c.vmax, block=false, meBlock=false; const half=(c.len||4.2)/2;
     for(const q of NPC){ const dx=q.x-c.x, dz=q.z-c.z, f=dx*fx+dz*fz; if(f>0.3&&f<half+6&&Math.abs(dx*fz-dz*fx)<1.5){ block=true; break; } }
     { const tx=me?me.x:PX, tz=me?me.z:PZ, dx=tx-c.x, dz=tz-c.z, f=dx*fx+dz*fz, l=Math.abs(dx*fz-dz*fx); if(f>0.3&&f<half+6&&l<(me?2.1:1.4)){ block=true; meBlock=true; } }
+    if(!block&&c.speed>0.3&&(c.x-PX)**2+(c.z-PZ)**2<110*110) for(const q of PEDS){ if(q.gone||q.ko>0||q.fly) continue; const dx=q.x-c.x, dz=q.z-c.z; if(dx*dx+dz*dz>(half+8)**2) continue; const f=dx*fx+dz*fz; if(f>0.3&&f<half+5.5&&Math.abs(dx*fz-dz*fx)<1.45){ block=true; break; } } /* 30/11: frenano per i passanti davanti */
     if(!block&&TRANSIT.ready) for(const t of TRANSIT.list){ if(t.kind!=='tram') continue; for(const sg of t.segs){ const dx=sg.position.x-c.x, dz=sg.position.z-c.z, f=dx*fx+dz*fz, l=Math.abs(dx*fz-dz*fx); if(f>0.5&&f<half+(c.mode==='turn'?5:9)&&l<(c.mode==='turn'?2.6:1.9)){ block=true; break; } } if(block) break; }
     if(block||c.knT>0) target=0;
     if(meBlock && c.speed<0.5){ c.meWait=(c.meWait||0)+dt; if(c.meWait>1.2 && !(c.honkT>0)){ try{ if(AUD.ready&&soundOn) horn(Math.random()-0.5); }catch(e){} c.honkT=3; } } else c.meWait=0; if(c.honkT>0) c.honkT-=dt;
@@ -3195,11 +3207,14 @@ function updatePeds(dt){ const threats=[]; for(const v of veh) if(Math.abs(v.spe
       if(t.mine && d<t.r+3 && t.sp>4) nearMiss(p,t);
       if(ahead>-1 && ahead<2+t.sp*0.3 && Math.abs(lat)<t.r+0.6){ const side=Math.sign((-uz)*dx+ux*dz)||1, mx=t.sp<6?2.4:1.5; tgtOff=THREE.MathUtils.clamp(side*(t.r+1.4),-mx,mx); run=true; } /* piano si scansano, forte non fanno in tempo */ }
     if(p.hornT>0){ p.hornT-=dt; tgtOff=p.hornSide*2.4; run=true; } /* 📯 hai suonato: si spostano di lato */
+    if(p.offBanT>0){ p.offBanT-=dt; if(tgtOff&&Math.sign(tgtOff)===p.offBan) tgtOff=-tgtOff; } /* 30/11: da quel lato c'è un muro, si spostano dall'altro */
     p.offT=THREE.MathUtils.damp(p.offT,tgtOff,run?3.2:2.5,dt);
     const dme=Math.hypot(p.x-player.pos.x,p.z-player.pos.z), waits=!run && !player.veh && !player.taxi && (player.focusPed===p&&dme<30 || bubP===p&&dme<5.5); p.waitMe=waits; // ti ha visto arrivare: si ferma e ti aspetta
     p.speed=THREE.MathUtils.damp(p.speed,run?3.8:(waits||p.act||p.trStop?0:pedPace(p)),waits||p.trStop?9:6,dt);
     p.t+=p.speed*dt/L; if(p.t>=1){ p.t=0; p.seg=(p.seg+p.dir+n)%n; maybeCrossAtCorner(p); } else if(!run && !p.waitMe && maybeJaywalk(p,dt,ux,uz)) {}
-    let x=a[0]+(b[0]-a[0])*p.t+(-uz)*p.offT, z=a[1]+(b[1]-a[1])*p.t+ux*p.offT; p.home=[x,z];
+    let x=a[0]+(b[0]-a[0])*p.t+(-uz)*p.offT, z=a[1]+(b[1]-a[1])*p.t+ux*p.offT;
+    if(Math.abs(p.offT)>0.25 && hitBox(x,z,0.25)){ p.offBan=Math.sign(p.offT); p.offBanT=3; if(p.hornT>0&&Math.sign(p.hornSide)===p.offBan) p.hornSide=-p.hornSide; p.offT*=0.4; x=a[0]+(b[0]-a[0])*p.t+(-uz)*p.offT; z=a[1]+(b[1]-a[1])*p.t+ux*p.offT; if(hitBox(x,z,0.25)){ p.offT=0; x=a[0]+(b[0]-a[0])*p.t; z=a[1]+(b[1]-a[1])*p.t; } } /* 30/11 Teo: passanti dentro i palazzi quando si scansavano verso il muro */
+    p.home=[x,z];
     for(const t of threats){ const dx=x-t.x, dz=z-t.z, d=Math.hypot(dx,dz); if(d<t.r*0.85){ if(t.sp>3 && t.mine){ const ux2=dx/(d||1), uz2=dz/(d||1); knockPed(p,'Hai investito un passante!',t.fx*t.sp*1.1+ux2*2.5,2.4+t.sp*0.15,t.fz*t.sp*1.1+uz2*2.5); if(player.veh&&player.veh.name==='monopattino'){ const kv=player.veh, ks=Math.abs(kv.speed), kf=Math.sign(kv.speed)||1; kv.speed=0; exit(); knockPlayer(t.fx*ks*0.5*kf,2.2+ks*0.12,t.fz*ks*0.5*kf,{kind:'kick'}); } else if(player.veh){ player.veh.speed*=0.9; player.veh.pv+=0.8; } break; } x=t.x+dx/(d||1)*t.r*0.85; z=t.z+dz/(d||1)*t.r*0.85; } }
     // guardano dove vanno davvero (prima guardavano la via anche mentre si spostavano di lato: sembravano camminare storti)
     if(p.px!==null){ const vx=x-p.px, vz=z-p.pz; if(vx*vx+vz*vz>1e-6){ const yy=Math.atan2(vx,vz); let dd=Math.atan2(Math.sin(yy-p.yaw),Math.cos(yy-p.yaw)); p.yaw+=dd*Math.min(1,dt*10); } } else p.yaw=Math.atan2(ux,uz);
@@ -3532,11 +3547,15 @@ function trafficVsMine(c){ for(const v of veh){ const C=vehCircles(v,v.x,v.z,v.y
     for(let k=0;k<22;k++){ let any=false; for(const [cx,cz,r] of vehCircles(v,v.x,v.z,v.yaw)) if(inVeh(c,cx,cz,r+0.05)) any=true; if(!any) break;
       const nx=v.x+fz*s*0.15, nz=v.z-fx*s*0.15; if(!hitBox(nx,nz,0.4)){ v.x=nx; v.z=nz; } else { const sf=Math.sign(f)||1; v.x+=fx*sf*0.15; v.z+=fz*sf*0.15; } }
     v.group.position.x=v.x; v.group.position.z=v.z; } }
+const ACCID={next:0};
 function trafficHits(c){ if(veh.length) trafficVsMine(c); if(player.mode==='foot'&&!player.taxi&&!(player.ko>0)&&inVeh(c,player.pos.x,player.pos.z,0.25)&&(c.speed<2.6||player.safeT>0)) pushOut(c); if(c.speed<2.6 || c.bike&&c.speed<3.5) return; const pts=vehPts(c), hw=(c.w||1.8)/2+0.25, fx=Math.sin(c.yaw), fz=Math.cos(c.yaw);
   const front=(x,z)=>{ const dx=x-c.x, dz=z-c.z, f=dx*fx+dz*fz, l=Math.abs(dx*fz-dz*fx); return l<hw && f>(c.len||4.2)/2-0.7 && f<(c.len||4.2)/2+0.35; };
   const kick=(x,z)=>{ const dx=x-c.x, dz=z-c.z, l=dx*fz-dz*fx, s=Math.sign(l)||1; return [fx*c.speed*0.9+fz*s*2.2, 2.6+c.speed*0.16, fz*c.speed*0.9-fx*s*2.2]; };
   let hit=false; if(player.mode==='foot' && !player.taxi && !(player.ko>0) && !(player.safeT>0) && front(player.pos.x,player.pos.z)){ const [vx,vy,vz]=kick(player.pos.x,player.pos.z); knockPlayer(vx,vy,vz,c); hit=true; }
-  for(const p of PEDS) if(!(p.ko>0) && !p.gone && !p.fly && !p.goto && front(p.x,p.z)){ const [vx,vy,vz]=kick(p.x,p.z); knockPed(p,'Un passante è stato investito!',vx,vy,vz); hit=true; }
+  for(const p of PEDS) if(!(p.ko>0) && !p.gone && !p.fly && !p.goto && front(p.x,p.z)){ const now=performance.now()/1000; /* 30/11 Teo: investimenti dal traffico solo ogni tanto, come evento raro */
+    if(!p.rollT||now-p.rollT>6){ p.rollT=now; p.rollOk=now>ACCID.next&&Math.random()<0.15; }
+    if(p.rollOk){ ACCID.next=now+90; p.rollOk=false; const [vx,vy,vz]=kick(p.x,p.z); knockPed(p,'Un passante è stato investito!',vx,vy,vz); hit=true; }
+    else { c.speed=0; c.panic=true; const dx=p.x-c.x, dz=p.z-c.z; p.hornSide=Math.sign((dx*fz-dz*fx))||1; p.hornT=Math.max(p.hornT||0,1.4); if(!(c.honkT>0)){ try{ if(AUD.ready&&soundOn) horn(Math.random()-0.5); }catch(e){} c.honkT=2.2; } } }
   if(hit) c.speed*=0.6; }
 // il giocatore a terra
 const meStars=new THREE.Sprite(new THREE.SpriteMaterial({map:starTex,transparent:true,depthTest:false})); meStars.scale.setScalar(0.9); meStars.visible=false; meStars.renderOrder=11; scene.add(meStars);
@@ -4854,13 +4873,13 @@ const PRESET={
   notte:{bg:0x1c2450,sun:[-0.3,0.75,-0.5],sc:0x9fb6ff,si:0.6,hs:0x5a6cb0,hg:0x1a2036,hi:0.55,fog:0x1c2450,deep:0x0d1a44,sh:0x22507e,night:1}
 };
 const W={rain:0,wet:0,sad:0,next:0,phase:'off',t:0,warn:0,snd:null}; // 🌧️ meteo (idea di Anthony, 25/11)
-let night=0; const sunDir=new THREE.Vector3();
+let night=0; const sunDir=new THREE.Vector3(); const SKYFX={night:0,sc:new THREE.Color(1,1,1),clouds:[],cg:null,flareEl:null,fv:0,ft:0,glints:[],gt:0};
 // ciclo automatico del giorno: il paese ha il suo orario (≈9 minuti per un giorno intero), passaggi sfumati
 const _ca=new THREE.Color(), _cb=new THREE.Color();
 function mixPreset(A,B,k){ const o={}; for(const key in A){ const a=A[key], b=B[key]; if(Array.isArray(a)) o[key]=a.map((v,i)=>v+(b[i]-v)*k); else if(key==='si'||key==='hi'||key==='night') o[key]=a+(b-a)*k; else o[key]=_ca.set(a).lerp(_cb.set(b),k).getHex(); } return o; }
 function applyPreset(p){ scene.background=new THREE.Color(p.bg); scene.fog.color.set(p.fog); wU.uFog.value.set(p.fog);
   wU.uDeep.value.set(p.deep); wU.uShallow.value.set(p.sh); wU.uSpark.value=1-p.night*0.6; wU.uSunCol.value.set(p.sc);
-  sunDir.set(...p.sun).normalize(); wU.uSun.value.copy(sunDir); sun.color.set(p.sc); sun.intensity=p.si;
+  sunDir.set(...p.sun).normalize(); wU.uSun.value.copy(sunDir); sun.color.set(p.sc); sun.intensity=p.si; SKYFX.night=p.night||0; SKYFX.sc.set(p.sc);
   hemi.color.set(p.hs); hemi.groundColor.set(p.hg); hemi.intensity=p.hi; RIM.uRimCol.value.set(p.sc).multiplyScalar(p.night>0.9?0.35:0.6);
   winMat.color.set(p.night>0.5?0xffc96b:p.night>0.2?0xffb070:0x9ccfe8); bulbMat.color.set(p.night>0.2?0xfff0c0:0xe8e4da); glowMat.opacity=p.night>0.2?0.55*p.night+0.1:0;
   LEAFMAT.emissive.setRGB(0.07,0.15,0.13).multiplyScalar(p.night); /* luce lunare sulle chiome */
@@ -5108,10 +5127,60 @@ function loop(ts){ if(ts!==undefined && !window.__pause && ts-lastTs<1000/FPS_CA
   const dt=Math.min(clock.getDelta(),0.05), t=clock.elapsedTime; try{ pollPad(dt); }catch(e){} try{ updatePhone(dt); }catch(e){ console.warn('telefono',e); } try{ updateFsHint(); }catch(e){} wU.uTime.value=t; wU.uCam.value.copy(camera.position);
   updateLife(t); if(window.__ready && !PORTRAIT_MQ.matches) updateWorld(dt); // in verticale sul telefono il gioco resta in pausa
   if(ECO && ((++frameN)%(GFX_MIN?3:2)===0 || (player.veh?Math.abs(player.veh.speed)>3:player.speed>2.2))) renderer.shadowMap.needsUpdate=true; // sul telefono le ombre si ridisegnano a fotogrammi alterni, ma se corri o guidi ogni fotogramma: altrimenti l'ombra del corpo "salta" sulle gambe (le gambe che vibravano)
-  adaptRes(dt); controls.dt=dt; controls.update(); if(MIL.on&&MFOG.k>0.01){ const k=MFOG.k; scene.fog.near=THREE.MathUtils.lerp(scene.fog.near,3,k); scene.fog.far=THREE.MathUtils.lerp(scene.fog.far,DRONE.on?140:58,k); } try{ phCam(dt); }catch(e){} try{ fitShadow(); }catch(e){} renderAA(); if(!window.__pause) requestAnimationFrame(loop); }
+  adaptRes(dt); controls.dt=dt; controls.update(); if(MIL.on&&MFOG.k>0.01){ const k=MFOG.k; scene.fog.near=THREE.MathUtils.lerp(scene.fog.near,3,k); scene.fog.far=THREE.MathUtils.lerp(scene.fog.far,DRONE.on?140:58,k); } try{ phCam(dt); }catch(e){} try{ fitShadow(); }catch(e){} try{ updateSkyFx(dt); }catch(e){} renderAA(); if(!window.__pause) requestAnimationFrame(loop); }
 // modalità leggera automatica: se il computer fatica (sotto i 45 fps per due controlli di fila) alleggerisce ombre, risoluzione e animazioni lontane
 let slowN=0; const fpsEl=document.getElementById('fps'); const FPSG={grace:8,t:0,every:40,trial:false,told:false};
 let GFX_MIN=false, minN=0, lowN=0;
+
+/* ☁️ NUVOLE, ☀️ BAGLIORE DEL SOLE e ✨ RIFLESSI SULLE CARROZZERIE (Teo 30/11)
+   - nuvole: 14 sagome 2D a cartone (3 forme), alte 110-170 m, che si spostano piano col vento e "seguono" la telecamera (non finiscono mai); senza nebbia, quasi gratis anche in prima persona;
+   - bagliore: solo in prima persona, quando guardi verso il sole: alone, raggio orizzontale e cerchietti colorati verso il centro (disegnati sopra lo schermo, nessun costo per la grafica 3D);
+     se tra te e il sole c'è un palazzo il bagliore si spegne (controllo semplice sulle sagome dei palazzi, 6 volte al secondo);
+   - riflessi: sulle auto vicine (tua e traffico) dove la carrozzeria riflette il sole verso di te compare una stellina luminosa che brilla. */
+(()=>{ const mk=(seed)=>{ const cv=document.createElement('canvas'); cv.width=512; cv.height=256; const g=cv.getContext('2d'); let s=seed; const r=()=>{ s=(s*16807)%2147483647; return s/2147483647; };
+    const B=[]; const n=6+Math.floor(r()*4); for(let i=0;i<n;i++){ const t=i/(n-1); B.push([70+t*372+(r()-0.5)*30, 150-Math.sin(t*Math.PI)*(40+r()*35)+(r()-0.5)*16, 42+Math.sin(t*Math.PI)*38+r()*20]); }
+    const path=()=>{ g.beginPath(); for(const [x,y,rr] of B){ g.moveTo(x+rr,y); g.arc(x,y,rr,0,Math.PI*2); } g.rect(70,150,372,44); };
+    g.save(); path(); g.lineWidth=14; g.strokeStyle='rgba(120,135,165,0.55)'; g.stroke(); g.restore();
+    path(); g.fillStyle='#ffffff'; g.fill();
+    g.save(); path(); g.clip(); const gr=g.createLinearGradient(0,90,0,200); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(1,'rgba(176,190,214,0.75)'); g.fillStyle=gr; g.fillRect(0,0,512,256); g.restore();
+    const t=new THREE.CanvasTexture(cv); t.colorSpace=THREE.SRGBColorSpace; return t; };
+  const tex=[mk(11),mk(4242),mk(90731)]; SKYFX.cg=new THREE.Group(); scene.add(SKYFX.cg);
+  const mats=tex.map(t=>new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,fog:false,opacity:0.95}));
+  for(let i=0;i<14;i++){ const m=mats[i%3], sp=new THREE.Sprite(m); const w=55+((i*37)%50); sp.scale.set(w,w*0.5,1); const a=i*2.399, rr=140+((i*97)%300);
+    sp.userData={ox:Math.cos(a)*rr,oz:Math.sin(a)*rr,y:112+((i*53)%60)}; sp.renderOrder=-5; SKYFX.cg.add(sp); SKYFX.clouds.push(sp); }
+  SKYFX.mats=mats;
+  const fl=document.createElement('div'); fl.id='flare'; fl.innerHTML='<i class="fc"></i><i class="fs"></i>'+[0.35,0.62,0.9,1.25,1.6].map((t,i)=>'<i class="fg g'+i+'" data-t="'+t+'"></i>').join(''); document.body.appendChild(fl); SKYFX.flareEl=fl;
+  const gt=document.createElement('canvas'); gt.width=gt.height=64; const g=gt.getContext('2d'); const rg=g.createRadialGradient(32,32,0,32,32,32); rg.addColorStop(0,'rgba(255,255,255,1)'); rg.addColorStop(0.18,'rgba(255,250,225,0.85)'); rg.addColorStop(0.5,'rgba(255,240,200,0.18)'); rg.addColorStop(1,'rgba(255,240,200,0)'); g.fillStyle=rg; g.fillRect(0,0,64,64);
+  g.globalCompositeOperation='lighter'; g.fillStyle='rgba(255,255,255,0.9)'; g.beginPath(); g.moveTo(32,2); g.lineTo(34,30); g.lineTo(62,32); g.lineTo(34,34); g.lineTo(32,62); g.lineTo(30,34); g.lineTo(2,32); g.lineTo(30,30); g.closePath(); g.fill();
+  const gtex=new THREE.CanvasTexture(gt); for(let i=0;i<8;i++){ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:gtex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false})); sp.visible=false; sp.renderOrder=8; scene.add(sp); SKYFX.glints.push(sp); } })();
+const _sfV=new THREE.Vector3(), _sfN=new THREE.Vector3(), _sfH=new THREE.Vector3(), _sfP=new THREE.Vector3();
+const GLINT_PTS=[[0,1,0,0,1,0],[0,0.98,0.36,0,0.92,0.38],[0,0.9,-0.42,0,0.6,-0.8],[1,0.85,0,0.85,0.5,0],[-1,0.85,0,-0.85,0.5,0],[0.7,0.97,0.1,0.5,0.85,0.15],[-0.7,0.97,0.1,-0.5,0.85,0.15]];
+function sunBlocked(ex,ey,ez){ const hx=sunDir.x, hz=sunDir.z, hl=Math.hypot(hx,hz)||1, tn=sunDir.y/hl; if(sunDir.y<=0) return true;
+  const sk=MIL.skipSmall; MIL.skipSmall=true; let res=false; for(let d=4;d<170;d+=3){ const y=ey+d*tn; if(y>48) break; const px=ex+hx/hl*d, pz=ez+hz/hl*d; if(!hitBox(px,pz,0)) continue;
+    let H=9; if(MIL.on){ const r=Math.hypot(px-MIL.X,pz-MIL.Z); H=r<75?22:r<120?16:r<190?20:28; } if(y<H){ res=true; break; } } MIL.skipSmall=sk; return res; }
+function updateSkyFx(dt){ const home=typeof HOME!=='undefined'&&HOME.active, day=1-SKYFX.night;
+  /* nuvole */ const cg=SKYFX.cg; cg.visible=!home; if(!home){ SKYFX.wind=(SKYFX.wind||0)+dt*2.2; const cx=camera.position.x, cz=camera.position.z, R=460;
+    for(const sp of SKYFX.clouds){ const u=sp.userData; let x=u.ox+SKYFX.wind-cx, z=u.oz-cz; x=((x%(2*R))+3*R)%(2*R)-R; z=((z%(2*R))+3*R)%(2*R)-R; sp.position.set(cx+x,u.y,cz+z); }
+    const c=_sfH.set(1,1,1).lerp(_sfN.set(0.33,0.36,0.5),SKYFX.night); for(const m of SKYFX.mats){ m.color.setRGB(c.x,c.y,c.z); m.opacity=0.95*(1-0.5*(MIL.on?MFOG.k:0)); } }
+  /* bagliore in prima persona */ const fl=SKYFX.flareEl; let want=0, sx=0, sy=0;
+  if(FPV.on&&!home&&day>0.3&&sunDir.y>0.03){ _sfV.copy(camera.position).addScaledVector(sunDir,400).project(camera); const fw=_sfP.set(0,0,-1).applyQuaternion(camera.quaternion);
+    if(fw.dot(sunDir)>0.15 && Math.abs(_sfV.x)<1.25 && Math.abs(_sfV.y)<1.25){ sx=_sfV.x; sy=_sfV.y; SKYFX.ft-=dt; if(SKYFX.ft<=0){ SKYFX.ft=0.16; SKYFX.blk=sunBlocked(camera.position.x,camera.position.y,camera.position.z); }
+      want=SKYFX.blk?0:Math.min(1,(1.25-Math.max(Math.abs(sx),Math.abs(sy)))/0.35)*Math.min(1,(day-0.3)/0.4)*(1-(MIL.on?MFOG.k:0))*(1-0.7*((typeof W!=='undefined'&&W.wet)||0)); } }
+  SKYFX.fv=THREE.MathUtils.damp(SKYFX.fv,want,want>SKYFX.fv?9:6,dt);
+  if(SKYFX.fv>0.01){ const Wd=innerWidth, Hd=innerHeight, px=(sx+1)/2*Wd, py=(1-sy)/2*Hd, cx=Wd/2, cy=Hd/2; fl.style.display='block'; fl.style.opacity=SKYFX.fv.toFixed(3);
+    const [c,st,...gh]=fl.children; c.style.transform='translate('+px+'px,'+py+'px) translate(-50%,-50%)'; st.style.transform='translate('+px+'px,'+py+'px) translate(-50%,-50%)';
+    for(const e of gh){ const t=+e.dataset.t; e.style.transform='translate('+(px+(cx-px)*t*2)+'px,'+(py+(cy-py)*t*2)+'px) translate(-50%,-50%)'; } }
+  else if(fl.style.display!=='none') fl.style.display='none';
+  /* riflessi sulle carrozzerie */ SKYFX.gt-=dt; if(SKYFX.gt>0){ for(const g of SKYFX.glints) if(g.visible){ g.material.rotation+=dt*0.8; } return; } SKYFX.gt=0.05;
+  const best=[]; if(!home&&day>0.35&&sunDir.y>0.05){ const cp=camera.position, L=[]; const pv=player.veh; if(pv&&!pv.bike&&pv.name!=='monopattino'&&!(FPV.on)) L.push({x:pv.x,z:pv.z,y0:pv.group.position.y,yaw:pv.yaw,len:4.03,w:1.69,h:1.49});
+    const T=MIL.on?(MLIFE.ready?MLIFE.cars:[]):TRAFFIC; for(const c of T){ if(c.bike||(c.m&&!c.m.visible)) continue; if((c.x-cp.x)**2+(c.z-cp.z)**2>38*38) continue; const ln=c.len||4.2; L.push({x:c.x,z:c.z,y0:0,yaw:c.yaw,len:ln,w:c.w||1.8,h:ln>6.5?2.9:ln>5?1.9:1.45}); }
+    for(const car of L){ const s=Math.sin(car.yaw), co=Math.cos(car.yaw);
+      for(const [lx,ly,lz,nx,ny,nz] of GLINT_PTS){ const ax=lx*car.w*0.5, az=lz*car.len, ay=car.y0+ly*car.h; const wx=car.x+ax*co+az*s, wz=car.z-ax*s+az*co; _sfN.set(nx*co+nz*s,ny,-nx*s+nz*co).normalize();
+        _sfV.set(cp.x-wx,cp.y-ay,cp.z-wz); const dd=_sfV.length(); _sfV.multiplyScalar(1/dd); if(_sfN.dot(_sfV)<0.05) continue; _sfH.copy(_sfV).add(sunDir).normalize(); const k=_sfN.dot(_sfH); if(k<0.965) continue;
+        best.push({k:(k-0.965)/0.035,x:wx+_sfN.x*0.12,y:ay+_sfN.y*0.12,z:wz+_sfN.z*0.12,d:dd}); } }
+    best.sort((a,b)=>b.k-a.k); }
+  for(let i=0;i<SKYFX.glints.length;i++){ const g=SKYFX.glints[i], b=best[i]; if(!b){ g.visible=false; continue; } g.visible=true; g.position.set(b.x,b.y,b.z); const sc=(1.0+2.0*b.k)*Math.max(1,b.d/12)*(0.85+0.3*Math.random()); g.scale.set(sc,sc,1); g.material.opacity=Math.min(1,0.6+0.8*b.k)*Math.min(1,(day-0.35)/0.3); g.material.color.copy(SKYFX.sc).lerp(_c1.set(0xffffff),0.6); } }
+const _c1=new THREE.Color();
 /* 🪄 ANTI-SCALETTE (28/11 sera, Teo: "abbassare la risoluzione è intelligente, ma va camuffato togliendo un po' di aliasing"):
    sul telefono, quando la risoluzione è ridotta, la scena si disegna in un'immagine (con 4 campioni per pixel se il telefono li regge)
    e poi un passaggio FXAA ammorbidisce i bordi rimasti a scalini. Sul PC e con la grafica minima non serve. */
@@ -5372,7 +5441,7 @@ function updateCommuters(dt){ if(!MIL.on||!TRANSIT.ready||!MILG.ready) return;
     else if(!npcTrip(c.T,c.h,dt,1.3)){ c.T=null; c.rest=4+Math.random()*8; }
     const inTram=c.T&&c.T.st==='ride'&&c.T.mode==='tram'; c.h.g.visible=!inTram&&(g.x-PX)**2+(g.z-PZ)**2<(DRONE.on?300:140)**2; } }
 window.__frame=()=>{ window.__pause=true; loop(); }; window.__dbg={milHit,pierAt,AA,get PR(){return PR;},transitPlace,pondInfo:()=>[pond.x,pond.z,SEA_Z,fountainWater.getWorldPosition(new THREE.Vector3()).toArray()],milTransit,TRANSIT,THREE,TATC,milGround,milPolar,milSector,MLIFE,milLife,milLights,vehPts,knockPlayer,get AUD(){return AUD;},get AC(){return AC;},get soundOn(){return soundOn;},MIL,MLIFE,TRANSIT,RIDE,rideClick,milHit,renderer,scene,buildMilanopolis,travelTo,askExit,camera,matchScore,BOARD,staRefillFx,openDoni,DONI_MESH,staCap,get hurt(){return G.hurt;},greyInfo:(x,z)=>{ const c=gCell(x,z); return {c,act:ACT[c],v:GF.map(f=>+f[c].toFixed(2)),pct:colorPct(),started:G.started,emit:LC.emit}; },TR,TRS,trainStart,trainStop,trGo,cure,giveCandy,openShop,setDay:t=>{ dayT=t; dayAcc=9; updateDayCycle(0); },antH:()=>ANTH.h?ANTH.h.g.position:{x:0,z:0},get LEOVOX(){return LEOVOX;},TRAFFIC,player,controls,holder,G,LEO,CARLO,LV,PEDS,openEditor,OBST,hitBox,callTow,askExit,carV,HOME,goHome,goTown,startTread,treadSpeed,T,goFuel,openTV,sleepBed,takeShower,HSPOTS,HP,vehCircles,openShop,staCap,CANDY_STALLS,arrestPlayer,get POLICE2(){return POLICE;},carProfile,CARTYPES,walkPath,VICTIMS,knockPlayer,whistle,boardTaxi,startRide,askStop,leaveTaxi,tlState,TLN,ZONES,get taxiHailed(){return taxiHailed;},roadRoute,zoneEdge,clickAt,pickAt,get TGT(){return TGT;},occluded,cure,useThing,THINGS,BENCHES,setRadio,EXA,startAct,THREE,G,GF,KINDS,giveCandy,provoke,updateGrigio,shoot,bones,get gameOver(){return gameOver;},knockPed,GARAGES,WANT,crash,repair,vehFree,OBST,BOXES,inBlock,POLICE,renderer,scene,player,chars,camera,controls,holder,veh,enter,exit,TRAFFIC,PEDS,step:(n,dt)=>{ for(let i=0;i<n;i++) updateWorld(dt); },lock};
-{ const X={COMIC,gm,MILG,PEDS,ZONES,POLICE,ANTH,setWorld,walkPath,TOWN,ACT,GF,player,CANDY_STALLS,WALKN,zoneOf,gCell,TGT:()=>TGT,LC:()=>LC,over:()=>gameOver,COMM,MFOG,TRSND,TDOOR,fpvSet,FPV,npcPlanTrip,droneSet,DRONE,playerHorn,HORN,goHome,goTown,copBlocked,milHit,milWalkPath,W,LEO,wantedUp,LV,exitV:exit,holder,controls,tp:(x,z)=>{ if(player.veh){ player.veh.speed=0; exit(); } player.pos.set(x,0.15,z); holder.position.copy(player.pos); controls.ready=false; }}; for(const k in X){ try{ Object.defineProperty(window.__dbg,'_'+k,{value:X[k],configurable:true}); }catch(e){} } }
+{ const X={COMIC,gm,SKYFX,sunDir,sunBlocked,updateSkyFx,MILG,PEDS,ZONES,POLICE,ANTH,setWorld,walkPath,TOWN,ACT,GF,player,CANDY_STALLS,WALKN,zoneOf,gCell,TGT:()=>TGT,LC:()=>LC,over:()=>gameOver,COMM,MFOG,TRSND,TDOOR,fpvSet,FPV,npcPlanTrip,droneSet,DRONE,playerHorn,HORN,goHome,goTown,copBlocked,milHit,milWalkPath,W,LEO,wantedUp,LV,exitV:exit,holder,controls,tp:(x,z)=>{ if(player.veh){ player.veh.speed=0; exit(); } player.pos.set(x,0.15,z); holder.position.copy(player.pos); controls.ready=false; }}; for(const k in X){ try{ Object.defineProperty(window.__dbg,'_'+k,{value:X[k],configurable:true}); }catch(e){} } }
 window.__stage&&window.__stage('scarico i personaggi','Scarico i personaggi…');
 Promise.all([loadChar('xbot','xbot.json',{idle:'idle',walk:'walk',run:'run'},{yes:'agree',no:'headShake'}),loadChar('xlo','xbot_vlo.json',{idle:'idle',walk:'walk',run:'run'}),qhLoad('teste/').catch(e=>console.warn('teste vere non caricate, uso quelle disegnate',e)),umLoad('gente/').catch(e=>{ console.warn('gente non caricata, uso i corpi disegnati',e); window.__umErr=String(e&&e.message||e); }),carsLoad('auto/').catch(e=>console.warn('auto nuove non caricate, uso quelle di prima',e))]).then(()=>{
   if(!UM.ready) setTimeout(()=>{ try{ msg.innerHTML='⚠️ <b>Persone nuove non caricate</b> ('+(window.__umErr||'?')+'): mandami uno screenshot di questo messaggio.'; }catch(e){} },4000);
