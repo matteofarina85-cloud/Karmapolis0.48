@@ -421,7 +421,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.130.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.130.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -450,6 +450,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.130.1',d:'30/11/2026',t:['🛷 La scivolata sul cofano ora è di lato: il personaggio si gira di fianco, scivola col sedere e torna dritto quando atterra.']},
  {v:'0.130.0',d:'30/11/2026',t:['🛷 <b>Scivolata sui cofani</b> (parkour automatico, PC e telefono): corri verso il fianco di un\'auto ferma o lenta e il tuo personaggio salta, scivola col sedere sul cofano e atterra dall\'altra parte. Se la prendi a metà passa sopra il tetto. Non su camion, autobus e moto. A volte il guidatore suona.']},
  {v:'0.129.2',d:'30/11/2026',t:['🚶 Passanti, Leo, Carlo, Antony, pendolari e agenti non entrano più dentro le auto (traffico, polizia, la tua): se ci finiscono addosso vengono spostati fuori dal lato più vicino.','👁️ Prima persona: la testa del tuo personaggio non compare e scompare più (ora si nasconde dal collo in su, capelli e cappello compresi).','🔇 Tornando a casa non resta più il rumore del traffico, dei tram e delle barche, né lo stridio delle gomme.']},
  {v:'0.129.1',d:'30/11/2026',t:['☁️ Nuvole rifatte in 3D: sbuffi morbidi e tondi, illuminati dal sole sopra e un po\' più scuri sotto, che scorrono piano col vento. Tutte insieme sono un solo disegno, quindi restano leggere anche in prima persona.']},
@@ -4380,17 +4381,17 @@ function tryVault(){ if(VAULT.cd>0||player.speed<3.3||player.veh||player.taxi||p
       const dx=px-c.x, dz=pz-c.z, f=dx*c.fx+dz*c.fz, l=dx*c.fz-dz*c.fx, gap=Math.abs(l)-c.hw; if(gap<-0.1||gap>0.85||Math.abs(f)>c.hl-0.35) continue;
       const s=Math.sign(l)||1, nx=-c.fz*s, nz=c.fx*s; /* verso l'auto */ if(hx*nx+hz*nz<0.55) continue;
       const dist=gap+2*c.hw+0.75, ex=px+nx*dist, ez=pz+nz*dist; if(hitBox(ex,ez,0.3)||carFixPos(ex,ez,0.3)) continue;
-      Object.assign(VAULT,{on:true,t:0,sx:px,sz:pz,ex,ez,yaw:Math.atan2(nx,nz),h:Math.abs(f)>c.hl-1.3?(c.len>4.6?1.05:0.98):(c.len>4.6?1.65:1.55),car:c.ref}); /* sul cofano o sul baule si scivola, a metà si passa sopra il tetto */
+      const fs=Math.sign(f)||1; Object.assign(VAULT,{on:true,t:0,sx:px,sz:pz,ex,ez,yaw:Math.atan2(nx,nz),syaw:Math.atan2(c.fx*fs,c.fz*fs),h:Math.abs(f)>c.hl-1.3?(c.len>4.6?1.05:0.98):(c.len>4.6?1.65:1.55),car:c.ref}); /* sul cofano o sul baule si scivola, a metà si passa sopra il tetto */
       try{ if(AUD.ready&&soundOn){ noiseHit(AC.currentTime+0.01,0.08,900,0.08,AUD.master||AC.destination); noiseHit(AC.currentTime+0.16,0.12,140,0.16,AUD.master||AC.destination); } }catch(e){}
       rumble(0.15,0.25,90); return true; } }
   return false; }
 function updateVault(dt){ const c=chars[cur]; VAULT.t+=dt; const k=Math.min(1,VAULT.t/VAULT.T), e=k*k*(3-2*k);
   const x=VAULT.sx+(VAULT.ex-VAULT.sx)*e, z=VAULT.sz+(VAULT.ez-VAULT.sz)*e, g0=ground(VAULT.sx,VAULT.sz), g1=ground(VAULT.ex,VAULT.ez);
   const up=k<0.22?Math.sin(k/0.22*Math.PI/2):k>0.8?Math.cos((k-0.8)/0.2*Math.PI/2):1; /* salto, scivolata sul cofano, discesa */
-  player.pos.set(x,THREE.MathUtils.lerp(g0,g1,e)+up*(VAULT.h-0.5),z); player.yaw=VAULT.yaw; player.speed=4;
+  player.pos.set(x,THREE.MathUtils.lerp(g0,g1,e)+up*(VAULT.h-0.5),z); { let dy=VAULT.syaw-VAULT.yaw; dy=Math.atan2(Math.sin(dy),Math.cos(dy)); player.yaw=VAULT.yaw+dy*up; } player.speed=4; /* 30/11 Teo: di lato: sul cofano il corpo si gira di traverso (fianco in avanti) e torna dritto atterrando */
   if(c){ const sit=exAction(c,'Sitting Idle'), w=k<0.18?k/0.18:k>0.85?(1-k)/0.15:1; for(const kk of ['idle','walk','run']){ c.w[kk]=kk==='run'?1-w:0; c.A[kk].setEffectiveWeight(c.w[kk]); } if(sit) sit.setEffectiveWeight(w); c.mixer.update(dt); if(c.headless) bones(c).Head.scale.setScalar(0.001); }
-  holder.position.copy(player.pos); holder.rotation.set(-0.35*up,player.yaw,Math.sin(k*Math.PI)*0.12,'YXZ');
-  if(k>=1){ VAULT.on=false; VAULT.cd=0.5; holder.rotation.set(0,player.yaw,0); if(c){ const sit=c.ex&&c.ex['Sitting Idle']; if(sit) sit.setEffectiveWeight(0); }
+  holder.position.copy(player.pos); holder.rotation.set(-0.3*up,player.yaw,0,'YXZ');
+  if(k>=1){ VAULT.on=false; VAULT.cd=0.5; player.yaw=VAULT.yaw; holder.rotation.set(0,player.yaw,0); if(c){ const sit=c.ex&&c.ex['Sitting Idle']; if(sit) sit.setEffectiveWeight(0); }
     try{ if(AUD.ready&&soundOn) noiseHit(AC.currentTime+0.01,0.1,200,0.12,AUD.master||AC.destination); const car=VAULT.car; if(car&&car!==player.veh&&Math.random()<0.5&&!(car.honkT>0)){ setTimeout(()=>{ try{ horn(Math.random()-0.5); }catch(e){} },350); car.honkT=2.5; } }catch(e){} } }
 function updatePlayer(dt){ const c=chars[cur]; if(!c) return; if(VAULT.cd>0) VAULT.cd-=dt; if(VAULT.on){ updateVault(dt); where(player.pos.x,player.pos.z); return; } const inp=readInput();
   camera.getWorldDirection(fwd); fwd.y=0; fwd.normalize(); right.crossVectors(fwd,up);
