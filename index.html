@@ -421,7 +421,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.130.4</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.131.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -450,6 +450,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.131.0',d:'30/11/2026',t:['🔥 <b>Focolai in tutta Milanopolis</b>: si gioca in tutti i quartieri e i focolai nascono in posti a caso, più spesso, non più quasi sempre in piazza del Duomo (lì c\'è anche meno gente).','🌳 <b>Parco Semplicione rifatto</b> ed è un quartiere di gioco: viale fino all\'Arco della Pacina, piazzale con la fontana e le aiuole fiorite, anello di vialetti dove passeggia la gente, laghetto col suo giro e la paperella, parco giochi, chiosco dei gelati, panchine, lampioni e alberi fuori dai vialetti.','😶 <b>Faccine solo nel focolaio</b> (tutte e due le città): le icone dei mali le hanno solo i passanti dentro un focolaio; fuori nessuno si ammala per un\'auto che passa, per un litigio o un pettegolezzo, e chi è giù di morale si riprende da solo. Tolto anche il punto esclamativo dello spavento.','🧱 Le auto in vetrina del concessionario non sporgono più sulla strada.']},
  {v:'0.130.4',d:'30/11/2026',t:['✨ I luccichii del sole sulle auto ci sono solo col bel tempo: con la pioggia o la nebbia spariscono.']},
  {v:'0.130.3',d:'30/11/2026',t:['🛷 Tolta la scivolata sui cofani: correndo contro un\'auto ti fermi come prima.']},
  {v:'0.130.2',d:'30/11/2026',t:['🛷 La scivolata scatta solo sul cofano (la parte davanti dell\'auto): niente più salti sul tetto o sul baule.']},
@@ -1182,10 +1183,7 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     boxF(f,0,-13,6.5,20,6.5,10.15,0xb4532f); boxF(f,0,-13,4.4,1.2,4.4,20.6,0x8a3a22); for(let i=-5;i<=5;i++){ boxF(f,i*2.5,-14.2,0.9,0.9,0.9,8.6,c); boxF(f,i*2.5,14.2,0.9,0.9,0.9,8.6,c); }
     treesIn(s,18,4,(x,z)=>{ const [qx,qz]=f.at(0,0); return Math.hypot(x-qx,z-qz)<24; }); }
   // 5 Parco Semplicione con il laghetto · 6 Arco della Pacina in fondo
-  { const s=S('sempione'), f=F(193,-133); const [lx,lz]=f.at(-4,14); const g=new THREE.CircleGeometry(1,28); g.scale(10,5.5,1); g.rotateZ(-f.th); g.rotateX(-Math.PI/2); g.translate(lx,0.17,lz); parts.water.push(paintGeo(g,0x4f9fd0,false)); MIL.solids.push({x:lx-0,z:lz,r:5.2}); for(const q of [-6,6]){ const [qx,qz]=f.at(-4+q,14); MIL.solids.push({x:qx,z:qz,r:4.6}); }
-    for(let i=0;i<16;i++){ const [x,z]=f.at(-26+i*3.4,0); flat(3.5,3,x,z,-f.th+Math.PI/2,0xd8cdb6,'mark',0.17); } // vialetto
-    treesIn(s,75,4,(x,z)=>Math.hypot(x-lx,z-lz)<14);
-    const fa=F(211,-133.5); boxF(fa,-4.5,0,3,11,4,5.65,0xfffaf0); boxF(fa,4.5,0,3,11,4,5.65,0xfffaf0); boxF(fa,0,0,13.5,3,4.4,12.65,0xfffaf0); const [ax,az]=fa.at(0,0); cyl(0.7,0.7,2.4,ax,15.3,az,0x6b5a3c,8); solidF(fa,-4.5,0,3,4); solidF(fa,4.5,0,3,4); }
+  /* 5 Parco Semplicione e 6 Arco della Pacina: rifatti il 30/11 più sotto, insieme a panchine e fontane */
   // 10 Tre Torri: il Dritto, lo Storto, il Curvo
   { const s=S('torri'), f=F(208.5,-166.5); /* 29/11 Teo: "un grattacielo blu in mezzo alla strada": con la città più piccola lo Storto finiva sull'anello; ora le tre torri stanno in fila */ let [x,z]=f.at(-26,0); box(9,64,9,x,32.15,z,0x7aa0d6); MIL.solids.push({x,z,r:6.4}); [x,z]=f.at(0,0); for(let i=0;i<17;i++) box(9,3,9,x,1.65+i*3,z,0x5b7fb5,i*0.06); MIL.solids.push({x,z,r:6.6});
     [x,z]=f.at(26,0); for(let i=0;i<14;i++){ const [bx,bz]=f.at(26+Math.sin(i/13*Math.PI)*4,0); box(8,3,8,bx,1.65+i*3,bz,0x9fb9e2); } MIL.solids.push({x,z,r:6.3}); treesIn(s,10,3,(qx,qz)=>[[-26,0],[0,0],[26,0]].some(([a,b])=>{ const [px,pz]=f.at(a,b); return Math.hypot(qx-px,qz-pz)<9; })); }
@@ -1217,7 +1215,7 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
   { const f=F(208,68); boxF(f,0,2,26,12,9,6.15,0xf3d9a8); boxF(f,-11,-3,6,12,4,6.15,0xead1a0); solidF(f,0,2,26,9); solidF(f,-11,-3,6,4); }
   // 14 concessionario (vetrine, auto in esposizione) e zona industriale
   { const f=F(205,33); boxF(f,0,6,20,6,9,3.15,0xfaf7f0); boxF(f,0,1.4,20,4,0.2,2.9,0x9fc7e6); boxF(f,0,6,21,1.6,10,6.9,0xffd84d); solidF(f,0,6,20,9);
-    for(let i=0;i<4;i++){ const [x,z]=f.at(-8+i*5.3,-6); box(1.8,1.2,3.8,x,0.75,z,pick([0xe0483e,0x2f7de1,0x2b2b31,0xf0f0f0]),f.th+Math.PI/2); MIL.solids.push({x,z,r:1.5}); } }
+    for(let i=0;i<4;i++){ const [x,z]=f.at(-8+i*5.3,-1.5); /* 30/11: le auto in vetrina sporgevano sulla strada */ box(1.8,1.2,3.8,x,0.75,z,pick([0xe0483e,0x2f7de1,0x2b2b31,0xf0f0f0]),f.th+Math.PI/2); MIL.solids.push({x,z,r:1.5}); } }
   // ⛽ benzinaio (si fa il pieno con il karma)
   { const f=F(208,169); boxF(f,0,-1,18,0.5,12,5.4,0xfaf7f0); boxF(f,0,-1,18.2,1,12.2,5.9,0x2f9b5a); for(const [dx,dr] of [[-7,-5],[7,-5],[-7,3],[7,3]]){ const [x,z]=f.at(dx,dr); box(0.45,5.2,0.45,x,2.75,z,0xd9d2c4); MIL.solids.push({x,z,r:0.3}); }
     for(const dx of [-3,3]){ const [x,z]=f.at(dx,-1); box(0.9,1.7,1.4,x,1,z,0xe0483e,f.th); MIL.solids.push({x,z,r:0.8}); } boxF(f,0,9,8,3.6,5,1.95,0xf4efe6); solidF(f,0,9,8,5);
@@ -1292,8 +1290,32 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     const faceTo=(x,z,tx,tz)=>Math.atan2(tx-x,tz-z);
     // Castello: la fontana davanti (la "torta degli sposi") con le panchine intorno
     { const f=F(124,-138.5), [x,z]=f.at(0,-24); fountain(x,z,4.2); for(let i=0;i<6;i++){ const a=i/6*Math.PI*2, bx=x+Math.cos(a)*7.5, bz=z+Math.sin(a)*7.5; bench(bx,bz,faceTo(bx,bz,x,z)); } }
-    // Parco Semplicione: panchine e cestini lungo il vialetto
-    { const f=F(204,-133); for(let i=0;i<8;i++){ for(const sg of [-1,1]){ const [x,z]=f.at(-24+i*6.5,sg*3.2); bench(x,z,f.th+(sg>0?Math.PI:0)); } const [bx,bz]=f.at(-21+i*6.5,3.4); bin(bx,bz); } }
+    /* 🌳 PARCO SEMPLICIONE rifatto (Teo 30/11: "più dettagliato, anche lì si sposterà un focolaio"): viale dritto dal lato del Castello fino all'Arco della Pacina,
+       piazzale con la fontana e le aiuole, anello di vialetti dove passeggia la gente, laghetto col suo giro, parco giochi, chiosco dei gelati, panchine, lampioni, alberi fuori dai vialetti */
+    { const s=S('sempione'), R0=193, A0=-133, f=F(R0,A0), c0=Math.cos(T(A0)), s0=Math.sin(T(A0)), W=(L,R)=>f.at(L,R), toLR=(x,z)=>{ const dx=x-CX, dz=z-CZ; return [-s0*dx+c0*dz, c0*dx+s0*dz-R0]; };
+      const GRAV=0xd9c9a3, ELA=36, ELR=14, ELC=-3, LK=[-43,0,7,5];
+      const path=(pts,w,closed)=>{ const n=pts.length; for(let k=0;k<(closed?n:n-1);k++){ const [ax,az]=pts[k], [bx,bz]=pts[(k+1)%n], L=Math.hypot(bx-ax,bz-az); flat(w,L+0.35,(ax+bx)/2,(az+bz)/2,Math.atan2(bx-ax,bz-az),GRAV,'mark',0.17); } };
+      const ell=(cl,cr,al,ar,n)=>{ const P=[]; for(let k=0;k<n;k++){ const t=k/n*Math.PI*2; P.push(W(cl+Math.cos(t)*al,cr+Math.sin(t)*ar)); } return P; };
+      const loop=ell(0,ELC,ELA,ELR,64), lakeLoop=ell(LK[0],LK[1],LK[2]+4,LK[3]+3.5,32);
+      path(loop,3,true); path(lakeLoop,2.4,true); path([W(0,-23),W(0,19)],5,false); path([W(-ELA,ELC),W(-(LK[2]+4)+LK[0]+0.5,LK[1])],2.4,false); path([W(ELA,ELC),W(39,-8)],2.4,false);
+      { const [x,z]=W(0,ELC); const g=new THREE.CircleGeometry(9,32); g.rotateX(-Math.PI/2); g.translate(x,0.18,z); parts.mark.push(paintGeo(g,0xe3d6b6,false)); fountain(x,z,3.4); for(let q=0;q<8;q++){ const a=q/8*Math.PI*2+0.39, bx=x+Math.cos(a)*7.4, bz=z+Math.sin(a)*7.4; bench(bx,bz,faceTo(bx,bz,x,z),true); } }
+      for(const [cl,cr,col] of [[-14,ELC-6,0xe0483e],[14,ELC-6,0xf3c14a],[-14,ELC+6,0xb25bd6],[14,ELC+6,0xf08ac0]]){ const [x,z]=W(cl,cr); const g=new THREE.CircleGeometry(1,20); g.scale(3.6,2.2,1); g.rotateZ(-f.th); g.rotateX(-Math.PI/2); g.translate(x,0.2,z); parts.mark.push(paintGeo(g,0x6b4a32,false)); for(let k=0;k<14;k++){ const t=k/14*Math.PI*2, rr=0.4+((k*37)%10)/10*0.9; const [fx,fz]=W(cl+Math.cos(t)*rr*2.6,cr+Math.sin(t)*rr*1.5); cyl(0.18,0.12,0.35,fx,0.38,fz,k%3?col:0x4f9a3f,6,'furn'); } } /* aiuole fiorite */
+      { const [lx,lz]=W(LK[0],LK[1]); const g=new THREE.CircleGeometry(1,32); g.scale(LK[2],LK[3],1); g.rotateZ(-f.th); g.rotateX(-Math.PI/2); g.translate(lx,0.17,lz); parts.water.push(paintGeo(g,0x4f9fd0,false)); for(let k=-2;k<=2;k++){ const [qx,qz]=W(LK[0]+k*3.2,LK[1]); MIL.solids.push({x:qx,z:qz,r:k===0?4.6:3.6}); }
+        for(let k=0;k<10;k++){ const t=k/10*Math.PI*2; const [x,z]=W(LK[0]+Math.cos(t)*(LK[2]+0.3),LK[1]+Math.sin(t)*(LK[3]+0.3)); cyl(0.5,0.6,0.4,x,0.3,z,0x9a9488,7,'furn'); } /* sassi sulla riva */
+        const [dx2,dz2]=W(LK[0]+3,LK[1]-1); box(1.2,0.25,0.6,dx2,0.3,dz2,0xf4f1e8,f.th,'furn'); box(0.35,0.4,0.3,dx2+0.35,0.55,dz2,0xf4f1e8,f.th,'furn'); } /* una paperella */
+      { const ax=0, ar=18; boxF(F(R0+ar,A0),-4.5,0,3,11,4,5.65,0xfffaf0); boxF(F(R0+ar,A0),4.5,0,3,11,4,5.65,0xfffaf0); boxF(F(R0+ar,A0),0,0,13.5,3,4.4,12.65,0xfffaf0); boxF(F(R0+ar,A0),0,0,14.2,0.6,5,11.0,0xe8dfcc); for(const sg of [-1,1]) boxF(F(R0+ar,A0),sg*4.5,0,3.6,0.8,4.6,0.55,0xe8dfcc);
+        const [qx,qz]=W(ax,ar); cyl(0.7,0.7,2.4,qx,15.3,qz,0x6b5a3c,8); for(const sg of [-1,1]){ const [hx,hz]=W(sg*1.6,ar); cyl(0.35,0.35,1.6,hx,14.9,hz,0x6b5a3c,6); } solidF(F(R0+ar,A0),-4.5,0,3,4); solidF(F(R0+ar,A0),4.5,0,3,4); } /* Arco della Pacina col carro in cima, in fondo al viale */
+      { const [px,pz]=W(41,-11); const g=new THREE.CircleGeometry(6.5,24); g.rotateX(-Math.PI/2); g.translate(px,0.18,pz); parts.mark.push(paintGeo(g,0xead9a6,false));
+        const [s1x,s1z]=W(38,-11); for(const sg of [-1,1]){ const [qx,qz]=W(38+sg*2,-11); cyl(0.09,0.09,2.6,qx,1.45,qz,0xe0483e,6,'furn'); } box(4.4,0.14,0.14,s1x,2.75,s1z,0xe0483e,f.th,'furn'); for(const sg of [-0.8,0.8]){ const [qx,qz]=W(38+sg,-11); box(0.5,0.06,0.25,qx,0.6,qz,0x3a3d44,f.th,'furn'); } MIL.solids.push({x:s1x,z:s1z,r:1.4});
+        const [s2x,s2z]=W(43,-8); box(1.0,2.2,1.0,s2x,1.25,s2z,0x2f7de1,f.th,'furn'); const g2=new THREE.BoxGeometry(0.9,0.08,3.4); g2.rotateX(0.55); g2.rotateY(f.th); const [s3x,s3z]=W(43,-10.2); g2.translate(s3x,1.2,s3z); parts.furn.push(paintGeo(g2,0xf3c14a,true)); MIL.solids.push({x:s2x,z:s2z,r:1.1});
+        const [gx,gz]=W(42,-14.5); cyl(0.12,0.12,1.2,gx,0.75,gz,0x7a5a3c,6,'furn'); box(3.2,0.12,0.4,gx,1.25,gz,0x3fa66b,f.th+0.3,'furn'); MIL.solids.push({x:gx,z:gz,r:1.2}); } /* parco giochi: altalene, scivolo, dondolo */
+      { const [kx,kz]=W(22,17); box(3.2,2.4,2.4,kx,1.35,kz,0xf6f2ea,f.th,'b'); box(3.8,0.25,3.0,kx,2.7,kz,0xf08ac0,f.th,'b'); box(3.0,0.5,0.1,...W(22,15.7).slice(0,1),2.0,W(22,15.7)[1],0xf3c14a,f.th,'furn'); MIL.solids.push({x:kx,z:kz,r:2.0}); } /* chiosco dei gelati */
+      for(let k=0;k<64;k+=5){ const t=k/64*Math.PI*2, out=1+2.4/Math.min(ELA,ELR); const [bx,bz]=W(Math.cos(t)*ELA*(1+2.4/ELA),ELC+Math.sin(t)*ELR*(1+2.4/ELR)); const [cx2,cz2]=W(Math.cos(t)*ELA,ELC+Math.sin(t)*ELR); if(Math.abs(Math.cos(t)*ELA)<6) continue; bench(bx,bz,faceTo(bx,bz,cx2,cz2),true); if(k%10===0){ const [lx,lz]=W(Math.cos(t+0.06)*ELA*(1+2.6/ELA),ELC+Math.sin(t+0.06)*ELR*(1+2.6/ELR)); lamp(lx,lz,0); } else { const [nx,nz]=W(Math.cos(t+0.05)*ELA*(1+2.2/ELA),ELC+Math.sin(t+0.05)*ELR*(1+2.2/ELR)); bin(nx,nz); } }
+      for(let R=-20;R<=14;R+=8) for(const sg of [-1,1]){ if(Math.abs(R-ELC)<10) continue; const [lx,lz]=W(sg*3.6,R); lamp(lx,lz,0); }
+      const nearPath=(x,z)=>{ const [L,R]=toLR(x,z); const e=Math.hypot(L/ELA,(R-ELC)/ELR); if(Math.abs(e-1)<0.24) return true; if(Math.abs(L)<6&&R>-25&&R<22) return true; if(Math.hypot(L,R-ELC)<12) return true;
+        if(Math.hypot((L-LK[0])/(LK[2]+6),(R-LK[1])/(LK[3]+5.5))<1.1) return true; if(Math.hypot(L-41,R+11)<10) return true; if(Math.hypot(L-22,R-17)<5) return true; for(const sr of [-6,6]) if(Math.hypot((Math.abs(L)-14)/5.5,(R-ELC-sr)/3.8)<1) return true; if(Math.abs(L)<12&&R>14) return true; if(Math.abs(R-ELC)<2.5&&(Math.abs(L)>ELA-1&&Math.abs(L)<50)) return true; return false; };
+      treesIn(s,120,4,nearPath);
+      MIL.parkLoops=[loop,lakeLoop]; }
     // giardini con la fontana al centro
     { const s=S('giardini'), [r,a]=mid(s), [x,z]=P(r,a); fountain(x,z,3); for(let i=0;i<6;i++){ const q=i/6*Math.PI*2, bx=x+Math.cos(q)*6, bz=z+Math.sin(q)*6; bench(bx,bz,faceTo(bx,bz,x,z)); } }
     // Brera, Tre Torri, Porta Nuovissima, Bocconcina: qualche panchina in piazza
@@ -3689,13 +3711,24 @@ function pedGesturePhone(p,B){ if(!B.RightHand) return; const s=B.RightHand.getW
 // ---------- reazioni a te (chiamata dai pedoni quando un'auto guidata da te gli sfreccia vicino senza prenderli) ----------
 function nearMiss(p,t){ if(p.reactCD>0 || p.act || p.ko>0 || p.fly) return; p.reactCD=4; const car={x:t.x,z:t.z};
   if(p.kind==='soli') return; // il solitario neanche ti guarda
-  if(p.kind==='ansia' || p.trait==='timido'){ infect(p,'ansia',0.35); return; } // scappa (lo fa già da solo) e gli sale l'ansia
-  if(p.kind==='nervo' || p.trait==='permaloso'){ startAct(p,'fist',2.6,car); infect(p,'nervo',0.4); p.iconOverride='😠'; return; }
+  const foc=inFoc(p.x,p.z);
+  if(p.kind==='ansia' || p.trait==='timido'){ if(foc) infect(p,'ansia',0.35); return; } // scappa (lo fa già da solo) e, nel focolaio, gli sale l'ansia
+  if(p.kind==='nervo' || p.trait==='permaloso'){ startAct(p,'fist',2.6,car); if(foc){ infect(p,'nervo',0.4); p.iconOverride='😠'; } return; }
   startAct(p,'startle',0.7,car); }
 
+/* 🔥 30/11 Teo: "solo i passanti del focolaio devono avere le faccine": FOCC segna le celle dei quartieri dove c'è un focolaio (grigio sopra soglia)
+   o dove è appena nato un paziente zero. Fuori di lì niente icone, niente contagi a catena tra passanti, e chi è giù di morale si riprende in fretta. */
+const FOCC=new Uint8Array(GN*GN); let foccT=0;
+function updateFocc(){ FOCC.fill(0); for(const q of ACTZ){ let mx=0; for(const c of q.cells){ const v=GF[0][c]+GF[1][c]+GF[2][c]+GF[3][c]; if(v>mx) mx=v; } const hot=(q.seedUntil&&G.time<q.seedUntil)||mx>0.2||(TGT&&TGT.zone===q); if(hot) for(const c of q.cells) FOCC[c]=1; } }
+const inFoc=(x,z)=>!!FOCC[gCell(x,z)];
+/* paziente zero in un quartiere a caso (non sempre lo stesso, non quello già in fiamme) */
+function seedZone(k,force){ const Z=ACTZ.filter(q=>q.cells.length&&!(TGT&&TGT.zone===q)); if(!Z.length) return null; let q=Z[Math.floor(Math.random()*Z.length)]; if(q.mil&&!q.a0&&!q.park&&Math.random()<0.6) q=Z[Math.floor(Math.random()*Z.length)]; /* in piazza del Duomo un po' meno spesso */
+  const inQ=PEDS.filter(p=>!p.kind&&!(p.good>0)&&!(p.ko>0)&&!p.gone&&!p.goto&&q.cells.includes(gCell(p.x,p.z)));
+  let c; const p=inQ[Math.floor(Math.random()*inQ.length)]; if(p){ p.kind=k; p.lvl=1; c=gCell(p.x,p.z); { let m=0; for(const o of inQ) if(o!==p&&Math.hypot(o.x-p.x,o.z-p.z)<18){ o.kind=k; o.lvl=0.7; if(++m>=2) break; } } } else c=q.cells[Math.floor(Math.random()*q.cells.length)];
+  const f=GF[KI[k]]; f[c]=Math.min(1,f[c]+(force||0.8)); for(const n of [c-1,c+1,c-GN,c+GN,c-GN-1,c-GN+1,c+GN-1,c+GN+1]) if(n>=0&&n<f.length&&TMASK[n]) f[n]=Math.min(1,f[n]+0.4); q.seedUntil=G.time+60; return q; } /* un piccolo focolaio che si vede: la macchia e un paio di persone giù di morale */
 // ---------- il cuore della meccanica: diffusione, focolai, contagio del bene ----------
 function seedGrigio(){ if(TR.on){ for(const f of GF) f.fill(0); PEDS.forEach((p,i)=>initMood(p,i)); G.time=0; G.levelT=9999; G.lvKarma=0; G.seedT=1e9; G.announced=true; G.eventT=1e9; G.started=true; G.win=false; return; } for(const f of GF) f.fill(0); PEDS.forEach((p,i)=>{ initMood(p,i); }); const ks=KINDS.filter(k=>KIND_OK(k.id)).sort(()=>Math.random()-0.5).slice(0,2); const ps=PEDS.filter(p=>ACT[gCell(p.x,p.z)]).sort(()=>Math.random()-0.5);
-  ks.forEach((k,i)=>{ const p=ps[i]; if(!p) return; p.kind=k.id; p.lvl=1; GF[KI[k.id]][gCell(p.x,p.z)]=0.5; }); if(ks.length===1){ const p=ps[1]; if(p){ p.kind=ks[0].id; p.lvl=1; } } G.time=0; G.levelT=LC.time; G.lvKarma=0; G.sc={cure:0,wrong:0,foc:0,good:0,scored:false}; G.seedT=LC.seedEvery; G.announced=false; announceLevel(); G.eventT=35+Math.random()*20; G.started=true; G.win=false; }
+  ks.forEach((k,i)=>{ seedZone(k.id); }); if(ACTZ[0]&&ACTZ[0].mil) seedZone(ks[0].id); if(ks.length===1){ const p=ps[1]; if(p){ p.kind=ks[0].id; p.lvl=1; } } updateFocc(); /* 30/11: i primi focolai nascono in quartieri a caso (a Milanopolis tre) */ G.time=0; G.levelT=LC.time; G.lvKarma=0; G.sc={cure:0,wrong:0,foc:0,good:0,scored:false}; G.seedT=LC.seedEvery; G.announced=false; announceLevel(); G.eventT=35+Math.random()*20; G.started=true; G.win=false; }
 const EVENTS=[
   {k:'nervo', txt:'📺 <b>Il Milan ha perso.</b> Nervosismo nell\'aria…'},
   {k:'gossip',txt:'📰 <b>Gira una voce in paese…</b> Il pettegolezzo corre.'},
@@ -3714,18 +3747,19 @@ function updateGrigio(dt){ if(gameOver) return; if(!G.started) seedGrigio(); G.t
     for(let j=i+1;j<PEDS.length;j++){ const q=PEDS[j]; if(q.ko>0||q.fly||q.goto) continue; const d=Math.hypot(p.x-q.x,p.z-q.z); if(d>3.2) continue;
       for(const [a,b] of [[p,q],[q,p]]){
         if(a.good>0 && b.kind && !(W.sad>0)){ b.lvl-=dt*0.7*LC.good; if(b.lvl<=0){ makeGood(b,Math.min(3,a.gen+1)); b.owner=a.owner; if(a.owner==='me'){ addKarma(2,b.x,b.z); if(G.sc) G.sc.good++; } if(!b.act) startAct(b,'wave',1.8,a); } }
-        if(a.kind==='ansia' && a.lvl>0.3) infect(b,'ansia',dt*0.5); }
+        if(a.kind==='ansia' && a.lvl>0.3 && inFoc(b.x,b.z)) infect(b,'ansia',dt*0.5); }
       if(d<2.2 && !TR.on && !p.act && !q.act && p.reactCD<=0 && q.reactCD<=0){
         if((p.kind==='nervo'||q.kind==='nervo') && p.kind!=='soli' && q.kind!=='soli' && !(p.good>0||q.good>0)){ startAct(p,'argue',3.5,q,q); startAct(q,'argue',3.5,p,p); p.reactCD=q.reactCD=8; }
         else if((p.kind==='gossip'||q.kind==='gossip') && p.kind!=='soli' && q.kind!=='soli'){ startAct(p,'talk',4,q,q); startAct(q,'talk',4,p,p); p.reactCD=q.reactCD=8; } } } }
-  if(G.acc<0.2) return; const T=G.acc; G.acc=0;
+  if(G.acc<0.2) return; const T=G.acc; G.acc=0; foccT-=T; if(foccT<=0){ foccT=1; updateFocc(); }
   // i passanti \"sporcano\" la zona in cui si trovano, i portatori di bene la puliscono
   for(const p of PEDS){ const c=gCell(p.x,p.z);
     if(p.kind){ GF[KI[p.kind]][c]+=0.19*CROWD_K*LC.emit*p.lvl*T*(p.act&&p.act.type==='argue'?3:1); p.lvl=Math.min(1,p.lvl+0.012*T); }
     if(p.good>0) for(const f of GF){ f[c]=Math.max(0,f[c]-1.2*T); for(const n of [c-1,c+1,c-GN,c+GN]) if(n>=0&&n<f.length) f[n]=Math.max(0,f[n]-0.5*T); }
     // la zona contagia chi ci passa
     if(p.good<=0 && !(p.ko>0) && ACT[c]) for(let k=0;k<4;k++){ const v=GF[k][c]; if(v>0.15) infect(p,KINDS[k].id,v*0.35*T); }
-    if(p.kind && !p.trStop && GF[KI[p.kind]][c]<0.08 && !p.act){ p.lvl-=0.015*T; if(p.lvl<=0){ p.kind=null; p.lvl=0; } } }
+    if(p.kind && !p.trStop && !TR.on && !FOCC[c] && !p.act){ p.lvl-=0.045*T; if(p.lvl<=0){ p.kind=null; p.lvl=0; } } /* fuori dal focolaio ci si riprende in fretta */
+    else if(p.kind && !p.trStop && GF[KI[p.kind]][c]<0.08 && !p.act){ p.lvl-=0.015*T; if(p.lvl<=0){ p.kind=null; p.lvl=0; } } }
   if(!player.veh){ const c0=gCell(player.pos.x,player.pos.z); for(const f of GF) for(const n of [c0,c0-1,c0+1,c0-GN,c0+GN]) if(n>=0&&n<f.length) f[n]=Math.max(0,f[n]-0.06*T); }
   // diffusione lenta, focolai alla Pandemic
   for(let k=0;k<4;k++){ const f=GF[k];
@@ -3734,7 +3768,7 @@ function updateGrigio(dt){ if(gameOver) return; if(!G.started) seedGrigio(); G.t
         /* niente annuncio qui: gli annunci li fa il conto alla rovescia del quartiere */ } }
     for(let c=0;c<f.length;c++) f[c]=ACT[c]&&KIND_OK(KINDS[k].id)?Math.max(0,Math.min(1.2,f[c])):0; }
   // eventi casuali con un \"regista\": se il paese sta bene ne arrivano prima, se sta male aspetta
-  G.eventT-=T; if(G.eventT<=0){ const EV=EVENTS.filter(e=>KIND_OK(e.k)), AC=TOWN.filter(c=>ACT[c]); const e=EV[Math.floor(Math.random()*EV.length)]; const c=AC[Math.floor(Math.random()*AC.length)]; const f=GF[KI[e.k]];
+  G.eventT-=T; if(G.eventT<=0){ const EV=EVENTS.filter(e=>KIND_OK(e.k)); const e=EV[Math.floor(Math.random()*EV.length)]; const ZQ=ACTZ.filter(q=>q.cells.length), qq=ZQ[Math.floor(Math.random()*ZQ.length)]; const c=qq.cells[Math.floor(Math.random()*qq.cells.length)]; qq.seedUntil=G.time+50; const f=GF[KI[e.k]];
     f[c]=Math.min(1,f[c]+0.95); for(const n of [c-1,c+1,c-GN,c+GN,c-GN-1,c-GN+1,c+GN-1,c+GN+1]) if(inTown(n)) f[n]=Math.min(1,f[n]+0.55); copMsgT=4; msg.innerHTML=e.txt;
     G.eventT=(G.stat.grey<0.12?30:G.stat.grey>0.35?75:50)+Math.random()*20; }
   // texture del grigio + statistiche
@@ -3755,13 +3789,13 @@ function updateGrigio(dt){ if(gameOver) return; if(!G.started) seedGrigio(); G.t
   if(lost>=ACTZ.length) endGame('🩶 Il paese è diventato grigio','Il grigio ha spento tutti i quartieri prima della fine del tempo. Riprova: la cura giusta al momento giusto può cambiare tutto.',0);
   // 🎬 il regista: la partita dura tutto il tempo. Ogni tanto nasce un nuovo "paziente zero" (più spesso nei livelli alti); se il paese è pulito, arriva prima
   G.seedT=(G.seedT??LC.seedEvery)-T; if(st.counts.every(n=>n===0) && G.seedT>8) G.seedT=8;
-  if(G.seedT<=0){ G.seedT=LC.seedEvery*(0.8+Math.random()*0.4); const cand=PEDS.filter(p=>!p.kind&&!(p.good>0)&&!(p.ko>0)&&!p.gone&&!p.goto&&ACT[gCell(p.x,p.z)]); const p=cand[Math.floor(Math.random()*cand.length)];
-    if(p){ const k=LC.kinds[Math.floor(Math.random()*LC.kinds.length)]; p.kind=k; p.lvl=1; const c=gCell(p.x,p.z); GF[KI[k]][c]=Math.min(1,GF[KI[k]][c]+0.5); } } }
+  if(G.seedT<=0){ G.seedT=LC.seedEvery*(0.8+Math.random()*0.4); seedZone(LC.kinds[Math.floor(Math.random()*LC.kinds.length)]); } }
 function endAct(p){ const A=p.act; p.act=null; p.actClip=null; p.iconOverride=null; if(!A) return;
+  if(!inFoc(p.x,p.z)) return; /* 30/11: litigi e pettegolezzi contagiano solo dentro il focolaio */
   if(A.type==='argue' && A.other){ infect(A.other,'nervo',0.45); for(const q of PEDS) if(q!==p && q!==A.other && Math.hypot(q.x-p.x,q.z-p.z)<6) infect(q,'nervo',0.25); }
   if(A.type==='talk' && A.other && p.kind==='gossip') infect(A.other,'gossip',0.7); }
 function pedIcon(p){ if(p.ko>0||p.fly){ setIcon(p,null); return; } let e=null;
-  if(p.iconOverride) e=p.iconOverride; else if(p.kind && getNeed(p)>1) e=KINDS[KI[p.kind]].icon+'|'+getNeed(p); else if(W.sad>0 && !p.kind && Math.sin(G.time*0.9+p.ph)>0.6) e='☔'; else if(p.good>0) e='✨'; else if(p.kind && (p.act || Math.sin(G.time*0.9+p.ph)>0.55 || (!player.veh && Math.hypot(p.x-player.pos.x,p.z-player.pos.z)<9))) e=KINDS[KI[p.kind]].icon; else if(p.act && p.act.type==='startle') e='❕';
+  if(p.iconOverride) e=p.iconOverride; else if(p.kind && !TR.on && !inFoc(p.x,p.z)) e=(p.good>0?'✨':null); /* 30/11 Teo: fuori dal focolaio niente faccine */ else if(p.kind && getNeed(p)>1) e=KINDS[KI[p.kind]].icon+'|'+getNeed(p); else if(W.sad>0 && !p.kind && Math.sin(G.time*0.9+p.ph)>0.6) e='☔'; else if(p.good>0) e='✨'; else if(p.kind && (p.act || Math.sin(G.time*0.9+p.ph)>0.55 || (!player.veh && Math.hypot(p.x-player.pos.x,p.z-player.pos.z)<9))) e=KINDS[KI[p.kind]].icon; 
   setIcon(p,e); }
 
 // ---------- TU, IL SEMINATORE: la cura giusta per ogni male, caramelle contate, punti karma ----------
@@ -4058,7 +4092,7 @@ const zoneOf=(x,z)=>ZONES.find(q=>q.has?q.has(x,z):(x>q.x0&&x<q.x1&&z>q.z0&&z<q.
 let tgtZone=null;
 function zoneVal(q){ let s=0, k=[0,0,0,0], wx=0, wz=0; const cs=GSZ/GN; for(const c of q.cells){ let cv=0; for(let i=0;i<4;i++){ cv+=GF[i][c]; k[i]+=GF[i][c]; } s+=cv; wx+=cv*((c%GN+0.5)*cs-GSZ/2+GOX); wz+=cv*((Math.floor(c/GN)+0.5)*cs-GSZ/2+GOZ); } const n=q.cells.length||1;
   /* il punto esatto dove il grigio è più denso (non il centro geometrico del quartiere) */ const gx=s>1e-4?wx/s:q.cx, gz=s>1e-4?wz/s:q.cz; return {v:s/n,k:k.indexOf(Math.max(...k)),gx:THREE.MathUtils.lerp(q.cx,gx,0.75),gz:THREE.MathUtils.lerp(q.cz,gz,0.75)}; }
-function findTarget(){ let best=null, bv=0.12, bk=0, bz=null; for(const q of ACTZ){ const z=zoneVal(q); if(z.v>bv){ bv=z.v; best=q; bk=z.k; bz=z; } }
+function findTarget(){ let best=null, bv=ACTZ[0]&&ACTZ[0].mil?0.08:0.12, bk=0, bz=null; for(const q of ACTZ){ const z=zoneVal(q), w=q.park?0.75:1; if(z.v*w>bv){ bv=z.v*w; best=q; bk=z.k; bz=z; } } /* il parco è piccolo: si riempie prima, conta un po' meno */
   // isteresi: si resta sul quartiere attuale finché vale almeno il 70% del peggiore
   if(tgtZone){ const c=zoneVal(tgtZone); if(c.v>0.1 && (!best||c.v>=bv*0.7)){ best=tgtZone; bk=c.k; bz=c; } }
   tgtZone=best; if(!best) return null; return {x:bz.gx,z:bz.gz,k:bk,v:bv,zone:best}; }
@@ -4092,6 +4126,7 @@ const saveLevels=()=>{ try{ localStorage.setItem('karmapolis_livelli',JSON.strin
 let LC=levelCfg(LV.n); const ACT=new Uint8Array(GN*GN); let ACTZ=ZONES;
 function setupLevel(){ LC=levelCfg(TR.on?1:LV.n); if(TR.on){ LC.emit=0.45; LC.time=9999; LC.kinds=['nervo','soli','ansia','gossip']; } const pz=ZONES.find(q=>q.name==='la piazza')||ZONES[0];
   ACTZ=[...ZONES].sort((a,b)=>Math.hypot(a.cx-pz.cx,a.cz-pz.cz)-Math.hypot(b.cx-pz.cx,b.cz-pz.cz)).slice(0,LC.zones);
+  if(ZONES[0]&&ZONES[0].mil){ ACTZ=[...ZONES]; LC.seedEvery*=0.6; } /* 30/11 Teo: Milanopolis è la città del multigiocatore: si gioca in tutti i quartieri e i focolai nascono ovunque, più spesso */
   ACT.fill(0); for(const q of ACTZ) for(const c of q.cells) ACT[c]=1; for(const q of ZONES) q.active=ACTZ.includes(q);
   G.levelT=LC.time; G.lvKarma=0; }
 setupLevel();
@@ -5271,7 +5306,7 @@ function adaptRes(dt){ if(!window.__ready || window.__pause) return; fAcc+=dt; f
    bancarelle, volanti, posti di Antony, pozzanghere) vengono riempite con quelle di Milanopolis; tornando a casa si rimettono quelle di Borgo Karma.
    Così Grigio, focolai, cure, caramelle, portatori di bene, pioggia, polizia, Antony, Leo e Carlo funzionano uguali. Modello per le città nuove: gioco/modello-nuova-citta.md */
 const MILG={ready:false,bk:null,peds:[],zones:[],town:[],mask:null,walk:[],adj:null,stalls:[],spots:[],cops:[],puds:[],rn:null};
-const MIL_GSZ=384, MIL_ZR=186; // griglia del Grigio: 384 m (celle da 12 m) centrata sul Duomo; si gioca entro ~186 m dal Duomo (fino ai Bastioni)
+const MIL_GSZ=448, MIL_ZR=186; /* 30/11: griglia allargata (celle da 14 m) per comprendere anche il Parco Semplicione */ // griglia del Grigio: 384 m (celle da 12 m) centrata sul Duomo; si gioca entro ~186 m dal Duomo (fino ai Bastioni)
 function milNodes(){ if(MILG.rn) return MILG.rn; const L=[], idx={}; for(const k in MLIFE.nodes){ const n=MLIFE.nodes[k], [x,z]=mPolarP(n.R,n.ra); idx[k]=L.length; L.push({x,z,k,nb:[]}); } for(const e of MLIFE.edges){ const a=L[idx[e.from]], b=L[idx[e.to]]; if(a&&b&&!a.nb.includes(b)) a.nb.push(b); } return MILG.rn=L; }
 function milNextToward(from,to){ if(from===to) return to; const prev=new Map([[from,null]]), q=[from]; while(q.length){ const n=q.shift(); if(n===to) break; for(const m of n.nb) if(!prev.has(m)){ prev.set(m,n); q.push(m); } } if(!prev.has(to)) return to; let cur=to, p=prev.get(to); while(p && p!==from){ cur=p; p=prev.get(p); } return cur; }
 // ---------- percorsi a piedi: rete di punti sui marciapiedi (angoli degli isolati, ponti, piazza, vicoletti) collegati una volta sola ----------
@@ -5295,14 +5330,17 @@ function milWalkPath(x0,z0,x1,z1){ if(milWalkClear(x0,z0,x1,z1)) return []; cons
 // ---------- quartieri di Milanopolis (piazza del Duomo + 7 spicchi tra i viali, fino ai Bastioni) ----------
 function milBuildZones(){ const D=Math.PI/180, as=MIL_RAD.map(a=>a).sort((a,b)=>a-b), NAMES=[['Brera','a Brera'],['Porta Nuova','a Porta Nuova'],['Porta Venezia','a Porta Venezia'],['San Babila','a San Babila'],['Porta Romana','a Porta Romana'],['i Navigli','sui Navigli'],['Magenta','a Magenta']];
   const cs=MIL_GSZ/GN, cellXZ=c=>[MIL.X+(c%GN+0.5)*cs-MIL_GSZ/2, MIL.Z+(Math.floor(c/GN)+0.5)*cs-MIL_GSZ/2];
-  const town=[], mask=new Uint8Array(GN*GN); for(let c=0;c<GN*GN;c++){ const [x,z]=cellXZ(c); if(Math.hypot(x-MIL.X,z-MIL.Z)<MIL_ZR){ town.push(c); mask[c]=1; } }
+  const inPark=(x,z)=>{ const [r,a]=milPolar(x,z); return r>=168&&r<=222&&milAngIn(a,-151,-116); }; /* 🌳 30/11 Teo: anche il Parco Semplicione è una zona di gioco */
+  const town=[], mask=new Uint8Array(GN*GN); for(let c=0;c<GN*GN;c++){ const [x,z]=cellXZ(c); if(Math.hypot(x-MIL.X,z-MIL.Z)<MIL_ZR||inPark(x,z)){ town.push(c); mask[c]=1; } }
   const Z=[{name:'la piazza del Duomo',at:'in piazza del Duomo',has:(x,z)=>Math.hypot(x-MIL.X,z-MIL.Z)<76}];
   as.forEach((a0,i)=>{ const a1=i===as.length-1?as[0]+360:as[i+1], [nm,at]=NAMES[i]; Z.push({name:nm,at,a0,a1,has:(x,z)=>{ const [r,a]=milPolar(x,z); return r>=76&&r<MIL_ZR&&milAngIn(a,a0,a1); }}); });
+  Z.push({name:'il Parco Semplicione',at:'al Parco Semplicione',park:true,has:inPark});
   for(const q of Z){ q.cells=town.filter(c=>{ const [x,z]=cellXZ(c); return q.has(x,z); }); let sx=0,sz=0; for(const c of q.cells){ const [x,z]=cellXZ(c); sx+=x; sz+=z; } const k=q.cells.length||1; q.cx=sx/k; q.cz=sz/k; q.r=q.a0===undefined?34:24;
     q.x0=q.x1=q.z0=q.z1=0; }
   // il centro di ogni spicchio sta a metà tra la Cerchia e i Bastioni (il baricentro delle celle cade sempre verso fuori)
-  for(const q of Z) if(q.a0!==undefined){ const [x,z]=mPolarP(128,(q.a0+q.a1)/2); q.cx=x; q.cz=z; }
-  for(let i=1;i<Z.length;i++){ const L=Z.length-1; Z[i].nb=[Z[0],Z[1+((i-2+L)%L)],Z[1+(i%L)]]; } Z[0].nb=Z.slice(1);
+  for(const q of Z) if(q.a0!==undefined){ const [x,z]=mPolarP(128,(q.a0+q.a1)/2); q.cx=x; q.cz=z; } for(const q of Z) q.mil=true;
+  const PK=Z.pop(); for(let i=1;i<Z.length;i++){ const L=Z.length-1; Z[i].nb=[Z[0],Z[1+((i-2+L)%L)],Z[1+(i%L)]]; } Z[0].nb=Z.slice(1);
+  { const host=Z.find(q=>q.a0!==undefined&&milAngIn(-133,q.a0,q.a1)); PK.nb=host?[host]:[]; if(host) host.nb.push(PK); PK.r=26; Z.push(PK); }
   MILG.zones=Z; MILG.town=town; MILG.mask=mask; }
 // ---------- passanti che si ammalano e si curano (come a Borgo Karma): girano intorno al loro isolato sul marciapiede ----------
 function milBuildPeds(){ const D=Math.PI/180, loops=[], arc=(r,a0,a1)=>{ const n=Math.max(1,Math.ceil(Math.abs(a1-a0)*D*r/6)), P=[]; for(let k=0;k<=n;k++) P.push(mPolarP(r,a0+(a1-a0)*k/n)); return P; };
@@ -5310,7 +5348,8 @@ function milBuildPeds(){ const D=Math.PI/180, loops=[], arc=(r,a0,a1)=>{ const n
   const ring=[]; for(let a=0;a<360;a+=8) ring.push(mPolarP(68.3,a)); loops.push({w:7,P:ring}); // anello pedonale intorno alla piazza
   MIL.skipSmall=true; for(const [u0,u1,v0,v1] of [[-48,-10,-16,16],[-48,-20,-12,12],[-48,-32,-15,-4],[-48,-32,4,15],[-22,-8,-15,-4],[-22,-8,4,15],[-56,-40,-6,6],[-22,-6,-20,20],[-46,-34,-21,21]]){ const P=[[MIL.X+u0,MIL.Z+v0],[MIL.X+u1,MIL.Z+v0],[MIL.X+u1,MIL.Z+v1],[MIL.X+u0,MIL.Z+v1]]; let ok=true; for(let k=0;k<4&&ok;k++){ const A=P[k], B=P[(k+1)%4], L=Math.hypot(B[0]-A[0],B[1]-A[1]); for(let t=0;t<=L;t+=1){ const x=A[0]+(B[0]-A[0])*t/L, z=A[1]+(B[1]-A[1])*t/L; if(milHit(x,z,0.4)){ ok=false; break; } } } if(ok) loops.push({w:7,P}); } MIL.skipSmall=false; // piazza del Duomo (solo giri liberi: niente statua, edicole, bancarelle)
   const sec=loops.filter(L=>L.w===3).map(L=>L.P), plz=loops.filter(L=>L.w===7&&L!==loops.find(q=>q.P===ring)).map(L=>L.P); const NP=ECO?96:128;
-  for(let i=0;i<NP;i++){ const path=i%9<2&&plz.length?plz[(i*5+1)%plz.length]:i%9===2?ring:sec[(i*37+11)%sec.length], av=avRandom(i+1701); av.hat=av.hat&&i%3?av.hat:0; const h=makeHuman({av},null); h.A.walk.time=Math.random()*1.5;
+  const park=(MIL.parkLoops||[]).map(P=>P.slice()); /* giri del Parco Semplicione (anello dei vialetti e giro del laghetto) */
+  for(let i=0;i<NP;i++){ const path=i%20===0&&plz.length?plz[(i*5+1)%plz.length]:i%20===10?ring:i%10===2&&park.length?park[(i*3)%park.length]:sec[(i*37+11)%sec.length], /* 30/11: meno gente in piazza (il focolaio ci restava sempre), un po' al parco */ av=avRandom(i+1701); av.hat=av.hat&&i%3?av.hat:0; const h=makeHuman({av},null); h.A.walk.time=Math.random()*1.5;
     const seg=Math.floor(Math.random()*path.length), t=Math.random(), a=path[seg], b2=path[(seg+1)%path.length];
     const p={...h,blk:null,path,dir:i%2?1:-1,seg,t,x:a[0]+(b2[0]-a[0])*t,z:a[1]+(b2[1]-a[1])*t,px:null,pz:null,yaw:0,offT:0,speed:1.3,mil:true}; p.g.visible=false; MILG.peds.push(p); } }
 // ---------- bancarelle delle caramelle, volanti parcheggiate, posti di Antony, pozzanghere ----------
@@ -5480,7 +5519,7 @@ function updateCommuters(dt){ if(!MIL.on||!TRANSIT.ready||!MILG.ready) return;
     else if(!npcTrip(c.T,c.h,dt,1.3)){ c.T=null; c.rest=4+Math.random()*8; }
     const inTram=c.T&&c.T.st==='ride'&&c.T.mode==='tram'; c.h.g.visible=!inTram&&(g.x-PX)**2+(g.z-PZ)**2<(DRONE.on?300:140)**2; } }
 window.__frame=()=>{ window.__pause=true; loop(); }; window.__dbg={milHit,pierAt,AA,get PR(){return PR;},transitPlace,pondInfo:()=>[pond.x,pond.z,SEA_Z,fountainWater.getWorldPosition(new THREE.Vector3()).toArray()],milTransit,TRANSIT,THREE,TATC,milGround,milPolar,milSector,MLIFE,milLife,milLights,vehPts,knockPlayer,get AUD(){return AUD;},get AC(){return AC;},get soundOn(){return soundOn;},MIL,MLIFE,TRANSIT,RIDE,rideClick,milHit,renderer,scene,buildMilanopolis,travelTo,askExit,camera,matchScore,BOARD,staRefillFx,openDoni,DONI_MESH,staCap,get hurt(){return G.hurt;},greyInfo:(x,z)=>{ const c=gCell(x,z); return {c,act:ACT[c],v:GF.map(f=>+f[c].toFixed(2)),pct:colorPct(),started:G.started,emit:LC.emit}; },TR,TRS,trainStart,trainStop,trGo,cure,giveCandy,openShop,setDay:t=>{ dayT=t; dayAcc=9; updateDayCycle(0); },antH:()=>ANTH.h?ANTH.h.g.position:{x:0,z:0},get LEOVOX(){return LEOVOX;},TRAFFIC,player,controls,holder,G,LEO,CARLO,LV,PEDS,openEditor,OBST,hitBox,callTow,askExit,carV,HOME,goHome,goTown,startTread,treadSpeed,T,goFuel,openTV,sleepBed,takeShower,HSPOTS,HP,vehCircles,openShop,staCap,CANDY_STALLS,arrestPlayer,get POLICE2(){return POLICE;},carProfile,CARTYPES,walkPath,VICTIMS,knockPlayer,whistle,boardTaxi,startRide,askStop,leaveTaxi,tlState,TLN,ZONES,get taxiHailed(){return taxiHailed;},roadRoute,zoneEdge,clickAt,pickAt,get TGT(){return TGT;},occluded,cure,useThing,THINGS,BENCHES,setRadio,EXA,startAct,THREE,G,GF,KINDS,giveCandy,provoke,updateGrigio,shoot,bones,get gameOver(){return gameOver;},knockPed,GARAGES,WANT,crash,repair,vehFree,OBST,BOXES,inBlock,POLICE,renderer,scene,player,chars,camera,controls,holder,veh,enter,exit,TRAFFIC,PEDS,step:(n,dt)=>{ for(let i=0;i<n;i++) updateWorld(dt); },lock};
-{ const X={carFixPos,carFixGrid,COMIC,gm,SKYFX,sunDir,sunBlocked,updateSkyFx,MILG,PEDS,ZONES,POLICE,ANTH,setWorld,walkPath,TOWN,ACT,GF,player,CANDY_STALLS,WALKN,zoneOf,gCell,TGT:()=>TGT,LC:()=>LC,over:()=>gameOver,COMM,MFOG,TRSND,TDOOR,fpvSet,FPV,npcPlanTrip,droneSet,DRONE,playerHorn,HORN,goHome,goTown,copBlocked,milHit,milWalkPath,W,LEO,wantedUp,LV,exitV:exit,holder,controls,tp:(x,z)=>{ if(player.veh){ player.veh.speed=0; exit(); } player.pos.set(x,0.15,z); holder.position.copy(player.pos); controls.ready=false; }}; for(const k in X){ try{ Object.defineProperty(window.__dbg,'_'+k,{value:X[k],configurable:true}); }catch(e){} } }
+{ const X={ROAD,ROAD_W,FOCC,carFixPos,carFixGrid,COMIC,gm,SKYFX,sunDir,sunBlocked,updateSkyFx,MILG,PEDS,ZONES,POLICE,ANTH,setWorld,walkPath,TOWN,ACT,GF,player,CANDY_STALLS,WALKN,zoneOf,gCell,TGT:()=>TGT,LC:()=>LC,over:()=>gameOver,COMM,MFOG,TRSND,TDOOR,fpvSet,FPV,npcPlanTrip,droneSet,DRONE,playerHorn,HORN,goHome,goTown,copBlocked,milHit,milWalkPath,W,LEO,wantedUp,LV,exitV:exit,holder,controls,tp:(x,z)=>{ if(player.veh){ player.veh.speed=0; exit(); } player.pos.set(x,0.15,z); holder.position.copy(player.pos); controls.ready=false; }}; for(const k in X){ try{ Object.defineProperty(window.__dbg,'_'+k,{value:X[k],configurable:true}); }catch(e){} } }
 window.__stage&&window.__stage('scarico i personaggi','Scarico i personaggi…');
 Promise.all([loadChar('xbot','xbot.json',{idle:'idle',walk:'walk',run:'run'},{yes:'agree',no:'headShake'}),loadChar('xlo','xbot_vlo.json',{idle:'idle',walk:'walk',run:'run'}),qhLoad('teste/').catch(e=>console.warn('teste vere non caricate, uso quelle disegnate',e)),umLoad('gente/').catch(e=>{ console.warn('gente non caricata, uso i corpi disegnati',e); window.__umErr=String(e&&e.message||e); }),carsLoad('auto/').catch(e=>console.warn('auto nuove non caricate, uso quelle di prima',e))]).then(()=>{
   if(!UM.ready) setTimeout(()=>{ try{ msg.innerHTML='⚠️ <b>Persone nuove non caricate</b> ('+(window.__umErr||'?')+'): mandami uno screenshot di questo messaggio.'; }catch(e){} },4000);
