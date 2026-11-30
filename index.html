@@ -407,7 +407,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.125.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.126.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -436,6 +436,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.126.0',d:'30/11/2026',t:['🧱 Città più vissute, a Borgo Karma e a Milanopolis: sui muri graffi, colature di sporco, umidità alla base e intonaco scrostato; sull\'asfalto macchie d\'olio, rattoppi e crepe; su marciapiedi e lastricato macchie e crepe sottili; prati con chiazze di terra e d\'erba secca; tetti scoloriti dal sole. Sono disegni calcolati dalla scheda grafica: non pesano.','🎨 Stile più a fumetto: luci e ombre in 3 toni netti su personaggi, auto e oggetti, e contorni neri un po\' più spessi.']},
  {v:'0.125.1',d:'30/11/2026',t:['🚪 Sistemata la portiera sinistra: da chiusa non spuntano più il vetro e la cornice fuori dalla fiancata; quando si apre il finestrino segue la forma della carrozzeria (bordo inclinato come il montante, piegato verso dentro).']},
  {v:'0.125.0',d:'30/11/2026',t:['🚙 La tua auto ha la forma della <b>Grande Punto</b>: cofano lungo, parabrezza molto inclinato, linea che sale verso dietro, fari lunghi che salgono lungo il cofano, fanali verticali accanto al lunotto, spoilerino.','🛞 Dentro è fatta bene: sedili con poggiatesta, divanetto, cruscotto con tachimetro e contagiri, schermo, bocchette, leva del cambio, pannelli delle porte. Il <b>volante gira</b> quando sterzi e le mani lo tengono e girano con lui (si vede bene in prima persona).','🚪 Quando sali o scendi la portiera del guidatore si apre e si richiude con il suo colpo.','🚋 Le porte del tram si aprono alle fermate dal lato della banchina, con lo sbuffo, e prima di ripartire fanno «bip-bip» e si richiudono.','🧍 A Milanopolis alcuni passanti prendono il tram e la barca: aspettano alla fermata, salgono, scendono e proseguono a piedi.']},
  {v:'0.124.0',d:'30/11/2026',t:['🚋 Il tram si sente: ronzio del motore elettrico che sale con la velocità, «tac-tac» delle ruote sulle rotaie, porte che sbuffano alle fermate, campanella quando riparte o se c\'è qualcuno sui binari.','⛵ La barca si sente: motore che borbotta, acqua che scorre, sirena bassa quando lascia il pontile. Se ci sei sopra li senti più forti.','🚗 A Milanopolis si sente anche il brusio del traffico (prima solo a Borgo Karma).']},
@@ -655,13 +656,55 @@ const scene=new THREE.Scene(); scene.fog=new THREE.Fog(0xc9ecff,90,230);
 const camera=new THREE.PerspectiveCamera(30,1,1,600);
 // ---------- materiali cartone ----------
 // luce morbida (Teo, 26/11: "luci morbide, non secche"): passaggio luce/ombra sfumato invece dei 4 gradini netti
-const gm=new THREE.DataTexture(new Uint8Array([84,96,118,146,176,204,226,242,252,255]),10,1,FMT1); gm.minFilter=gm.magFilter=THREE.LinearFilter; gm.needsUpdate=true;
+/* 30/11 (Teo, stile fumetto): 3 toni netti al posto della sfumatura morbida */
+const gm=new THREE.DataTexture(new Uint8Array([92,92,92,92,170,170,170,255,255,255]),10,1,FMT1); gm.minFilter=gm.magFilter=THREE.NearestFilter; gm.needsUpdate=true;
 // vernice auto: solo 2 toni morbidi (con 4 bande il modello alleggerito si riempiva di chiazze)
 const gmCar=new THREE.DataTexture(new Uint8Array([160,185,215,240]),4,1,FMT1); gmCar.minFilter=gmCar.magFilter=THREE.LinearFilter; gmCar.needsUpdate=true;
 // mappa del GRIGIO: una piccola texture sopra il paese (8 m per cella); ogni materiale cartone la legge e perde colore dove serve
 const GN=32; let GSZ=256, GOX=0, GOZ=0; /* 29/11: la griglia del Grigio si sposta sulla città in cui giochi */ const greyData=new Uint8Array(GN*GN*4); const greyTex=new THREE.DataTexture(greyData,GN,GN,THREE.RGBAFormat); greyTex.magFilter=greyTex.minFilter=THREE.LinearFilter; greyTex.needsUpdate=true;
 const GREYU={uGrey:{value:greyTex},uGO:{value:new THREE.Vector3(0,0,256)}};
 const RIM={uRimCol:{value:new THREE.Color(0xfff2d6)}};
+const COMIC={uComic:{value:1},uPx:{value:1},uComicA:{value:0.8},uOl:{value:1.4}}; /* uComic: usura su palazzi/strade/terreno · uOl: contorni 1,4 volte */ /* 🧱 USURA (Teo 30/11): graffi, colature, sporco alla base, intonaco scrostato, macchie d'olio, rattoppi, crepe — disegnati dalla scheda grafica, peso quasi zero */
+const COMIC_GLSL=`
+float ch21(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+float cvn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(ch21(i),ch21(i+vec2(1.0,0.0)),f.x),mix(ch21(i+vec2(0.0,1.0)),ch21(i+vec2(1.0,1.0)),f.x),f.y); }
+float cfb(vec2 p){ return 0.55*cvn(p)+0.3*cvn(p*2.3+5.1)+0.15*cvn(p*5.2+1.7); }
+float segD(vec2 p,vec2 a,vec2 b){ vec2 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.0,1.0); return length(pa-ba*h); }
+/* graffi: in ogni cella al massimo un graffio corto, a caso; 1 = sul segno */
+float scratch(vec2 p,float cs,float pr){ vec2 c=floor(p/cs), f=p/cs-c; if(ch21(c+2.7)>pr) return 0.0; float a=ch21(c+8.3)*6.283, L=0.25+0.35*ch21(c+4.4); vec2 o=vec2(ch21(c+1.1),ch21(c+6.6))*0.5+0.25, d=vec2(cos(a),sin(a))*L*0.5;
+  return 1.0-smoothstep(0.006,0.016,segD(f,o-d,o+d)); }
+vec3 wearDetail(vec3 c,vec3 n,vec3 wp){ float lum=dot(c,vec3(0.3,0.59,0.11)); float mx=max(c.r,max(c.g,c.b)), mn=min(c.r,min(c.g,c.b)); float sat=(mx-mn)/(mx+1e-3);
+  vec3 dirt=vec3(0.36,0.3,0.24);
+  if(abs(n.y)<0.45){ vec2 p=vec2(abs(n.x)>abs(n.z)?wp.z:wp.x, wp.y);
+    /* colature di sporco che scendono dai davanzali e dal cornicione */
+    float drip=smoothstep(0.62,0.9,cvn(vec2(p.x*2.2,p.y*0.18)))*smoothstep(0.35,0.8,cvn(vec2(p.x*7.0,3.0)));
+    c=mix(c,c*dirt*1.5,drip*0.5);
+    /* sporco e umidità alla base del muro, con il bordo irregolare */
+    float base=1.0-smoothstep(0.2,0.9+0.5*cfb(vec2(p.x*0.8,1.0)),wp.y);
+    c=mix(c,c*vec3(0.62,0.6,0.5),base*0.55);
+    /* macchie e chiazze di intonaco scrostato (sulle pareti chiare) */
+    float pt=cfb(p*0.55+11.0); float chip=smoothstep(0.69,0.71,pt)*step(0.45,lum);
+    c=mix(c,mix(c*1.08,vec3(0.78,0.72,0.64),0.35),chip); c*=1.0-0.18*(smoothstep(0.66,0.69,pt)-smoothstep(0.71,0.74,pt));
+    c*=0.93+0.1*cfb(p*1.7);
+    /* graffi: segno chiaro con un filo d'ombra */
+    float sc=max(scratch(p,0.45,0.4),scratch(p+vec2(0.21,0.13),0.3,0.25)); c=mix(c,c*1.25+0.06,sc*0.8); c*=1.0-0.3*max(scratch(p+vec2(0.005,-0.007),0.45,0.4),scratch(p+vec2(0.215,0.123),0.3,0.25))*(1.0-sc);
+  } else if(n.y>0.9){ vec2 q=wp.xz;
+    if(c.g>c.r*1.05&&c.g>c.b*1.05){ /* prato: chiazze di terra e d'erba secca */
+      float t=cfb(q*0.18); c=mix(c,vec3(0.55,0.47,0.33),smoothstep(0.62,0.72,t)*0.6); c=mix(c,c*vec3(1.12,1.08,0.8),smoothstep(0.5,0.7,cfb(q*0.4+3.0))*0.35); c*=0.9+0.16*cfb(q*1.2);
+    } else if(sat<0.25&&lum<0.5){ /* asfalto: macchie d'olio, rattoppi, crepe, segni d'usura */
+      float oil=smoothstep(0.66,0.8,cfb(q*0.35+7.0)); c=mix(c,c*0.6,oil*0.6);
+      vec2 rc=floor(q/3.3); float pch=step(0.86,ch21(rc)); vec2 rf=fract(q/3.3); float inP=pch*step(0.12,rf.x)*step(rf.x,0.12+0.5*ch21(rc+1.0)+0.2)*step(0.2,rf.y)*step(rf.y,0.55+0.3*ch21(rc+2.0));
+      c=mix(c,c*0.82,inP);
+      float cr=abs(cfb(q*0.5)-0.5+0.06*cvn(q*7.0)); c*=1.0-0.28*(1.0-smoothstep(0.003,0.009,cr))*smoothstep(0.74,0.82,cvn(q*0.09));
+      c*=0.92+0.14*cfb(q*1.5); c=mix(c,c*1.15,scratch(q,0.8,0.12)*0.6);
+    } else { /* marciapiedi e lastricato: macchie, crepe sottili, sporco ai bordi */
+      float st=smoothstep(0.64,0.78,cfb(q*0.45+3.0)); c=mix(c,c*dirt*1.7,st*0.35);
+      float cr=abs(cfb(q*0.6+4.0)-0.5+0.06*cvn(q*8.0)); c*=1.0-0.3*(1.0-smoothstep(0.003,0.009,cr))*smoothstep(0.68,0.78,cvn(q*0.12));
+      c*=0.92+0.12*cfb(q*1.3); c=mix(c,c*0.75,step(0.985,ch21(floor(q*3.0)))*0.4);
+    }
+  } else { c*=0.9+0.16*cfb(wp.xz*0.9); c=mix(c,c*0.8,smoothstep(0.65,0.8,cfb(wp.xz*0.3))*0.5); } /* tetti: macchie e anni di sole */
+  return c; }
+`;
 const PAINT_GLSL=`float h21(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float vn2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h21(i),h21(i+vec2(1.0,0.0)),f.x),mix(h21(i+vec2(0.0,1.0)),h21(i+vec2(1.0,1.0)),f.x),f.y); }
 vec3 paintDetail(vec3 c,vec3 n,vec3 wp){ float lum=dot(c,vec3(0.3,0.59,0.11)); float d=1.0;
@@ -677,10 +720,12 @@ vec3 paintDetail(vec3 c,vec3 n,vec3 wp){ float lum=dot(c,vec3(0.3,0.59,0.11)); f
   else { d=0.9+0.12*vn2(wp.xz*2.5)+0.05*vn2(wp.xz*13.0); }
   return c*d; }
 `;
-function richToon(m,spec,paint){ m.onBeforeCompile=sh=>{ sh.uniforms.uRimCol=RIM.uRimCol; sh.uniforms.uGrey=GREYU.uGrey; sh.uniforms.uGO=GREYU.uGO;
-    sh.vertexShader='varying vec3 vWP;'+(paint?'varying vec3 vWN;':'')+'\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vWP=(modelMatrix*vec4(transformed,1.0)).xyz;'+(paint?' vWN=normalize(mat3(modelMatrix)*objectNormal);':''));
-    if(paint) sh.fragmentShader='varying vec3 vWN;\n'+PAINT_GLSL+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n diffuseColor.rgb=paintDetail(diffuseColor.rgb,normalize(vWN),vWP);');
-    sh.fragmentShader='uniform vec3 uRimCol; uniform sampler2D uGrey; uniform vec3 uGO; varying vec3 vWP;\n'+sh.fragmentShader.replace('#include <opaque_fragment>',`
+function richToon(m,spec,paint,wear){ m.onBeforeCompile=sh=>{ sh.uniforms.uRimCol=RIM.uRimCol; sh.uniforms.uGrey=GREYU.uGrey; sh.uniforms.uGO=GREYU.uGO; sh.uniforms.uComic=COMIC.uComic; sh.uniforms.uPx=COMIC.uPx; sh.uniforms.uComicA=COMIC.uComicA;
+    sh.vertexShader='varying vec3 vWP; varying vec3 vWN;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vWP=(modelMatrix*vec4(transformed,1.0)).xyz; vWN=normalize(mat3(modelMatrix)*objectNormal);');
+    if(paint) sh.fragmentShader=PAINT_GLSL+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n diffuseColor.rgb=paintDetail(diffuseColor.rgb,normalize(vWN),vWP);');
+    if(paint||wear) sh.fragmentShader=COMIC_GLSL+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n if(uComic>0.5) diffuseColor.rgb=wearDetail(diffuseColor.rgb,normalize(vWN),vWP);');
+    sh.fragmentShader='uniform vec3 uRimCol; uniform sampler2D uGrey; uniform vec3 uGO; uniform float uComic; uniform float uPx; uniform float uComicA; varying vec3 vWP; varying vec3 vWN;\n'+sh.fragmentShader.replace('#include <opaque_fragment>',`
+
     #if NUM_DIR_LIGHTS > 0
       vec3 vdir=normalize(vViewPosition); vec3 nn=normalize(normal);
       float ndl=dot(nn,directionalLights[0].direction); float fr=1.0-max(dot(nn,vdir),0.0);
@@ -690,17 +735,17 @@ function richToon(m,spec,paint){ m.onBeforeCompile=sh=>{ sh.uniforms.uRimCol=RIM
     #endif
       { vec4 gq=texture2D(uGrey,(vWP.xz-uGO.xy)/uGO.z+0.5); float gL=dot(outgoingLight,vec3(0.3,0.59,0.11)); outgoingLight=mix(outgoingLight,vec3(gL)*mix(vec3(1.0),gq.rgb,0.5)*0.7,gq.a); /* Teo 27/11: grigio un po' più scuro (era 0.82) */ }
     #include <opaque_fragment>`); };
-  m.customProgramCacheKey=()=>'rich'+(spec||0)+(paint?'p':''); return m; }
-const toon=(o={})=>{ const {spec,paint,...r}=o; return richToon(new THREE.MeshToonMaterial({gradientMap:gm,...r}),spec,paint); };
+  m.customProgramCacheKey=()=>'rich'+(spec||0)+(paint?'p':'')+(wear?'w':''); return m; }
+const toon=(o={})=>{ const {spec,paint,wear,...r}=o; return richToon(new THREE.MeshToonMaterial({gradientMap:gm,...r}),spec,paint,wear); };
 const PAINTMAT=toon({vertexColors:true,paint:true}); // 🎨 prova "grafica dipinta" (Teo 28/11, ispirata a uno screenshot): mattoni, intonaco vissuto, coppi
 const VC=toon({vertexColors:true}); const LEAFMAT=toon({vertexColors:true}); // chiome con un materiale tutto loro: di notte si schiariscono un po' (prima diventavano macchie nere)
 const olCache={};
 function outlineMat(t){ if(olCache[t]) return olCache[t];
   const m=new THREE.MeshBasicMaterial({color:0x2a2233,side:THREE.BackSide});
-  m.onBeforeCompile=sh=>{ sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n transformed += normal*'+t.toFixed(3)+';'); };
+  m.onBeforeCompile=sh=>{ sh.uniforms.uOl=COMIC.uOl; sh.vertexShader='uniform float uOl;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n transformed += normal*'+t.toFixed(3)+'*uOl;'); };
   m.customProgramCacheKey=()=>'ol'+t; return olCache[t]=m; }
 function outlineView(t){ const k='v'+t; if(olCache[k]) return olCache[k]; const m=new THREE.MeshBasicMaterial({color:0x2a2233,side:THREE.BackSide});
-  m.onBeforeCompile=sh=>{ sh.vertexShader=sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n mvPosition.xyz += normalize(normalMatrix*normal)*'+t.toFixed(3)+'; gl_Position=projectionMatrix*mvPosition;'); };
+  m.onBeforeCompile=sh=>{ sh.uniforms.uOl=COMIC.uOl; sh.vertexShader='uniform float uOl;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n mvPosition.xyz += normalize(normalMatrix*normal)*'+t.toFixed(3)+'*uOl; gl_Position=projectionMatrix*mvPosition;'); };
   m.customProgramCacheKey=()=>'olv'+t; return olCache[k]=m; }
 function withOutline(mesh,t=0.05){ const o=new THREE.Mesh(mesh.geometry,outlineMat(t)); mesh.add(o); return mesh; }
 
@@ -1559,7 +1604,7 @@ const grassTex=canvasTex(128,128,(g,w,h)=>{ g.fillStyle='#74c055'; g.fillRect(0,
 const sandTex=canvasTex(128,128,(g,w,h)=>{ g.fillStyle='#f2d9a2'; g.fillRect(0,0,w,h); speck(g,w,h,'#e8cd92',400,2); speck(g,w,h,'#f8e4b8',200,2); });
 const cobbleTex=canvasTex(128,128,(g,w,h)=>{ g.fillStyle='#8d8578'; g.fillRect(0,0,w,h); for(let y=0;y<4;y++) for(let x=0;x<4;x++){ g.fillStyle=['#a39a8c','#978e80','#aca395'][(x+y*3)%3]; g.beginPath(); g.ellipse(x*32+16+(y%2)*8-4,y*32+16,13,12,0,0,7); g.fill(); } });
 const flat=(w,d,tex,x,y,z,rep,mat)=>{ const g=new THREE.PlaneGeometry(w,d); g.rotateX(-Math.PI/2); const t=tex.clone(); t.needsUpdate=true; if(rep) t.repeat.set(...rep);
-  const m=new THREE.Mesh(g,mat||toon({map:t})); m.position.set(x,y,z); m.receiveShadow=true; scene.add(m); return m; };
+  const m=new THREE.Mesh(g,mat||toon({map:t,wear:true})); m.position.set(x,y,z); m.receiveShadow=true; scene.add(m); return m; };
 
 // prato di base, spiaggia, carreggiate, incroci, strisce pedonali
 flat(320,(SEA_Z-4)+180,grassTex,0,-0.01,((SEA_Z-4)-180)/2,[60,60*((SEA_Z-4)+180)/320]); /* 28/11: il prato arrivava fin dentro il mare e copriva l'acqua intorno al pontile (le barche sembravano sull'erba) */
@@ -1573,21 +1618,21 @@ function nodePatch(n){ const has=d=>VX[VX.indexOf(n.x)+d[0]]!==undefined&&HZ[HZ.
   const r1=rc(has([1,0]),has([0,-1])), r2=rc(has([1,0]),has([0,1])), r3=rc(has([-1,0]),has([0,1])), r4=rc(has([-1,0]),has([0,-1]));
   const s=new THREE.Shape(); // in (x, -z)
   s.moveTo(-xm+r4, zm); s.lineTo(xp-r1, zm); if(r1) s.quadraticCurveTo(xp,zm,xp,zm-r1); s.lineTo(xp,-zp+r2); if(r2) s.quadraticCurveTo(xp,-zp,xp-r2,-zp); s.lineTo(-xm+r3,-zp); if(r3) s.quadraticCurveTo(-xm,-zp,-xm,-zp+r3); s.lineTo(-xm,zm-r4); if(r4) s.quadraticCurveTo(-xm,zm,-xm+r4,zm);
-  const g=new THREE.ShapeGeometry(s,8); g.rotateX(-Math.PI/2); const t=plainAsph.clone(); t.needsUpdate=true; t.repeat.set(1/7.9,1/7.9); const m=new THREE.Mesh(g,toon({map:t})); m.position.set(n.x,0.025,n.z); m.receiveShadow=true; scene.add(m); }
+  const g=new THREE.ShapeGeometry(s,8); g.rotateX(-Math.PI/2); const t=plainAsph.clone(); t.needsUpdate=true; t.repeat.set(1/7.9,1/7.9); const m=new THREE.Mesh(g,toon({map:t,wear:true})); m.position.set(n.x,0.025,n.z); m.receiveShadow=true; scene.add(m); }
 
 for(const n of NODES){ nodePatch(n);
   for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){ const cx=n.x+dx*(SW+1.4), cz=n.z+dz*(SW+1.4); if(Math.abs(cx)>60+SW+1||cz<-60-SW-1||cz>52+SW+1) continue;
     for(let k=-3;k<=3;k++){ const w=dx?0.9:0.45, d=dx?0.45:0.9; const ox=dx?0:k*1.05, oz=dx?k*1.05:0; put('zebra',new THREE.BoxGeometry(dx?1.6:0.55,0.02,dx?0.55:1.6),mat4(cx+ox,0.035,cz+oz),0xf6f2e8); } } }
 flush('zebra',{outline:0,shadow:false});
 // marciapiedi rialzati (con bordo) per ogni isolato + lungomare
-const curbMat=toon({map:paveTex});
+const curbMat=toon({map:paveTex,wear:true});
 // marciapiedi con gli ANGOLI ARROTONDATI (prima erano scatoloni spigolosi)
 const CURB_R=2.4;
 function slab(x0,x1,z0,z1,tex,tile,r=CURB_R){ const s=new THREE.Shape(), a=x0, b=x1, c=-z1, d=-z0; // forma in (x, -z)
   s.moveTo(a+r,c); s.lineTo(b-r,c); s.quadraticCurveTo(b,c,b,c+r); s.lineTo(b,d-r); s.quadraticCurveTo(b,d,b-r,d); s.lineTo(a+r,d); s.quadraticCurveTo(a,d,a,d-r); s.lineTo(a,c+r); s.quadraticCurveTo(a,c,a+r,c);
   const g=new THREE.ExtrudeGeometry(s,{depth:0.15,bevelEnabled:true,bevelThickness:0.03,bevelSize:0.05,bevelSegments:2,curveSegments:8}); g.rotateX(-Math.PI/2);
   const t=tex.clone(); t.needsUpdate=true; t.repeat.set(1/tile,1/tile);
-  const m=new THREE.Mesh(g,[toon({map:t}),toon({color:0xc2b9aa})]); m.position.y=0; m.receiveShadow=true; withOutline(m,0.02); scene.add(m); return m; }
+  const m=new THREE.Mesh(g,[toon({map:t,wear:true}),toon({color:0xc2b9aa})]); m.position.y=0; m.receiveShadow=true; withOutline(m,0.02); scene.add(m); return m; }
 for(const b of BLOCKS){ const piazza=b.i===1&&b.j===1; slab(b.x0,b.x1,b.z0,b.z1,piazza?piazzaTex:paveTex,piazza?10:4); }
 slab(PROM.x0,PROM.x1,PROM.z0,PROM.z1,paveTex,4,1.2);
 
@@ -5009,7 +5054,7 @@ let GFX_MIN=false, minN=0, lowN=0;
    sul telefono, quando la risoluzione è ridotta, la scena si disegna in un'immagine (con 4 campioni per pixel se il telefono li regge)
    e poi un passaggio FXAA ammorbidisce i bordi rimasti a scalini. Sul PC e con la grafica minima non serve. */
 const AA={rt:null,mat:null,quad:null,cam:null,on:false,size:new THREE.Vector2()};
-function renderAA(){ const want=ECO && !GFX_MIN && GL2 && PR<Math.min(devicePixelRatio,2)-0.05 && !AA.fail;
+function renderAA(){ COMIC.uPx.value=renderer.getPixelRatio(); const want=ECO && !GFX_MIN && GL2 && PR<Math.min(devicePixelRatio,2)-0.05 && !AA.fail;
   if(!want){ renderer.render(scene,camera); return; }
   try{ renderer.getDrawingBufferSize(AA.size); const w=AA.size.x|0, h=AA.size.y|0;
     if(!AA.rt){ AA.rt=new THREE.WebGLRenderTarget(w,h,{samples:4,type:THREE.UnsignedByteType}); AA.rt.texture.colorSpace=THREE.SRGBColorSpace;
@@ -5260,7 +5305,7 @@ function updateCommuters(dt){ if(!MIL.on||!TRANSIT.ready||!MILG.ready) return;
     else if(!npcTrip(c.T,c.h,dt,1.3)){ c.T=null; c.rest=4+Math.random()*8; }
     const inTram=c.T&&c.T.st==='ride'&&c.T.mode==='tram'; c.h.g.visible=!inTram&&(g.x-PX)**2+(g.z-PZ)**2<(DRONE.on?300:140)**2; } }
 window.__frame=()=>{ window.__pause=true; loop(); }; window.__dbg={milHit,pierAt,AA,get PR(){return PR;},transitPlace,pondInfo:()=>[pond.x,pond.z,SEA_Z,fountainWater.getWorldPosition(new THREE.Vector3()).toArray()],milTransit,TRANSIT,THREE,TATC,milGround,milPolar,milSector,MLIFE,milLife,milLights,vehPts,knockPlayer,get AUD(){return AUD;},get AC(){return AC;},get soundOn(){return soundOn;},MIL,MLIFE,TRANSIT,RIDE,rideClick,milHit,renderer,scene,buildMilanopolis,travelTo,askExit,camera,matchScore,BOARD,staRefillFx,openDoni,DONI_MESH,staCap,get hurt(){return G.hurt;},greyInfo:(x,z)=>{ const c=gCell(x,z); return {c,act:ACT[c],v:GF.map(f=>+f[c].toFixed(2)),pct:colorPct(),started:G.started,emit:LC.emit}; },TR,TRS,trainStart,trainStop,trGo,cure,giveCandy,openShop,setDay:t=>{ dayT=t; dayAcc=9; updateDayCycle(0); },antH:()=>ANTH.h?ANTH.h.g.position:{x:0,z:0},get LEOVOX(){return LEOVOX;},TRAFFIC,player,controls,holder,G,LEO,CARLO,LV,PEDS,openEditor,OBST,hitBox,callTow,askExit,carV,HOME,goHome,goTown,startTread,treadSpeed,T,goFuel,openTV,sleepBed,takeShower,HSPOTS,HP,vehCircles,openShop,staCap,CANDY_STALLS,arrestPlayer,get POLICE2(){return POLICE;},carProfile,CARTYPES,walkPath,VICTIMS,knockPlayer,whistle,boardTaxi,startRide,askStop,leaveTaxi,tlState,TLN,ZONES,get taxiHailed(){return taxiHailed;},roadRoute,zoneEdge,clickAt,pickAt,get TGT(){return TGT;},occluded,cure,useThing,THINGS,BENCHES,setRadio,EXA,startAct,THREE,G,GF,KINDS,giveCandy,provoke,updateGrigio,shoot,bones,get gameOver(){return gameOver;},knockPed,GARAGES,WANT,crash,repair,vehFree,OBST,BOXES,inBlock,POLICE,renderer,scene,player,chars,camera,controls,holder,veh,enter,exit,TRAFFIC,PEDS,step:(n,dt)=>{ for(let i=0;i<n;i++) updateWorld(dt); },lock};
-{ const X={MILG,PEDS,ZONES,POLICE,ANTH,setWorld,walkPath,TOWN,ACT,GF,player,CANDY_STALLS,WALKN,zoneOf,gCell,TGT:()=>TGT,LC:()=>LC,over:()=>gameOver,COMM,MFOG,TRSND,TDOOR,fpvSet,FPV,npcPlanTrip,droneSet,DRONE,playerHorn,HORN,goHome,goTown,copBlocked,milHit,milWalkPath,W,LEO,wantedUp,LV,exitV:exit,holder,controls,tp:(x,z)=>{ if(player.veh){ player.veh.speed=0; exit(); } player.pos.set(x,0.15,z); holder.position.copy(player.pos); controls.ready=false; }}; for(const k in X){ try{ Object.defineProperty(window.__dbg,'_'+k,{value:X[k],configurable:true}); }catch(e){} } }
+{ const X={COMIC,gm,MILG,PEDS,ZONES,POLICE,ANTH,setWorld,walkPath,TOWN,ACT,GF,player,CANDY_STALLS,WALKN,zoneOf,gCell,TGT:()=>TGT,LC:()=>LC,over:()=>gameOver,COMM,MFOG,TRSND,TDOOR,fpvSet,FPV,npcPlanTrip,droneSet,DRONE,playerHorn,HORN,goHome,goTown,copBlocked,milHit,milWalkPath,W,LEO,wantedUp,LV,exitV:exit,holder,controls,tp:(x,z)=>{ if(player.veh){ player.veh.speed=0; exit(); } player.pos.set(x,0.15,z); holder.position.copy(player.pos); controls.ready=false; }}; for(const k in X){ try{ Object.defineProperty(window.__dbg,'_'+k,{value:X[k],configurable:true}); }catch(e){} } }
 window.__stage&&window.__stage('scarico i personaggi','Scarico i personaggi…');
 Promise.all([loadChar('xbot','xbot.json',{idle:'idle',walk:'walk',run:'run'},{yes:'agree',no:'headShake'}),loadChar('xlo','xbot_vlo.json',{idle:'idle',walk:'walk',run:'run'}),qhLoad('teste/').catch(e=>console.warn('teste vere non caricate, uso quelle disegnate',e)),umLoad('gente/').catch(e=>{ console.warn('gente non caricata, uso i corpi disegnati',e); window.__umErr=String(e&&e.message||e); }),carsLoad('auto/').catch(e=>console.warn('auto nuove non caricate, uso quelle di prima',e))]).then(()=>{
   if(!UM.ready) setTimeout(()=>{ try{ msg.innerHTML='⚠️ <b>Persone nuove non caricate</b> ('+(window.__umErr||'?')+'): mandami uno screenshot di questo messaggio.'; }catch(e){} },4000);
