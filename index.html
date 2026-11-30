@@ -421,7 +421,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.130.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.130.2</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -450,6 +450,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.130.2',d:'30/11/2026',t:['🛷 La scivolata scatta solo sul cofano (la parte davanti dell\'auto): niente più salti sul tetto o sul baule.']},
  {v:'0.130.1',d:'30/11/2026',t:['🛷 La scivolata sul cofano ora è di lato: il personaggio si gira di fianco, scivola col sedere e torna dritto quando atterra.']},
  {v:'0.130.0',d:'30/11/2026',t:['🛷 <b>Scivolata sui cofani</b> (parkour automatico, PC e telefono): corri verso il fianco di un\'auto ferma o lenta e il tuo personaggio salta, scivola col sedere sul cofano e atterra dall\'altra parte. Se la prendi a metà passa sopra il tetto. Non su camion, autobus e moto. A volte il guidatore suona.']},
  {v:'0.129.2',d:'30/11/2026',t:['🚶 Passanti, Leo, Carlo, Antony, pendolari e agenti non entrano più dentro le auto (traffico, polizia, la tua): se ci finiscono addosso vengono spostati fuori dal lato più vicino.','👁️ Prima persona: la testa del tuo personaggio non compare e scompare più (ora si nasconde dal collo in su, capelli e cappello compresi).','🔇 Tornando a casa non resta più il rumore del traffico, dei tram e delle barche, né lo stridio delle gomme.']},
@@ -4378,10 +4379,10 @@ const VAULT={on:false,t:0,T:0.78,cd:0,sx:0,sz:0,ex:0,ez:0,yaw:0,h:0.95,car:null}
 function tryVault(){ if(VAULT.cd>0||player.speed<3.3||player.veh||player.taxi||player.ko>0||player.fly||HOME.active||!CARFIX.g.size) return false;
   const px=player.pos.x, pz=player.pos.z, hx=Math.sin(player.yaw), hz=Math.cos(player.yaw), cx=Math.floor(px/10), cz=Math.floor(pz/10);
   for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++){ const A=CARFIX.g.get((cx+i)*4096+cz+j); if(!A) continue; for(const c of A){ if(c.len>5.3||c.hw<0.6||c.sp>2.5) continue;
-      const dx=px-c.x, dz=pz-c.z, f=dx*c.fx+dz*c.fz, l=dx*c.fz-dz*c.fx, gap=Math.abs(l)-c.hw; if(gap<-0.1||gap>0.85||Math.abs(f)>c.hl-0.35) continue;
+      const dx=px-c.x, dz=pz-c.z, f=dx*c.fx+dz*c.fz, l=dx*c.fz-dz*c.fx, gap=Math.abs(l)-c.hw; if(gap<-0.1||gap>0.85||f<c.hl-1.35||f>c.hl-0.2) continue; /* 30/11 Teo: solo sul cofano (parte davanti) */
       const s=Math.sign(l)||1, nx=-c.fz*s, nz=c.fx*s; /* verso l'auto */ if(hx*nx+hz*nz<0.55) continue;
       const dist=gap+2*c.hw+0.75, ex=px+nx*dist, ez=pz+nz*dist; if(hitBox(ex,ez,0.3)||carFixPos(ex,ez,0.3)) continue;
-      const fs=Math.sign(f)||1; Object.assign(VAULT,{on:true,t:0,sx:px,sz:pz,ex,ez,yaw:Math.atan2(nx,nz),syaw:Math.atan2(c.fx*fs,c.fz*fs),h:Math.abs(f)>c.hl-1.3?(c.len>4.6?1.05:0.98):(c.len>4.6?1.65:1.55),car:c.ref}); /* sul cofano o sul baule si scivola, a metà si passa sopra il tetto */
+      const fs=1; Object.assign(VAULT,{on:true,t:0,sx:px,sz:pz,ex,ez,yaw:Math.atan2(nx,nz),syaw:Math.atan2(c.fx*fs,c.fz*fs),h:c.len>4.6?1.05:0.98,car:c.ref});
       try{ if(AUD.ready&&soundOn){ noiseHit(AC.currentTime+0.01,0.08,900,0.08,AUD.master||AC.destination); noiseHit(AC.currentTime+0.16,0.12,140,0.16,AUD.master||AC.destination); } }catch(e){}
       rumble(0.15,0.25,90); return true; } }
   return false; }
