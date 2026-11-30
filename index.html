@@ -421,7 +421,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.130.3</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.130.4</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -450,6 +450,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.130.4',d:'30/11/2026',t:['✨ I luccichii del sole sulle auto ci sono solo col bel tempo: con la pioggia o la nebbia spariscono.']},
  {v:'0.130.3',d:'30/11/2026',t:['🛷 Tolta la scivolata sui cofani: correndo contro un\'auto ti fermi come prima.']},
  {v:'0.130.2',d:'30/11/2026',t:['🛷 La scivolata scatta solo sul cofano (la parte davanti dell\'auto): niente più salti sul tetto o sul baule.']},
  {v:'0.130.1',d:'30/11/2026',t:['🛷 La scivolata sul cofano ora è di lato: il personaggio si gira di fianco, scivola col sedere e torna dritto quando atterra.']},
@@ -5210,7 +5211,7 @@ function updateSkyFx(dt){ const home=typeof HOME!=='undefined'&&HOME.active, day
     for(const e of gh){ const t=+e.dataset.t; e.style.transform='translate('+(px+(cx-px)*t*2)+'px,'+(py+(cy-py)*t*2)+'px) translate(-50%,-50%)'; } }
   else if(fl.style.display!=='none') fl.style.display='none';
   /* riflessi sulle carrozzerie */ SKYFX.gt-=dt; if(SKYFX.gt>0){ for(const g of SKYFX.glints) if(g.visible){ g.material.rotation+=dt*0.8; } return; } SKYFX.gt=0.05;
-  const best=[]; if(!home&&day>0.35&&sunDir.y>0.05){ const cp=camera.position, L=[]; const pv=player.veh; if(pv&&!pv.bike&&pv.name!=='monopattino'&&!(FPV.on)) L.push({x:pv.x,z:pv.z,y0:pv.group.position.y,yaw:pv.yaw,len:4.03,w:1.69,h:1.49});
+  const wetK=(W.rain>0.02||W.wet>0.05||W.phase!=='off')?1:0, fogK=MIL.on?MFOG.k:0; const best=[]; if(!home&&day>0.35&&sunDir.y>0.05&&!wetK&&fogK<0.05){ /* 30/11 Teo: luccichii solo col bel tempo (niente con pioggia o nebbia) */ const cp=camera.position, L=[]; const pv=player.veh; if(pv&&!pv.bike&&pv.name!=='monopattino'&&!(FPV.on)) L.push({x:pv.x,z:pv.z,y0:pv.group.position.y,yaw:pv.yaw,len:4.03,w:1.69,h:1.49});
     const T=MIL.on?(MLIFE.ready?MLIFE.cars:[]):TRAFFIC; for(const c of T){ if(c.bike||(c.m&&!c.m.visible)) continue; if((c.x-cp.x)**2+(c.z-cp.z)**2>38*38) continue; const ln=c.len||4.2; L.push({x:c.x,z:c.z,y0:0,yaw:c.yaw,len:ln,w:c.w||1.8,h:ln>6.5?2.9:ln>5?1.9:1.45}); }
     for(const car of L){ const s=Math.sin(car.yaw), co=Math.cos(car.yaw);
       for(const [lx,ly,lz,nx,ny,nz] of GLINT_PTS){ const ax=lx*car.w*0.5, az=lz*car.len, ay=car.y0+ly*car.h; const wx=car.x+ax*co+az*s, wz=car.z-ax*s+az*co; _sfN.set(nx*co+nz*s,ny,-nx*s+nz*co).normalize();
