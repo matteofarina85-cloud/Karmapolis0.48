@@ -408,7 +408,7 @@ body.touring #msg{display:none!important}
 <div id="load">Sto costruendo il paese…</div>
 <div id="greyHud" aria-live="polite"></div>
 <div id="alarm" aria-live="assertive"></div>
-<div id="sta" aria-label="Stamina"><span>⚡</span><b class="hurtI" title="Sei stato investito: il fiato torna dormendo">🩹</b><span class="full">100% ⚡</span><div class="sbar"><div id="staFill"></div><div id="staCap" title="Più giochi senza pause, più la barra si accorcia"></div></div></div>
+<div id="sta" aria-label="Stamina"><span>⚡</span><b class="hurtI" title="Sei stato investito: il fiato torna riposandoti a casa">🩹</b><span class="full">100% ⚡</span><div class="sbar"><div id="staFill"></div><div id="staCap" title="Più giochi senza pause, più la barra si accorcia"></div></div></div>
 <div id="fps" aria-hidden="true"></div>
 <div id="compass" hidden role="img" aria-label="Bussola con la direzione del focolaio"><div class="ctrack"><div class="cmid"></div></div><div id="cinfo"></div></div><div id="focList" hidden></div>
 <style>#droneOff{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 74px);transform:translateX(-50%);z-index:40;font:700 14px Fredoka,sans-serif;background:#ffd84d;color:#2a2233;border:3px solid #2a2233;border-radius:999px;padding:8px 16px;box-shadow:0 3px 0 #2a2233;cursor:pointer}</style>
@@ -434,7 +434,7 @@ body.touring #msg{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.135.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.135.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -463,7 +463,8 @@ body.touring #msg{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.135.0',d:'02/12/2026',t:['🪞 <b>Si parte dall\'editor</b>: la prima volta il gioco si apre allo specchio per creare il personaggio (corpo, viso, vestiti) e scegliere il <b>nome da giocatore</b>, che vedi sopra la testa in città. Anche chi aveva già giocato passa una volta dallo specchio per il nome: il personaggio salvato resta.','🎨 <b>Tre tonalità di pelle più scure</b> nell\'editor e tra i passanti.','🤖 <b>Ousman</b> è il nuovo compagno di squadra a Milanopolis, al posto di Marco. A voce si chiama «Ousman» o «Usman».','🏠 <b>Giro della casa</b>: una freccia ti porta ad armadio, letto, PC, doccia, quadri, TV, tapis roulant, bacheca, telefono, garage e porta, e ti dice a cosa servono. Alla porta parte l\'addestramento in paese. Si rifà dalla TV.']},
+ {v:'0.135.1',d:'02/12/2026',t:['🛏️ Il letto non dice più «Dormi» ma <b>«Riposati»</b>: ti riposi e torni con tutto il fiato, senza che passino le ore. Potrai farlo anche durante le partite.']},
+{v:'0.135.0',d:'02/12/2026',t:['🪞 <b>Si parte dall\'editor</b>: la prima volta il gioco si apre allo specchio per creare il personaggio (corpo, viso, vestiti) e scegliere il <b>nome da giocatore</b>, che vedi sopra la testa in città. Anche chi aveva già giocato passa una volta dallo specchio per il nome: il personaggio salvato resta.','🎨 <b>Tre tonalità di pelle più scure</b> nell\'editor e tra i passanti.','🤖 <b>Ousman</b> è il nuovo compagno di squadra a Milanopolis, al posto di Marco. A voce si chiama «Ousman» o «Usman».','🏠 <b>Giro della casa</b>: una freccia ti porta ad armadio, letto, PC, doccia, quadri, TV, tapis roulant, bacheca, telefono, garage e porta, e ti dice a cosa servono. Alla porta parte l\'addestramento in paese. Si rifà dalla TV.']},
 {v:'0.134.0',d:'02/12/2026',t:['🎓 <b>Addestramento</b>: 3 passi nuovi. 🔥 i focolai numerati (lista a destra, cartello col numero, colori dei mali), 🤖 i compagni di squadra Ale e Giuly che compaiono accanto a te, 🎙️ i comandi vocali da provare subito («Ale, seguimi», «Giuly, focolaio 1»). Se il browser non riconosce la voce si può saltare.']},
 {v:'0.133.2',d:'02/12/2026',t:['🔥 Lista dei focolai più piccola e ordinata, in un riquadro compatto a destra. Compare solo quando c\'è un focolaio vero (qualcuno che sta male) e ogni numero ha il colore del suo focolaio.']},
 {v:'0.133.1',d:'02/12/2026',t:['🔥 La lista dei focolai accesi non sta più sotto la bussola: è a destra, sotto le cure, uno sotto l\'altro, e ogni numero ha il colore del suo focolaio (🔴 nervosismo, 🔵 solitudine, 🟣 ansia, 🟢 pettegolezzo).']},
@@ -3616,7 +3617,7 @@ function knockPlayer(vx,vy,vz,car){ rumble(1,1,500); player.ko=KO_TIME; player.f
   if(AUD.ready && soundOn) horn(0); camFocus(player.pos.x,player.pos.z,KO_TIME,0.2); copMsgT=KO_TIME;
   const what=car.kind==='bus'?"dall'autobus":car.kind==='camion'?'da un camion':car.bike?'da una moto':car.kind==='taxi'?'da un taxi':"da un'auto";
   const lost=Math.min(HURT_HIT,HURT_MAX-(G.hurt||0)); if(lost>0){ G.hurt=(G.hurt||0)+lost; player.sta=Math.min(player.sta,staCap()); }
-  msg.innerHTML='🚑 <b>Investito '+what+'!</b> Ti serve qualche secondo per rialzarti'+(lost>0?' e hai perso un pezzo di <b>fiato ⚡</b>: torna solo <b>dormendo</b> nel letto di casa':'')+'. Attraversa sulle strisce, col verde!'; if(lost>0) staEl.classList.add('hurt');
+  msg.innerHTML='🚑 <b>Investito '+what+'!</b> Ti serve qualche secondo per rialzarti'+(lost>0?' e hai perso un pezzo di <b>fiato ⚡</b>: torna solo <b>riposandoti</b> sul letto di casa':'')+'. Attraversa sulle strisce, col verde!'; if(lost>0) staEl.classList.add('hurt');
   for(const q of PEDS) if(!(q.ko>0) && Math.hypot(q.x-player.pos.x,q.z-player.pos.z)<10 && !q.act && !q.fly) startAct(q,'startle',1.6,{x:player.pos.x,z:player.pos.z}); }
 function updatePlayerKO(dt){ const c=chars[cur]; const F=player.fly;
   if(F){ F.t+=dt; F.vy-=18*dt; let nx=player.pos.x+F.vx*dt, nz=player.pos.z+F.vz*dt; if(!inMap(nx,nz)||hitBox(nx,nz,0.3)){ F.vx*=-0.3; F.vz*=-0.3; nx=player.pos.x; nz=player.pos.z; } player.pos.x=nx; player.pos.z=nz; F.y+=F.vy*dt;
@@ -3994,7 +3995,7 @@ const TRS=[
   go(){ trGlow([]); let b=null, bd=1e9; for(const s of CANDY_STALLS){ const d=Math.hypot(s[0]-player.pos.x,s[1]-player.pos.z); if(d<bd){ bd=d; b=s; } } TR.xz=[b[0],b[1]]; }, tgt:()=>TR.xz, zoom:0.5, zt:2.6, ok:()=>!buyCard.hidden},
  {t:'🍬 Compra',x:()=>'Premi <b>🍬 Compra caramelle</b> e scegline una. (Il karma che manca te lo regalo io, solo per questa volta 😉)',
   go(){ G.candies=0; if(G.karma<CANDY_PRICE) G.karma=CANDY_PRICE; trGlow(['buyBtn']); }, tgt:()=>TR.xz, ok:()=>TR.done},
- {t:'🏆 Sei pronto!',x:()=>'Ultimi consigli: ⚡ la barra del <b>fiato</b> cala se corri e si ricarica camminando. Se ti <b>investono</b> ne perdi un pezzo 🩹 che torna solo <b>dormendo</b> a casa. 🏠 ti riporta <b>a casa</b> (la partita va in pausa). Dal 📱 <b>telefono</b> trovi livelli, opzioni e aiuto. Occhio alle auto e alla polizia! 🚓',
+ {t:'🏆 Sei pronto!',x:()=>'Ultimi consigli: ⚡ la barra del <b>fiato</b> cala se corri e si ricarica camminando. Se ti <b>investono</b> ne perdi un pezzo 🩹 che torna solo <b>riposandoti</b> a casa. 🏠 ti riporta <b>a casa</b> (la partita va in pausa). Dal 📱 <b>telefono</b> trovi livelli, opzioni e aiuto. Occhio alle auto e alla polizia! 🚓',
   go(){ trGlow([]); }, last:true}];
 function trNum(){ TRD.num.textContent=(TR.step+1)+'/'+TRS.length+' · 🎨 '+Math.round(colorPct()*100)+'% · ⏳∞'; }
 function trShow(){ const S=TRS[TR.step]; TRD.title.textContent=S.t; trNum(); if(!S.ok){ trMsgEl.hidden=true; trMsgT=0; } TRD.text.innerHTML=S.x(); TRD.bar.style.width=Math.round(TR.step/(TRS.length-1)*100)+'%';
@@ -4722,7 +4723,7 @@ let homeCar=null;
 function makeHomeCar(){ const car=veh.find(v=>!v.bike); if(!car) return; homeCar=car.group.clone(true); const [x,z]=HP(11,-0.5); homeCar.position.set(x,0,z); homeCar.rotation.set(0,0,0); scene.add(homeCar); HOME.carBox={x0:x-0.85,x1:x+0.85,z0:z-1.4,z1:z+1.4,h:1.5}; BOXES.push(HOME.carBox); }
 // punti interattivi
 const HSPOTS=[{id:'tv',x:2,z:-3.3,r:2.3,label:'📺 Guarda il tutorial'},{id:'tread',x:5.2,z:1.6,r:1.6,label:'🏃 Allenati sul tapis roulant'},{id:'wardrobe',x:-7.7,z:-1.6,r:1.4,label:'👕 Cambia vestiti'},{id:'mirror',x:-7.9,z:-3.05,r:1.2,label:'🪞 Crea il tuo personaggio'},
-  {id:'shower',x:-7.6,z:4.2,r:1.7,label:'🚿 Fatti una doccia'},{id:'bed',x:-5,z:-3.2,r:1.8,label:'🛏️ Dormi'},{id:'car',x:9.2,z:-0.5,r:2.0,label:'⛽ Vai a fare benzina'},{id:'door',x:0,z:5,r:1.6,label:'🚪 Esci a giocare'},{id:'gdoor',x:11,z:4.6,r:1.8,label:'🚗 Esci dal garage'},{id:'doni',x:-2.0,z:0,r:1.5,label:'❤️ Fai del bene reale'},{id:'board',x:-2.2,z:4.95,r:1.15,label:'📌 Bacheca: novità e aggiornamenti'}];
+  {id:'shower',x:-7.6,z:4.2,r:1.7,label:'🚿 Fatti una doccia'},{id:'bed',x:-5,z:-3.2,r:1.8,label:'🛏️ Riposati'},{id:'car',x:9.2,z:-0.5,r:2.0,label:'⛽ Vai a fare benzina'},{id:'door',x:0,z:5,r:1.6,label:'🚪 Esci a giocare'},{id:'gdoor',x:11,z:4.6,r:1.8,label:'🚗 Esci dal garage'},{id:'doni',x:-2.0,z:0,r:1.5,label:'❤️ Fai del bene reale'},{id:'board',x:-2.2,z:4.95,r:1.15,label:'📌 Bacheca: novità e aggiornamenti'}];
 const homeCard=document.getElementById('homeCard'), homeBtn=document.getElementById('homeBtn');
 function nearSpot(){ let b=null, bd=1e9; for(const s of HSPOTS){ const [x,z]=HP(s.x,s.z), d=Math.hypot(x-player.pos.x,z-player.pos.z); if(d<s.r&&d<bd){ bd=d; b=s; } } return b; }
 let lastHomeLbl='';
@@ -4758,7 +4759,7 @@ const TUT=[['Il Grigio 🩶','Il grigio toglie i colori al paese: tu glieli rida
   ['Il bene è contagioso ✨','🍬 a chi sta bene: diventa portatore di bene.'],
   ['Il focolaio ⏱','Senti le campane? Guarda la bussola e corri lì.'],
   ['Aiuti e pericoli','🍬 caramelle alle bancarelle · 😗 fischia al taxi · occhio al traffico'],
-  ['Fiato e casa ⚡','Correre stanca: a casa dormi e ti alleni.']];
+  ['Fiato e casa ⚡','Correre stanca: a casa ti riposi e ti alleni.']];
 // spiegazione più lunga sotto la TV (Teo, 26/11: "spiega molto meglio, sempre in modo semplice")
 const TUT_LONG=[
   '<b>Il Grigio</b> è una tristezza invisibile che gira per il paese. Dove arriva, i colori spariscono e le persone diventano <b>nervose, sole, ansiose o pettegole</b>.<br>Il tuo compito è <b>ridare colore</b>: vai dalle persone grigie e aiutale. A fine tempo vinci se almeno <b>metà del paese</b> è a colori: ⭐ 50% · ⭐⭐ 70% · ⭐⭐⭐ 90%.',
@@ -4766,7 +4767,7 @@ const TUT_LONG=[
   'Con la cura giusta la persona <b>guarisce</b>, ma resta guarita <b>solo lei</b>.<br>Per far partire il contagio del bene serve la <b>🍬 caramella</b>: dalla a chi <b>sta già bene</b> (appena guarito o mai stato grigio) e diventa un <b>portatore di bene ✨</b>, che gira per il paese e guarisce da solo chi incontra. Chi guarisce lui fa lo stesso: è una catena.<br>Le caramelle sono poche: dalle a chi sta <b>in mezzo alla gente</b> (piazza, incroci, bancarelle).',
   'Ogni tanto il Grigio nasce forte in un punto: è il <b>focolaio</b>. Suonano le <b>campane</b> e compare la scritta al centro.<br>La <b>bussola</b> in alto ti dice dove andare e quanto tempo resta. Arriva prima che scada e cura le persone lì intorno, altrimenti il quartiere diventa tutto grigio. Quando la musica si fa <b>nervosa</b>, il tempo sta finendo.',
   '🍬 Le <b>caramelle</b> sono rare e preziose: si comprano alle <b>bancarelle</b> con il karma. Non curano: trasformano chi sta già bene in un portatore di bene.<br>😗 <b>Fischia al taxi</b> per farti portare lontano; monopattini e la tua auto ti fanno arrivare prima (l\u2019auto consuma benzina).<br>⚠️ Se corri troppo o investi qualcuno arriva la <b>polizia</b>: multa in karma o prigione. E occhio al traffico!<br>😠 Dal livello 10 arriva <b>Leo</b>, che rende di nuovo nervosi quelli che hai guarito: chiama <b>😄 Carlo</b> dal 📱 telefono (60 karma, una volta a partita).',
-  'Correre consuma la <b>barra verde ⚡</b> (la stamina): quando è vuota vai piano. Quando non corri si ricarica.<br>Più giochi senza pause, più la barra si <b>accorcia</b>, e se ti <b>investono</b> ne perdi un pezzo 🩹: torna a casa e <b>dormi nel letto</b> per recuperarla. Il <b>tapis roulant</b> ti allena e la allunga per sempre.<br>💪 <b>Antony</b>, nei vicoletti, vende proteine: un minuto di corsa senza stancarti.'];
+  'Correre consuma la <b>barra verde ⚡</b> (la stamina): quando è vuota vai piano. Quando non corri si ricarica.<br>Più giochi senza pause, più la barra si <b>accorcia</b>, e se ti <b>investono</b> ne perdi un pezzo 🩹: torna a casa e <b>riposati sul letto</b> per recuperarla. Il <b>tapis roulant</b> ti allena e la allunga per sempre.<br>💪 <b>Antony</b>, nei vicoletti, vende proteine: un minuto di corsa senza stancarti.'];
 const tvCv=document.createElement('canvas'); tvCv.width=512; tvCv.height=300; const tvMap=new THREE.CanvasTexture(tvCv); tvMap.colorSpace=THREE.SRGBColorSpace;
 const tvScreen=new THREE.Mesh(new THREE.PlaneGeometry(2.05,1.2),new THREE.MeshBasicMaterial({map:tvMap})); { const [x,z]=HP(2,-5.665); tvScreen.position.set(x,1.25,z); scene.add(tvScreen); }
 let tvI=-1, tvT0=0, tvTimer=0; const TVVID={};
@@ -4829,7 +4830,7 @@ const FIRST={isNew:false,done:false}; try{ FIRST.isNew=!localStorage.getItem('ka
 const TOUR={on:false,i:0,reach:false};
 const TOURS=[
  {s:'wardrobe',t:'👕 L\'armadio',x:'Qui cambi <b>vestiti</b>, cappello, occhiali e tatuaggi. Lo <b>specchio</b> lì accanto 🪞 serve per corpo, viso e <b>nome</b>: ci sei appena passato.'},
- {s:'bed',t:'🛏️ Il letto',x:'Dormendo ricarichi tutto il <b>fiato</b> ⚡, anche il pezzo che perdi quando ti investono 🩹.'},
+ {s:'bed',t:'🛏️ Il letto',x:'Qui ti <b>riposi</b>: ricarichi tutto il <b>fiato</b> ⚡, anche il pezzo che perdi quando ti investono 🩹. Puoi tornare a casa a riposarti anche durante la partita.'},
  {s:'pc',t:'💻 Il PC',x:'Qui leggi il blog <b>Uno come Voi</b>: una volta al giorno ti regala una <b>caramella</b> 🍬 in più per la partita.'},
  {s:'shower',t:'🚿 La doccia',x:'Una bella doccia calda prima di uscire. 🙂'},
  {s:'doni',t:'❤️ I quadri della solidarietà',x:'Quattro associazioni vere: toccando un quadro puoi <b>fare del bene reale</b> e donare direttamente a loro.'},
@@ -4961,7 +4962,7 @@ function updateShower(dt){ if(!(HOME.showerT>0)) return; HOME.showerT-=dt; const
   showerDrops.forEach((s,i)=>{ s.visible=HOME.showerT>0; const t=(performance.now()/600+i/40)%1; s.position.set(x+Math.sin(i*2.3)*0.35,2.15-t*2.1,z+Math.cos(i*1.7)*0.35); });
   placeCensor();
   if(HOME.showerT<=0){ showerNude(false); HOME.busy=false; player.sta=staCap(); player.tired=false; showerDrops.forEach(s=>s.visible=false); copMsgT=3; msg.innerHTML='🚿 <b>Fresco come una rosa!</b> Fiato al massimo.'; } }
-// --- LETTO: dormi, il fiato torna lungo
+// --- LETTO: ti riposi (Teo 02/12: «riposati», non «dormi»: in multigiocatore non si possono mandare avanti le ore), il fiato torna lungo
 function refillSfx(){ if(!soundOn) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); AC.resume(); const t=AC.currentTime;
   [523.25,659.25,783.99,1046.5].forEach((f,i)=>{ const o=AC.createOscillator(), g=AC.createGain(); o.type='triangle'; o.frequency.value=f; g.gain.setValueAtTime(0.0001,t+i*0.09); g.gain.exponentialRampToValueAtTime(0.16,t+i*0.09+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+i*0.09+0.35); o.connect(g); g.connect(AC.destination); o.start(t+i*0.09); o.stop(t+i*0.09+0.4); });
   for(const f of [1567.98,2093,3136]){ const o=AC.createOscillator(), g=AC.createGain(); o.type='sine'; o.frequency.value=f; const t0=t+0.4; g.gain.setValueAtTime(0.0001,t0); g.gain.exponentialRampToValueAtTime(0.09,t0+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t0+1.1); o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0+1.15); } }catch(e){} }
@@ -4974,8 +4975,8 @@ function warmMirror(){ try{ const R=MIRROR.R; if(!R) return; const pp=player.pos
   camera.position.copy(p0); camera.quaternion.copy(q0); camera.updateMatrixWorld(); R.visible=v0; player.pos.copy(pp); holder.position.copy(hp); }catch(e){ console.warn('specchio',e); } }
 function staRefillFx(){ const cap=staCap(); player.sta=cap; player.tired=false; staEl._k=''; staFill.style.width=cap+'%'; staCapEl.style.left=cap+'%'; staCapEl.style.width=(100-cap)+'%'; staFill.style.background='#3fa66b';
   staEl.classList.remove('refill'); void staEl.offsetWidth; staEl.classList.add('refill'); setTimeout(()=>staEl.classList.remove('refill'),1700); refillSfx(); }
-function sleepBed(){ HOME.busy=true; const f=document.getElementById('fade'); f.firstElementChild.innerHTML='<div class="zz"><span class="zm">😴</span><b>Z</b><b>Z</b><b>Z</b></div>'; f.hidden=false; f.style.opacity=1; const [x,z]=HP(-6.5,-4.2); player.pos.set(x,0,z+1.8); holder.position.copy(player.pos);
-  setTimeout(()=>{ G.playT=0; G.hurt=0; staEl.classList.remove('hurt'); player.tired=false; f.style.opacity=0; setTimeout(()=>{ f.hidden=true; HOME.busy=false; f.firstElementChild.textContent='💤 Zzz…'; staRefillFx(); },700); copMsgT=4; msg.innerHTML='🛏️ <b>Che bella dormita!</b> Il fiato è tornato lungo come all\'inizio.'; },2600); }
+function sleepBed(){ HOME.busy=true; const f=document.getElementById('fade'); f.firstElementChild.innerHTML='<div class="zz"><span class="zm">😌</span><b>~</b><b>~</b><b>~</b></div>'; f.hidden=false; f.style.opacity=1; const [x,z]=HP(-6.5,-4.2); player.pos.set(x,0,z+1.8); holder.position.copy(player.pos);
+  setTimeout(()=>{ G.playT=0; G.hurt=0; staEl.classList.remove('hurt'); player.tired=false; f.style.opacity=0; setTimeout(()=>{ f.hidden=true; HOME.busy=false; f.firstElementChild.textContent='💤 Zzz…'; staRefillFx(); },700); copMsgT=4; msg.innerHTML='🛏️ <b>Che bel riposo!</b> Il fiato è tornato lungo come all\'inizio. <i>Prenditi i tuoi tempi.</i>'; },2600); }
 // --- GARAGE: esci a fare benzina (non la fai tu: guardi la lancetta che sale)
 const fuelUI=document.getElementById('fuelUI'), fuelCv=document.getElementById('fuelGauge');
 function drawFuel(f){ const g=fuelCv.getContext('2d'), W=fuelCv.width, H=fuelCv.height, cx=W/2, cy=H*0.62, R=W*0.4; g.clearRect(0,0,W,H);
