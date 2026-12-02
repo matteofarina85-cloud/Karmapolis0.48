@@ -26,6 +26,11 @@
 #flare .g2{background:radial-gradient(circle,rgba(140,190,255,.28),rgba(140,190,255,0) 70%);width:4vmin;height:4vmin}
 #flare .g3{background:radial-gradient(circle,rgba(255,120,200,.12) 55%,rgba(255,120,200,0) 72%);width:16vmin;height:16vmin}
 #flare .g4{background:radial-gradient(circle,rgba(255,235,140,.2),rgba(255,235,140,0) 70%);width:8vmin;height:8vmin}
+#exMode{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+#exMode b{width:100%;font:700 13px Fredoka,system-ui,sans-serif;opacity:.8}
+#exMode button{flex:1 1 30%;min-width:90px;padding:8px 6px;border-radius:14px;border:3px solid #2a2233;background:#fffaf0;font:700 13px Fredoka,system-ui,sans-serif;line-height:1.15;cursor:pointer}
+#exMode button small{display:block;font:500 10.5px Inter,system-ui,sans-serif;opacity:.75;margin-top:2px}
+#exMode button.on{background:#ffd84d;box-shadow:0 3px 0 #2a2233}
 </style>
 </head>
 <body>
@@ -401,7 +406,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <style>#droneOff{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 74px);transform:translateX(-50%);z-index:40;font:700 14px Fredoka,sans-serif;background:#ffd84d;color:#2a2233;border:3px solid #2a2233;border-radius:999px;padding:8px 16px;box-shadow:0 3px 0 #2a2233;cursor:pointer}</style>
 <div id="wanted" hidden aria-label="Livello di ricerca"></div>
 <div id="hp" hidden aria-label="Salute"><span>❤️</span><div class="bar"><div id="hpFill"></div></div></div>
-<div id="exitMenu" class="menuov" hidden><div class="card"><h3 id="exHead">🚪 Come esci?</h3><div class="exl"><button id="exWalk" type="button">🚶 A piedi <small>gratis, e ti tieni in forma</small></button><button id="exCar" type="button">🚗 In auto</button><button id="exMil" type="button">🏙️ Milanopolis <small>in auto</small></button></div><button id="exNo" class="ghost" type="button">Resto a casa</button></div></div>
+<div id="exitMenu" class="menuov" hidden><div class="card"><h3 id="exHead">🚪 Come esci?</h3><div id="exMode" class="exmode"></div><div class="exl"><button id="exWalk" type="button">🚶 A piedi <small>gratis, e ti tieni in forma</small></button><button id="exCar" type="button">🚗 In auto</button><button id="exMil" type="button">🏙️ Milanopolis <small>in auto</small></button></div><button id="exNo" class="ghost" type="button">Resto a casa</button></div></div>
 <div id="pcUI" hidden><div class="card"><div class="pcbar"><span>●</span><span>●</span><span>●</span><b>uno-come-voi.com</b></div>
   <h3>📖 Uno come Voi</h3><p>Il blog di crescita personale di Teo. <b>Karmapolis è fatto dei suoi articoli</b>: ogni abilità che usi in partita nasce da un articolo vero, e ogni articolo nuovo diventa una nuova abilità.</p>
   <div class="abil"><div><span>🍬 Caramella</span><a href="https://www.uno-come-voi.com/post/esperimento-della-caramella" target="_blank" rel="noopener">L'Esperimento della Caramella</a></div>
@@ -421,7 +426,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.131.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.132.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -450,6 +455,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.132.0',d:'02/12/2026',t:['🎮 <b>Come giochi?</b> Uscendo di casa scegli: <b>👥 In squadra</b> (con i compagni bot, più focolai insieme), <b>🧍 Da solo</b> (un focolaio alla volta, che nasce vicino a te; solo a Milanopolis) o <b>🚗 Giro libero</b> (niente Grigio, niente tempo, karma infinito: per provare l\'auto e studiare i vicoletti). Borgo Karma si gioca in squadra.','🤖 <b>Compagni bot</b>: in squadra Ale e Giuly (e Marco a Milanopolis) corrono ai focolai e curano la gente. Sanno la cura giusta, ma ogni tanto sbagliano anche loro.','📌 <b>Bacheca</b> nell\'ingresso di casa: toccala per leggere le notizie e tutti gli aggiornamenti del gioco.','🚦 Milanopolis: il traffico non si blocca più agli incroci (auto e tram si aspettavano a vicenda) e le auto si fermano un po\' prima dell\'incrocio, così autobus e camion che svoltano non entrano nelle auto in attesa.','🐞 Sistemato l\'errore che con il drone fermava il gioco sul PC.']},
  {v:'0.131.0',d:'30/11/2026',t:['🔥 <b>Focolai in tutta Milanopolis</b>: si gioca in tutti i quartieri e i focolai nascono in posti a caso, più spesso, non più quasi sempre in piazza del Duomo (lì c\'è anche meno gente).','🌳 <b>Parco Semplicione rifatto</b> ed è un quartiere di gioco: viale fino all\'Arco della Pacina, piazzale con la fontana e le aiuole fiorite, anello di vialetti dove passeggia la gente, laghetto col suo giro e la paperella, parco giochi, chiosco dei gelati, panchine, lampioni e alberi fuori dai vialetti.','😶 <b>Faccine solo nel focolaio</b> (tutte e due le città): le icone dei mali le hanno solo i passanti dentro un focolaio; fuori nessuno si ammala per un\'auto che passa, per un litigio o un pettegolezzo, e chi è giù di morale si riprende da solo. Tolto anche il punto esclamativo dello spavento.','🧱 Le auto in vetrina del concessionario non sporgono più sulla strada.']},
  {v:'0.130.4',d:'30/11/2026',t:['✨ I luccichii del sole sulle auto ci sono solo col bel tempo: con la pioggia o la nebbia spariscono.']},
  {v:'0.130.3',d:'30/11/2026',t:['🛷 Tolta la scivolata sui cofani: correndo contro un\'auto ti fermi come prima.']},
@@ -1423,8 +1429,8 @@ function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, 
   for(const c of cars){ const fx=Math.sin(c.yaw), fz=Math.cos(c.yaw); let target=c.mode==='turn'?5:c.vmax, block=false, meBlock=false; const half=(c.len||4.2)/2;
     for(const q of NPC){ const dx=q.x-c.x, dz=q.z-c.z, f=dx*fx+dz*fz; if(f>0.3&&f<half+6&&Math.abs(dx*fz-dz*fx)<1.5){ block=true; break; } }
     { const tx=me?me.x:PX, tz=me?me.z:PZ, dx=tx-c.x, dz=tz-c.z, f=dx*fx+dz*fz, l=Math.abs(dx*fz-dz*fx); if(f>0.3&&f<half+6&&l<(me?2.1:1.4)){ block=true; meBlock=true; } }
-    if(!block&&c.speed>0.3&&(c.x-PX)**2+(c.z-PZ)**2<110*110) for(const q of PEDS){ if(q.gone||q.ko>0||q.fly) continue; const dx=q.x-c.x, dz=q.z-c.z; if(dx*dx+dz*dz>(half+8)**2) continue; const f=dx*fx+dz*fz; if(f>0.3&&f<half+5.5&&Math.abs(dx*fz-dz*fx)<1.45){ block=true; break; } } /* 30/11: frenano per i passanti davanti */
-    if(!block&&TRANSIT.ready) for(const t of TRANSIT.list){ if(t.kind!=='tram') continue; for(const sg of t.segs){ const dx=sg.position.x-c.x, dz=sg.position.z-c.z, f=dx*fx+dz*fz, l=Math.abs(dx*fz-dz*fx); if(f>0.5&&f<half+(c.mode==='turn'?5:9)&&l<(c.mode==='turn'?2.6:1.9)){ block=true; break; } } if(block) break; }
+    if(!block&&c.mode==='lane'&&c.speed>0.3&&(c.x-PX)**2+(c.z-PZ)**2<110*110) for(const q of PEDS){ if(q.gone||q.ko>0||q.fly) continue; if(milSector(MIL.side,q.x,q.z,0.2)) continue; /* 02/12: solo per chi è davvero in strada e non mentre svoltano (bloccava gli incroci) */ const dx=q.x-c.x, dz=q.z-c.z; if(dx*dx+dz*dz>(half+8)**2) continue; const f=dx*fx+dz*fz; if(f>0.3&&f<half+5.5&&Math.abs(dx*fz-dz*fx)<1.45){ block=true; break; } } /* 30/11: frenano per i passanti davanti */
+    if(!block&&TRANSIT.ready) for(const t of TRANSIT.list){ if(t.kind!=='tram') continue; { const tfx=Math.sin(t.yaw), tfz=Math.cos(t.yaw), ddx=c.x-t.x, ddz=c.z-t.z, tf=ddx*tfx+ddz*tfz; if(tf>-1&&tf<18&&Math.abs(ddx*tfz-ddz*tfx)<2.6) continue; } /* 02/12 Teo: il tram aspetta proprio questa auto → lei passa (prima si aspettavano a vicenda e si bloccava tutto) */ for(const sg of t.segs){ const dx=sg.position.x-c.x, dz=sg.position.z-c.z, f=dx*fx+dz*fz, l=Math.abs(dx*fz-dz*fx); if(f>0.5&&f<half+(c.mode==='turn'?5:9)&&l<(c.mode==='turn'?2.6:1.9)){ block=true; break; } } if(block) break; }
     if(block||c.knT>0) target=0;
     if(meBlock && c.speed<0.5){ c.meWait=(c.meWait||0)+dt; if(c.meWait>1.2 && !(c.honkT>0)){ try{ if(AUD.ready&&soundOn) horn(Math.random()-0.5); }catch(e){} c.honkT=3; } } else c.meWait=0; if(c.honkT>0) c.honkT-=dt;
     if(c.mode==='lane'){ const e=c.e, remain=(1-c.u)*e.L, node=MLIFE.nodes[e.to];
@@ -1432,7 +1438,8 @@ function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, 
       let red=false; if(node.light){ const myG=e.kind==='rad'?'A':'B'; red=!(ph===myG+'g') && !(ph===myG+'y' && remain<3+c.speed*0.3); }
       if(!c.nx||c.nx.from!==e.to){ const outs=MLIFE.out[e.to].filter(n=>n.to!==e.from); c.nx=outs.length?outs[Math.floor(Math.random()*outs.length)]:MLIFE.out[e.to][0]; }
       if(c.hornT>0) c.hornT-=dt; const go=!red && !(c.hornT>0) && !(lock[e.to]&&lock[e.to]!==c) && room(c.nx)>half+3.5 && !tramNear(node,13,c); /* 📯 hai suonato: aspetta prima di entrare nell'incrocio */ /* 29/11 Teo: le auto che svoltavano passavano attraverso il tram */
-      if(!go && remain<16) target=Math.min(target,Math.max(0,(remain-0.3)*1.5));
+      if(!go && remain<18) target=Math.min(target,Math.max(0,(remain-(e.L>24?2.4:0.3))*1.5)); /* 02/12: ci si ferma 2,4 m prima dell'incrocio, così autobus e camion che svoltano non entrano nelle auto in attesa */
+      if(!go && c.u<1 && remain<2.7 && c.speed<0.3){ c.wait=(c.wait||0)+dt; if(c.wait>12){ c.wait=0; const outs=MLIFE.out[e.to].filter(n=>n.to!==e.from&&room(n)>half+3.5); if(outs.length) c.nx=outs[Math.floor(Math.random()*outs.length)]; } }
       c.speed=THREE.MathUtils.damp(c.speed,target,target<c.speed?6:1.4,dt); c.u=Math.min(1,c.u+c.speed*dt/Math.max(e.L,1)); if((1-c.u)*e.L<0.45) c.u=1; /* prima restava ferma a pochi centimetri dalla linea e non ripartiva più */
       if(c.u>=1){ if(!go){ c.speed=0; c.wait=(c.wait||0)+dt; if(c.wait>12){ const outs=MLIFE.out[e.to].filter(n=>n.to!==e.from&&room(n)>half+3.5); if(outs.length) c.nx=outs[Math.floor(Math.random()*outs.length)]; } }
         else { c.wait=0; const nx=c.nx; c.nx=null; lock[e.to]=c;
@@ -3683,7 +3690,7 @@ function faceAct(p,dt){ const f=p.act.face; if(!f) return; const fx=f.x!==undefi
 const _gd=new THREE.Vector3(), _gs=new THREE.Vector3();
 function pedGesture(p,dt){ const B=p.bones, t=G.time+p.ph; if(!B.RightArm) return; const fx=Math.sin(p.yaw), fz=Math.cos(p.yaw), sx=-fz, sz=fx; // avanti e destra del passante
   let w=1; const A=p.act; if(A){ w=Math.min(1,(A.t0-A.t)/0.25,A.t/0.3); }
-  if(p.actClip){ if(p.phoneM) p.phoneM.visible=A.type==='phone'; else if(A.type==='phone') pedGesturePhone(p,B); return; }
+  if(p.actClip){ if(!A){ if(p.phoneM) p.phoneM.visible=false; return; } /* 02/12 Teo: col drone su PC il gioco si fermava qui (gesto finito ma animazione ancora attaccata) */ if(p.phoneM) p.phoneM.visible=A.type==='phone'; else if(A.type==='phone') pedGesturePhone(p,B); return; }
   // postura di fondo dello stato d'animo (se mancano le animazioni vere)
   if(exaReady && !A) return;
   if(p.kind==='soli' && B.Neck){ B.Neck.rotation.x+=0.5*p.lvl+0.1; if(B.Spine) B.Spine.rotation.x+=0.18; }
@@ -3719,16 +3726,21 @@ function nearMiss(p,t){ if(p.reactCD>0 || p.act || p.ko>0 || p.fly) return; p.re
 /* 🔥 30/11 Teo: "solo i passanti del focolaio devono avere le faccine": FOCC segna le celle dei quartieri dove c'è un focolaio (grigio sopra soglia)
    o dove è appena nato un paziente zero. Fuori di lì niente icone, niente contagi a catena tra passanti, e chi è giù di morale si riprende in fretta. */
 const FOCC=new Uint8Array(GN*GN); let foccT=0;
-function updateFocc(){ FOCC.fill(0); for(const q of ACTZ){ let mx=0; for(const c of q.cells){ const v=GF[0][c]+GF[1][c]+GF[2][c]+GF[3][c]; if(v>mx) mx=v; } const hot=(q.seedUntil&&G.time<q.seedUntil)||mx>0.2||(TGT&&TGT.zone===q); if(hot) for(const c of q.cells) FOCC[c]=1; } }
+let FOCC_N=0;
+function updateFocc(){ FOCC.fill(0); FOCC_N=0; for(const q of ACTZ){ let mx=0; for(const c of q.cells){ const v=GF[0][c]+GF[1][c]+GF[2][c]+GF[3][c]; if(v>mx) mx=v; } const hot=(q.seedUntil&&G.time<q.seedUntil)||mx>0.2||(TGT&&TGT.zone===q); if(hot){ FOCC_N++; for(const c of q.cells) FOCC[c]=1; } } }
 const inFoc=(x,z)=>!!FOCC[gCell(x,z)];
 /* paziente zero in un quartiere a caso (non sempre lo stesso, non quello già in fiamme) */
-function seedZone(k,force){ const Z=ACTZ.filter(q=>q.cells.length&&!(TGT&&TGT.zone===q)); if(!Z.length) return null; let q=Z[Math.floor(Math.random()*Z.length)]; if(q.mil&&!q.a0&&!q.park&&Math.random()<0.6) q=Z[Math.floor(Math.random()*Z.length)]; /* in piazza del Duomo un po' meno spesso */
+function seedZone(k,force,zq){ const Z=ACTZ.filter(q=>q.cells.length&&!(TGT&&TGT.zone===q)); if(!Z.length) return null; let q=Z[Math.floor(Math.random()*Z.length)];
+  if(MODE.cur==='solo'&&!zq){ const px=player.pos.x, pz=player.pos.z; const S=Z.slice().sort((a,b)=>Math.hypot(a.cx-px,a.cz-pz)-Math.hypot(b.cx-px,b.cz-pz)); q=S[Math.min(S.length-1,Math.floor(Math.random()*Math.min(3,S.length)))]; } /* da solo il nuovo focolaio nasce in uno dei 3 quartieri più vicini a te */
+  if(zq) q=zq; if(!zq&&MODE.cur!=='solo'&&q.mil&&!q.a0&&!q.park&&Math.random()<0.6) q=Z[Math.floor(Math.random()*Z.length)]; /* in piazza del Duomo un po' meno spesso */
   const inQ=PEDS.filter(p=>!p.kind&&!(p.good>0)&&!(p.ko>0)&&!p.gone&&!p.goto&&q.cells.includes(gCell(p.x,p.z)));
   let c; const p=inQ[Math.floor(Math.random()*inQ.length)]; if(p){ p.kind=k; p.lvl=1; c=gCell(p.x,p.z); { let m=0; for(const o of inQ) if(o!==p&&Math.hypot(o.x-p.x,o.z-p.z)<18){ o.kind=k; o.lvl=0.7; if(++m>=2) break; } } } else c=q.cells[Math.floor(Math.random()*q.cells.length)];
   const f=GF[KI[k]]; f[c]=Math.min(1,f[c]+(force||0.8)); for(const n of [c-1,c+1,c-GN,c+GN,c-GN-1,c-GN+1,c+GN-1,c+GN+1]) if(n>=0&&n<f.length&&TMASK[n]) f[n]=Math.min(1,f[n]+0.4); q.seedUntil=G.time+60; return q; } /* un piccolo focolaio che si vede: la macchia e un paio di persone giù di morale */
 // ---------- il cuore della meccanica: diffusione, focolai, contagio del bene ----------
 function seedGrigio(){ if(TR.on){ for(const f of GF) f.fill(0); PEDS.forEach((p,i)=>initMood(p,i)); G.time=0; G.levelT=9999; G.lvKarma=0; G.seedT=1e9; G.announced=true; G.eventT=1e9; G.started=true; G.win=false; return; } for(const f of GF) f.fill(0); PEDS.forEach((p,i)=>{ initMood(p,i); }); const ks=KINDS.filter(k=>KIND_OK(k.id)).sort(()=>Math.random()-0.5).slice(0,2); const ps=PEDS.filter(p=>ACT[gCell(p.x,p.z)]).sort(()=>Math.random()-0.5);
-  ks.forEach((k,i)=>{ seedZone(k.id); }); if(ACTZ[0]&&ACTZ[0].mil) seedZone(ks[0].id); if(ks.length===1){ const p=ps[1]; if(p){ p.kind=ks[0].id; p.lvl=1; } } updateFocc(); /* 30/11: i primi focolai nascono in quartieri a caso (a Milanopolis tre) */ G.time=0; G.levelT=LC.time; G.lvKarma=0; G.sc={cure:0,wrong:0,foc:0,good:0,scored:false}; G.seedT=LC.seedEvery; G.announced=false; announceLevel(); G.eventT=35+Math.random()*20; G.started=true; G.win=false; }
+  if(MODE.cur==='free'){ for(const p of PEDS){ p.kind=null; p.lvl=0; } G.karmaReal=G.karma; G.karma=99999; }
+  else if(MODE.cur==='solo'){ const q0=seedZone(ks[0].id); for(const k of ks.slice(1)) seedZone(k.id,0.6,q0); } /* da solo: un focolaio solo (con i mali del livello insieme) */
+  else { ks.forEach((k,i)=>{ seedZone(k.id); }); if(ACTZ[0]&&ACTZ[0].mil) seedZone(ks[0].id); } if(ks.length===1&&MODE.cur==='coop'){ const p=ps[1]; if(p){ p.kind=ks[0].id; p.lvl=1; } } updateFocc(); /* 30/11: i primi focolai nascono in quartieri a caso (a Milanopolis tre) */ G.time=0; G.levelT=LC.time; G.lvKarma=0; G.sc={cure:0,wrong:0,foc:0,good:0,scored:false}; G.seedT=LC.seedEvery; G.announced=false; announceLevel(); G.eventT=35+Math.random()*20; G.started=true; G.win=false; if(MODE.cur==='free'){ G.seedT=1e9; G.eventT=1e9; G.levelT=1e9; } botsStart(); }
 const EVENTS=[
   {k:'nervo', txt:'📺 <b>Il Milan ha perso.</b> Nervosismo nell\'aria…'},
   {k:'gossip',txt:'📰 <b>Gira una voce in paese…</b> Il pettegolezzo corre.'},
@@ -3768,7 +3780,7 @@ function updateGrigio(dt){ if(gameOver) return; if(!G.started) seedGrigio(); G.t
         /* niente annuncio qui: gli annunci li fa il conto alla rovescia del quartiere */ } }
     for(let c=0;c<f.length;c++) f[c]=ACT[c]&&KIND_OK(KINDS[k].id)?Math.max(0,Math.min(1.2,f[c])):0; }
   // eventi casuali con un \"regista\": se il paese sta bene ne arrivano prima, se sta male aspetta
-  G.eventT-=T; if(G.eventT<=0){ const EV=EVENTS.filter(e=>KIND_OK(e.k)); const e=EV[Math.floor(Math.random()*EV.length)]; const ZQ=ACTZ.filter(q=>q.cells.length), qq=ZQ[Math.floor(Math.random()*ZQ.length)]; const c=qq.cells[Math.floor(Math.random()*qq.cells.length)]; qq.seedUntil=G.time+50; const f=GF[KI[e.k]];
+  G.eventT-=T; if(G.eventT<=0){ const EV=EVENTS.filter(e=>KIND_OK(e.k)); const e=EV[Math.floor(Math.random()*EV.length)]; const ZQ=ACTZ.filter(q=>q.cells.length); let qq=ZQ[Math.floor(Math.random()*ZQ.length)]; if(MODE.cur==='solo'){ qq=(TGT&&TGT.zone)||ZQ.slice().sort((a,b)=>Math.hypot(a.cx-player.pos.x,a.cz-player.pos.z)-Math.hypot(b.cx-player.pos.x,b.cz-player.pos.z))[0]; } /* da solo l'evento rinforza il focolaio che c'è (non ne apre un altro) */ const c=qq.cells[Math.floor(Math.random()*qq.cells.length)]; qq.seedUntil=G.time+50; const f=GF[KI[e.k]];
     f[c]=Math.min(1,f[c]+0.95); for(const n of [c-1,c+1,c-GN,c+GN,c-GN-1,c-GN+1,c+GN-1,c+GN+1]) if(inTown(n)) f[n]=Math.min(1,f[n]+0.55); copMsgT=4; msg.innerHTML=e.txt;
     G.eventT=(G.stat.grey<0.12?30:G.stat.grey>0.35?75:50)+Math.random()*20; }
   // texture del grigio + statistiche
@@ -3782,6 +3794,7 @@ function updateGrigio(dt){ if(gameOver) return; if(!G.started) seedGrigio(); G.t
   if(lost>=ACTZ.length-3 && ACTZ.length>3) for(const q of ACTZ){ if(q.grey) continue; const nb=zoneNeighbors(q).filter(o=>o.active), gn=nb.filter(o=>o.grey); if(gn.length<Math.max(1,Math.ceil(nb.length/2))) continue; const k=zoneVal(gn[0]).k; for(const c of q.cells) GF[k][c]=Math.min(1,GF[k][c]+0.02*T*gn.length/nb.length); }
   if(lost>=ACTZ.length-2 && lost<ACTZ.length && lost>0 && (st.warned||0)<lost){ st.warned=lost; copMsgT=4; msg.innerHTML='⚠️ <b>Restano solo '+(ACTZ.length-lost)+' quartier'+(ACTZ.length-lost===1?'e':'i')+' a colori!</b> Se diventa grigio tutto il paese, è finita.'; }
   if(lost<(st.warned||0)) st.warned=lost;
+  if(MODE.cur==='free'){ G.karma=Math.max(G.karma,99999); for(const f of GF) f.fill(0); for(const p of PEDS){ if(p.kind){ p.kind=null; p.lvl=0; } } const gh='<span class="gi">🚗 <b>Giro libero</b></span><i class="sep"> · </i><span class="gi">🪃 ∞ karma</span>'; if(greyHud._h!==gh){ greyHud._h=gh; greyHud.innerHTML=gh; } return; }
   if(TR.on){ greyHud.innerHTML='🎓 <b>Addestramento</b> · passo '+(TR.step+1)+'/'+TRS.length+' · 🪃 '+G.karma+' · 🍬 '+G.candies; return; }
   G.levelT-=T; const pct=colorPct(); st.pct=pct; const tl=Math.max(0,G.levelT), sNow=pct>=STAR_AT[2]?3:pct>=STAR_AT[1]?2:pct>=STAR_AT[0]?1:0;
   { const S='<i class="sep"> · </i>'; const gh='<span class="gi">🎯 <b>Liv. '+LC.n+'</b> ⏳ <b'+(tl<30?' style="color:#e0483e"':'')+'>'+fmtT(tl)+'</b></span>'+S+'<span class="gi">🎨 Colori '+Math.round(pct*100)+'% '+('⭐'.repeat(sNow)||'☆')+'</span>'+S+'<span class="gi">🪃 '+G.karma+' · '+KINDS.filter(k=>KIND_OK(k.id)).map(k=>k.dot+st.counts[KI[k.id]]).join(' ')+' · ✨'+st.good+'</span>'; if(greyHud._h!==gh){ greyHud._h=gh; greyHud.innerHTML=gh; } } /* 28/11 Teo: sul telefono in colonna in alto a sinistra */
@@ -3789,6 +3802,7 @@ function updateGrigio(dt){ if(gameOver) return; if(!G.started) seedGrigio(); G.t
   if(lost>=ACTZ.length) endGame('🩶 Il paese è diventato grigio','Il grigio ha spento tutti i quartieri prima della fine del tempo. Riprova: la cura giusta al momento giusto può cambiare tutto.',0);
   // 🎬 il regista: la partita dura tutto il tempo. Ogni tanto nasce un nuovo "paziente zero" (più spesso nei livelli alti); se il paese è pulito, arriva prima
   G.seedT=(G.seedT??LC.seedEvery)-T; if(st.counts.every(n=>n===0) && G.seedT>8) G.seedT=8;
+  if(MODE.cur==='solo' && FOCC_N>0 && G.seedT<6) G.seedT=6; /* da solo: un focolaio alla volta, il prossimo nasce quando questo è spento */
   if(G.seedT<=0){ G.seedT=LC.seedEvery*(0.8+Math.random()*0.4); seedZone(LC.kinds[Math.floor(Math.random()*LC.kinds.length)]); } }
 function endAct(p){ const A=p.act; p.act=null; p.actClip=null; p.iconOverride=null; if(!A) return;
   if(!inFoc(p.x,p.z)) return; /* 30/11: litigi e pettegolezzi contagiano solo dentro il focolaio */
@@ -4124,9 +4138,15 @@ function levelCfg(n){ const b=LEVELS[Math.min(n,LEVELS.length)-1], extra=Math.ma
 const LV={n:1,best:1,stars:{}}; try{ const sv=JSON.parse(localStorage.getItem('karmapolis_livelli')||'{}'); LV.n=sv.n||1; LV.best=sv.best||1; LV.stars=sv.stars||{}; }catch(e){}
 const saveLevels=()=>{ try{ localStorage.setItem('karmapolis_livelli',JSON.stringify({n:LV.n,best:LV.best,stars:LV.stars})); }catch(e){} };
 let LC=levelCfg(LV.n); const ACT=new Uint8Array(GN*GN); let ACTZ=ZONES;
-function setupLevel(){ LC=levelCfg(TR.on?1:LV.n); if(TR.on){ LC.emit=0.45; LC.time=9999; LC.kinds=['nervo','soli','ansia','gossip']; } const pz=ZONES.find(q=>q.name==='la piazza')||ZONES[0];
+/* 🎮 MODALITÀ (Teo 30/11 e 01/12): da solo = un focolaio alla volta, che si sposta ma resta vicino; cooperativo = più focolai insieme e compagni di squadra (per ora bot);
+   giro libero = niente Grigio, niente obiettivi, karma infinito, per provare l'auto e studiare la città. Borgo Karma si gioca solo in cooperativo (serve per farmare). */
+const MODE={sel:{bk:'coop',mil:'solo'},cur:'coop'}; try{ const m=JSON.parse(localStorage.getItem('karmapolis_modo')||'null'); if(m) Object.assign(MODE.sel,m); }catch(e){}
+function modeFor(mil){ let m=MODE.sel[mil?'mil':'bk']; if(!mil&&m==='solo') m='coop'; return m; }
+function saveMode(){ try{ localStorage.setItem('karmapolis_modo',JSON.stringify(MODE.sel)); }catch(e){} }
+function setupLevel(){ MODE.cur=TR.on?'solo':modeFor(!!(ZONES[0]&&ZONES[0].mil)); LC=levelCfg(TR.on?1:LV.n); if(TR.on){ LC.emit=0.45; LC.time=9999; LC.kinds=['nervo','soli','ansia','gossip']; } const pz=ZONES.find(q=>q.name==='la piazza')||ZONES[0];
   ACTZ=[...ZONES].sort((a,b)=>Math.hypot(a.cx-pz.cx,a.cz-pz.cz)-Math.hypot(b.cx-pz.cx,b.cz-pz.cz)).slice(0,LC.zones);
-  if(ZONES[0]&&ZONES[0].mil){ ACTZ=[...ZONES]; LC.seedEvery*=0.6; } /* 30/11 Teo: Milanopolis è la città del multigiocatore: si gioca in tutti i quartieri e i focolai nascono ovunque, più spesso */
+  if(ZONES[0]&&ZONES[0].mil){ ACTZ=[...ZONES]; if(MODE.cur==='coop') LC.seedEvery*=0.6; }
+  if(MODE.cur==='free') LC.time=1e9; /* 30/11 Teo: Milanopolis è la città del multigiocatore: si gioca in tutti i quartieri e i focolai nascono ovunque, più spesso */
   ACT.fill(0); for(const q of ACTZ) for(const c of q.cells) ACT[c]=1; for(const q of ZONES) q.active=ACTZ.includes(q);
   G.levelT=LC.time; G.lvKarma=0; }
 setupLevel();
@@ -4258,7 +4278,7 @@ function clickAt(cx,cy){ if(gameOver||!window.__ready) return; const o=pickAt(cx
   player.listen=null; player.moveTo={...o,x,z,arrive,t:0,best:1e9,stuck:0}; clickRing.position.set(x,0.2,z); clickT=0.8; }
 // 📺 in casa si può toccare direttamente la TV per far partire il tutorial (feedback di un'amica di Teo, 26/11: "pensava di dover premere sulla TV")
 function tapHomeObject(cx,cy){ if(!HOME.active || HOME.busy || HOME.editor || (typeof PH!=='undefined' && PH.on)) return false; const r=canvas.getBoundingClientRect(); ndc.set((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1); rc.setFromCamera(ndc,camera);
-  { const dh=rc.intersectObjects(DONI_MESH,false); if(dh.length){ const first=rc.intersectObjects(scene.children,true).find(h=>h.object.visible!==false); if(!first||first.distance>=dh[0].distance-0.05){ openDoni(dh[0].object.userData.doni); return true; } } }
+  { const dh=rc.intersectObjects(DONI_MESH,false); if(dh.length){ const first=rc.intersectObjects(scene.children,true).find(h=>h.object.visible!==false); if(!first||first.distance>=dh[0].distance-0.05){ if(dh[0].object.userData.board) openBoard(); else openDoni(dh[0].object.userData.doni); return true; } } }
   let hit=rc.intersectObject(tvScreen,false).length>0;
   if(!hit){ const hs=rc.intersectObjects(scene.children,true).filter(h=>h.object.visible!==false && !(h.object.material&&h.object.material.transparent&&h.object.material.opacity<0.3)); if(hs.length && hs[0].point.distanceTo(tvScreen.position)<1.5) hit=true; }
   if(!hit) return false; openTV(); return true; }
@@ -4386,7 +4406,7 @@ function nextBanner(){ const B=BANQ.shift(); if(!B){ banBusy=false; return; } ba
     {opacity:0.15,transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) scale(.22)'}],{duration:1700,easing:'ease-in-out'}); an.onfinish=end; }
 function focusAlarm(q,k){ [0,420,840].forEach(t=>setTimeout(()=>rumble(0.8,0.5,220),t)); const K=KINDS[k]; const col='rgb('+K.col.map(v=>Math.round(v*200)).join(',')+')';
   banner(K.dot+' FOCOLAIO!<small>'+K.name+' '+q.at+'</small>','compass',col,bellsAlarm); }
-function announceLevel(){ if(G.announced) return; G.announced=true; banner('🎯 Livello '+LC.n+'<small>'+levelLabel().split(' · ').slice(1).join(' · ')+' · ⏳ '+fmtT(LC.time)+'</small>','greyHud',null,null); }
+function announceLevel(){ if(G.announced) return; G.announced=true; if(MODE.cur==='free'){ banner('🚗 Giro libero<small>niente Grigio, niente tempo, karma infinito: gira come vuoi</small>','greyHud',null,null); return; } banner('🎯 Livello '+LC.n+'<small>'+levelLabel().split(' · ').slice(1).join(' · ')+' · ⏳ '+fmtT(LC.time)+'</small>','greyHud',null,null); }
 const musBtn=document.getElementById('mus'); musBtn.onclick=()=>{ audioInit(); AUD.music=!AUD.music; musBtn.textContent=AUD.music?'🎵':'🎵̸'; musBtn.setAttribute('aria-pressed',String(AUD.music)); musBtn.style.opacity=AUD.music?1:0.5; };
 
 // ---------- ⚡ STAMINA: correre stanca. E più giochi senza pause, più la barra si accorcia (poi, a casa, si dorme per recuperarla) ----------
@@ -4500,7 +4520,7 @@ function npcCarFix(){ if(HOME.active||window.__nofix) return; carFixGrid(); cons
   for(const c of POLICE) if(c.off&&c.off.g) fixG(c.off.g);
   if(MIL.on&&MLIFE.ready) for(const p of MLIFE.peds){ if(!p.g.visible) continue; const r=carFixPos(p.x,p.z,0.3); if(r){ p.x=r[0]; p.z=r[1]; p.g.position.x=p.x; p.g.position.z=p.z; } } }
 function townSilence(){ try{ if(TSND.on) TSND.g.gain.value=0; if(typeof TRSND!=='undefined'&&TRSND.on){ TRSND.tG.gain.value=0; TRSND.bG.gain.value=0; } if(typeof skidStop==='function') skidStop(); }catch(e){} } /* 30/11 Teo: tornando a casa a volte restava il rumore del traffico (in casa il suono del traffico non veniva più aggiornato e restava al volume di prima) */
-function updateWorld(dt){ wFrame++; if(HOME.active){ townSilence(); if(!HOME._lit){ HOME._lit=true; dayAcc=9; updateDayCycle(0); } /* entrando in casa: lampadari e fari subito giusti */ updateHome(dt); return; } HOME._lit=false; if(gameOver) return; const raw=readInput();
+function updateWorld(dt){ wFrame++; if(HOME.active){ townSilence(); if(G.karmaReal!=null){ G.karma=G.karmaReal; G.karmaReal=null; } botsHide(); if(!HOME._lit){ HOME._lit=true; dayAcc=9; updateDayCycle(0); } /* entrando in casa: lampadari e fari subito giusti */ updateHome(dt); return; } HOME._lit=false; if(gameOver) return; const raw=readInput();
   // PC (tastiera): guida classica, su = gas, giù = freno/retro, destra/sinistra = sterzo · telefono (joystick): guida "a direzione"
   { const pv=player.veh; HBRK.on=!!pv&&!pv.bike&&pv.name!=='monopattino'&&!SHOP.auto&&!!(keys.Space||HBRK.touch||PAD.hb); }
   for(const v of veh){ let inp=null; if(player.veh===v && SHOP.auto){ autoGarage(v,dt); updateVehicle(v,dt,null); continue; } if(player.veh===v){ const cd=(raw.kb||raw.m>=0.12)?(player.moveTo=null):clickDrive(v); if(cd){ inp=cd; } else if(raw.kb){ v.thr=-raw.ky; inp={x:raw.kx,y:raw.ky,m:1}; } else if(raw.m<0.12){ v.thr=0; inp={x:0,y:0,m:0}; } else if(controls.z>0.35 && !SHOP.G) inp=isoDriveInput(v,raw); else { v.thr=-raw.y; inp={x:raw.x,y:raw.y,m:raw.m}; } } updateVehicle(v,dt,inp); }
@@ -4509,7 +4529,7 @@ function updateWorld(dt){ wFrame++; if(HOME.active){ townSilence(); if(!HOME._li
   if(MIL.on){ try{ updateMilFog(dt); }catch(e){} milLights(dt); try{ milLife(dt); }catch(e){ console.warn('Milanopolis vita',e); } try{ milTransit(dt); }catch(e){ console.warn('Milanopolis tram',e); } try{ updateTransitSound(dt); }catch(e){} try{ tramDoors(dt); }catch(e){ console.warn('porte tram',e); } try{ updateCommuters(dt); }catch(e){ console.warn('pendolari',e); } } /* 29/11: a Milanopolis girano le stesse regole del gioco di Borgo Karma */
   updatePolice(dt,clock.elapsedTime); if(!MIL.on) updateShop(dt);
   if(player.safeT>0) player.safeT-=dt;
-  try{ updateAnthony(dt); }catch(e){ console.warn('Anthony',e); } try{ updateLeo(dt); }catch(e){ console.warn('Leo',e); } try{ updateTrafficSound(dt); }catch(e){}
+  try{ updateAnthony(dt); }catch(e){ console.warn('Anthony',e); } try{ updateLeo(dt); }catch(e){ console.warn('Leo',e); } try{ updateBots(dt); }catch(e){ console.warn('Bot',e); } try{ updateTrafficSound(dt); }catch(e){}
   if(player.mode!=='foot'||player.taxi||player.ko>0||player.arrestT>0) updateStamina(dt,'ride');
   if(MIL.on&&RIDE.on) updateStamina(dt,'ride'); else if(player.arrestT>0 && !player.taxi) updateArrest(dt); else if(player.taxi) updateTaxiRide(dt); else if(player.ko>0) updatePlayerKO(dt); else if(player.mode==='foot') updatePlayer(dt); else updateRider(dt);
   TT+=dt; updateWeather(dt); updateDayCycle(dt); if(!MIL.on){ try{ if(!window.__bkPig) window.__bkPig=makeFlock(scene,{x0:PZ.x0+1,x1:PZ.x1-1,z0:PZ.z0+1,z1:PZ.z1-1},ECO?18:30,(x,z)=>hitBox(x,z,0.1)||OBST.some(o=>(o.x-x)**2+(o.z-z)**2<(o.r+0.15)**2)); const pv=player.veh, tx=pv?pv.x:player.pos.x, tz=pv?pv.z:player.pos.z, vx=DRONE.on?DRONE.x:tx, vz=DRONE.on?DRONE.z:tz; updateFlock(window.__bkPig,dt,tx,tz,Math.hypot(vx-(PZ.x0+PZ.x1)/2,vz-(PZ.z0+PZ.z1)/2)<(DRONE.on?300:90),pv?6:3.2); }catch(e){ console.warn('piccioni',e); } updateAmbulance(dt); updateLights(TT); updateTraffic(dt,TT); } updatePeds(dt); updateGrigio(dt); if(player.taxi||player.ko>0||player.arrestT>0){ talkCard.hidden=true; actCard.hidden=true; lastAct='-'; } else { if(MIL.on&&RIDE.on) talkCard.hidden=true; else updateTalkUI(dt); updateActionUI(); updateFuelUI(); } if(TR.on) updateTraining(dt); if(!MIL.on){ updateTaxiUI(); updateTowUI(); } updateCharges(dt); updateDust(dt); }
@@ -4520,7 +4540,7 @@ const MIRROR={R:null,x:0,z:0}; const HX=0, HZ0=-420; // la casa sta lontano dal 
 const HOME={active:false,cardio:0,fuel:100,look:0,townPos:null,spot:null};
 try{ const sv=JSON.parse(localStorage.getItem('karmapolis_casa')||'{}'); Object.assign(HOME,{cardio:sv.cardio||0,fuel:sv.fuel??40,look:sv.look||0,karma:sv.karma||0}); }catch(e){}
 const FUEL_PRICE=3, TOW_PRICE=60; // benzina: 3 karma per ogni 1% (un pieno da vuoto = 300 karma) · carro attrezzi: 60 karma
-function saveHome(){ try{ localStorage.setItem('karmapolis_casa',JSON.stringify({cardio:HOME.cardio,fuel:HOME.fuel,look:lookI,karma:G.karma})); }catch(e){} }
+function saveHome(){ try{ localStorage.setItem('karmapolis_casa',JSON.stringify({cardio:HOME.cardio,fuel:HOME.fuel,look:lookI,karma:G.karmaReal!=null?G.karmaReal:G.karma})); }catch(e){} }
 const staBonus=()=>Math.min(30,Math.floor(HOME.cardio/60)); // ogni 60 punti cardio: +1% di fiato (massimo +30%)
 const woodTex=canvasTex(128,128,(g,w,h)=>{ g.fillStyle='#c99a66'; g.fillRect(0,0,w,h); for(let y=0;y<h;y+=16){ g.fillStyle=['#c4925e','#d0a470','#bf8c58'][(y/16)%3]; g.fillRect(0,y,w,15); g.fillStyle='rgba(90,60,30,.35)'; g.fillRect(0,y+15,w,1); g.fillRect(((y*37)%w),y,1,16); } speck(g,w,h,'rgba(110,70,40,.18)',60,2); });
 const concTex=canvasTex(64,64,(g,w,h)=>{ g.fillStyle='#a6a3a0'; g.fillRect(0,0,w,h); speck(g,w,h,'rgba(60,60,60,.18)',160,2); speck(g,w,h,'rgba(255,255,255,.15)',80,2); });
@@ -4592,6 +4612,12 @@ function homeGlow(x,y,z,big){ const s=new THREE.Sprite(new THREE.SpriteMaterial(
   pic(6.88,1.6,3.2,0.9,1.1,-Math.PI/2,(g,w,h)=>{ g.fillStyle='#cfe9ff'; g.fillRect(0,0,w,h); g.fillStyle='#5f9e55'; g.beginPath(); g.moveTo(0,h); g.lineTo(w*0.35,h*0.35); g.lineTo(w*0.6,h*0.7); g.lineTo(w*0.8,h*0.45); g.lineTo(w,h); g.fill(); g.fillStyle='#fffaf0'; g.beginPath(); g.moveTo(w*0.3,h*0.42); g.lineTo(w*0.35,h*0.35); g.lineTo(w*0.4,h*0.42); g.fill(); }); // montagne in palestra
   { const [ax,az]=HP(0,-5.86); const cl=new THREE.Mesh(new THREE.CircleGeometry(0.28,24),new THREE.MeshBasicMaterial({map:canvasTex(128,128,(g)=>{ g.fillStyle='#fffaf0'; g.beginPath(); g.arc(64,64,62,0,7); g.fill(); g.strokeStyle='#2a2233'; g.lineWidth=8; g.stroke(); for(let i=0;i<12;i++){ const a=i/12*6.283; g.fillStyle='#2a2233'; g.fillRect(64+Math.sin(a)*48-3,64-Math.cos(a)*48-3,6,6); } g.lineWidth=6; g.beginPath(); g.moveTo(64,64); g.lineTo(64,26); g.moveTo(64,64); g.lineTo(90,72); g.stroke(); })})); cl.position.set(ax+0.2,2.2,az); scene.add(cl); } // orologio
   // ingresso: appendiabiti, scarpiera, zerbino
+  { /* 📌 BACHECA (Teo 01/12): sul muro dell'ingresso, sopra la scarpiera; toccandola si leggono gli aggiornamenti del gioco e le notizie */
+    const [bx,bz]=HP(-2.2,5.86); const fr=new THREE.Mesh(box(1.5,1.0,0.06),toon({color:0x7a5230})); fr.position.set(bx,1.65,bz+0.02); scene.add(fr);
+    const tx=canvasTex(384,256,(g,w,h)=>{ g.fillStyle='#c9a06a'; g.fillRect(0,0,w,h); for(let k=0;k<900;k++){ g.fillStyle=k%2?'rgba(120,80,40,.18)':'rgba(255,235,200,.15)'; g.fillRect(Math.random()*w,Math.random()*h,2,2); }
+      const note=(x,y,r,c,t1,t2)=>{ g.save(); g.translate(x,y); g.rotate(r); g.fillStyle=c; g.fillRect(-58,-44,116,88); g.fillStyle='#2a2233'; g.font='bold '+(t1.length>10?13:17)+'px Fredoka, sans-serif'; g.textAlign='center'; g.fillText(t1,0,-6); g.font='14px Inter, sans-serif'; g.fillText(t2,0,16); g.fillStyle='#e0483e'; g.beginPath(); g.arc(0,-36,6,0,7); g.fill(); g.restore(); };
+      note(80,70,-0.08,'#fff6a8','NOVITÀ','versione nuova!'); note(205,64,0.06,'#bfe6ff','AGGIORNAMENTI','leggi qui'); note(320,84,-0.05,'#ffd1e0','PRESTO','giochi in squadra'); note(140,180,0.05,'#d6f5c8','BLOG','Uno come Voi'); note(270,186,-0.07,'#ffffff','📌 BACHECA','tocca per leggere'); });
+    const bm=new THREE.Mesh(new THREE.PlaneGeometry(1.38,0.9),new THREE.MeshBasicMaterial({map:tx})); bm.position.set(bx,1.65,bz-0.015); bm.rotation.y=Math.PI; bm.userData.board=true; scene.add(bm); DONI_MESH.push(bm); }
   A(cyl(0.03,0.03,1.8,8),-0.75+2.4,0.9,5.6,0x6b4428); for(let k=0;k<4;k++) A(cyl(0.015,0.015,0.25,6).rotateZ(0.7).rotateY(k*1.57),1.65,1.72,5.6,0x6b4428); A(box(0.35,0.7,0.12).translate(0,-0.35,0),1.78,1.65,5.6,0x2f7de1); A(sph(0.16),1.6,1.85,5.62,0xe0483e); // giacca e cappello
   A(box(1.0,0.5,0.35),-2.2,0.25,5.75,0xfffaf0); B(-2.2,5.75,1,0.35); for(const [x,c] of [[-2.45,0x2a2233],[-2.05,0xe0483e]]) A(box(0.14,0.1,0.3),x,0.55,5.7,c);
   { const dm=new THREE.Mesh(new THREE.PlaneGeometry(1.4,0.8),toon({map:canvasTex(256,128,(g)=>{ g.fillStyle='#a0703c'; g.fillRect(0,0,256,128); g.strokeStyle='#7a4e24'; g.lineWidth=8; g.strokeRect(6,6,244,116); g.fillStyle='#4a2e12'; g.font='bold 34px Fredoka, sans-serif'; g.textAlign='center'; g.fillText('BENVENUTO',128,78); })})); dm.rotation.x=-Math.PI/2; const [x,z]=HP(0,5.3); dm.position.set(x,0.042,z); scene.add(dm); }
@@ -4661,11 +4687,16 @@ function homeGlow(x,y,z,big){ const s=new THREE.Sprite(new THREE.SpriteMaterial(
   tree(HX-8,HZ0+8.5,0,0.9); tree(HX+14.5,HZ0+8.6,0,0.8);
   flush('home',{outline:0.02}); flush('hwall',{outline:0,shadow:false}); flush('trunks',{outline:0.05}); flush('leaves',{outline:0.06,mat:LEAFMAT}); }
 // la tua citycar parcheggiata in garage (copia di quella del paese)
+function openBoard(){ const n=document.getElementById('news'); if(!n) return; const t=document.getElementById('newsTitle'), b=document.getElementById('newsBody'); if(!t||!b) return;
+  const N=window.__NEWS||[]; const li=x=>'<h3>'+x.v+' <small style="font-weight:500;opacity:.6">· '+x.d+'</small></h3><ul>'+x.t.map(y=>'<li>'+y+'</li>').join('')+'</ul>';
+  t.textContent='📌 Bacheca di casa';
+  b.innerHTML='<h3>📰 Notizie</h3><ul><li>Karmapolis è in prova (beta): ogni giorno arrivano novità. Qui trovi sempre tutti gli aggiornamenti.</li><li>In arrivo: i giocatori-bot per giocare in squadra, poi il multigiocatore con gli amici.</li><li>📖 Il blog <a href="https://www.uno-come-voi.com" target="_blank" rel="noopener">Uno come Voi</a> e 📺 il <a href="https://www.youtube.com/@uno_come_voi" target="_blank" rel="noopener">canale YouTube</a>.</li></ul><h3>🛠️ Aggiornamenti del gioco</h3>'+N.slice(0,6).map(li).join('')+(N.length>6?'<details><summary>Tutte le versioni precedenti</summary>'+N.slice(6).map(li).join('')+'</details>':'');
+  const g=document.getElementById('newsGo'); if(g){ g.disabled=false; g.textContent='✔ Chiudi'; } const w=document.getElementById('newsWait'); if(w) w.textContent=''; n.hidden=false; window.__newsOpen=true; b.scrollTop=0; }
 let homeCar=null;
 function makeHomeCar(){ const car=veh.find(v=>!v.bike); if(!car) return; homeCar=car.group.clone(true); const [x,z]=HP(11,-0.5); homeCar.position.set(x,0,z); homeCar.rotation.set(0,0,0); scene.add(homeCar); HOME.carBox={x0:x-0.85,x1:x+0.85,z0:z-1.4,z1:z+1.4,h:1.5}; BOXES.push(HOME.carBox); }
 // punti interattivi
 const HSPOTS=[{id:'tv',x:2,z:-3.3,r:2.3,label:'📺 Guarda il tutorial'},{id:'tread',x:5.2,z:1.6,r:1.6,label:'🏃 Allenati sul tapis roulant'},{id:'wardrobe',x:-7.7,z:-1.6,r:1.4,label:'👕 Cambia vestiti'},{id:'mirror',x:-7.9,z:-3.05,r:1.2,label:'🪞 Crea il tuo personaggio'},
-  {id:'shower',x:-7.6,z:4.2,r:1.7,label:'🚿 Fatti una doccia'},{id:'bed',x:-5,z:-3.2,r:1.8,label:'🛏️ Dormi'},{id:'car',x:9.2,z:-0.5,r:2.0,label:'⛽ Vai a fare benzina'},{id:'door',x:0,z:5,r:1.6,label:'🚪 Esci a giocare'},{id:'gdoor',x:11,z:4.6,r:1.8,label:'🚗 Esci dal garage'},{id:'doni',x:-2.0,z:0,r:1.5,label:'❤️ Fai del bene reale'}];
+  {id:'shower',x:-7.6,z:4.2,r:1.7,label:'🚿 Fatti una doccia'},{id:'bed',x:-5,z:-3.2,r:1.8,label:'🛏️ Dormi'},{id:'car',x:9.2,z:-0.5,r:2.0,label:'⛽ Vai a fare benzina'},{id:'door',x:0,z:5,r:1.6,label:'🚪 Esci a giocare'},{id:'gdoor',x:11,z:4.6,r:1.8,label:'🚗 Esci dal garage'},{id:'doni',x:-2.0,z:0,r:1.5,label:'❤️ Fai del bene reale'},{id:'board',x:-2.2,z:4.95,r:1.15,label:'📌 Bacheca: novità e aggiornamenti'}];
 const homeCard=document.getElementById('homeCard'), homeBtn=document.getElementById('homeBtn');
 function nearSpot(){ let b=null, bd=1e9; for(const s of HSPOTS){ const [x,z]=HP(s.x,s.z), d=Math.hypot(x-player.pos.x,z-player.pos.z); if(d<s.r&&d<bd){ bd=d; b=s; } } return b; }
 let lastHomeLbl='';
@@ -4675,7 +4706,7 @@ function openDoor(){ HOME.busy=true; HOME.doorT=0; say('👋'); }
 function updateDoor(dt){ if(HOME.doorT===undefined) return; HOME.doorT+=dt; const k=Math.min(1,HOME.doorT/0.9); if(HOME.viaGarage) HOME.shutter.position.y=1.2+k*k*(3-2*k)*2.2; else HOME.doorPivot.rotation.y=-k*k*(3-2*k)*1.35; const f=document.getElementById('fade');
   if(HOME.doorT>0.7&&f.hidden){ f.hidden=false; f.firstElementChild.textContent='🚪'; f.style.opacity=0; requestAnimationFrame(()=>f.style.opacity=1); }
   if(HOME.doorT>1.6){ HOME.doorT=undefined; HOME.busy=false; HOME.doorPivot.rotation.y=0; HOME.shutter.position.y=1.2; HOME.viaGarage=false; goTown(); f.style.opacity=0; setTimeout(()=>{ f.hidden=true; f.firstElementChild.textContent='💤 Zzz…'; },700); } }
-homeBtn.onclick=()=>{ const s=HOME.spot; if(!s||HOME.busy) return; ({tv:openTV,tread:startTread,wardrobe:()=>openEditor('wardrobe'),mirror:()=>openEditor('mirror'),shower:takeShower,bed:sleepBed,car:goFuel,door:()=>{ HOME.viaGarage=false; askExit(); },gdoor:()=>{ HOME.viaGarage=true; askExit(); },pc:openPC,doni:()=>openDoni(-1)})[s.id](); };
+homeBtn.onclick=()=>{ const s=HOME.spot; if(!s||HOME.busy) return; ({tv:openTV,tread:startTread,wardrobe:()=>openEditor('wardrobe'),mirror:()=>openEditor('mirror'),shower:takeShower,bed:sleepBed,car:goFuel,door:()=>{ HOME.viaGarage=false; askExit(); },gdoor:()=>{ HOME.viaGarage=true; askExit(); },pc:openPC,doni:()=>openDoni(-1),board:openBoard})[s.id](); };
 addEventListener('keydown',e=>{ if(HOME.active && (e.code==='KeyE'||e.code==='Enter') && !e.repeat && !HOME.busy) homeBtn.onclick(); });
 // --- entrare / uscire
 const homeTopEls=()=>['compass','greyHud','buyCard','taxiCard','useCard','talkCard','actCard','radioCard','fuelCard','rideCard'].map(id=>document.getElementById(id)).filter(Boolean);
@@ -4792,11 +4823,16 @@ setInterval(()=>{ if(window.__ready) saveHome(); },15000); // il karma guadagnat
 function updateTowUI(){ const c=carV(); const show=!HOME.active && HOME.carOut && HOME.fuel<=0 && c && (player.veh===c || Math.hypot(c.x-player.pos.x,c.z-player.pos.z)<6); if(towCard.hidden===show){ towCard.hidden=!show; towBtn.textContent='🚛 Carro attrezzi ('+TOW_PRICE+' karma)'; } }
 // alla porta: a piedi o in auto?
 const exitMenu=document.getElementById('exitMenu');
-function askExit(){ HOME.busy=true; const f=Math.round(HOME.fuel), b=document.getElementById('exCar');
+function drawMode(){ const el=document.getElementById('exMode'); if(!el) return; const cur=MODE.sel.mil;
+  const B=[['coop','👥 In squadra','con i compagni bot · più focolai'],['solo','🧍 Da solo','un focolaio alla volta · solo a Milanopolis'],['free','🚗 Giro libero','niente obiettivi · karma infinito']];
+  el.innerHTML='<b>🎮 Come giochi?</b>'+B.map(([k,t,d])=>'<button type="button" data-m="'+k+'" class="'+(cur===k?'on':'')+'">'+t+'<small>'+d+'</small></button>').join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const m=b.dataset.m; MODE.sel.mil=m; MODE.sel.bk=m==='solo'?'coop':m; saveMode(); drawMode(); }); }
+function askExit(){ drawMode(); HOME.busy=true; const f=Math.round(HOME.fuel), b=document.getElementById('exCar');
   b.disabled=f<=0; b.innerHTML='🚗 In auto <small>⛽ '+f+'%'+(f<=0?' · serbatoio vuoto: passa dal garage':f<25?' · poca benzina!':'')+'</small>';
   document.getElementById('exHead').innerHTML='🚪 Come esci?<small>L\'auto è un vantaggio raro: la benzina costa '+FUEL_PRICE+' karma per ogni 1% e se resti a secco il carro attrezzi ne costa '+TOW_PRICE+'. Hai 🪃 '+G.karma+' karma.</small>'; const mb=document.getElementById('exMil'), lk=LV.best<MIL_LV; mb.disabled=lk||f<MIL_FUEL; mb.innerHTML=(lk?'🔒':'🏙️')+' Milanopolis <small>'+(lk?'si sblocca al livello '+MIL_LV+' (sei al '+LV.best+')':'si gioca il livello '+LV.n+' · il viaggio costa ⛽ '+MIL_FUEL+'%'+(f<MIL_FUEL?' · non basta la benzina':''))+'</small>'; exitMenu.hidden=false; }
-document.getElementById('exWalk').onclick=()=>{ exitMenu.hidden=true; HOME.carOut=false; openDoor(); };
-document.getElementById('exCar').onclick=()=>{ if(HOME.fuel<=0) return; exitMenu.hidden=true; HOME.carOut=true; openDoor(); };
+function modeApplyBK(){ const m=modeFor(false); if(m!==MODE.cur){ MODE.cur=m; if(G.started){ G.started=false; if(G.karmaReal!=null){ G.karma=G.karmaReal; G.karmaReal=null; } } setupLevel(); } } /* cambiata la modalità: la partita riparte da capo */
+document.getElementById('exWalk').onclick=()=>{ exitMenu.hidden=true; HOME.carOut=false; modeApplyBK(); openDoor(); };
+document.getElementById('exCar').onclick=()=>{ if(HOME.fuel<=0) return; exitMenu.hidden=true; HOME.carOut=true; modeApplyBK(); openDoor(); };
 document.getElementById('rideBtn').onclick=()=>rideClick();
 document.getElementById('exMil').onclick=()=>{ if(HOME.fuel<MIL_FUEL||LV.best<MIL_LV) return; exitMenu.hidden=true; HOME.fuel=Math.max(0,HOME.fuel-MIL_FUEL); saveHome(); travelTo('milano'); };
 document.getElementById('exNo').onclick=()=>{ exitMenu.hidden=true; HOME.busy=false; };
@@ -5060,7 +5096,7 @@ function callCarlo(){ if(!carloAvail()) return; if(G.karma<CARLO.price){ copMsgT
   copMsgT=4.5; sideToast('📞 <b>Carlo:</b> «Arrivo, arrivo! Prendo il monopattino…» 😄 Aspettalo: sta venendo da Leo.',6); if(!voxPlay('voci/carlo2.mp3')){ carloLaugh(); setTimeout(()=>speak('Arrivo, arrivo!',1.3,1.1),800); } return true; } /* "Arrivo, arrivo!" registrato dal vero Carletto (26/11) */
 function updateLeo(dt){ if(!UM.ready) return;
   if(!G.started || HOME.active || gameOver){ if(!G.started && (LEO.on||CARLO.state!=='off')) leoReset(); return; }
-  if(LV.n<10 && !TR.leo) return;
+  if((LV.n<10 && !TR.leo)||MODE.cur==='free') return;
   if(!LEO.on){ if(G.time<LEO.spawnAt && !TR.leo) return; if(!LEO.h) LEO.h=mkSpecial(LEO.code,null,'😠 Leo','rgba(255,190,180,.95)'); const n=TR.leo?farNode(player.pos.x,player.pos.z,9,15):farNode(player.pos.x,player.pos.z,28,50); LEO.h.g.position.set(n[0],0.15,n[1]); LEO.h.g.rotation.set(0,0,0); LEO.h.g.visible=true; LEO.on=true; leoGrowl(); setTimeout(()=>leoShout(1,'Mia mamma mi ha fatto due mani!'),600);
     if(typeof showAlarm==='function'){ try{ showAlarm('😠 Arriva Leo!','rende di nuovo nervosi quelli che hai guarito'); }catch(e){} } copMsgT=6; sideToast('😠 <b>Arriva Leo!</b> Rende di nuovo nervosi quelli che hai guarito. Se hai '+CARLO.price+' karma, chiama <b>😄 Carlo</b> dal 📱 telefono.',6); try{ phoneRing('Carlo','ti scrive: «Se Leo ti dà fastidio, chiamami!»'); }catch(e){} }
   const L=LEO.h, lp=L.g.position;
@@ -5083,6 +5119,28 @@ function updateLeo(dt){ if(!UM.ready) return;
       if(d>0.45 && CARLO.work===0){ CARLO.replan-=dt; if(CARLO.replan<=0){ CARLO.replan=2; CARLO.path=walkPath(cp.x,cp.z,fx,fz)||[]; } stepTo(C,CARLO.path,fx,fz,2.4,dt); animSpecial(C,'walk',dt); }
       else { if(CARLO.work===0){ if(!voxPlay('voci/carlo1.mp3')){ carloLaugh(); speak('Che spettacolo!',1.35,1.1); } try{ startAct(p,'talk',2.6); }catch(e){} } CARLO.work+=dt; animSpecial(C,'idle',dt); const yw=Math.atan2(p.x-cp.x,p.z-cp.z); C.g.rotation.y=yw; carloArmsOpen(C); if(CARLO.work>2.4){ healOnly(p); p.leoHit=false; p.owner='me'; floatText('😄',p.x,p.z); addKarma(2,p.x,p.z); CARLO.target=null; CARLO.work=0; } } } }
   else if(CARLO.state==='bye'){ CARLO.work+=dt; animSpecial(C,'idle',dt); if(CARLO.work>2.5){ anthPoof(cp); C.g.visible=false; CARLO.state='off'; } } }
+
+/* 🤖 BOT COMPAGNI DI SQUADRA (Teo 01/12: "prima implementiamo i bot, poi il multigiocatore"): in cooperativo 2 compagni (3 a Milanopolis) girano per i focolai
+   e curano le persone. Conoscono la cura giusta ma ogni tanto sbagliano (come un giocatore vero). Il karma lo guadagni solo tu; i colori della città sono di tutta la squadra. */
+const BOTS={list:[],names:['🤖 Ale','🤖 Giuly','🤖 Marco'],cols:['rgba(190,230,255,.95)','rgba(210,255,200,.95)','rgba(255,220,250,.95)']};
+function botsHide(){ for(const b of BOTS.list) if(b.h) b.h.g.visible=false; }
+function botsStart(){ botsHide(); if(MODE.cur!=='coop'||TR.on||!UM.ready) return; const n=MIL.on?3:2;
+  for(let i=0;i<n;i++){ let b=BOTS.list[i]; if(!b){ b=BOTS.list[i]={h:mkSpecial(9100+i*37,{sex:i===1?'f':'m'},BOTS.names[i],BOTS.cols[i]),path:null,replan:0,tgt:null,work:0,cd:0}; }
+    const a=i/n*Math.PI*2, x=player.pos.x+Math.cos(a)*2.2, z=player.pos.z+Math.sin(a)*2.2; b.h.g.position.set(x,0.15,z); b.h.g.visible=true; b.tgt=null; b.work=0; b.path=null; b.replan=0.5+i*0.4; } }
+function updateBots(dt){ if(MODE.cur!=='coop'||!G.started||HOME.active||gameOver||TR.on){ return; } const n=MIL.on?3:2;
+  for(let i=0;i<Math.min(n,BOTS.list.length);i++){ const b=BOTS.list[i], h=b.h, g=h.g.position; if(!h.g.visible) continue;
+    b.replan-=dt; if(b.replan<=0||(b.tgt&&(!b.tgt.kind||b.tgt.gone||b.tgt.ko>0))){ b.replan=2.5;
+      let best=null, bd=1e9; for(const p of PEDS){ if(!p.kind||p.gone||p.ko>0||p.fly||p.goto||!inFoc(p.x,p.z)) continue; let d=Math.hypot(p.x-g.x,p.z-g.z); for(const o of BOTS.list) if(o!==b&&o.tgt===p) d+=40; if(d<bd){ bd=d; best=p; } }
+      if(best!==b.tgt){ b.tgt=best; b.work=0; } const T=b.tgt; let tx,tz; if(T){ tx=T.x; tz=T.z; } else { const tg=TGT; if(tg){ tx=tg.x+Math.cos(i*2.1)*6; tz=tg.z+Math.sin(i*2.1)*6; } else { tx=player.pos.x+Math.cos(i*2.1+G.time*0.05)*5; tz=player.pos.z+Math.sin(i*2.1+G.time*0.05)*5; } }
+      b.goal=[tx,tz]; b.path=walkPath(g.x,g.z,tx,tz)||[]; }
+    const T=b.tgt; if(T){ b.goal=[T.x,T.z]; }
+    const d=b.goal?Math.hypot(b.goal[0]-g.x,b.goal[1]-g.z):0;
+    if(T&&d<1.7){ animSpecial(h,'idle',dt); h.g.rotation.y=Math.atan2(T.x-g.x,T.z-g.z); if(b.work===0){ try{ startAct(T,'talk',1.6); }catch(e){} } b.work+=dt;
+      if(b.work>1.5){ b.work=0; const right=Math.random()<0.85; const k=T.kind, cure=Object.values(CURE).find(c=>c.k===k);
+        if(right){ const left=getNeed(T); if(left>1){ T.cured=(T.cured||0)+1; T.lvl=Math.max(0.35,T.lvl-0.2); floatText(cure?cure.e:'✔️',T.x,T.z); } else { healOnly(T); T.owner='bot'; floatText((cure?cure.e:'')+'✔️',T.x,T.z); try{ startAct(T,'wave',1.6); }catch(e){} b.tgt=null; b.replan=0; } }
+        else { T.lvl=Math.min(1,T.lvl+0.15); floatText('😬',T.x,T.z); } } }
+    else if(b.goal&&d>0.6){ const run=d>8; stepTo(h,b.path,b.goal[0],b.goal[1],run?4.2:1.7,dt); animSpecial(h,run?'run':'walk',dt); }
+    else animSpecial(h,'idle',dt); } }
 function updateAnthony(dt){ if(!UM.ready || !G.started) return; if(!ANTH.h) initAnthony(); const h=ANTH.h; if(!h) return;
   const d=Math.hypot(h.g.position.x-player.pos.x,h.g.position.z-player.pos.z); ANTH.t+=dt;
   if(ANTH.trip){ if(!npcTrip(ANTH.trip,h,dt,1.35)){ ANTH.trip=null; ANTH.spot=ANTH.tripTo; const s0=ANTH.spots[ANTH.spot]; h.g.position.set(s0[0],0.15,s0[1]); h.g.rotation.y=s0[2]; ANTH.t=0; } else { const inTram=ANTH.trip&&ANTH.trip.st==='ride'&&ANTH.trip.mode==='tram'; const at0=d<3.2&&!inTram; if(anthCard.hidden===at0) anthCard.hidden=!at0; if(!inTram) h.g.visible=d<90; return; } }
@@ -5519,7 +5577,7 @@ function updateCommuters(dt){ if(!MIL.on||!TRANSIT.ready||!MILG.ready) return;
     else if(!npcTrip(c.T,c.h,dt,1.3)){ c.T=null; c.rest=4+Math.random()*8; }
     const inTram=c.T&&c.T.st==='ride'&&c.T.mode==='tram'; c.h.g.visible=!inTram&&(g.x-PX)**2+(g.z-PZ)**2<(DRONE.on?300:140)**2; } }
 window.__frame=()=>{ window.__pause=true; loop(); }; window.__dbg={milHit,pierAt,AA,get PR(){return PR;},transitPlace,pondInfo:()=>[pond.x,pond.z,SEA_Z,fountainWater.getWorldPosition(new THREE.Vector3()).toArray()],milTransit,TRANSIT,THREE,TATC,milGround,milPolar,milSector,MLIFE,milLife,milLights,vehPts,knockPlayer,get AUD(){return AUD;},get AC(){return AC;},get soundOn(){return soundOn;},MIL,MLIFE,TRANSIT,RIDE,rideClick,milHit,renderer,scene,buildMilanopolis,travelTo,askExit,camera,matchScore,BOARD,staRefillFx,openDoni,DONI_MESH,staCap,get hurt(){return G.hurt;},greyInfo:(x,z)=>{ const c=gCell(x,z); return {c,act:ACT[c],v:GF.map(f=>+f[c].toFixed(2)),pct:colorPct(),started:G.started,emit:LC.emit}; },TR,TRS,trainStart,trainStop,trGo,cure,giveCandy,openShop,setDay:t=>{ dayT=t; dayAcc=9; updateDayCycle(0); },antH:()=>ANTH.h?ANTH.h.g.position:{x:0,z:0},get LEOVOX(){return LEOVOX;},TRAFFIC,player,controls,holder,G,LEO,CARLO,LV,PEDS,openEditor,OBST,hitBox,callTow,askExit,carV,HOME,goHome,goTown,startTread,treadSpeed,T,goFuel,openTV,sleepBed,takeShower,HSPOTS,HP,vehCircles,openShop,staCap,CANDY_STALLS,arrestPlayer,get POLICE2(){return POLICE;},carProfile,CARTYPES,walkPath,VICTIMS,knockPlayer,whistle,boardTaxi,startRide,askStop,leaveTaxi,tlState,TLN,ZONES,get taxiHailed(){return taxiHailed;},roadRoute,zoneEdge,clickAt,pickAt,get TGT(){return TGT;},occluded,cure,useThing,THINGS,BENCHES,setRadio,EXA,startAct,THREE,G,GF,KINDS,giveCandy,provoke,updateGrigio,shoot,bones,get gameOver(){return gameOver;},knockPed,GARAGES,WANT,crash,repair,vehFree,OBST,BOXES,inBlock,POLICE,renderer,scene,player,chars,camera,controls,holder,veh,enter,exit,TRAFFIC,PEDS,step:(n,dt)=>{ for(let i=0;i<n;i++) updateWorld(dt); },lock};
-{ const X={ROAD,ROAD_W,FOCC,carFixPos,carFixGrid,COMIC,gm,SKYFX,sunDir,sunBlocked,updateSkyFx,MILG,PEDS,ZONES,POLICE,ANTH,setWorld,walkPath,TOWN,ACT,GF,player,CANDY_STALLS,WALKN,zoneOf,gCell,TGT:()=>TGT,LC:()=>LC,over:()=>gameOver,COMM,MFOG,TRSND,TDOOR,fpvSet,FPV,npcPlanTrip,droneSet,DRONE,playerHorn,HORN,goHome,goTown,copBlocked,milHit,milWalkPath,W,LEO,wantedUp,LV,exitV:exit,holder,controls,tp:(x,z)=>{ if(player.veh){ player.veh.speed=0; exit(); } player.pos.set(x,0.15,z); holder.position.copy(player.pos); controls.ready=false; }}; for(const k in X){ try{ Object.defineProperty(window.__dbg,'_'+k,{value:X[k],configurable:true}); }catch(e){} } }
+{ const X={MODE,BOTS,ROAD,ROAD_W,FOCC,carFixPos,carFixGrid,COMIC,gm,SKYFX,sunDir,sunBlocked,updateSkyFx,MILG,PEDS,ZONES,POLICE,ANTH,setWorld,walkPath,TOWN,ACT,GF,player,CANDY_STALLS,WALKN,zoneOf,gCell,TGT:()=>TGT,LC:()=>LC,over:()=>gameOver,COMM,MFOG,TRSND,TDOOR,fpvSet,FPV,npcPlanTrip,droneSet,DRONE,playerHorn,HORN,goHome,goTown,copBlocked,milHit,milWalkPath,W,LEO,wantedUp,LV,exitV:exit,holder,controls,tp:(x,z)=>{ if(player.veh){ player.veh.speed=0; exit(); } player.pos.set(x,0.15,z); holder.position.copy(player.pos); controls.ready=false; }}; for(const k in X){ try{ Object.defineProperty(window.__dbg,'_'+k,{value:X[k],configurable:true}); }catch(e){} } }
 window.__stage&&window.__stage('scarico i personaggi','Scarico i personaggi…');
 Promise.all([loadChar('xbot','xbot.json',{idle:'idle',walk:'walk',run:'run'},{yes:'agree',no:'headShake'}),loadChar('xlo','xbot_vlo.json',{idle:'idle',walk:'walk',run:'run'}),qhLoad('teste/').catch(e=>console.warn('teste vere non caricate, uso quelle disegnate',e)),umLoad('gente/').catch(e=>{ console.warn('gente non caricata, uso i corpi disegnati',e); window.__umErr=String(e&&e.message||e); }),carsLoad('auto/').catch(e=>console.warn('auto nuove non caricate, uso quelle di prima',e))]).then(()=>{
   if(!UM.ready) setTimeout(()=>{ try{ msg.innerHTML='⚠️ <b>Persone nuove non caricate</b> ('+(window.__umErr||'?')+'): mandami uno screenshot di questo messaggio.'; }catch(e){} },4000);
