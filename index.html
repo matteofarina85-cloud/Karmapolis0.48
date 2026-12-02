@@ -148,7 +148,8 @@ button:focus-visible{outline:3px solid #4aa8ff;outline-offset:2px}
 #compass .cmid{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--accent)}
 #compass .cmark{position:absolute;top:50%;transform:translate(-50%,-50%);font:700 14px var(--display);color:var(--ink);transition:left .08s linear;white-space:nowrap}
 #compass .cmark.card{opacity:.7}#compass .cmark.n{color:#d2402a;opacity:1}
-#compass .cmark.tgt span,#compass .cmark.kio span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--kc,#ff5a4a);border:2px solid var(--line);font-size:14px}
+#compass .cmark.tgt span,#compass .cmark.mech .md{display:block;font:700 10px var(--body);text-align:center;color:#2a2233;background:#fffaf0;border:1.5px solid var(--line);border-radius:6px;padding:0 3px;margin-top:1px;white-space:nowrap}
+.kio span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--kc,#ff5a4a);border:2px solid var(--line);font-size:14px}
 #compass .cmark.kio span{background:#ffd84d}
 #compass .cmark.edge.tgt span,#compass .cmark.edge.kio span{box-shadow:0 0 0 3px #fff}
 #compass .cmark.edge[data-side=l]::before{content:'◀';position:absolute;left:-14px;top:5px;font-size:11px}
@@ -452,7 +453,7 @@ body.touring #msg{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.136.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.136.2</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -481,7 +482,8 @@ body.touring #msg{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.136.1',d:'02/12/2026',t:['🎥 Terza persona un po\' più alta, a piedi e in auto.','💥 A Milanopolis i passanti si possono investire come a Borgo Karma: volano via, stelline e si rialzano, e arriva la polizia. Prima l\'auto si fermava contro di loro.','📯 A Milanopolis il clacson fa spostare di lato i passanti davanti e sveglia le auto ferme che ti bloccano la strada.','🚗 Le auto del traffico si fermano e suonano davanti alle tue auto, anche parcheggiate in mezzo alla strada, invece di venirti addosso.','🚪 Portiera in ordine: prima si apre, poi il personaggio sale o scende, poi si chiude.']},
+ {v:'0.136.2',d:'02/12/2026',t:['🔧 <b>Officina anche a Milanopolis</b>, accanto al benzinaio: fermati davanti alla serranda blu e premi Ripara.','🔧 Quando l\'auto ha danni seri (dal 40%), sulla bussola compare la <b>chiave inglese</b> con i metri che mancano al meccanico più vicino, in tutte e due le città.','💦 Aquaplaning molto più lieve: breve, l\'auto gira appena e lo sterzo funziona ancora.']},
+{v:'0.136.1',d:'02/12/2026',t:['🎥 Terza persona un po\' più alta, a piedi e in auto.','💥 A Milanopolis i passanti si possono investire come a Borgo Karma: volano via, stelline e si rialzano, e arriva la polizia. Prima l\'auto si fermava contro di loro.','📯 A Milanopolis il clacson fa spostare di lato i passanti davanti e sveglia le auto ferme che ti bloccano la strada.','🚗 Le auto del traffico si fermano e suonano davanti alle tue auto, anche parcheggiate in mezzo alla strada, invece di venirti addosso.','🚪 Portiera in ordine: prima si apre, poi il personaggio sale o scende, poi si chiude.']},
 {v:'0.136.0',d:'02/12/2026',t:['🎥 <b>Terza persona alle spalle, come GTA</b>: avvicinando lo zoom al massimo la telecamera va dietro di te (a piedi un po\' di lato, sopra la spalla). Funziona anche in auto e in monopattino. Avvicinando ancora si passa alla prima persona, allontanando si torna indietro.','🎥 Quando dall\'alto finisci sotto una tettoia (pensilina del benzinaio, Galleria) la telecamera passa da sola alla terza persona, e appena esci torna come prima.','✨ Luccichii sulle carrozzerie più piccoli e più tenui.','🕊️ Piccioni più belli: corpo tondo, testa col becco, collo verde, coda, zampette rosse e ali con le barre scure, ripiegate sulla schiena quando sono a terra.','🎓 L\'addestramento ha un passo nuovo, «🎥 Tre visuali».']},
 {v:'0.135.4',d:'02/12/2026',t:['🌳 Alberi più alti: tronco più lungo e chioma più in alto, non sembrano più cespugli e non coprono i personaggi.','🚦 Milanopolis: semafori un po\' più bassi.','🚗 Borgo Karma: le auto del traffico non finiscono più una dentro l\'altra agli incroci. Un\'auto incastrata lontano da te riappare altrove invece di passare attraverso le altre.']},
 {v:'0.135.3',d:'02/12/2026',t:['📱 <b>iPhone con le barre del browser</b>: quando lo schermo è basso il gioco non si taglia più. Finestre e menu stanno nello spazio visibile, levetta, pulsanti, bussola, editor e riquadri si rimpiccioliscono un po\' e si può giocare.']},
@@ -1275,6 +1277,9 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
   // ⛽ benzinaio (si fa il pieno con il karma)
   { const f=F(208,169); boxF(f,0,-1,18,0.5,12,5.4,0xfaf7f0); boxF(f,0,-1,18.2,1,12.2,5.9,0x2f9b5a); for(const [dx,dr] of [[-7,-5],[7,-5],[-7,3],[7,3]]){ const [x,z]=f.at(dx,dr); box(0.45,5.2,0.45,x,2.75,z,0xd9d2c4); MIL.solids.push({x,z,r:0.3}); }
     for(const dx of [-3,3]){ const [x,z]=f.at(dx,-1); box(0.9,1.7,1.4,x,1,z,0xe0483e,f.th); MIL.solids.push({x,z,r:0.8}); } boxF(f,0,9,8,3.6,5,1.95,0xf4efe6); solidF(f,0,9,8,5);
+    { /* 🔧 02/12 Teo: «hai messo il meccanico anche a Milanopolis?» → officina accanto al benzinaio: ti fermi davanti alla serranda e ripari */ boxF(f,-18,5.5,7.5,4.6,7,2.45,0xc9d6e3); boxF(f,-18,5.5,7.9,0.4,7.4,4.95,0x8a8178); solidF(f,-18,5.8,7.5,6.2); const [rx,rz]=f.at(-18,-1.6); MIL.repair={kind:'officina',x:rx,z:rz,r:3.4,mil:true,name:'OFFICINA'};
+      const tex=canvasTex(512,128,(g)=>{ g.fillStyle='#2f7de1'; g.fillRect(0,0,512,128); g.fillStyle='#fffaf0'; g.font='bold 60px Fredoka, sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('🔧 OFFICINA',256,68); }); const sg=new THREE.Mesh(new THREE.PlaneGeometry(5,1.25),new THREE.MeshBasicMaterial({map:tex})); const [qx,qz]=f.at(-18,1.95); sg.position.set(qx,5.7,qz); sg.rotation.y=f.th+Math.PI; grp.add(sg);
+      for(let k=0;k<5;k++) boxF(f,-18,1.95,6,0.12,0.1,3.9-k*0.16,0x6a6f78); boxF(f,-18,4.5,6.4,0.04,5,0.04,0x5a5f6c); }
     const [px,pz]=f.at(0,-1); MIL.fuel={x:px,z:pz,r:9}; MIL.covers=(MIL.covers||[]).concat([{x:px,z:pz,r:8.5}]);
     const [sx,sz]=f.at(10.5,-8); box(0.3,4.5,0.3,sx,2.4,sz,0x2a2233); box(2.4,1.6,0.3,sx,5.1,sz,0x2f9b5a,f.th); }
   // 11 Stadio San Sirolo: fuori città in fondo al viale, con il parcheggio
@@ -2198,8 +2203,8 @@ function updateVehicle(v,dt,inp){
   const smax=v.steerMax/(1+Math.abs(v.speed)*v.steerFade); const pull=inp&&Math.abs(v.speed)>1?(v.pull||0)*0.4*dmg/100:0; v.steer=THREE.MathUtils.damp(v.steer,THREE.MathUtils.clamp(st+pull,-1,1)*smax,7,dt);
   v.yawRate=v.speed*Math.tan(v.steer)/v.wb;
   if(v===player.veh && W.wet>0.05){ const g=1-0.45*W.wet; v.yawRate*=g; if(thr<-0.05 && v.speed>0.3) v.speed+=v.brake*0.35*W.wet*(-thr)*dt; /* sul bagnato si sterza e si frena peggio */
-    if(!(v.aqua>0) && Math.abs(v.speed)>(v.bike?6.5:10) && onPuddle(v.x,v.z)){ v.aqua=0.4+Math.random()*0.25; if(v===player.veh) rumble(0.45,0.9,450); v.aquaYaw=(Math.random()<0.5?-1:1)*(0.35+Math.random()*0.35); /* 26/11 Teo: era troppo esagerato */ sfx('hit'); copMsgT=2; msg.innerHTML='💦 <b>Aquaplaning!</b> Sulle pozzanghere l\'auto galleggia: rallenta quando piove.'; }
-    if(v.aqua>0){ v.aqua-=dt; v.yawRate=v.aquaYaw*Math.min(1,Math.abs(v.speed)/10); } }
+    if(!(v.aqua>0) && Math.abs(v.speed)>(v.bike?7.5:11.5) && onPuddle(v.x,v.z)){ v.aqua=0.25+Math.random()*0.15; if(v===player.veh) rumble(0.2,0.4,220); v.aquaYaw=(Math.random()<0.5?-1:1)*(0.1+Math.random()*0.1); /* 02/12 Teo: «deve essere una cosa proprio lieve»: breve, gira appena e lo sterzo funziona ancora */ copMsgT=2; msg.innerHTML='💦 <b>Aquaplaning!</b> Sulle pozzanghere l\'auto galleggia: rallenta quando piove.'; }
+    if(v.aqua>0){ v.aqua-=dt; v.yawRate=v.yawRate*0.6+v.aquaYaw*Math.min(1,Math.abs(v.speed)/10); } }
   /* 🅿️ FRENO A MANO (Teo 30/11): le ruote dietro perdono aderenza, il muso gira di più e l'auto scivola di traverso; mollato, la presa torna piano (controsterzo) */
   const HB=v===player.veh&&!v.bike&&v.name!=='monopattino'&&HBRK.on; let slip=0;
   if(v.vdir===undefined) v.vdir=v.yaw;
@@ -3609,10 +3614,10 @@ function autoGarage(v,dt){ const A=SHOP.auto; if(A.phase==='stay'){ v.speed=0; r
   v.x=P.x; v.z=P.z; v.speed=0; v.steer=0;
   if(u>=1){ if(A.phase==='in'){ SHOP.auto={phase:'stay',g:A.g}; v.yaw=-Math.PI/2; } else if(A.phase==='out') autoStart('go',A.g,v); else { SHOP.auto=null; copMsgT=3; msg.innerHTML='🚗 <b>Si riparte!</b> Buona strada.'; } } }
 document.getElementById('shopOut').onclick=()=>{ const v=player.veh; if(!v||!SHOP.auto||SHOP.auto.phase!=='stay'||SHOP.run) return; autoStart('out',SHOP.auto.g,v); };
-function updateShop(dt){ updateMech(dt); const v=player.veh; let G=null; if(v) for(const g of GARAGES) if(inGarage(g,v.x,v.z)) G=g;
-  const ap=v&&!G&&!SHOP.auto?garageApproach(v):null, outB=document.getElementById('shopOut'); outB.hidden=!(SHOP.auto&&SHOP.auto.phase==='stay'&&!SHOP.run);
+function updateShop(dt){ updateMech(dt); const v=player.veh; let G=null; if(v&&!MIL.on) for(const g of GARAGES) if(inGarage(g,v.x,v.z)) G=g; if(v&&MIL.on&&MIL.repair&&v.name!=='monopattino'&&Math.hypot(v.x-MIL.repair.x,v.z-MIL.repair.z)<MIL.repair.r&&Math.abs(v.speed)<2.5) G=MIL.repair;
+  const ap=v&&!G&&!SHOP.auto&&!MIL.on?garageApproach(v):null, outB=document.getElementById('shopOut'); outB.hidden=!(SHOP.auto&&SHOP.auto.phase==='stay'&&!SHOP.run);
   if(ap && Math.abs(v.speed)<9){ shopCard.hidden=false; const t=ap.kind==='officina'?'🔧 Entra in officina':'🎨 Entra in carrozzeria'; if(shopBtn.textContent!==t) shopBtn.textContent=t; shopBtn.style.background=ap.kind==='officina'?'#2f7de1':'#e0483e'; SHOP.ap=ap; return; } SHOP.ap=null;
-  if(G!==SHOP.G){ SHOP.G=G; SHOP.run=false; fixT=0; if(G){ copMsgT=3; msg.innerHTML=G.kind==='officina'?'🔧 <b>Officina.</b> <i>"Buongiorno! Cosa facciamo?"</i>':'🎨 <b>Carrozzeria.</b> <i>"Che colore le faccio?"</i>'; } }
+  if(G!==SHOP.G){ SHOP.G=G; SHOP.run=false; fixT=0; if(G){ copMsgT=3; msg.innerHTML=G.kind==='officina'?'🔧 <b>Officina.</b> <i>"Buongiorno! Cosa facciamo?"</i>'+(G.mil?' Resta qui davanti alla serranda e premi Ripara.':''):'🎨 <b>Carrozzeria.</b> <i>"Che colore le faccio?"</i>'; } }
   const show=!!G; if(shopCard.hidden===show) shopCard.hidden=!show;
   if(G){ const t=SHOP.run?(G.kind==='officina'?'🔧 Riparazione… '+Math.min(100,Math.round(fixT/2.5*100))+'%':'🎨 Verniciatura… '+Math.min(100,Math.round(fixT/2.5*100))+'%'):(G.kind==='officina'?'🔧 Ripara (danni '+Math.round(v.damage||0)+'%)':'🎨 Rivernicia'); if(shopBtn.textContent!==t) shopBtn.textContent=t; shopBtn.style.background=G.kind==='officina'?'#2f7de1':'#e0483e'; }
   if(!G||!SHOP.run) return; v.speed=0; fixT+=dt;
@@ -4275,6 +4280,10 @@ function updateCompass(dt){ if(!G.started||HOME.active){ compassEl.hidden=true; 
     const near=zoneOf(px,pz)===TGT.zone; beam.visible=beamRing.visible=beamIcon.visible=true; beam.material.opacity=(near?0.08:0.2)+Math.sin(G.time*3)*0.05; beamRing.material.opacity=0.45+Math.sin(G.time*4)*0.2; beamRing.scale.setScalar((beamRing.userData.r||10)/4*(1+Math.sin(G.time*2)*0.04)); }
   else { const m=cMarks.tgt; if(m) m.style.display='none'; beam.visible=beamRing.visible=beamIcon.visible=false; const nh=ZONES.filter(q=>q.hot&&q._sick>0).length, info=nh?'🔥 '+(nh>1?nh+' focolai appena accesi: guarda i numeri':'Un focolaio appena acceso'):'🌈 Nessun focolaio: il paese sta bene!'; if(cInfo._h!==info){ cInfo.innerHTML=info; cInfo._h=info; } }
   focListUpd();
+  /* 🔧 02/12 Teo: «quando la macchina comincia ad avere danni seri, indica sulla bussola il meccanico» */
+  { const v=player.veh, bad=v&&v.name!=='monopattino'&&!v.bike&&(v.damage||0)>=40&&!SHOP.G; if(bad){ let mx,mz; if(MIL.on&&MIL.repair){ mx=MIL.repair.x; mz=MIL.repair.z; } else { const g=GARAGES.find(g=>g.kind==='officina'); mx=g.x+14; mz=g.z; } const d=Math.hypot(mx-px,mz-pz); placeMark(cMark('mech','<span style="background:#2f7de1">🔧</span><b class="md">'+Math.round(d)+' m</b>','kio mech'),rel(Math.atan2(mx-px,mz-pz)),true);
+      if(!v.mechTold){ v.mechTold=true; copMsgT=4; msg.innerHTML='🔧 <b>L\'auto è messa male</b> ('+Math.round(v.damage)+'% di danni): segui la chiave inglese 🔧 sulla bussola fino al <b>meccanico</b>.'; } }
+    else { if(cMarks.mech) cMarks.mech.style.display='none'; if(v&&(v.damage||0)<20) v.mechTold=false; } }
   // caramelle finite → il chiosco più vicino diventa un secondo obiettivo
   if(G.candies===0 && G.karma>=CANDY_PRICE && !player.veh){ let bk=null, bd=1e9; for(const [x,z] of CANDY_STALLS){ const d=Math.hypot(x-px,z-pz); if(d<bd){ bd=d; bk=[x,z]; } } placeMark(cMark('kiosk','<span>🍬</span>','kio'),rel(Math.atan2(bk[0]-px,bk[1]-pz)),true); }
   else if(cMarks.kiosk) cMarks.kiosk.style.display='none'; }
@@ -4618,7 +4627,7 @@ function updateWorld(dt){ wFrame++; if(HOME.active){ townSilence(); if(G.karmaRe
   if(DSEQ.v){ DSEQ.t-=dt; if(DSEQ.v===player.veh) DSEQ.v.speed=0; if(DSEQ.t<=0){ const v=DSEQ.v, k=DSEQ.k; DSEQ.v=null; if(k==='in'){ if(!player.veh) enter(v,true); } else if(player.veh===v) exit(true); } }
   if(player.veh) controls.extra=THREE.MathUtils.damp(controls.extra||0,Math.min(34,Math.abs(player.veh.speed)*0.75),2,dt); else controls.extra=THREE.MathUtils.damp(controls.extra||0,0,2,dt);
   if(MIL.on){ try{ updateMilFog(dt); }catch(e){} milLights(dt); try{ milLife(dt); }catch(e){ console.warn('Milanopolis vita',e); } try{ milTransit(dt); }catch(e){ console.warn('Milanopolis tram',e); } try{ updateTransitSound(dt); }catch(e){} try{ tramDoors(dt); }catch(e){ console.warn('porte tram',e); } try{ updateCommuters(dt); }catch(e){ console.warn('pendolari',e); } } /* 29/11: a Milanopolis girano le stesse regole del gioco di Borgo Karma */
-  updatePolice(dt,clock.elapsedTime); if(!MIL.on) updateShop(dt);
+  updatePolice(dt,clock.elapsedTime); updateShop(dt);
   if(player.safeT>0) player.safeT-=dt;
   try{ updateAnthony(dt); }catch(e){ console.warn('Anthony',e); } try{ updateLeo(dt); }catch(e){ console.warn('Leo',e); } try{ updateBots(dt); }catch(e){ console.warn('Bot',e); } try{ updatePTag(); }catch(e){} try{ updateTrafficSound(dt); }catch(e){}
   if(player.mode!=='foot'||player.taxi||player.ko>0||player.arrestT>0) updateStamina(dt,'ride');
@@ -4902,7 +4911,7 @@ const TOURS=[
  {s:'tread',t:'🏃 Il tapis roulant',x:'Allenandoti cresce il <b>cardio</b>: in paese avrai più <b>fiato</b> per correre.'},
  {s:'board',t:'📌 La bacheca',x:'Notizie e <b>aggiornamenti</b> del gioco: quando esce una versione nuova, guarda qui.'},
  {t:'📱 Il telefono',x:()=>'Il pulsante <b>📱</b>'+(trPad()?' (joypad: <b>View</b>)':trTouch()?'':' (tastiera: <b>P</b>)')+' apre il telefono: livelli, classifica, amici, opzioni e aiuto. Nei livelli avanzati da lì chiami <b>Carlo</b>.',glow:['phoneBtn']},
- {s:'car',t:'🚗 Il garage',x:'La tua <b>auto</b>. Qui fai <b>benzina</b> (costa karma) e dal portone esci guidando. In auto si va anche a <b>Milanopolis</b>, dal livello 15.'},
+ {s:'car',t:'🚗 Il garage',x:'La tua <b>auto</b>. Qui fai <b>benzina</b> (costa karma) e dal portone esci guidando. In auto si va anche a <b>Milanopolis</b>, dal livello 15. Se l\'auto si rovina, la chiave inglese 🔧 sulla bussola ti porta dal <b>meccanico</b>.'},
  {s:'door',t:'🚪 La porta',x:'Da qui si esce a giocare. Prima però ti porto in paese per l\'<b>addestramento</b>: ti insegno a curare le persone giocando, senza fretta.',last:true}];
 function tourStart(){ document.getElementById('tourAsk').hidden=true; if(!HOME.active) return; TOUR.on=true; TOUR.i=0; document.body.classList.add('touring'); if(TVHINT.el) TVHINT.el.style.display='none'; tourShow(); }
 function tourEnd(){ TOUR.on=false; document.body.classList.remove('touring'); trMark.visible=false; trMark.scale.setScalar(1); if(trMark.bm) trMark.bm.visible=true; TRD.arrow.style.display='none'; TRD.card.hidden=true; trGlow([]); }
