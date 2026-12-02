@@ -32,6 +32,7 @@
 #exMode button small{display:block;color:#2a2233;font:500 10.5px Inter,system-ui,sans-serif;opacity:.75;margin-top:2px}
 #exMode button.on{background:#ffd84d;color:#2a2233;box-shadow:0 3px 0 #2a2233}
 </style>
+<script>(function(){ function v(){ var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight; document.documentElement.style.setProperty('--vh',(h/100)+'px'); } v(); addEventListener('resize',v); addEventListener('orientationchange',function(){ setTimeout(v,300); }); if(window.visualViewport) visualViewport.addEventListener('resize',v); })();</script>
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -79,9 +80,9 @@ button:focus-visible{outline:3px solid #4aa8ff;outline-offset:2px}
 #greyHud{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(172px + env(safe-area-inset-bottom,0px));z-index:3;background:var(--paper);border:2.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;box-shadow:3px 3px 0 var(--line)}
 .tools{display:grid!important;grid-template-columns:repeat(3,auto);gap:6px}.tools button{padding:6px 10px;font-size:17px}
 #fps{position:fixed;right:max(10px,env(safe-area-inset-right,0px));top:calc(48px + env(safe-area-inset-top,0px));z-index:6;font:600 11px var(--body);color:#2a2233;background:rgba(255,250,240,.75);border-radius:999px;padding:2px 8px;pointer-events:none}
-.menuov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:13;display:grid;place-items:center;background:rgba(20,15,30,.35);padding:16px}.menuov[hidden]{display:none}.menuov .card{width:min(400px,100%)}.menuov h3{margin:0 0 10px;font:700 20px var(--display)}.menuov h3 small{display:block;font:500 13px var(--body);opacity:.8;margin-top:4px}
+.menuov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:13;display:grid;place-items:center;background:rgba(20,15,30,.35);padding:16px}.menuov[hidden]{display:none}.menuov .card{width:min(400px,100%);max-height:calc((var(--vh,1vh)*100) - 24px);overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.menuov h3{margin:0 0 10px;font:700 20px var(--display)}.menuov h3 small{display:block;font:500 13px var(--body);opacity:.8;margin-top:4px}
 .exl{display:grid;gap:8px;margin-bottom:10px}.exl button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-radius:14px;padding:10px 14px}.exl button small{font:500 12.5px var(--body);opacity:.9}.exl button:disabled{opacity:.45}#exWalk{background:#3fa66b}
-#pcUI{position:fixed;top:0;right:0;bottom:0;left:0;z-index:13;display:grid;place-items:center;background:rgba(20,15,30,.35);padding:16px}#pcUI[hidden]{display:none}#pcUI .card{width:min(440px,100%);max-height:calc(100vh - 32px);overflow:auto}
+#pcUI{position:fixed;top:0;right:0;bottom:0;left:0;z-index:13;display:grid;place-items:center;background:rgba(20,15,30,.35);padding:16px}#pcUI[hidden]{display:none}#pcUI .card{width:min(440px,100%);max-height:calc((var(--vh,1vh)*100) - 32px);overflow:auto}
 #pcUI h3{margin:8px 0 4px;font:700 22px var(--display)}#pcUI p{color:var(--ink);font-size:14px}.abil{display:grid;gap:5px;margin:8px 0}.abil div{display:flex;gap:8px;align-items:baseline;font-size:13.5px}.abil span{flex:0 0 108px;font:600 14px var(--display)}.abil a{color:#d2402a}.pcbar{display:flex;gap:6px;align-items:center;font-size:12px;background:#ece4d6;border-radius:8px;padding:4px 8px}.pcbar span{color:#e0483e}.pcbar span+span{color:#ffd84d}.pcbar span+span+span{color:#3fa66b}.pcbar b{margin-left:6px;font-weight:600}
 .btnlink{flex:1;text-align:center;text-decoration:none;font:600 15px var(--display);background:var(--accent);color:#fff;border:2.5px solid var(--line);border-radius:999px;padding:7px 15px;box-shadow:2px 2px 0 var(--line)}
 /* 💬 abilità nella nuvoletta a fumetto sopra la persona (Teo 28/11) */
@@ -124,9 +125,9 @@ button:focus-visible{outline:3px solid #4aa8ff;outline-offset:2px}
 @keyframes tbob{from{transform:translateX(-50%) scaleX(-1) translateY(0)}to{transform:translateX(-50%) scaleX(-1) translateY(-3px)}}
 #fade{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;background:#0d0b16;display:grid;place-items:center;color:#fffaf0;font:700 34px var(--display);transition:opacity .7s;opacity:0}
 #tvUI{position:fixed;top:0;right:0;bottom:0;left:0;z-index:12;display:grid;place-items:center;align-content:center;gap:10px;background:rgba(20,15,30,.35);padding:16px}#tvUI[hidden]{display:none}
-#tvText{background:#fffaf0;border:2.5px solid #2a2233;border-radius:14px;box-shadow:3px 3px 0 #2a2233;padding:10px 14px;max-width:min(640px,calc(100vw - 32px));font:500 14.5px/1.45 var(--body);color:#2a2233;max-height:34vh;overflow:auto}#tvText small{font:700 12px var(--display);opacity:.55;margin-right:4px}#tvText[hidden]{display:none}
-@media (orientation:landscape) and (max-height:520px){#tvUI{grid-template-columns:auto 1fr;align-items:center;justify-items:center;column-gap:12px}#tvUI .tvb{grid-column:1 / span 2}#tvText{font-size:12.5px;max-height:62vh;max-width:none}#tvFrame canvas{width:min(48vw,calc((100vh - 90px)*1.7))!important}}
-#tvFrame canvas{display:block;width:min(560px,calc(100vw - 48px),calc((100vh - 230px)*1.7));height:auto;border:12px solid #22252e;border-radius:14px;box-shadow:0 0 0 3px #2a2233,6px 6px 0 #2a2233}.tvb{display:flex;gap:8px;justify-content:center}
+#tvText{background:#fffaf0;border:2.5px solid #2a2233;border-radius:14px;box-shadow:3px 3px 0 #2a2233;padding:10px 14px;max-width:min(640px,calc(100vw - 32px));font:500 14.5px/1.45 var(--body);color:#2a2233;max-height:calc(var(--vh,1vh)*34);overflow:auto}#tvText small{font:700 12px var(--display);opacity:.55;margin-right:4px}#tvText[hidden]{display:none}
+@media (orientation:landscape) and (max-height:520px){#tvUI{grid-template-columns:auto 1fr;align-items:center;justify-items:center;column-gap:12px}#tvUI .tvb{grid-column:1 / span 2}#tvText{font-size:12.5px;max-height:calc(var(--vh,1vh)*62);max-width:none}#tvFrame canvas{width:min(48vw,calc(((var(--vh,1vh)*100) - 90px)*1.7))!important}}
+#tvFrame canvas{display:block;width:min(560px,calc(100vw - 48px),calc(((var(--vh,1vh)*100) - 230px)*1.7));height:auto;border:12px solid #22252e;border-radius:14px;box-shadow:0 0 0 3px #2a2233,6px 6px 0 #2a2233}.tvb{display:flex;gap:8px;justify-content:center}
 #fuelUI{position:fixed;top:0;right:0;bottom:0;left:0;z-index:12;display:grid;place-items:center;pointer-events:none}#fuelUI .card{text-align:center;padding:12px 18px}#fuelUI p{margin:4px 0 0;font:600 15px var(--display);color:var(--ink)}
 #treadUI{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:12;width:min(460px,calc(100vw - 32px))}#treadUI .card{max-width:none;padding:10px 12px}
 #tInfo{font:500 14px var(--body);margin-bottom:8px}.hrbar{position:relative;height:18px;border:2.5px solid var(--line);border-radius:999px;background:linear-gradient(90deg,#cfe8ff,#ffe1d6);overflow:hidden;margin-bottom:8px}
@@ -137,7 +138,7 @@ button:focus-visible{outline:3px solid #4aa8ff;outline-offset:2px}
 #shopMenu h3{margin:0 0 10px;font:700 20px var(--display)}#shopMenu h3 small{display:block;font:500 13px var(--body,inherit);opacity:.75;margin-top:2px}
 #shopList{display:grid;gap:6px;margin-bottom:10px}#shopList button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:600 15px inherit;cursor:pointer;box-shadow:none}#shopList button:disabled{opacity:.45;cursor:default}
 #taxiMenu{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;display:grid;place-items:center;background:rgba(30,25,40,.35);padding:16px}#taxiMenu[hidden]{display:none}
-#taxiMenu .card{width:min(420px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border:2.5px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--line);padding:14px}
+#taxiMenu .card{width:min(420px,100%);max-height:calc((var(--vh,1vh)*100) - 32px);overflow:auto;background:var(--paper);border:2.5px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--line);padding:14px}
 #taxiMenu h3{margin:0 0 10px;font:700 20px var(--display)}#taxiMenu h3 small{display:block;font:500 13px var(--body,inherit);opacity:.75;margin-top:2px}
 #taxiList{display:grid;gap:6px;margin-bottom:10px}#taxiList button{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;font:600 15px inherit;cursor:pointer}
 #taxiList button.hot{background:#ffe9e4;border-color:#d2402a}#taxiList button em{font-style:normal;color:#d2402a;font-size:12px;font-weight:700}#taxiList button:disabled{opacity:.45;cursor:default}#taxiList .tp{font-size:13px;opacity:.8;white-space:nowrap}
@@ -242,7 +243,7 @@ html.ccur #cur{display:block}
 #compatBlock h2{margin:0 0 6px;font:700 22px system-ui,sans-serif}#compatBlock small{display:block;margin-top:10px;opacity:.6;font-size:11px;word-break:break-word}
 .cbtn{display:inline-block;margin:6px 0;padding:8px 14px;background:#ffd84d;color:#2a2233;border:2.5px solid #2a2233;border-radius:999px;font:700 15px system-ui,sans-serif;text-decoration:none;box-shadow:2px 2px 0 #2a2233}
 #news .inapp{margin-top:6px;padding:6px 10px;background:#fff1b8;border:2px solid #2a2233;border-radius:12px;font:500 13px/1.35 var(--body)}#news .inapp p{margin:4px 0 0}
-#news .nbox{background:var(--paper);border:2.5px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--line);width:min(620px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+#news .nbox{background:var(--paper);border:2.5px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--line);width:min(620px,100%);max-height:calc(var(--vh,1vh)*92);display:flex;flex-direction:column;overflow:hidden}
 #news .nhead{padding:12px 16px 6px;border-bottom:2px dashed rgba(0,0,0,.15)}
 #news .nhead h2{font:700 22px var(--display);margin:0}
 #news .nhead p{margin:2px 0 0;font:500 13px var(--body);opacity:.75}
@@ -253,7 +254,7 @@ html.ccur #cur{display:block}
 #news .nfoot{padding:10px 16px 12px;display:flex;gap:10px;align-items:center;justify-content:flex-end;border-top:2px dashed rgba(0,0,0,.15)}
 #news .nfoot small{margin-right:auto;font:500 12px var(--body);opacity:.7}
 #news #newsGo[disabled]{opacity:.55;cursor:wait}
-@media (orientation:landscape) and (max-height:520px){#news .nbox{max-height:96vh}#news .nhead h2{font-size:18px}#news .nbody{font-size:13px}}
+@media (orientation:landscape) and (max-height:520px){#news .nbox{max-height:calc(var(--vh,1vh)*96)}#news .nhead h2{font-size:18px}#news .nbody{font-size:13px}}
 /* 📱 IL TELEFONO IN MANO (Teo, 26/11/2026, foto da GTA 6): zoomata veloce, mano col telefono, gioco sfocato dietro */
 #c{transition:transform .28s cubic-bezier(.2,.9,.3,1.15),filter .28s}
 body.phoneOn #c{filter:blur(2.6px) brightness(.85)}
@@ -263,7 +264,7 @@ body.phoneOn .hud.top,body.phoneOn #compass,body.phoneOn #greyHud,body.phoneOn #
 #phoneBtn.ring{animation:ringb .5s ease-in-out infinite}
 @keyframes ringb{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg) scale(1.12)}75%{transform:rotate(14deg) scale(1.12)}}
 #helpBtn[hidden]{display:none!important}
-#phone{position:fixed;z-index:60;left:57%;bottom:-14vh;height:118vh;aspect-ratio:720/920;pointer-events:none;isolation:isolate;transform:translate(-50%,105%);transition:transform .26s cubic-bezier(.2,1.1,.35,1.06)}
+#phone{position:fixed;z-index:60;left:57%;bottom:-14vh;height:calc(var(--vh,1vh)*118);aspect-ratio:720/920;pointer-events:none;isolation:isolate;transform:translate(-50%,105%);transition:transform .26s cubic-bezier(.2,1.1,.35,1.06)}
 body.phoneOn #phone{transform:translate(-50%,0)}
 #phone>img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;user-select:none}
 #phone .skin{position:absolute;top:0;right:0;bottom:0;left:0;background:var(--skin,#d9a27a);mix-blend-mode:multiply;-webkit-mask:url(telefono/mano-maschera.png?v=0791) 0 0/100% 100% no-repeat;mask:url(telefono/mano-maschera.png?v=0791) 0 0/100% 100% no-repeat}
@@ -301,7 +302,7 @@ body.phoneOn #phone{transform:translate(-50%,0)}
 body.phoneOn #sideToasts .sideT{display:none}
 @keyframes sideIn{0%{transform:translateX(120%);opacity:0}100%{transform:none;opacity:1}}
 @media (pointer:coarse){#sideToasts{max-width:min(48vw,360px)}#sideToasts #phoneToast{font-size:12.5px;padding:6px 10px}#sideToasts .sideT{font-size:11.5px;padding:4px 9px}}
-@media (orientation:landscape) and (max-height:520px){#phone{height:200vh;bottom:-75vh;left:58%}} /* sul telefono lo schermo occupa quasi tutta l'altezza (Teo: "troppo piccolo, taglia il polso") */
+@media (orientation:landscape) and (max-height:520px){#phone{height:calc(var(--vh,1vh)*200);bottom:-75vh;left:58%}} /* sul telefono lo schermo occupa quasi tutta l'altezza (Teo: "troppo piccolo, taglia il polso") */
 #fsHint{position:fixed;z-index:45;pointer-events:none;display:none;transform:translate(-50%,-100%)}
 #fsHint .tb{background:#ffd84d;border:2.5px solid var(--line);border-radius:14px;box-shadow:3px 3px 0 var(--line);padding:5px 10px;font:700 14px var(--display);white-space:nowrap;animation:tvbob 1.2s ease-in-out infinite}
 #fsHint .ta{position:absolute;left:50%;top:100%;margin-left:-10px;border:10px solid transparent;border-top:13px solid #ffd84d;filter:drop-shadow(1px 1px 0 var(--line))}
@@ -309,7 +310,7 @@ body.phoneOn #sideToasts .sideT{display:none}
 
 /* 🎓 ADDESTRAMENTO (idea del vero Antony, 27/11) */
 #trCard .tuPulse{animation:tuP 0.9s ease-in-out infinite}@keyframes tuP{50%{transform:scale(1.07);box-shadow:0 0 0 6px rgba(255,216,77,.55)}}
-#trCard{position:fixed;left:max(14px,calc(env(safe-area-inset-left,0px) + 6px));top:126px;z-index:30;width:min(300px,calc(100vw - 24px));max-height:calc(100vh - 230px);display:flex;flex-direction:column;overflow:hidden;pointer-events:auto;background:var(--paper);border:3px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--line);padding:10px 14px 10px;font:500 15px var(--body);color:var(--ink)}
+#trCard{position:fixed;left:max(14px,calc(env(safe-area-inset-left,0px) + 6px));top:126px;z-index:30;width:min(300px,calc(100vw - 24px));max-height:calc((var(--vh,1vh)*100) - 230px);display:flex;flex-direction:column;overflow:hidden;pointer-events:auto;background:var(--paper);border:3px solid var(--line);border-radius:18px;box-shadow:4px 4px 0 var(--line);padding:10px 14px 10px;font:500 15px var(--body);color:var(--ink)}
 #trCard[hidden]{display:none}
 #trCard .trbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}#trCard .trh,#trCard .trb,#trCard .trdots{flex:0 0 auto}
 #trCard .trh{display:flex;align-items:center;gap:8px;font:700 17px var(--display);margin-bottom:3px}
@@ -330,11 +331,11 @@ body.training #greyHud{display:none!important}
 #trMsg{margin-top:6px!important;background:#fff1c9;border:2px solid #e8c45a;border-radius:10px;padding:4px 8px;font-size:13.5px}#trMsg[hidden]{display:none}#trMsg b{color:#d2402a}
 body.training #msg,body.training #cinfo,body.training #fsHint{display:none!important}
 body.touring #msg{display:none!important}
-#doniUI .card{max-height:calc(100vh - 32px);overflow:auto}#doniList .dr{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;margin-bottom:6px;border:2px solid transparent}#doniList .dr.sel{border-color:#ffd84d;background:#fff6d6}#doniList .di{font-size:28px}#doniList .dt{flex:1;font-size:13px;line-height:1.3}#doniList .dt b{font-size:15px;display:block}#doniList a{flex:0 0 auto;text-decoration:none}
+#doniUI .card{max-height:calc((var(--vh,1vh)*100) - 32px);overflow:auto}#doniList .dr{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;margin-bottom:6px;border:2px solid transparent}#doniList .dr.sel{border-color:#ffd84d;background:#fff6d6}#doniList .di{font-size:28px}#doniList .dt{flex:1;font-size:13px;line-height:1.3}#doniList .dt b{font-size:15px;display:block}#doniList a{flex:0 0 auto;text-decoration:none}
 #trAsk .big{font-size:18px;padding:12px}
 #trAsk p{margin:0 0 10px;line-height:1.4}
 #trAsk .col{display:flex;flex-direction:column;gap:8px}
-@media (max-height:500px){#trCard{top:max(8px,env(safe-area-inset-top,0px));left:max(8px,calc(env(safe-area-inset-left,0px) + 4px));padding:6px 9px 7px;font-size:12px;width:min(225px,32vw);max-height:calc(100vh - 140px)}#trMsg{font-size:11.5px}#trCard .trh{font-size:15px}#trCard .trb{margin-top:5px}#trCard .trb button{padding:6px 10px;font-size:14px}}
+@media (max-height:500px){#trCard{top:max(8px,env(safe-area-inset-top,0px));left:max(8px,calc(env(safe-area-inset-left,0px) + 4px));padding:6px 9px 7px;font-size:12px;width:min(225px,32vw);max-height:calc((var(--vh,1vh)*100) - 140px)}#trMsg{font-size:11.5px}#trCard .trh{font-size:15px}#trCard .trb{margin-top:5px}#trCard .trb button{padding:6px 10px;font-size:14px}}
 /* 💤 Zzz animata (Teo 27/11) */
 .zz{position:relative;display:flex;align-items:flex-end;gap:2px;font:700 46px var(--display);height:120px}.zz .zm{font-size:54px;animation:zbob 1.6s ease-in-out infinite}
 .zz b{display:inline-block;color:#bcd6ff;opacity:0;animation:zfly 2.1s ease-in-out infinite}.zz b:nth-of-type(1){font-size:30px;animation-delay:0s}.zz b:nth-of-type(2){font-size:40px;animation-delay:.45s}.zz b:nth-of-type(3){font-size:54px;animation-delay:.9s}
@@ -411,7 +412,24 @@ body.touring #msg{display:none!important}
 <div id="sta" aria-label="Stamina"><span>⚡</span><b class="hurtI" title="Sei stato investito: il fiato torna riposandoti a casa">🩹</b><span class="full">100% ⚡</span><div class="sbar"><div id="staFill"></div><div id="staCap" title="Più giochi senza pause, più la barra si accorcia"></div></div></div>
 <div id="fps" aria-hidden="true"></div>
 <div id="compass" hidden role="img" aria-label="Bussola con la direzione del focolaio"><div class="ctrack"><div class="cmid"></div></div><div id="cinfo"></div></div><div id="focList" hidden></div>
-<style>#droneOff{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 74px);transform:translateX(-50%);z-index:40;font:700 14px Fredoka,sans-serif;background:#ffd84d;color:#2a2233;border:3px solid #2a2233;border-radius:999px;padding:8px 16px;box-shadow:0 3px 0 #2a2233;cursor:pointer}</style>
+<style>#droneOff{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 74px);transform:translateX(-50%);z-index:40;font:700 14px Fredoka,sans-serif;background:#ffd84d;color:#2a2233;border:3px solid #2a2233;border-radius:999px;padding:8px 16px;box-shadow:0 3px 0 #2a2233;cursor:pointer}
+/* 📱 02/12 Teo: «su iPhone con la barra del browser il gioco non deve essere tagliato»: schermi bassi (telefono in orizzontale con le barre del browser) → HUD più compatto */
+@media (orientation:landscape) and (max-height:380px){
+#joy{width:88px;height:88px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}#knob{width:40px;height:40px;margin:-20px 0 0 -20px}
+.right{transform:scale(.78);transform-origin:right bottom;bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+#hbBtn,#micBtn{width:58px;height:58px;font-size:9px;border-width:3px}#hbBtn b,#micBtn b{font-size:19px}#micBtn{top:calc(34% + 64px)}
+#dash{transform:translateX(-50%) scale(.75);transform-origin:center bottom;bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+#compass{transform:translateX(-50%) scale(.82);transform-origin:center top;top:calc(4px + env(safe-area-inset-top,0px))}
+#greyHud{transform:scale(.82);transform-origin:left top}
+#msg{transform:scale(.85);transform-origin:left top}
+#trCard{top:max(6px,env(safe-area-inset-top,0px))!important;width:min(215px,30vw)!important;font-size:11px!important;max-height:calc((var(--vh,1vh)*100) - 128px)!important}#trCard #trText{font-size:11.5px;line-height:1.3}#trCard #trTitle{font-size:14px}#trCard #trBtns button{padding:4px 10px;font-size:13px}
+.menuov{padding:6px}.menuov .card{max-height:calc((var(--vh,1vh)*100) - 12px)}
+#avEd{top:calc(4px + env(safe-area-inset-top,0px));bottom:calc(4px + env(safe-area-inset-bottom,0px))}
+#edHello{font-size:11px;padding:3px 8px}#avEd .edName{padding:3px 8px 1px}#avEd .edName label{font-size:12px}#avEd .edName input{font-size:14px;padding:2px 8px}
+#avEd .edTabs{padding:4px 6px 3px}.edTabs button{font-size:11px;padding:2px 6px}#avEd .edFoot{padding:4px;gap:3px}#avEd .edFoot button{font-size:12px;padding:4px 8px}
+.edRow{margin:2px 0}
+}
+</style>
 <div id="wanted" hidden aria-label="Livello di ricerca"></div>
 <div id="hp" hidden aria-label="Salute"><span>❤️</span><div class="bar"><div id="hpFill"></div></div></div>
 <div id="exitMenu" class="menuov" hidden><div class="card"><h3 id="exHead">🚪 Come esci?</h3><div id="exMode" class="exmode"></div><div class="exl"><button id="exWalk" type="button">🚶 A piedi <small>gratis, e ti tieni in forma</small></button><button id="exCar" type="button">🚗 In auto</button><button id="exMil" type="button">🏙️ Milanopolis <small>in auto</small></button></div><button id="exNo" class="ghost" type="button">Resto a casa</button></div></div>
@@ -434,7 +452,7 @@ body.touring #msg{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.135.2</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.135.3</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -463,7 +481,8 @@ body.touring #msg{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.135.2',d:'02/12/2026',t:['🔦 Di notte il fascio dei fari sull\'asfalto è morbido: un solo cono largo, più luminoso vicino al muso, con i bordi sfumati e la punta che svanisce piano (prima era un trapezio secco).']},
+ {v:'0.135.3',d:'02/12/2026',t:['📱 <b>iPhone con le barre del browser</b>: quando lo schermo è basso il gioco non si taglia più. Finestre e menu stanno nello spazio visibile, levetta, pulsanti, bussola, editor e riquadri si rimpiccioliscono un po\' e si può giocare.']},
+{v:'0.135.2',d:'02/12/2026',t:['🔦 Di notte il fascio dei fari sull\'asfalto è morbido: un solo cono largo, più luminoso vicino al muso, con i bordi sfumati e la punta che svanisce piano (prima era un trapezio secco).']},
 {v:'0.135.1',d:'02/12/2026',t:['🛏️ Il letto non dice più «Dormi» ma <b>«Riposati»</b>: ti riposi e torni con tutto il fiato, senza che passino le ore. Potrai farlo anche durante le partite.']},
 {v:'0.135.0',d:'02/12/2026',t:['🪞 <b>Si parte dall\'editor</b>: la prima volta il gioco si apre allo specchio per creare il personaggio (corpo, viso, vestiti) e scegliere il <b>nome da giocatore</b>, che vedi sopra la testa in città. Anche chi aveva già giocato passa una volta dallo specchio per il nome: il personaggio salvato resta.','🎨 <b>Tre tonalità di pelle più scure</b> nell\'editor e tra i passanti.','🤖 <b>Ousman</b> è il nuovo compagno di squadra a Milanopolis, al posto di Marco. A voce si chiama «Ousman» o «Usman».','🏠 <b>Giro della casa</b>: una freccia ti porta ad armadio, letto, PC, doccia, quadri, TV, tapis roulant, bacheca, telefono, garage e porta, e ti dice a cosa servono. Alla porta parte l\'addestramento in paese. Si rifà dalla TV.']},
 {v:'0.134.0',d:'02/12/2026',t:['🎓 <b>Addestramento</b>: 3 passi nuovi. 🔥 i focolai numerati (lista a destra, cartello col numero, colori dei mali), 🤖 i compagni di squadra Ale e Giuly che compaiono accanto a te, 🎙️ i comandi vocali da provare subito («Ale, seguimi», «Giuly, focolaio 1»). Se il browser non riconosce la voce si può saltare.']},
