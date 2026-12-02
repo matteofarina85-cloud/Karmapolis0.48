@@ -28,9 +28,9 @@
 #flare .g4{background:radial-gradient(circle,rgba(255,235,140,.2),rgba(255,235,140,0) 70%);width:8vmin;height:8vmin}
 #exMode{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
 #exMode b{width:100%;font:700 13px Fredoka,system-ui,sans-serif;opacity:.8}
-#exMode button{flex:1 1 30%;min-width:90px;padding:8px 6px;border-radius:14px;border:3px solid #2a2233;background:#fffaf0;font:700 13px Fredoka,system-ui,sans-serif;line-height:1.15;cursor:pointer}
-#exMode button small{display:block;font:500 10.5px Inter,system-ui,sans-serif;opacity:.75;margin-top:2px}
-#exMode button.on{background:#ffd84d;box-shadow:0 3px 0 #2a2233}
+#exMode button{flex:1 1 30%;min-width:90px;padding:8px 6px;border-radius:14px;border:3px solid #2a2233;background:#fffaf0;color:#2a2233;font:700 13px Fredoka,system-ui,sans-serif;line-height:1.15;cursor:pointer;text-shadow:none}
+#exMode button small{display:block;color:#2a2233;font:500 10.5px Inter,system-ui,sans-serif;opacity:.75;margin-top:2px}
+#exMode button.on{background:#ffd84d;color:#2a2233;box-shadow:0 3px 0 #2a2233}
 </style>
 </head>
 <body>
@@ -426,7 +426,7 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.132.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.132.2</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -455,7 +455,8 @@ body.training #msg,body.training #cinfo,body.training #fsHint{display:none!impor
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.132.1',d:'02/12/2026',t:['🪴 Tolta la pianta incastrata nel frigorifero della cucina.']},
+ {v:'0.132.2',d:'02/12/2026',t:['🎮 Menu «Come esci?»: le scritte dei pulsanti In squadra, Da solo e Giro libero erano bianche su bianco, ora sono scure e si leggono.']},
+{v:'0.132.1',d:'02/12/2026',t:['🪴 Tolta la pianta incastrata nel frigorifero della cucina.']},
 {v:'0.132.0',d:'02/12/2026',t:['🎮 <b>Come giochi?</b> Uscendo di casa scegli: <b>👥 In squadra</b> (con i compagni bot, più focolai insieme), <b>🧍 Da solo</b> (un focolaio alla volta, che nasce vicino a te; solo a Milanopolis) o <b>🚗 Giro libero</b> (niente Grigio, niente tempo, karma infinito: per provare l\'auto e studiare i vicoletti). Borgo Karma si gioca in squadra.','🤖 <b>Compagni bot</b>: in squadra Ale e Giuly (e Marco a Milanopolis) corrono ai focolai e curano la gente. Sanno la cura giusta, ma ogni tanto sbagliano anche loro.','📌 <b>Bacheca</b> nell\'ingresso di casa: toccala per leggere le notizie e tutti gli aggiornamenti del gioco.','🚦 Milanopolis: il traffico non si blocca più agli incroci (auto e tram si aspettavano a vicenda) e le auto si fermano un po\' prima dell\'incrocio, così autobus e camion che svoltano non entrano nelle auto in attesa.','🐞 Sistemato l\'errore che con il drone fermava il gioco sul PC.']},
  {v:'0.131.0',d:'30/11/2026',t:['🔥 <b>Focolai in tutta Milanopolis</b>: si gioca in tutti i quartieri e i focolai nascono in posti a caso, più spesso, non più quasi sempre in piazza del Duomo (lì c\'è anche meno gente).','🌳 <b>Parco Semplicione rifatto</b> ed è un quartiere di gioco: viale fino all\'Arco della Pacina, piazzale con la fontana e le aiuole fiorite, anello di vialetti dove passeggia la gente, laghetto col suo giro e la paperella, parco giochi, chiosco dei gelati, panchine, lampioni e alberi fuori dai vialetti.','😶 <b>Faccine solo nel focolaio</b> (tutte e due le città): le icone dei mali le hanno solo i passanti dentro un focolaio; fuori nessuno si ammala per un\'auto che passa, per un litigio o un pettegolezzo, e chi è giù di morale si riprende da solo. Tolto anche il punto esclamativo dello spavento.','🧱 Le auto in vetrina del concessionario non sporgono più sulla strada.']},
  {v:'0.130.4',d:'30/11/2026',t:['✨ I luccichii del sole sulle auto ci sono solo col bel tempo: con la pioggia o la nebbia spariscono.']},
