@@ -1,4 +1,4 @@
-// 🎬 Converte un FBX di Mixamo (X Bot, Without Skin) in una clip per anims.json, riportando le rotazioni sullo scheletro del gioco (28/11/2026). Uso: node mixamo-retarget.mjs file.fbx uscita.json
+// 🎬 Converte un FBX di Mixamo (X Bot, Without Skin) in una clip per anims.json, riportando le rotazioni sullo scheletro del gioco (28/11/2026). Uso: node mixamo-retarget.mjs file.fbx uscita.json "Nome clip"
 import fs from 'fs'; globalThis.self=globalThis; globalThis.window=globalThis;
 const THREE=await import('/home/claude/sim/node_modules/three/build/three.module.js');
 const {FBXLoader}=await import('/home/claude/sim/node_modules/three/examples/jsm/loaders/FBXLoader.js');
@@ -18,4 +18,4 @@ const tracks=[]; tracks.push({name:'mixamorigHips.position',type:'vector',times:
 for(const n of names) tracks.push({name:'mixamorig'+n+'.quaternion',type:'quaternion',times:Array.from(times),values:out[n]});
 const q=(b,i)=>out[b].slice(i*4,i*4+4).map(x=>+x.toFixed(3)); const L=times.length-1; for(const b of ['Hips','Spine','LeftUpLeg','LeftArm','Head']) console.log(b,q(b,L), 'start',q(b,0));
 console.log('hips pos start',hipsPos.slice(0,3).map(x=>+x.toFixed(1)),'end',hipsPos.slice(-3).map(x=>+x.toFixed(1)));
-fs.writeFileSync(process.argv[3],JSON.stringify({name:'Getting Up',duration:clip.duration,tracks}));
+fs.writeFileSync(process.argv[3],JSON.stringify({name:process.argv[4]||'Getting Up',duration:clip.duration,tracks}));
