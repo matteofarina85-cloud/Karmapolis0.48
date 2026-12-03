@@ -483,7 +483,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.144.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.144.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -512,7 +512,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.144.0',d:'03/12/2026',t:['🚪 <b>Si vede l\'interno</b> quando apri le portiere della tua auto: la portiera è ritagliata dalla carrozzeria vera, e da aperta lascia vedere sedili, cruscotto e chi è seduto (prima c\'era un rettangolo nero). Vale per tutte e 4 le portiere.','🚙 La tua auto più curata: <b>specchietti nuovi</b> (guscio arrotondato col colore dell\'auto, vetro e freccia arancione), <b>cerchi a 5 razze</b>, targhe con la fascia blu, antenna a pinna sul tetto, tappo della benzina e tubo di scarico.','🌙 Di notte, vista dall\'alto, non c\'è più l\'ombra nera davanti ai fari della tua auto (la luce dei fari stava dentro il cofano e l\'auto si faceva ombra da sola).','⚡ <b>LOD</b> per le auto del traffico (come nei giochi grandi): lontano da te sono disegnate in versione semplice, vicino a te restano dettagliate.']},
+ {v:'0.144.1',d:'03/12/2026',t:['🚗 Garage: la tua auto aveva la portiera dietro a sinistra «aperta» (si vedeva dentro) anche da chiusa: sistemato.','🕶️ Vetri oscurati sulla tua auto (da dentro, in prima persona, restano chiari).','🚲 Tolta la bicicletta dal garage.']},
+{v:'0.144.0',d:'03/12/2026',t:['🚪 <b>Si vede l\'interno</b> quando apri le portiere della tua auto: la portiera è ritagliata dalla carrozzeria vera, e da aperta lascia vedere sedili, cruscotto e chi è seduto (prima c\'era un rettangolo nero). Vale per tutte e 4 le portiere.','🚙 La tua auto più curata: <b>specchietti nuovi</b> (guscio arrotondato col colore dell\'auto, vetro e freccia arancione), <b>cerchi a 5 razze</b>, targhe con la fascia blu, antenna a pinna sul tetto, tappo della benzina e tubo di scarico.','🌙 Di notte, vista dall\'alto, non c\'è più l\'ombra nera davanti ai fari della tua auto (la luce dei fari stava dentro il cofano e l\'auto si faceva ombra da sola).','⚡ <b>LOD</b> per le auto del traffico (come nei giochi grandi): lontano da te sono disegnate in versione semplice, vicino a te restano dettagliate.']},
 {v:'0.143.0',d:'03/12/2026',t:['⚡ <b>Milanopolis più fluida</b>, soprattutto sul telefono: meno traffico (130 auto invece di 220, uguale su telefono e PC). I passanti restano tutti, e anche ombre e dettagli.']},
 {v:'0.142.1',d:'03/12/2026',t:['🚋 A Milanopolis le volanti della polizia non passano più attraverso il tram: si fermano e lo aggirano.']},
 {v:'0.142.0',d:'03/12/2026',t:['🛑 Sul telefono in auto il pulsante accanto al Gas ora è il <b>freno</b>: tienilo premuto per frenare, e da fermo continuando a tenerlo vai in <b>retromarcia</b>. Con un <b>doppio tocco</b> (tocca, rilascia e ritocca tenendo premuto) diventa il <b>freno a mano</b> 🅿️ per le sgommate.']},
@@ -2415,7 +2416,7 @@ function buildSmart(x,z,yaw,col=0x1f4fbf){ const D3=CARS3D.ready&&(CARS3D.geo[LO
     circles:[[0,1.12,0.88],[0,0,0.9],[0,-1.12,0.88]],seatPos:[0.36,0.5,-0.15],
     pose:{foot:[0.12,-0.36,0.78],knee:[0.15,0.65,0.55],elbow:[0.7,-0.4,-0.2],lean:-0.05}});
   const paint=toon({color:col,spec:0.18,gradientMap:gmCar}), dark=toon({color:0x2e2a33,spec:0.3});
-  const glass=toon({color:0x2a3a50,transparent:true,opacity:0.5,depthWrite:false,side:THREE.DoubleSide});
+  const glass=toon({color:0x121a26,transparent:true,opacity:0.8,depthWrite:false,side:THREE.DoubleSide}); /* 03/12 Teo: vetri più scuri (oscurati) */ v.glassMats=[glass];
   const add=(geo,mat,px=0,py=0,pz=0,ol=0.02,deform=true)=>{ const m=new THREE.Mesh(geo,mat); m.position.set(px,py,pz); m.castShadow=mat!==glass; if(ol) withOutline(m,ol); v.body.add(m);
     if(deform && mat!==glass){ const pa=m.geometry.attributes.position, o=new Float32Array(pa.array); (v.deform=v.deform||[]).push({m,orig:o}); } return m; };
   v.paint=[{m:paint,base:paint.color.clone()}]; // un solo materiale di vernice: danni e riverniciatura lo cambiano
@@ -2423,7 +2424,7 @@ function buildSmart(x,z,yaw,col=0x1f4fbf){ const D3=CARS3D.ready&&(CARS3D.geo[LO
   /* 🚪 03/12 Teo: «fai che si veda bene l'interno quando i giocatori entrano»: le portiere sono ritagliate dalla carrozzeria vera (vernice, vetro, maniglia):
      da chiuse sono identiche a prima, da aperte lasciano il buco e si vede l'abitacolo (prima c'era un rettangolo nero) */
   /* il taglio è fatto pixel per pixel dalla scheda grafica (bordi puliti): la carrozzeria «sparisce» nella sagoma della portiera aperta, e la portiera mostra solo quella sagoma */
-  const SIDE=[{paint:[],glass:[],rest:[]},{paint:[],glass:[],rest:[]}]; let DPICK=null; const dU={value:new THREE.Vector4()}; v.dOpen=dU;
+  const SIDE=[{paint:[],glass:[],rest:[]},{paint:[],glass:[],rest:[]}]; let DPICK=null; const dU={value:new THREE.Vector4(0,0,0,0)}; v.dOpen=dU; /* attenzione: Vector4() parte con w=1 → la portiera dietro a sinistra risultava aperta (difetto nel garage) */
   { const G=D3.g, n=G.attributes.position.count, sel={paint:[],glass:[],rest:[]}, A=G.attributes.position.array;
     for(let t=0;t<n;t+=3){ const k0=D3.names[D3.mat[t]], k=k0==='paint'?'paint':k0==='glass'?'glass':'rest'; let cx=0,cy=0,cz=0; for(let q=0;q<3;q++){ cx+=A[(t+q)*3]/3; cy+=A[(t+q)*3+1]/3; cz+=A[(t+q)*3+2]/3; }
       if(k!=='glass'&&Math.abs(cx)>0.8&&cy>0.93&&cy<1.14&&cz>0.7&&cz<1.03) continue; /* specchietti del modello: rifatti sotto */ sel[k].push(t); let any=false; for(let q=0;q<3;q++){ const x=A[(t+q)*3], y=A[(t+q)*3+1], z=A[(t+q)*3+2]; if(Math.abs(x)>W/2-0.34&&y>0.38&&y<1.43&&z>-1.42&&z<0.7) any=true; } if(any) SIDE[cx>0?0:1][k].push(t); }
@@ -2452,7 +2453,7 @@ function buildSmart(x,z,yaw,col=0x1f4fbf){ const D3=CARS3D.ready&&(CARS3D.geo[LO
   // 🚪 portiere che si aprono (cerniera davanti, ruotano verso fuori). 03/12 Teo: tutte e 4, perché i bot salgono in auto con te
   const restM=toon({vertexColors:true,spec:0.4});
   const mkDoor=(sx,hz,len,di)=>{ const hx=sx*(W/2-0.005); const dP=new THREE.Group(); dP.position.set(hx,0,hz); v.body.add(dP); const dS=new THREE.Group(); dP.add(dS);
-    const C=SIDE[sx>0?0:1]; if(DPICK) for(const [k,m,ol] of [['paint',toon({color:col,spec:0.18,gradientMap:gmCar}),0.02],['glass',toon({color:0x2a3a50,transparent:true,opacity:0.5,depthWrite:false,side:THREE.DoubleSide}),0],['rest',toon({vertexColors:true,spec:0.4}),0]]){ if(!C[k].length) continue; const g=DPICK(C[k],k==='rest'); g.setAttribute('aRest',g.attributes.position.clone()); g.translate(-hx,0,-hz); doorClip(m,'skin',di,dU); if(k==='paint') v.paint.push({m,base:m.color.clone()}); const o=new THREE.Mesh(g,m); o.castShadow=false; o.frustumCulled=false; dS.add(o); }
+    const C=SIDE[sx>0?0:1]; if(DPICK) for(const [k,m,ol] of [['paint',toon({color:col,spec:0.18,gradientMap:gmCar}),0.02],['glass',(()=>{ const gm2=toon({color:0x121a26,transparent:true,opacity:0.8,depthWrite:false,side:THREE.DoubleSide}); v.glassMats.push(gm2); return gm2; })(),0],['rest',toon({vertexColors:true,spec:0.4}),0]]){ if(!C[k].length) continue; const g=DPICK(C[k],k==='rest'); g.setAttribute('aRest',g.attributes.position.clone()); g.translate(-hx,0,-hz); doorClip(m,'skin',di,dU); if(k==='paint') v.paint.push({m,base:m.color.clone()}); const o=new THREE.Mesh(g,m); o.castShadow=false; o.frustumCulled=false; dS.add(o); }
     const inn=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.5,len-0.16),pl); inn.position.set(-sx*0.12,0.68,-len/2); dS.add(inn); const arm=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.04,0.42),fab2); arm.position.set(-sx*0.15,0.8,-len*0.45); dS.add(arm); /* pannello interno con il bracciolo */
     const hole=new THREE.Object3D(); dS.visible=false; return {piv:dS,hole,t:9,sgn:sx,zc:hz-len/2,U:dU,i:di}; };
   const FP0=[[0,0.95],[0,1.14],[-0.37,1.445],[-1.06,1.445],[-1.06,0.95]], FP1=[[-0.06,0.99],[-0.06,1.135],[-0.385,1.4],[-1.01,1.4],[-1.01,0.99]];
@@ -2649,7 +2650,7 @@ function posture(v,c){ const B=bones(c), P=v.pose; const W=(x,y,z)=>v.seat.local
     if(B[L+'ToeBase']) aim(B[L+'Foot'],B[L+'ToeBase'],W(0,-0.15,1).sub(W(0,0,0)));
     ik2(B[L+'Arm'],B[L+'ForeArm'],B[L+'Hand'],v.grips[i].getWorldPosition(new V3()),W(P.elbow[0]*s,P.elbow[1],P.elbow[2])); }); }
 let spdT=0;
-function updateRider(dt){ const v=player.veh, c=chars[cur]; if(!c) return; if(CANIM.on){ playerCarAnimStep(dt); return; }
+function updateRider(dt){ const v=player.veh, c=chars[cur]; if(!c) return; if(v&&v.glassMats){ const op=(FPV.on&&!FPV.tps)?0.25:0.8; if(v.glassMats[0].opacity!==op) for(const m of v.glassMats) m.opacity=op; } /* da dentro (prima persona) i vetri oscurati si vedono chiari, come nella realtà */ if(CANIM.on){ playerCarAnimStep(dt); return; }
   for(const k of ['idle','walk','run']){ c.w[k]=k==='idle'?1:0; c.A[k].setEffectiveWeight(c.w[k]); }
   c.mixer.update(dt); if(c.headless) bones(c).Head.scale.setScalar(0.001); v.group.updateMatrixWorld(true); posture(v,c);
   player.pos.set(v.x,v.group.position.y,v.z);
@@ -4989,15 +4990,7 @@ function homeGlow(x,y,z,big){ const s=new THREE.Sprite(new THREE.SpriteMaterial(
   A(box(0.35,0.25,0.25),14.5,1.08,-4.4,0xe0483e); A(cyl(0.08,0.08,0.2,10),14.5,1.05,-3.0,0x3fa66b);
   for(let k=0;k<4;k++) A(cyl(0.34,0.34,0.24,18).rotateX(Math.PI/2).rotateY(Math.PI/2),14.4,0.12+k*0.25,4.6,0x22252e); B(14.4,4.6,0.7,0.7); // pila di gomme
   A(box(0.5,1.8,2.4),7.6,0.9,-4.6,0x9aa0a8,Math.PI/2); B(8.8,-5.65,2.4,0.5); for(let k=0;k<6;k++) A(box(0.42,0.3,0.42),7.9+k%3*0.75,0.35+Math.floor(k/3)*0.55,-5.6,[0xb98a5a,0xd9c8a0,0xc9a86a][k%3]); // scaffale con scatoloni
-  { const BX=8.0, BL=0x2f7de1, BK=0x22252e, T=(z1,y1,z2,y2,c=BL,t=0.045)=>{ const dz=z2-z1, dy=y2-y1; A(box(t,t,Math.hypot(dz,dy)).rotateX(Math.atan2(-dy,dz)),BX,(y1+y2)/2,(z1+z2)/2,c); }; // bici completa
-    for(const wz of [3.3,4.3]){ A(new THREE.TorusGeometry(0.3,0.035,6,22).rotateY(Math.PI/2),BX,0.33,wz,BK); A(new THREE.TorusGeometry(0.26,0.012,4,22).rotateY(Math.PI/2),BX,0.33,wz,0xc9ccd2);
-      A(cyl(0.035,0.035,0.1,10).rotateZ(Math.PI/2),BX,0.33,wz,0xc9ccd2); for(let k=0;k<4;k++) A(box(0.01,0.52,0.01).rotateX(k*Math.PI/4),BX,0.33,wz,0xc9ccd2); }
-    T(3.3,0.33,3.78,0.3); T(3.3,0.33,3.62,0.8); T(3.78,0.3,3.62,0.84); T(3.62,0.78,4.17,0.76); T(3.78,0.3,4.17,0.72,BL,0.055); T(4.17,0.86,4.3,0.33,0xc9ccd2,0.035); T(4.17,0.7,4.17,0.92,BL,0.05);
-    A(box(0.13,0.05,0.26),BX,0.9,3.6,BK); T(3.62,0.84,3.6,0.88,0xc9ccd2,0.03); A(box(0.52,0.03,0.03),BX,0.95,4.14,0xc9ccd2); for(const s of [-1,1]) A(box(0.07,0.04,0.04),BX+s*0.27,0.95,4.14,BK);
-    A(cyl(0.11,0.11,0.02,16).rotateZ(Math.PI/2),BX+0.05,0.3,3.78,0x8a8f98); T(3.3,0.36,3.78,0.38,0x55595f,0.015); T(3.3,0.3,3.78,0.22,0x55595f,0.015);
-    for(const s of [-1,1]){ T(3.78-s*0.12,0.3+s*0.12,3.78+s*0.12,0.3-s*0.12,0x55595f,0.03); A(box(0.1,0.025,0.06),BX+s*0.1,0.3-s*0.15,3.78+s*0.15,BK); }
-    A(cyl(0.04,0.04,0.02,10).rotateX(Math.PI/2),BX,0.8,4.22,0xffd84d); A(cyl(0.025,0.025,0.02,8).rotateX(Math.PI/2),BX,0.62,3.12,0xe0483e);
-    T(3.05,0.36,3.3,0.5,0x55595f,0.02); T(3.3,0.33,3.3,0.12,0x55595f,0.02); } // cavalletto/parafango
+  /* 03/12 Teo: tolta la bicicletta dal garage */
   A(cyl(0.9,0.9,0.005,20),11.4,0.035,-1.0,0x86837f); A(cyl(0.15,0.13,0.4,12),13.9,0.2,5.6,0xe0483e); A(cyl(0.12,0.12,0.3,12),14.3,0.15,5.65,0x3fa66b); // macchia d'olio e taniche
   A(box(5.8,0.01,0.12),11,0.04,-5.88,0xffd84d);
   // ===== PORTA D'INGRESSO VERA (stipite, battente con riquadri, maniglia, oblò) =====
