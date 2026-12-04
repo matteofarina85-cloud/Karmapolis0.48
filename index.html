@@ -483,7 +483,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.148.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.148.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -512,6 +512,7 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.148.1',d:'04/12/2026',t:['🎸 Musica rock più vicina al suono dei BFG: chitarre doppie a destra e sinistra, più distorte e taglienti, meno basso rimbombante, batteria compressa dentro il mix, piatti più presenti. Tempo normale 117 BPM; la versione nervosa è meno fitta']},
  {v:'0.148.0',d:'04/12/2026',t:['🎸 Musica nuova, ispirata alla band di Teo (BFG): rock in do diesis minore con chitarre distorte, basso, batteria e una melodia solista dal secondo giro. Quando il focolaio sta per scadere diventa più veloce e cattiva (150 BPM, doppia cassa). Riff e melodie sono nuovi, non presi dai loro pezzi. Tutto generato dal gioco, niente file da scaricare','⚙️ 📱 → Opzioni → «🎸 Stile della musica»: Rock (BFG) oppure Allegra (quella di prima). La scelta resta salvata']},
  {v:'0.147.1',d:'04/12/2026',t:['🔢 Codice degli amici: niente più tastiera del telefono che copriva tutto. Nel telefono del gioco c\'è un tastierino con i numeri, ⌫ per cancellare e i 4 riquadri dove vedi il codice mentre lo scrivi. Sul PC funzionano anche i numeri della tastiera, Backspace e Invio']},
  {v:'0.147.0',d:'04/12/2026',t:['👥 Con gli amici ora tutti vedono gli stessi 😠 Leo, 😄 Carlo e 💪 Antony: stesso posto e stessa posa (camminata, appoggiato al muro, monopattino, Leo a terra), con gli stessi avvisi e le stesse voci','📞 Anche un amico può chiamare Carlo dal telefono: paga lui i 60 karma e Carlo arriva per tutti']},
@@ -4724,32 +4725,36 @@ function noiseHit(t,dur,f,g,dest){ const s=AC.createBufferSource(); s.buffer=AUD
 /* 🎸 04/12 Teo: colonna sonora ispirata alla sua band (BFG). Dai 6 brani ascoltati (analisi del suono): tutti in do diesis minore, chitarre distorte
    e brillanti, suono compatto e potente, tempi 89-152. Qui niente riff né melodie loro: progressione, riff e melodia sono nuovi, scritti da Claude
    nello stesso spirito. Tutto sintetizzato dal gioco (nessun file): chitarre = 2 dente di sega per nota dentro un distorsore + "cassa" (filtri). */
-const RCK={bpm:120,bpmT:150, root:[37,33,35,32], ch5:[[49,56],[45,52],[47,54],[44,51]], /* C#m - A - B - G#: do# minore */
+const RCK={bpm:117,bpmT:150, root:[37,33,35,32], ch5:[[49,56],[45,52],[47,54],[44,51]], /* C#m - A - B - G#: do# minore */
   riffT:[37,37,38,37,37,37,40,37,37,37,38,37,42,40,38,37], /* nervoso: do# con il re (seconda bassa) che stringe */
   lead:[68,null,null,71,73,null,71,68, 66,null,68,null,64,null,null,null, 69,null,68,66,64,null,66,null, 63,null,null,64,66,null,null,null,
         68,null,71,null,73,null,76,null, 75,null,73,71,73,null,null,null, 69,null,71,73,71,null,69,68, 68,null,null,null,null,null,null,null]};
 let MUSSTY='rock'; try{ MUSSTY=localStorage.getItem('karmapolis_musica')||'rock'; }catch(e){}
-function rockBus(){ if(AUD.gtr) return; const pre=AC.createGain(); pre.gain.value=1; const sh=AC.createWaveShaper(); const n=1024, c=new Float32Array(n); for(let i=0;i<n;i++){ const x=i/(n-1)*2-1; c[i]=Math.tanh(x*9)*0.9; } sh.curve=c; sh.oversample='2x';
-  const hp=AC.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=90; const mid=AC.createBiquadFilter(); mid.type='peaking'; mid.frequency.value=700; mid.Q.value=0.9; mid.gain.value=-5; const lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=6500; lp.Q.value=0.6;
-  const out=AC.createGain(); out.gain.value=0.14; pre.connect(sh); sh.connect(hp); hp.connect(mid); mid.connect(lp); lp.connect(out); out.connect(AUD.mus); AUD.gtr=pre; AUD.gtrOut=out; }
-function mGtr(t,ms,dur,g,mute){ /* power chord: fondamentale e quinta, due oscillatori leggermente scordati, dentro il distorsore */
-  for(const m of ms) for(const dt of [-6,6]){ const o=AC.createOscillator(), a=AC.createGain(); o.type='sawtooth'; o.frequency.value=N(m); o.detune.value=dt; a.gain.setValueAtTime(0,t); a.gain.linearRampToValueAtTime(g,t+0.004); a.gain.exponentialRampToValueAtTime(0.0001,t+(mute?0.11:dur)); o.connect(a); a.connect(AUD.gtr); o.start(t); o.stop(t+(mute?0.13:dur+0.03)); } }
-function mKick(t,g){ const o=AC.createOscillator(), a=AC.createGain(); o.type='sine'; o.frequency.setValueAtTime(130,t); o.frequency.exponentialRampToValueAtTime(42,t+0.12); a.gain.setValueAtTime(g,t); a.gain.exponentialRampToValueAtTime(0.0001,t+0.25); o.connect(a); a.connect(AUD.mus); o.start(t); o.stop(t+0.27); noiseHit(t,0.012,3000,g*0.25,AUD.mus); }
-function mSnare(t,g){ const s=AC.createBufferSource(); s.buffer=AUD.white; const f=AC.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1900; f.Q.value=0.7; const a=AC.createGain(); a.gain.setValueAtTime(g,t); a.gain.exponentialRampToValueAtTime(0.0001,t+0.17); s.connect(f); f.connect(a); a.connect(AUD.mus); s.start(t,Math.random()); s.stop(t+0.2); tone(t,195,0.08,'triangle',g*0.6,AUD.mus,0.002); }
-function mCrash(t,g){ noiseHit(t,1.1,5500,g,AUD.mus); }
-function rockStep(t,st,TN){ const D=AUD.mus, bar=Math.floor(st/16)%4, b=st%16, big=Math.floor(st/64)%2;
+function rockBus(){ if(AUD.gtr) return; /* 04/12 sera, Teo: «avvicinati più possibile agli originali» → mix rifatto sulle misure dei loro brani: chitarre doppie larghe a destra e sinistra, molto distorte e presenti sui 2-6 kHz, meno basso, batteria compressa dentro il mix */
+  const bus=AC.createGain(); bus.gain.value=1; const comp=AC.createDynamicsCompressor(); comp.threshold.value=-26; comp.knee.value=6; comp.ratio.value=10; comp.attack.value=0.002; comp.release.value=0.09; const mk=AC.createGain(); mk.gain.value=2.2; bus.connect(comp); comp.connect(mk); mk.connect(AUD.mus); AUD.rbus=bus;
+  const side=(pan,delay)=>{ const pre=AC.createGain(); pre.gain.value=2.6; const sh=AC.createWaveShaper(); const n=2048, c=new Float32Array(n); for(let i=0;i<n;i++){ const x=i/(n-1)*2-1; c[i]=Math.tanh(x*14)*0.85; } sh.curve=c; sh.oversample='2x';
+    const hp=AC.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=110; const sc=AC.createBiquadFilter(); sc.type='peaking'; sc.frequency.value=480; sc.Q.value=0.8; sc.gain.value=-6; const pr=AC.createBiquadFilter(); pr.type='peaking'; pr.frequency.value=3000; pr.Q.value=0.9; pr.gain.value=9; const lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=10000; lp.Q.value=0.5;
+    const dl=AC.createDelay(0.05); dl.delayTime.value=delay; const pn=AC.createStereoPanner(); pn.pan.value=pan; const out=AC.createGain(); out.gain.value=0.17;
+    pre.connect(sh); sh.connect(hp); hp.connect(sc); sc.connect(pr); pr.connect(lp); lp.connect(dl); dl.connect(pn); pn.connect(out); out.connect(bus); return pre; };
+  AUD.gtrL=side(-0.6,0); AUD.gtrR=side(0.6,0.014); AUD.gtr=AUD.gtrL; }
+function mGtr(t,ms,dur,g,mute){ /* power chord suonato due volte (chitarra sinistra e destra, leggermente diverse), come nei dischi */
+  for(const m of ms) for(const [dst,dt] of [[AUD.gtrL,-7],[AUD.gtrR,8]]){ const o=AC.createOscillator(), a=AC.createGain(); o.type='sawtooth'; o.frequency.value=N(m); o.detune.value=dt+(Math.random()-0.5)*4; const tt=t+Math.random()*0.006; a.gain.setValueAtTime(0,tt); a.gain.linearRampToValueAtTime(g,tt+0.003); a.gain.exponentialRampToValueAtTime(0.0001,tt+(mute?0.1:dur)); o.connect(a); a.connect(dst); o.start(tt); o.stop(tt+(mute?0.12:dur+0.03)); } }
+function mKick(t,g){ g*=0.6; const o=AC.createOscillator(), a=AC.createGain(); o.type='sine'; o.frequency.setValueAtTime(140,t); o.frequency.exponentialRampToValueAtTime(48,t+0.09); a.gain.setValueAtTime(g,t); a.gain.exponentialRampToValueAtTime(0.0001,t+0.18); o.connect(a); a.connect(AUD.rbus); o.start(t); o.stop(t+0.2); noiseHit(t,0.015,2500,g*0.5,AUD.rbus); }
+function mSnare(t,g){ const s=AC.createBufferSource(); s.buffer=AUD.white; const f=AC.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1900; f.Q.value=0.7; const a=AC.createGain(); a.gain.setValueAtTime(g,t); a.gain.exponentialRampToValueAtTime(0.0001,t+0.17); s.connect(f); f.connect(a); a.connect(AUD.rbus); s.start(t,Math.random()); s.stop(t+0.2); tone(t,195,0.08,'triangle',g*0.5,AUD.rbus,0.002); }
+function mCrash(t,g){ noiseHit(t,1.3,5000,g,AUD.rbus); }
+function rockStep(t,st,TN){ const D=AUD.rbus, bar=Math.floor(st/16)%4, b=st%16, big=Math.floor(st/64)%2;
   if(TN){ /* ⏱ focolaio in scadenza: 150 BPM, doppia cassa, riff stoppato a sedicesimi */
-    mKick(t,0.22); if(b===4||b===12) mSnare(t,0.17); noiseHit(t,0.03,8000,b%2?0.018:0.03,D); if(st%32===0) mCrash(t,0.07);
-    const m=RCK.riffT[b]; mGtr(t,[m,m+7],0.2,0.5,b%4!==0); tone(t,N(m-12),0.12,'sawtooth',0.05,D);
+    if(b%2===0) mKick(t,0.22); if(b===4||b===12) mSnare(t,0.15); if(b%2===0) noiseHit(t,0.06,6500,0.09,D); if(st%32===0) mCrash(t,0.13);
+    const m=RCK.riffT[b]; if(b%4!==3) mGtr(t,[m+12,m+19],0.2,0.5,b%4!==0); if(b%2===0) tone(t,N(m),0.12,'sawtooth',0.035,D);
     if(b===14) tone(t,N(RCK.riffT[b]+24),0.12,'square',0.014,D); return; }
   const R0=RCK.root[bar], C=RCK.ch5[bar];
   /* batteria: cassa 1 e 3 (più la "e" del 3), rullante 2 e 4, charleston a ottavi, piatto ogni 4 battute */
-  if(b===0||b===8||b===10) mKick(t,0.24); if(b===4||b===12) mSnare(t,0.15); if(big===0){ if(b%2===0) noiseHit(t,0.04,7500,b%4===0?0.034:0.02,D); } else { noiseHit(t,0.05,6000,b%4===0?0.03:0.016,D); if(b%4===2) noiseHit(t,0.4,4500,0.02,D); } if(st%64===0||(big&&st%16===0)) mCrash(t,0.07);
+  if(b===0||b===8||b===10) mKick(t,0.24); if(b===4||b===12) mSnare(t,0.15); if(big===0){ if(b%2===0) noiseHit(t,0.06,7000,b%4===0?0.1:0.06,D); } else { noiseHit(t,0.07,6000,b%4===0?0.09:0.05,D); if(b%4===2) noiseHit(t,0.45,4500,0.05,D); } if(st%64===0||(big&&st%16===0)) mCrash(t,0.07);
   /* chitarre: accordo aperto sul primo battito, poi stoppati a ottavi; nella seconda metà del giro accordi lunghi (ritornello) */
   if(big===0){ if(b===0) mGtr(t,[R0+12,R0+19,R0+24],0.9,0.45,false); else if(b%2===0) mGtr(t,[R0+12,R0+19],0.1,0.4,true); }
   else if(b===0||b===8) mGtr(t,[R0+12,R0+19,R0+24],SD*7,0.42,false);
   /* basso a ottavi */
-  if(b%2===0){ tone(t,N(R0),0.2,'sawtooth',0.05,D); tone(t,N(R0),0.22,'sine',0.09,D); }
+  if(b%2===0){ tone(t,N(R0),0.2,'sawtooth',0.035,D); tone(t,N(R0),0.22,'sine',0.045,D); }
   /* melodia (chitarra solista pulita, solo al secondo giro e dopo) */
   const m=RCK.lead[st%64]; if(m!==null && AUD.step>=64){ tone(t,N(m),0.34,'square',0.016,D,0.01); tone(t,N(m),0.4,'triangle',0.04,D,0.01); } }
 function musicTick(){ if(!AUD.ready) return; const now=AC.currentTime; if(AUD.next<now-0.5) AUD.next=now+0.05;
