@@ -483,7 +483,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.151.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.152.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -512,6 +512,7 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.152.0',d:'04/12/2026',t:['💡 Fari veri: tolte le sferette bianche davanti alle auto. Di notte si accendono proprio i fari del modello (e i fanali rossi dietro), su traffico, polizia e sulla tua auto','🖥️ PC più fluido: auto semplificate, ombre e contorni tornano a sparire solo molto lontano (più lontano che sul telefono, la differenza non si vede); auto e passanti di Milanopolis visibili fino a 230 e 200 m. Se il PC fatica, la risoluzione può scendere fino a quella nativa dello schermo (utile con lo zoom di Windows al 125-150%), mai sotto']},
  {v:'0.151.1',d:'04/12/2026',t:['🚪 Salire in auto in terza e in prima persona: la telecamera girava il personaggio verso dove guardava anche durante l\'animazione, e così sembrava camminare altrove e piantarsi. Ora non lo tocca più','🚗 Milanopolis, vicino ai meccanici: l\'auto non si pianta più contro pali e spigoli. A bassa velocità scivola di lato lungo l\'ostacolo']},
  {v:'0.151.0',d:'04/12/2026',t:['🚗 Un cruscotto unico quando guidi: tachimetro, benzina ⛽ e danni 🔧 insieme in basso. Il riquadro dei messaggi in alto non ripete più velocità, benzina e danni (avvisa solo se il motore è in panne o sei fuori strada)','⭐ Le stelle della polizia non coprono più il tachimetro: stanno in alto a destra, sotto le abilità','🚪 Salire in auto: se sei dal lato del passeggero non fai più il giro dell\'auto: sali dalla portiera di destra e scivoli al posto di guida. Il tragitto verso la portiera è più rapido (corre se è lontano) e non resta più fermo a girarsi','🛴 Milanopolis: i monopattini stanno solo in piazza del Duomo o sul marciapiede (alcuni erano in mezzo alla strada)','🎸 La musica di Milanopolis è più bassa, allo stesso volume di quella di Borgo Karma']},
  {v:'0.150.1',d:'04/12/2026',t:['🛞 Garage di casa: quando l\'auto esce per fare benzina e poi rientra, le ruote girano (prima scivolava con le ruote ferme)']},
@@ -1585,8 +1586,8 @@ function carLoGeo(m){ const g=m.userData.hiG; g.computeBoundingBox(); const b=g.
   return LODG[k]=mergeGeometries(P); }
 function lodCar(m,d,LD){ if(!m||!m.userData.lodOK) return; const far=d>LD; if(m.userData.lodF===far) return; if(!m.userData.hiG) m.userData.hiG=m.geometry; m.userData.lodF=far; const G=far?carLoGeo(m):m.userData.hiG; m.geometry=G; if(m.userData.ol) m.userData.ol.geometry=G;
   for(const f of (m.userData.fw||[])) f.piv.visible=!far; m.traverse(o=>{ if(o!==m&&o.isMesh&&o.material&&o.material.map===POLIZIA_TEX) o.visible=!far; }); }
-setInterval(()=>{ try{ if(!window.__ready||HOME.active||(!TOUCH&&!ECO)) return; /* 04/12 Teo: sul PC niente auto semplificate né ombre/contorni tolti da lontano */ const pv=player.veh, X=DRONE.on?controls.look.x:(pv?pv.x:player.pos.x), Z=DRONE.on?controls.look.z:(pv?pv.z:player.pos.z), SH=ECO?42:95, OL=ECO?60:130;
-  const f=(o,x,z)=>{ if(o) lodObj(o,Math.hypot(x-X,z-Z),SH,OL); }, LD=ECO?55:90;
+setInterval(()=>{ try{ if(!window.__ready||HOME.active) return; /* 04/12 sera Teo: sul PC con la GT 1030 andava sotto i 30 fps: tolto il «tutto al massimo a ogni distanza», tornano le distanze ma molto più lunghe che sul telefono (differenza invisibile) */ const pv=player.veh, X=DRONE.on?controls.look.x:(pv?pv.x:player.pos.x), Z=DRONE.on?controls.look.z:(pv?pv.z:player.pos.z), SH=ECO?42:(TOUCH?95:120), OL=ECO?60:(TOUCH?130:170);
+  const f=(o,x,z)=>{ if(o) lodObj(o,Math.hypot(x-X,z-Z),SH,OL); }, LD=ECO?55:(TOUCH?90:150);
   if(MIL.on&&MLIFE.ready){ for(const c of MLIFE.cars){ f(c.m,c.x,c.z); lodCar(c.m,Math.hypot(c.x-X,c.z-Z),LD); } for(const p of MLIFE.peds) f(p.g,p.g.position.x,p.g.position.z); } else for(const c of TRAFFIC){ f(c.m,c.m.position.x,c.m.position.z); lodCar(c.m,Math.hypot(c.m.position.x-X,c.m.position.z-Z),LD); }
   for(const p of PEDS) if(!p.gone) f(p.g,p.x,p.z); }catch(e){} },400);
 function milLifeVisible(on){ for(const c of MLIFE.cars) c.m.visible=on; for(const p of MLIFE.peds) p.g.visible=on; for(const p of (MLIFE.tour||[])) p.g.visible=on; if(MLIFE.pig) MLIFE.pig.im.visible=MLIFE.pig.wl.visible=MLIFE.pig.wr.visible=on; }
@@ -1626,7 +1627,7 @@ function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, 
       const p=mBez(K.p0,K.p1,K.p2,c.k), q=mBez(K.p0,K.p1,K.p2,Math.min(1,c.k+0.03)); c.x=p.x; c.z=p.z; if(Math.hypot(q.x-p.x,q.z-p.z)>1e-4) c.yaw=Math.atan2(q.x-p.x,q.z-p.z);
       if(c.k>=1){ if(lock[K.key]===c) delete lock[K.key]; c.e=K.next; c.u=0; c.mode='lane'; if(c.mission&&c.mission.route&&c.mission.route[0]===c.e) c.mission.route.shift(); let a=byE.get(c.e); if(!a) byE.set(c.e,a=[]); a.unshift(c); } }
     knockApply(c,dt);
-    const d2=(c.x-VX)**2+(c.z-VZ)**2, vis=d2<(ECO?125*125:(TOUCH?170*170:300*300)); c.m.visible=vis; if(!vis) continue;
+    const d2=(c.x-VX)**2+(c.z-VZ)**2, vis=d2<(ECO?125*125:(TOUCH?170*170:230*230)); c.m.visible=vis; if(!vis) continue;
     { const fw=c.m.userData.fw; if(fw&&fw.length) for(const f of fw) f.w.rotation.x+=c.speed*dt/f.r; }
     try{ trafficHits(c); }catch(e){}
     { const lb=c.m.userData.lb; if(lb){ const tt=performance.now()/1000, on=!!c.mission||c.sirenT>0, bl=Math.floor(tt*5)%2; lb.a.color.set(on&&bl?0xff2a2a:0x551010); lb.b.color.set(on&&!bl?0x3a6bff:0x112255); } }
@@ -1638,7 +1639,7 @@ function milLife(dt){ if(!MLIFE.ready) return; mFrame++; const cars=MLIFE.cars, 
       p.cur=THREE.MathUtils.damp(p.cur||0,sp,6,dt); p.g.position.set(p.x,0.15,p.z); p.g.rotation.set(0,p.yaw,0); animHuman(p,p.cur,dt,true); }
     if(MLIFE.pig) updateFlock(MLIFE.pig,dt,me?me.x:PX,me?me.z:PZ,near,me?6:3.2); }
   // passanti: girano intorno al loro isolato sul marciapiede; si fermano se gli passi davanti
-  for(const p of MLIFE.peds){ if(p.gone){ p.g.visible=false; continue; } const d2=(p.x-VX)**2+(p.z-VZ)**2, near=d2<(ECO?35*35:(TOUCH?90*90:1e9)); p.g.visible=d2<(ECO?95*95:(TOUCH?140*140:260*260)); /* telefono: passanti lontani animati 1 volta ogni 3 e nascosti oltre 95 m */ if((p.fly||p.ko>0)&&milPedKO(p,dt)) continue; if(!p.g.visible&&mFrame%8) continue;
+  for(const p of MLIFE.peds){ if(p.gone){ p.g.visible=false; continue; } const d2=(p.x-VX)**2+(p.z-VZ)**2, near=d2<(ECO?35*35:(TOUCH?90*90:120*120)); p.g.visible=d2<(ECO?95*95:(TOUCH?140*140:200*200)); /* telefono: passanti lontani animati 1 volta ogni 3 e nascosti oltre 95 m */ if((p.fly||p.ko>0)&&milPedKO(p,dt)) continue; if(!p.g.visible&&mFrame%8) continue;
     const [nx,nz]=mPedPos(p,p.t+p.dir*0.6); let sp=p.speed; const tx=me?me.x:PX, tz=me?me.z:PZ; if(Math.hypot(nx-tx,nz-tz)<(me?3:1.3)&&!(p.hornT>0)) sp=0; if(p.hornT>0){ p.hornT-=dt; sp=p.speed*2.2; }
     p.cur=THREE.MathUtils.damp(p.cur||0,sp,5,dt); p.t+=p.dir*p.cur*dt*(p.g.visible?1:8); const [x,z]=mPedPos(p,p.t); const yaw=Math.atan2(nx-x,nz-z);
     { const want=p.hornT>0?p.hornSide*2.2:0; p.off=THREE.MathUtils.damp(p.off||0,want,3.2,dt); let ox=0, oz=0; if(Math.abs(p.off)>0.02){ const tl=Math.hypot(nx-x,nz-z)||1, ux=(nx-x)/tl, uz=(nz-z)/tl; ox=-uz*p.off; oz=ux*p.off; if(milHit(x+ox,z+oz,0.3)){ p.hornSide=-p.hornSide; ox=oz=0; } } p.x=x+ox; p.z=z+oz; } if(Math.abs(nx-x)+Math.abs(nz-z)>0.01) p.yaw=THREE.MathUtils.damp(p.yaw,p.yaw+Math.atan2(Math.sin(yaw-p.yaw),Math.cos(yaw-p.yaw)),10,dt);
@@ -2841,8 +2842,15 @@ const BEAM_TEX=canvasTex(128,256,(g)=>{ const W=128,H=256, im=g.createImageData(
 BEAM_TEX.wrapS=BEAM_TEX.wrapT=THREE.ClampToEdgeWrapping;
 const HL={beam:new THREE.MeshBasicMaterial({map:BEAM_TEX,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}),bulb:new THREE.MeshBasicMaterial({color:0xd8d2b8}),tail:new THREE.MeshBasicMaterial({color:0x7a1c1c}),
   bulbG:new THREE.SphereGeometry(0.09,8,6), tailG:new THREE.BoxGeometry(0.22,0.1,0.04)};
-function addHeadlights(o,len,w,h=0.72,bike){ const f=len/2+0.03, sp=bike?[0]:[-w*0.33,w*0.33];
-  for(const x of sp){ const b=new THREE.Mesh(HL.bulbG,HL.bulb); b.position.set(x,h,f); o.add(b); const t=new THREE.Mesh(HL.tailG,HL.tail); t.position.set(x,h*0.95,-f); o.add(t); }
+/* 💡 04/12 Teo: «togli le sferette bianche davanti ai fari; di notte devono illuminarsi i fari veri»: dal modello dell'auto si prendono i triangoli dei fari (colore crema) e dei fanali (rosso) e se ne fa una copia che di notte si accende */
+const LAMPC=new WeakMap(); HL.lampF=new THREE.MeshBasicMaterial({color:0xfff6d8,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,transparent:true,opacity:0,depthWrite:false}); HL.lampR=new THREE.MeshBasicMaterial({color:0xff2a1a,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3,transparent:true,opacity:0,depthWrite:false});
+function lampGeos(geo){ if(!geo||!geo.attributes||!geo.attributes.color) return null; if(LAMPC.has(geo)) return LAMPC.get(geo); const P=geo.attributes.position, C=geo.attributes.color, ix=geo.index?geo.index.array:null, n=ix?ix.length:P.count, F=[], Rr=[];
+  const near=(i,r,g,b)=>Math.abs(C.getX(i)-r)<0.07&&Math.abs(C.getY(i)-g)<0.07&&Math.abs(C.getZ(i)-b)<0.07;
+  for(let t=0;t<n;t+=3){ const a=ix?ix[t]:t, b=ix?ix[t+1]:t+1, c=ix?ix[t+2]:t+2; const dst=near(a,1,0.9,0.54)&&near(b,1,0.9,0.54)&&near(c,1,0.9,0.54)?F:(near(a,0.69,0.03,0.02)&&near(b,0.69,0.03,0.02)&&near(c,0.69,0.03,0.02)?Rr:null); if(dst) for(const i of [a,b,c]) dst.push(P.getX(i),P.getY(i),P.getZ(i)); }
+  const mk=A=>{ if(!A.length) return null; const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(A,3)); return g; }; const out=(F.length||Rr.length)?{f:mk(F),r:mk(Rr)}:null; LAMPC.set(geo,out); return out; }
+function addHeadlights(o,len,w,h=0.72,bike,geo){ const f=len/2+0.03, sp=bike?[0]:[-w*0.33,w*0.33], L=lampGeos(geo||o.geometry);
+  if(L){ if(L.f){ const m=new THREE.Mesh(L.f,HL.lampF); m.renderOrder=2; o.add(m); } if(L.r){ const m=new THREE.Mesh(L.r,HL.lampR); m.renderOrder=2; o.add(m); } }
+  else for(const x of sp){ const t=new THREE.Mesh(HL.tailG,HL.tail); t.position.set(x,h*0.95,-f); o.add(t); }
   const bw=bike?3.4:Math.max(5.2,w*3.1), bl=bike?8:12.5; const g=new THREE.PlaneGeometry(bw,bl); g.translate(0,bl/2,0);
   const m=new THREE.Mesh(g,HL.beam); m.rotation.x=Math.PI/2; m.position.set(0,0.07,f-0.25); m.renderOrder=3; o.add(m); }
 // 🔦 FARI VERI della tua auto (solo PC, solo di notte): una luce che proietta le ombre di persone, pali e alberi. Sul telefono no: ogni ombra in tempo reale è un disegno in più della scena a ogni fotogramma.
@@ -2851,7 +2859,7 @@ function updateCarSpot(){ if(!CARSPOT) return; const v=player.veh, on=v&&v.name=
   if(!on){ if(CARSPOT.intensity){ CARSPOT.intensity=0; CARSPOT.shadow.needsUpdate=true; } return; }
   const [fx,fz]=toW(v,0,2.25), [tx,tz]=toW(v,0,12); CARSPOT.position.set(fx,0.72,fz); /* 03/12 Teo: di notte dall alto c era un ombra nera davanti ai fari: la luce stava dentro il cofano e l auto si faceva ombra da sola. Ora parte davanti al paraurti */ CARSPOT.target.position.set(tx,0,tz); CARSPOT.target.updateMatrixWorld();
   CARSPOT.intensity=40*THREE.MathUtils.smoothstep(night,0.25,0.7); CARSPOT.shadow.needsUpdate=true; }
-function updateHeadlights(n){ const k=THREE.MathUtils.smoothstep(n,0.2,0.6); HL.beam.opacity=0.62*k; HL.bulb.color.setRGB(0.85+0.15*k,0.82+0.16*k,0.72+0.08*k); HL.tail.color.setRGB(0.48+0.52*k,0.11+0.09*k,0.11+0.09*k); }
+function updateHeadlights(n){ const k=THREE.MathUtils.smoothstep(n,0.2,0.6); HL.beam.opacity=0.62*k; HL.lampF.opacity=k; HL.lampR.opacity=0.9*k; HL.lampF.visible=HL.lampR.visible=k>0.02; HL.bulb.color.setRGB(0.85+0.15*k,0.82+0.16*k,0.72+0.08*k); HL.tail.color.setRGB(0.48+0.52*k,0.11+0.09*k,0.11+0.09*k); }
 function makeTrafficVehicle(kind,i){ const col=VCOL[(i*5+3)%VCOL.length]; let B, extra=null;
   if(kind==='camion') B=truckGeo([0xe0483e,0x2f7de1,0x3fa66b,0xf6f2ea][i%4],[0xf6f2ea,0xe8e4da,0xd9d2c5][i%3]);
   else if(kind==='bus') B=busGeo(0xf0a030);
@@ -3615,7 +3623,7 @@ const gunGeo=(()=>{ const a=new THREE.BoxGeometry(0.05,0.11,0.2); a.translate(0,
 const gunMat=new THREE.MeshBasicMaterial({color:0x1c1c22});
 function attachGun(bones,col){ const hand=bones.RightHand; if(!hand) return null; const g=new THREE.Mesh(gunGeo,col?new THREE.MeshBasicMaterial({color:col}):gunMat); const s=hand.getWorldScale(new THREE.Vector3());
   g.scale.setScalar(1/s.x); g.rotation.x=-Math.PI/2; g.position.set(0,0.1/s.x,0.035/s.x); hand.add(g); return g; }
-function spawnCop(x,z,yaw){ const g=new THREE.Group(); const body=new THREE.Mesh(realCarGeo('berlina',0x1f3a7a,{stripe:0xffffff}),toon({vertexColors:true,spec:0.6})); body.castShadow=true; withOutline(body,0.03); g.add(body); addHeadlights(g,CARTYPES.berlina.L,CARTYPES.berlina.W);
+function spawnCop(x,z,yaw){ const g=new THREE.Group(); const body=new THREE.Mesh(realCarGeo('berlina',0x1f3a7a,{stripe:0xffffff}),toon({vertexColors:true,spec:0.6})); body.castShadow=true; withOutline(body,0.03); g.add(body); addHeadlights(g,CARTYPES.berlina.L,CARTYPES.berlina.W,0.72,false,body.geometry);
   policeDecals(body,CARTYPES.berlina);
   const red=new THREE.MeshBasicMaterial({color:0x661111}), blue=new THREE.MeshBasicMaterial({color:0x112266});
   const lr=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.16,0.32),red); lr.position.set(-0.32,1.5,-0.55); const lb=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.16,0.32),blue); lb.position.set(0.32,1.5,-0.55); g.add(lr,lb);
@@ -6108,7 +6116,7 @@ function adaptRes(dt){ if(!window.__ready || window.__pause) return; fAcc+=dt; f
   else if(FPS_CAP===30 && !GFX_MIN && fps>=29){ FPSG.t+=1.5; if(FPSG.t>=FPSG.every){ FPSG.t=0; FPS_CAP=60; FPSG.trial=true; return; } }
   // 3) telefoni deboli (es. Xiaomi di fascia bassa): se anche a 30 fps fissi non ce la fa, grafica MINIMA: niente ombre, niente contorni, risoluzione più bassa
   if(FPS_CAP===30 && !GFX_MIN && TOUCH){ if(fps<25) minN++; else minN=0; if(minN>=3){ setGfxMin(true); copMsgT=3; msg.innerHTML='⚙️ Telefono in affanno: passo alla <b>grafica minima</b> (niente contorni, ombre più leggere) per restare fluido.'; } }
-  if(settle-->0) return; if(!TOUCH) return; /* 04/12 Teo: sul PC dettagli sempre al massimo: niente modalità leggera, grafica minima o risoluzione più bassa automatiche */
+  if(settle-->0) return; if(!TOUCH) PR_MIN=Math.max(PR_MIN,Math.min(PR_MAX,1)); /* 04/12 Teo: sul PC niente modalità leggera né grafica minima automatiche; la risoluzione può scendere solo fino a quella nativa dello schermo (su schermi con zoom di Windows 125-150% il gioco disegnava molti più pixel) */
   /* 29/11 Teo: "si è abbassata di brutto la risoluzione": a 30 fps fissi il gioco misura al massimo ~30, quindi la regola "risali sopra il 99%" non scattava quasi mai e la risoluzione poteva solo scendere. Ora: scende solo se è proprio lento due volte di fila, risale appena tiene il ritmo */
   if(fps<FPS_CAP*0.85) lowN=(lowN||0)+1; else lowN=0; let np=PR; if(lowN>=2 && PR>PR_MIN){ np=Math.max(PR_MIN,PR-0.1); lowN=0; } else if(fps>=FPS_CAP*0.95 && PR<PR_MAX) np=Math.min(PR_MAX,PR+0.1);
   if(np!==PR){ PR=np; renderer.setPixelRatio(PR); resize(); settle=1; } }
@@ -6367,7 +6375,7 @@ window.__stage&&window.__stage('scarico i personaggi','Scarico i personaggi…')
 Promise.all([loadChar('xbot','xbot.json',{idle:'idle',walk:'walk',run:'run'},{yes:'agree',no:'headShake'}),loadChar('xlo','xbot_vlo.json',{idle:'idle',walk:'walk',run:'run'}),qhLoad('teste/').catch(e=>console.warn('teste vere non caricate, uso quelle disegnate',e)),umLoad('gente/').catch(e=>{ console.warn('gente non caricata, uso i corpi disegnati',e); window.__umErr=String(e&&e.message||e); }),carsLoad('auto/').catch(e=>console.warn('auto nuove non caricate, uso quelle di prima',e))]).then(()=>{
   if(!UM.ready) setTimeout(()=>{ try{ msg.innerHTML='⚠️ <b>Persone nuove non caricate</b> ('+(window.__umErr||'?')+'): mandami uno screenshot di questo messaggio.'; }catch(e){} },4000);
   buildSmart(-31.4,-66.6,0); for(const [x,z,y] of [[-15.2,-12.5,-Math.PI/2],[15.2,12.5,Math.PI/2],[-37,PROM.z0+1.2,Math.PI],[24.8,-46,-Math.PI/2],[-50,24.8,Math.PI]]) buildKick(x,z,y); /* sul bordo del marciapiede, col manubrio verso la strada */
-  for(const v of veh){ v.home={x:v.x,z:v.z,yaw:v.yaw}; if(v.paint) for(const p of v.paint) p.orig=p.base.clone(); if(v.name==='auto' && v.group) addHeadlights(v.group,CARS3D.ready?4.03:2.7,CARS3D.ready?1.6:1.5,CARS3D.ready?0.72:0.62); }
+  for(const v of veh){ v.home={x:v.x,z:v.z,yaw:v.yaw}; if(v.paint) for(const p of v.paint) p.orig=p.base.clone(); if(v.name==='auto' && v.group){ let lf=null; v.body.traverse(m=>{ if(!lf&&m.isMesh&&m.geometry&&m.geometry.attributes.color&&lampGeos(m.geometry)) lf=m; }); if(lf){ addHeadlights(lf,0,0,0,false,lf.geometry); addHeadlights(v.group,CARS3D.ready?4.03:2.7,CARS3D.ready?1.6:1.5,CARS3D.ready?0.72:0.62,false,lf.geometry); for(const c of [...v.group.children]) if(c.isMesh&&(c.material===HL.lampF||c.material===HL.lampR)) v.group.remove(c); } else addHeadlights(v.group,CARS3D.ready?4.03:2.7,CARS3D.ready?1.6:1.5,CARS3D.ready?0.72:0.62); } }
   player.pos.set(0,0.15,5.4); player.yaw=Math.PI*0.75; useChar('xbot'); holder.position.copy(player.pos); holder.rotation.y=player.yaw; dressPlayer(0);
   controls.target.set(player.pos.x,1,player.pos.z); controls.update();
   loadExtraAnims(); spawnTraffic(24); /* 28/11 Teo: stesso traffico su telefono e PC (servirà al multigiocatore: tutti devono vedere le stesse auto) */ spawnPeds(48) /* 04/12: stesso numero su tutti i dispositivi, serve al multigiocatore (prima 38/56) */; spawnOfficers(2); spawnMechs(); crowdK(); PEDS.forEach((p,i)=>initMood(p,i));
