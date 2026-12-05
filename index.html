@@ -484,7 +484,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.155.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.155.2</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -513,7 +513,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.155.1',d:'5 dicembre',t:['🚗 Tangenziale piena: tante auto, camion e furgoni su tutte e 6 le corsie, a velocità diverse, per fare lo slalom (restano in tangenziale, non entrano in città)','🎫 Niente più scorciatoie: il piazzale del casello ha il guardrail e si entra solo dall\'imbocco, quindi al casello si paga sempre','🟩 Il piazzale del casello non è più verde: l\'asfalto copre il prato']},
+ {v:'0.155.2',d:'5 dicembre',t:['🚗 La tua auto: al massimo <b>80 km/h in città</b> e <b>110 km/h in tangenziale</b> (e sull\'autostrada fuori città); accelera un po\' più svelta per arrivarci','📱 Sul telefono le finestre dei palazzi non riflettono più (più fps); i riflessi di auto e pozzanghere restano']},
+{v:'0.155.1',d:'5 dicembre',t:['🚗 Tangenziale piena: tante auto, camion e furgoni su tutte e 6 le corsie, a velocità diverse, per fare lo slalom (restano in tangenziale, non entrano in città)','🎫 Niente più scorciatoie: il piazzale del casello ha il guardrail e si entra solo dall\'imbocco, quindi al casello si paga sempre','🟩 Il piazzale del casello non è più verde: l\'asfalto copre il prato']},
 {v:'0.155.0',d:'5 dicembre',t:['🛣️ Svincoli della tangenziale rifatti: 3 svincoli, ognuno con <b>entrata</b> e <b>uscita</b>','🎫 Caselli veri: piazzale d\'asfalto attaccato alla circonvallazione (niente più erba), 3 porte con le cabine e una sbarra per corsia','🏎️ In cima, <b>corsia di accelerazione</b> lunga che si restringe piano (e corsia di decelerazione per uscire)','🧱 Contro i muri della tangenziale l\'auto scivola lungo invece di incastrarsi','📱 Riflessi più leggeri sul telefono (aggiornati più di rado) e meno alberi in campagna']},
 {v:'0.154.0',d:'5 dicembre',t:['✨ <b>Riflessi</b> su carrozzerie, vetri delle auto, specchietti e cromature: si specchiano cielo, palazzi e strada (più forti guardando di taglio)','🏢 Anche le finestre e le vetrine di Milanopolis riflettono la città','💦 Le pozzanghere fanno da specchio, con un tremolio leggero','📱 Leggero su PC e telefono: è una piccola foto a 360° intorno a te, aggiornata un pezzetto alla volta']},
 {v:'0.153.0',d:'5 dicembre',t:['🛣️ Milanopolis ora ha la <b>tangenziale</b>: un anello sopraelevato a 3+3 corsie tutto intorno alla città, con il traffico che corre veloce','🧱 La tangenziale fa da <b>muro</b>: la città finisce lì, la campagna si vede solo da lassù','🎫 Ci sali da 4 <b>rampe</b> con il <b>casello</b>: ogni passaggio in auto costa <b>5 karma</b> (la sbarra si alza da sola)','🏡 Fuori città: villette con giardino, più campi, balle di fieno, cascine e alberi','🏟️ Lo stadio San Sirolo è un po\' più in là, oltre la tangenziale (ci si arriva dal viale sotto il ponte)']},
@@ -889,7 +890,7 @@ function richToon(m,spec,paint,wear,refl){ m.onBeforeCompile=sh=>{ if(refl){ sh.
     #include <opaque_fragment>`); };
   m.customProgramCacheKey=()=>'rich'+(spec||0)+(paint?'p':'')+(wear?'w':'')+(refl?'r'+refl.join('_'):''); return m; }
 const toon=(o={})=>{ const {spec,paint,wear,refl,...r}=o; return richToon(new THREE.MeshToonMaterial({gradientMap:gm,...r}),spec,paint,wear,refl); };
-const R_PAINT=[0.1,0.5,0], R_GLASS=[0.28,0.6,0], R_CHROME=[0.45,0.3,0], R_TRAF=[0.05,0.38,0], R_WIN=[0.35,0.45,1];
+const R_PAINT=[0.1,0.5,0], R_GLASS=[0.28,0.6,0], R_CHROME=[0.45,0.3,0], R_TRAF=[0.05,0.38,0], R_WIN=matchMedia('(pointer:coarse)').matches?null:[0.35,0.45,1]; /* 05/12 Teo: sul telefono niente riflessi sulle finestre dei palazzi */
 const PAINTMAT=toon({vertexColors:true,paint:true}); // 🎨 prova "grafica dipinta" (Teo 28/11, ispirata a uno screenshot): mattoni, intonaco vissuto, coppi
 const VC=toon({vertexColors:true}); const LEAFMAT=toon({vertexColors:true}); // chiome con un materiale tutto loro: di notte si schiariscono un po' (prima diventavano macchie nere)
 const olCache={};
@@ -2391,11 +2392,13 @@ function vehPen(v,x,z,yaw){ let s=0; if(MIL.on){ /* 03/12 Teo: «la mia macchina
     for(const c of POLICE){ const d=Math.hypot(c.x-px,c.z-pz); if(d<r+1.2) s+=r+1.2-d; } for(const w of veh) if(w!==v) for(const [qx,qz,qr] of vehCircles(w,w.group.position.x,w.group.position.z,w.yaw)){ const d=Math.hypot(qx-px,qz-pz); if(d<qr+r) s+=qr+r-d; } } return s; }
 const toW=(v,lx,lz)=>{ const s=Math.sin(v.yaw), c=Math.cos(v.yaw); return [v.x+lx*c+lz*s, v.z-lx*s+lz*c]; };
 const spring=(x,vel,target,k,c,dt)=>{ vel+=(k*(target-x)-c*vel)*dt; return [x+vel*dt,vel]; };
+/* 05/12 Teo: la tua auto va al massimo a 80 km/h in città e 110 in tangenziale (e sull'autostrada fuori città) */
+function carTopSpeed(v){ if(MIL.on){ const r=Math.hypot(v.x-MIL.X,v.z-MIL.Z); if(HW.L!=='g'||(v.x<MIL.X&&Math.abs(v.z-MIL.Z)<8.5&&r>235)) return 113/3.6; } return 82/3.6; }
 function updateVehicle(v,dt,inp){
   for(const D of (v.doors||(v.door?[v.door]:[]))) if(D.t<2&&!D.man){ D.t+=dt; if(D.hold>0&&D.t>0.3){ D.hold-=dt; D.t=0.3; } const k=D.t<0.28?D.t/0.28:D.t<0.95?1:Math.max(0,1-(D.t-0.95)/0.32), e=k*k*(3-2*k); D.piv.rotation.y=-1.1*e*(D.sgn||1); D.piv.visible=e>0.01; if(D.U) D.U.value.setComponent(D.i,e>0.01?1:0); if(!D.shut&&D.t>1.27){ D.shut=true; try{ if(AUD.ready&&soundOn) noiseHit(AC.currentTime+0.01,0.12,180,0.22,AUD.master||AC.destination); }catch(e2){} } } /* 🚪 la portiera si apre e si richiude, con il colpo della chiusura */
   if(v.swSpin) v.swSpin.rotation.z=-(v.steer||0)*2.6; /* 03/12 Teo: era invertito (girando a sinistra il volante andava a destra) */ /* 🛞 il volante gira con lo sterzo */
   const thr=inp?-inp.y:0, st=inp?-inp.x:0;
-  const dmg=v.damage||0, off=MIL.on?milOff(v.x,v.z):(ROAD.dist(v.x,v.z)>ROAD_W+0.3 && !inBlock(v.x,v.z) && !nearGarage(v.x,v.z) && !(v.z>PROM.z0&&v.z<PROM.z1)), dry=v.name==='auto'&&HOME.fuel<=0, vmax=dry?0.01:dmg>=100?3:v.vmax*(1-0.55*dmg/100)*(off?0.7:1)*(v.flat?0.5:1), acc=v.acc*(1-0.4*dmg/100);
+  const dmg=v.damage||0, off=MIL.on?milOff(v.x,v.z):(ROAD.dist(v.x,v.z)>ROAD_W+0.3 && !inBlock(v.x,v.z) && !nearGarage(v.x,v.z) && !(v.z>PROM.z0&&v.z<PROM.z1)), dry=v.name==='auto'&&HOME.fuel<=0, vmax=dry?0.01:dmg>=100?3:(v===player.veh&&v.name==='auto'?carTopSpeed(v):v.vmax)*(1-0.55*dmg/100)*(off?0.7:1)*(v.flat?0.5:1), acc=v.acc*(1-0.4*dmg/100);
   let a=0;
   if(thr>0.05) a = v.speed<-0.3 ? v.brake*thr : acc*thr*Math.max(0,1-Math.pow(Math.max(0,v.speed)/vmax,v.taperExp||1));
   else if(thr<-0.05) a = v.speed>0.3 ? -v.brake*(-thr) : -v.acc*0.6*(-thr)*Math.max(0,1-Math.max(0,-v.speed)/v.vrev);
@@ -2517,7 +2520,7 @@ function buildCar(g,x,z,yaw){ const v=makeVehicle({name:'auto',bike:false,x,z,ya
 function buildSmart(x,z,yaw,col=0x1f4fbf){ const D3=CARS3D.ready&&(CARS3D.geo[LOW?'punto_lo':'punto']||CARS3D.geo.punto); if(!D3) return buildSmartOld(x,z,yaw,0xff6a4d);
   // 🚙 LA TUA AUTO (26/11/2026, Teo: "forma simile alla Grande Punto, di colore blu"): modellata in Blender, stessa fisica "da prima auto" (lenta, da migliorare)
   const W=1.69, L=4.03, H=1.49, belt=0.97, wr=0.31, zf=L/2, zr=-L/2;
-  const v=makeVehicle({name:'auto',bike:false,x,z,yaw,vmax:19.5,vrev:4,acc:5,taperExp:2,drag0:0.6,dragQ:0.004,brake:20,steerMax:0.66,steerFade:0.11,pitchK:0.008,r:wr,camH:1.25,
+  const v=makeVehicle({name:'auto',bike:false,x,z,yaw,vmax:22.2,vrev:4,acc:7.5,taperExp:6,drag0:0.4,dragQ:0.0008,brake:20,steerMax:0.66,steerFade:0.11,pitchK:0.008,r:wr,camH:1.25,
     circles:[[0,1.12,0.88],[0,0,0.9],[0,-1.12,0.88]],seatPos:[0.36,0.5,-0.15],
     pose:{foot:[0.12,-0.2,0.82],knee:[0.15,0.62,0.55],elbow:[0.7,-0.4,-0.2],lean:-0.05}});
   const paint=toon({color:col,spec:0.18,gradientMap:gmCar,refl:R_PAINT}), dark=toon({color:0x2e2a33,spec:0.3});
@@ -2586,7 +2589,7 @@ function buildSmart(x,z,yaw,col=0x1f4fbf){ const D3=CARS3D.ready&&(CARS3D.geo[LO
   const Pp=v.wheels.map(w=>w.piv.position); v.contacts=[[Pp[0].x,Pp[0].z],[Pp[1].x,Pp[1].z],[Pp[2].x,Pp[2].z],[Pp[3].x,Pp[3].z]]; v.wb=Pp[0].z-Pp[2].z; v.track=Math.abs(Pp[0].x-Pp[1].x);
   return v; }
 function buildSmartOld(x,z,yaw,col=0xff6a4d){ const W=1.56, L=2.7, H=1.58, belt=0.98, wr=0.3, zf=L/2, zr=-L/2, ws=0.5;
-  const v=makeVehicle({name:'auto',bike:false,x,z,yaw,vmax:19.5,vrev:4,acc:5,taperExp:2,drag0:0.6,dragQ:0.004,brake:20,steerMax:0.68,steerFade:0.11,pitchK:0.008,r:wr,camH:1.2,
+  const v=makeVehicle({name:'auto',bike:false,x,z,yaw,vmax:22.2,vrev:4,acc:7.5,taperExp:6,drag0:0.4,dragQ:0.0008,brake:20,steerMax:0.68,steerFade:0.11,pitchK:0.008,r:wr,camH:1.2,
     circles:[[0,0.62,0.86],[0,-0.62,0.86]],seatPos:[0.3,0.56,-0.32],
     pose:{foot:[0.12,-0.2,0.82],knee:[0.15,0.62,0.55],elbow:[0.7,-0.4,-0.2],lean:-0.05}});
   const paint=toon({color:col,spec:0.5,gradientMap:gmCar,refl:R_PAINT}), dark=toon({color:0x2e2a33,spec:0.3}), cell=toon({color:0xc9ccd2,spec:0.6}), trim=toon({color:0x3a3a42});
@@ -5966,7 +5969,7 @@ addEventListener('keydown',e=>{ if(window.__newsOpen) return; if(e.code==='KeyP'
 const DASH={el:document.getElementById('dash'),k:document.getElementById('dashKmh'),n:document.getElementById('dashNeedle'),a:document.getElementById('dashArc'),f:document.getElementById('dashFuel'),fb:document.getElementById('dashFuelBar'),fp:document.getElementById('dashFuelPct'),d:document.getElementById('dashDmg'),db:document.getElementById('dashDmgBar'),dp:document.getElementById('dashDmgPct'),last:'',lastD:''};
 function updateDash(){ const v=player.veh, drive=!!(v&&!HOME.active&&!player.taxi&&window.__ready), showFuel=!HOME.active&&window.__ready&&(G.started||MIL.on)&&(drive?v.name==='auto':HOME.carOut);
   const on=drive||showFuel; DASH.el.classList.toggle('on',on); if(!on) return; DASH.el.classList.toggle('foot',!drive); DASH.f.style.display=showFuel?'':'none';
-  if(drive){ const kmh=Math.round(Math.abs(v.speed)*3.6), max=v.bike?(v.name==='monopattino'?25:90):(v.name==='auto'?90:120), k=Math.min(1,kmh/max); if(DASH.k.textContent!==String(kmh)) DASH.k.textContent=kmh; const ang=(-90+180*k)*Math.PI/180; DASH.n.setAttribute('x2',(59+Math.sin(ang)*30).toFixed(1)); DASH.n.setAttribute('y2',(48-Math.cos(ang)*30).toFixed(1)); DASH.a.setAttribute('stroke-dasharray',(k*100).toFixed(1)+' 100'); }
+  if(drive){ const kmh=Math.round(Math.abs(v.speed)*3.6), max=v.bike?(v.name==='monopattino'?25:90):(v.name==='auto'?120:120), k=Math.min(1,kmh/max); if(DASH.k.textContent!==String(kmh)) DASH.k.textContent=kmh; const ang=(-90+180*k)*Math.PI/180; DASH.n.setAttribute('x2',(59+Math.sin(ang)*30).toFixed(1)); DASH.n.setAttribute('y2',(48-Math.cos(ang)*30).toFixed(1)); DASH.a.setAttribute('stroke-dasharray',(k*100).toFixed(1)+' 100'); }
   /* 🔧 04/12 Teo: un HUD unico per la guida: velocità, benzina e danni insieme in basso (non più nel riquadro dei messaggi) */
   const dv=drive&&!v.bike?v:(!drive&&HOME.carOut?carV():null); DASH.d.style.display=dv?'':'none'; if(dv){ const dm=Math.min(100,Math.round(dv.damage||0)); if(DASH.lastD!==dm){ DASH.lastD=dm; DASH.db.style.width=dm+'%'; DASH.dp.textContent=dm+'%'; DASH.d.classList.toggle('bad',dm>=60); } }
   if(showFuel){ const f=Math.round(HOME.fuel); if(DASH.last!==f){ DASH.last=f; DASH.fb.style.width=f+'%'; DASH.fp.textContent=f+'%'; DASH.f.classList.toggle('low',f<=15); } } }
