@@ -484,7 +484,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.156.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.156.2</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -513,7 +513,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.156.1',d:'5 dicembre',t:['⛔ Niente più contromano: dalla città si sale solo dalle entrate, e dalla tangenziale si scende solo dalle uscite','🪧 Cartelli verdi sui portali: «USCITA 1 Brera · 150 m», poi la freccia dove inizia la corsia d\'uscita (uscite 1 Brera, 2 Porta Venezia, 3 San Babila)','🚗 Meno traffico in tangenziale, così si riesce a sorpassare','📱 Erba e asfalto più leggeri sul telefono (stesso aspetto, meno calcoli)']},
+ {v:'0.156.2',d:'5 dicembre',t:['🔧 Corretto un errore della 0.156.1 sul telefono (erba e asfalto non si disegnavano bene)']},
+{v:'0.156.1',d:'5 dicembre',t:['⛔ Niente più contromano: dalla città si sale solo dalle entrate, e dalla tangenziale si scende solo dalle uscite','🪧 Cartelli verdi sui portali: «USCITA 1 Brera · 150 m», poi la freccia dove inizia la corsia d\'uscita (uscite 1 Brera, 2 Porta Venezia, 3 San Babila)','🚗 Meno traffico in tangenziale, così si riesce a sorpassare','📱 Erba e asfalto più leggeri sul telefono (stesso aspetto, meno calcoli)']},
 {v:'0.156.0',d:'5 dicembre',t:['🚗 Giro libero (beta): karma <b>e benzina</b> infiniti, per provare tutto','🚙 Le auto lontane non sono più cubetti: hanno la sagoma vera (cofano, parabrezza, tetto, baule) e le ruote tonde','🌱 Erba più viva in tutte e due le città: ciuffi, chiazze più chiare e più scure, erba secca qua e là','🛣️ L\'asfalto di Milanopolis ha la stessa grana di quello di Borgo Karma','📱 Di giorno i fasci dei fari spenti non si disegnano più: meno lavoro per il telefono']},
 {v:'0.155.3',d:'5 dicembre',t:['🚗 Accelerazione da utilitaria: 0-50 in ~7 s, 80 km/h in città in ~18 s; in tangenziale arriva a 110 con calma','⛽ Consumo di benzina come prima: andando più veloce non si svuota più in fretta']},
 {v:'0.155.2',d:'5 dicembre',t:['🚗 La tua auto: al massimo <b>80 km/h in città</b> e <b>110 km/h in tangenziale</b> (e sull\'autostrada fuori città); accelera un po\' più svelta per arrivarci','📱 Sul telefono le finestre dei palazzi non riflettono più (più fps); i riflessi di auto e pozzanghere restano']},
@@ -901,19 +902,23 @@ float gn1(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mi
 vec3 groundDetail(vec3 c,vec3 n,vec3 wp){ if(n.y<0.85) return c; float mx=max(c.r,max(c.g,c.b)), mn=min(c.r,min(c.g,c.b)), sat=(mx-mn)/max(mx,1e-3), lum=dot(c,vec3(0.3,0.59,0.11));
   if(c.g>c.r*1.06&&c.g>c.b*1.05){
   #ifdef GLITE
-    float r=dot(texture2D(uGG,wp.xz/5.3).rgb,vec3(0.3,0.59,0.11))/0.37; c*=mix(1.0,r,1.0)*(0.82+0.34*gn1(wp.xz*0.045))*(0.9+0.2*gn1(wp.xz*0.21+7.3)); return c;
-  #endif
+    float rl=dot(texture2D(uGG,wp.xz/5.3).rgb,vec3(0.3,0.59,0.11))/0.37; c*=rl*(0.82+0.34*gn1(wp.xz*0.045))*(0.9+0.2*gn1(wp.xz*0.21+7.3)); return c;
+  #else
     vec3 t=texture2D(uGG,wp.xz/5.3).rgb, ta=texture2D(uGG,wp.xz/5.3,6.0).rgb; float r=dot(t,vec3(0.3,0.59,0.11))/max(dot(ta,vec3(0.3,0.59,0.11)),1e-3);
     float big=gn1(wp.xz*0.045), mid=gn1(wp.xz*0.21+7.3), tuft=gn1(wp.xz*2.3);
     c*=mix(1.0,r,1.0)*(0.82+0.34*big)*(0.9+0.2*mid)*(0.93+0.14*tuft);
     c=mix(c,c*vec3(1.12,1.0,0.72),smoothstep(0.58,0.85,gn1(wp.xz*0.11+3.1))*0.6); /* chiazze d'erba più secca */
-    c=mix(c,c*vec3(0.82,0.95,0.8),smoothstep(0.6,0.9,gn1(wp.xz*0.33+11.0))*0.4); /* ciuffi più scuri */ }
+    c=mix(c,c*vec3(0.82,0.95,0.8),smoothstep(0.6,0.9,gn1(wp.xz*0.33+11.0))*0.4); /* ciuffi più scuri */
+  #endif
+  }
   else if(sat<0.22&&lum<0.5&&lum>0.05){
   #ifdef GLITE
     c*=clamp(dot(texture2D(uGA,wp.xz/7.0).rgb,vec3(0.3,0.59,0.11))/0.11,0.7,1.3); return c;
-  #endif
+  #else
     vec3 t=texture2D(uGA,wp.xz/7.0).rgb, ta=texture2D(uGA,wp.xz/7.0,6.0).rgb; float r=dot(t,vec3(0.3,0.59,0.11))/max(dot(ta,vec3(0.3,0.59,0.11)),1e-3);
-    c*=clamp(mix(1.0,r,0.9),0.7,1.3)*(0.95+0.1*gn1(wp.xz*0.09)); }
+    c*=clamp(mix(1.0,r,0.9),0.7,1.3)*(0.95+0.1*gn1(wp.xz*0.09));
+  #endif
+  }
   return c; }
 `;
 const R_PAINT=[0.1,0.5,0], R_GLASS=[0.28,0.6,0], R_CHROME=[0.45,0.3,0], R_TRAF=[0.05,0.38,0], R_WIN=matchMedia('(pointer:coarse)').matches?null:[0.35,0.45,1]; /* 05/12 Teo: sul telefono niente riflessi sulle finestre dei palazzi */
