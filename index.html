@@ -484,7 +484,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.156.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.156.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -513,7 +513,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.156.0',d:'5 dicembre',t:['🚗 Giro libero (beta): karma <b>e benzina</b> infiniti, per provare tutto','🚙 Le auto lontane non sono più cubetti: hanno la sagoma vera (cofano, parabrezza, tetto, baule) e le ruote tonde','🌱 Erba più viva in tutte e due le città: ciuffi, chiazze più chiare e più scure, erba secca qua e là','🛣️ L\'asfalto di Milanopolis ha la stessa grana di quello di Borgo Karma','📱 Di giorno i fasci dei fari spenti non si disegnano più: meno lavoro per il telefono']},
+ {v:'0.156.1',d:'5 dicembre',t:['⛔ Niente più contromano: dalla città si sale solo dalle entrate, e dalla tangenziale si scende solo dalle uscite','🪧 Cartelli verdi sui portali: «USCITA 1 Brera · 150 m», poi la freccia dove inizia la corsia d\'uscita (uscite 1 Brera, 2 Porta Venezia, 3 San Babila)','🚗 Meno traffico in tangenziale, così si riesce a sorpassare','📱 Erba e asfalto più leggeri sul telefono (stesso aspetto, meno calcoli)']},
+{v:'0.156.0',d:'5 dicembre',t:['🚗 Giro libero (beta): karma <b>e benzina</b> infiniti, per provare tutto','🚙 Le auto lontane non sono più cubetti: hanno la sagoma vera (cofano, parabrezza, tetto, baule) e le ruote tonde','🌱 Erba più viva in tutte e due le città: ciuffi, chiazze più chiare e più scure, erba secca qua e là','🛣️ L\'asfalto di Milanopolis ha la stessa grana di quello di Borgo Karma','📱 Di giorno i fasci dei fari spenti non si disegnano più: meno lavoro per il telefono']},
 {v:'0.155.3',d:'5 dicembre',t:['🚗 Accelerazione da utilitaria: 0-50 in ~7 s, 80 km/h in città in ~18 s; in tangenziale arriva a 110 con calma','⛽ Consumo di benzina come prima: andando più veloce non si svuota più in fretta']},
 {v:'0.155.2',d:'5 dicembre',t:['🚗 La tua auto: al massimo <b>80 km/h in città</b> e <b>110 km/h in tangenziale</b> (e sull\'autostrada fuori città); accelera un po\' più svelta per arrivarci','📱 Sul telefono le finestre dei palazzi non riflettono più (più fps); i riflessi di auto e pozzanghere restano']},
 {v:'0.155.1',d:'5 dicembre',t:['🚗 Tangenziale piena: tante auto, camion e furgoni su tutte e 6 le corsie, a velocità diverse, per fare lo slalom (restano in tangenziale, non entrano in città)','🎫 Niente più scorciatoie: il piazzale del casello ha il guardrail e si entra solo dall\'imbocco, quindi al casello si paga sempre','🟩 Il piazzale del casello non è più verde: l\'asfalto copre il prato']},
@@ -894,16 +895,24 @@ function richToon(m,spec,paint,wear,refl,ground){ m.onBeforeCompile=sh=>{ if(gro
   m.customProgramCacheKey=()=>'rich'+(spec||0)+(paint?'p':'')+(wear?'w':'')+(refl?'r'+refl.join('_'):'')+(ground?'g':''); return m; }
 const toon=(o={})=>{ const {spec,paint,wear,refl,ground,...r}=o; return richToon(new THREE.MeshToonMaterial({gradientMap:gm,...r}),spec,paint,wear,refl,ground); };
 /* 🌱🛣️ 05/12 Teo: «l'erba è una texture un po' unica, e l'asfalto di Milanopolis meno dettagliato di Borgo Karma: uniforma» → sulle superfici piane: erba con ciuffi, chiazze grandi e piccole (texture del prato di Borgo Karma + rumore a due scale); asfalto con la grana dell'asfalto di Borgo Karma */
-const GROUND_GLSL=`uniform sampler2D uGA; uniform sampler2D uGG;
+const GROUND_GLSL=(matchMedia('(pointer:coarse)').matches?'#define GLITE\n':'')+`uniform sampler2D uGA; uniform sampler2D uGG;
 float gh1(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float gn1(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(gh1(i),gh1(i+vec2(1,0)),f.x),mix(gh1(i+vec2(0,1)),gh1(i+vec2(1,1)),f.x),f.y); }
 vec3 groundDetail(vec3 c,vec3 n,vec3 wp){ if(n.y<0.85) return c; float mx=max(c.r,max(c.g,c.b)), mn=min(c.r,min(c.g,c.b)), sat=(mx-mn)/max(mx,1e-3), lum=dot(c,vec3(0.3,0.59,0.11));
-  if(c.g>c.r*1.06&&c.g>c.b*1.05){ vec3 t=texture2D(uGG,wp.xz/5.3).rgb, ta=texture2D(uGG,wp.xz/5.3,6.0).rgb; float r=dot(t,vec3(0.3,0.59,0.11))/max(dot(ta,vec3(0.3,0.59,0.11)),1e-3);
+  if(c.g>c.r*1.06&&c.g>c.b*1.05){
+  #ifdef GLITE
+    float r=dot(texture2D(uGG,wp.xz/5.3).rgb,vec3(0.3,0.59,0.11))/0.37; c*=mix(1.0,r,1.0)*(0.82+0.34*gn1(wp.xz*0.045))*(0.9+0.2*gn1(wp.xz*0.21+7.3)); return c;
+  #endif
+    vec3 t=texture2D(uGG,wp.xz/5.3).rgb, ta=texture2D(uGG,wp.xz/5.3,6.0).rgb; float r=dot(t,vec3(0.3,0.59,0.11))/max(dot(ta,vec3(0.3,0.59,0.11)),1e-3);
     float big=gn1(wp.xz*0.045), mid=gn1(wp.xz*0.21+7.3), tuft=gn1(wp.xz*2.3);
     c*=mix(1.0,r,1.0)*(0.82+0.34*big)*(0.9+0.2*mid)*(0.93+0.14*tuft);
     c=mix(c,c*vec3(1.12,1.0,0.72),smoothstep(0.58,0.85,gn1(wp.xz*0.11+3.1))*0.6); /* chiazze d'erba più secca */
     c=mix(c,c*vec3(0.82,0.95,0.8),smoothstep(0.6,0.9,gn1(wp.xz*0.33+11.0))*0.4); /* ciuffi più scuri */ }
-  else if(sat<0.22&&lum<0.5&&lum>0.05){ vec3 t=texture2D(uGA,wp.xz/7.0).rgb, ta=texture2D(uGA,wp.xz/7.0,6.0).rgb; float r=dot(t,vec3(0.3,0.59,0.11))/max(dot(ta,vec3(0.3,0.59,0.11)),1e-3);
+  else if(sat<0.22&&lum<0.5&&lum>0.05){
+  #ifdef GLITE
+    c*=clamp(dot(texture2D(uGA,wp.xz/7.0).rgb,vec3(0.3,0.59,0.11))/0.11,0.7,1.3); return c;
+  #endif
+    vec3 t=texture2D(uGA,wp.xz/7.0).rgb, ta=texture2D(uGA,wp.xz/7.0,6.0).rgb; float r=dot(t,vec3(0.3,0.59,0.11))/max(dot(ta,vec3(0.3,0.59,0.11)),1e-3);
     c*=clamp(mix(1.0,r,0.9),0.7,1.3)*(0.95+0.1*gn1(wp.xz*0.09)); }
   return c; }
 `;
@@ -1509,6 +1518,15 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
         const armM=new THREE.MeshLambertMaterial({color:0xe94b3c}), postM=new THREE.MeshLambertMaterial({color:0x40444c});
         for(const [r0,L] of [[234.7,2.9],[238.95,2.8],[243.05,3.1]]){ const pv=new THREE.Group(), [px,pz]=P(r0,a+0.75*s0.d); pv.position.set(px,1.0,pz); pv.rotation.order='YZX'; pv.rotation.y=yw; const arm=new THREE.Mesh(new THREE.BoxGeometry(L,0.14,0.14),armM); arm.position.x=L/2; pv.add(arm); const post=new THREE.Mesh(new THREE.BoxGeometry(0.3,1.1,0.3),postM); post.position.y=-0.45; pv.add(post); grp.add(pv); HW.arms.push({p:pv,x:px,z:pz,lift:0}); } }
       { const a=at(-0.012), [x,z]=P(242,a); cyl(0.1,0.1,3,x,1.5,z,0x6d7178,8,'furn'); isl.push({x,z,r:0.2}); const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.3),new THREE.MeshBasicMaterial({side:THREE.DoubleSide,map:canvasTex(256,128,(g,w,h)=>{ g.fillStyle='#1f7a45'; g.fillRect(0,0,w,h); g.strokeStyle='#fff'; g.lineWidth=6; g.strokeRect(6,6,w-12,h-12); g.fillStyle='#fff'; g.font='bold 34px Fredoka, sans-serif'; g.textAlign='center'; g.fillText(s0.d>0?'TANGENZIALE':'USCITA',w/2,52); g.font='bold 30px Fredoka, sans-serif'; g.fillText(s0.d>0?'↑  A51':'Milanopolis',w/2,98); })})); sg.position.set(x,3.3,z); sg.rotation.y=-T(a)+Math.PI/2; grp.add(sg); } }
+    /* 🪧 cartelli delle uscite sui portali sopra la carreggiata interna (05/12 Teo): a ~150 m e all'inizio della corsia d'uscita */
+    { const NMS=[['Brera',-152.1,-90],['Porta Nuova',-90,-66.6],['Porta Venezia',-66.6,0],['San Babila',0,50.1],['Porta Romana',50.1,90],['Navigli',90,180],['Magenta',180,207.9]];
+      const zoneOf=a=>{ a=((a+152.1)%360+360)%360-152.1; const z=NMS.find(([n,a0,a1])=>a>=a0&&a<a1); return z?z[0]:''; };
+      const gantry=(a,n,nm,far)=>{ for(const r of [R0+0.15,RM]){ const [x,z]=P(r,a); cyl(0.17,0.2,6.3,x,H+3.15,z,0x6d7178,8,'furn'); }
+        const [bx,bz]=P((R0+RM)/2,a); box(RM-R0+0.4,0.32,0.32,bx,H+6.15,bz,0x6d7178,-T(a),'furn');
+        const tex=canvasTex(512,160,(g,w,h)=>{ g.fillStyle='#1f7a45'; g.fillRect(0,0,w,h); g.strokeStyle='#fff'; g.lineWidth=7; g.strokeRect(8,8,w-16,h-16); g.fillStyle='#fff'; g.textAlign='left'; g.font='bold 46px Fredoka, sans-serif'; g.fillText('USCITA '+n,30,66); g.font='bold 40px Fredoka, sans-serif'; g.fillText(nm,30,128); g.textAlign='right'; g.font='bold '+(far?'40':'64')+'px Fredoka, sans-serif'; g.fillText(far?'150 m':'↘',w-30,far?100:110); });
+        const ar=T(a), [px,pz]=P(251.6,a), sg=new THREE.Mesh(new THREE.PlaneGeometry(6.4,2.0),new THREE.MeshBasicMaterial({map:tex})); sg.position.set(px,H+5.0,pz); sg.rotation.y=Math.atan2(Math.sin(ar),-Math.cos(ar)); grp.add(sg);
+        const bk=new THREE.Mesh(new THREE.PlaneGeometry(6.4,2.0),new THREE.MeshBasicMaterial({color:0x2a3a30})); bk.position.set(px+Math.cos(ar)*0+(-Math.sin(ar))*0.03,H+5.0,pz+Math.cos(ar)*0.03); bk.rotation.y=sg.rotation.y+Math.PI; grp.add(bk); };
+      let n=0; for(const s0 of HW.A){ if(s0.d>0) continue; n++; const top=s0.a-HW.span, nm=zoneOf(s0.a-HW.span*0.15); HW.exits=(HW.exits||[]).concat([{n,nm,a:s0.a}]); gantry(top-34,n,nm,true); gantry(top-2.5,n,nm,false); } }
     MIL.solids=MIL.solids.filter(o=>!hwRamp(o.x,o.z,o.r+1.2)); MIL.solids.push(...isl); }
   // ---------- DETTAGLI DI STRADA come a Borgo Karma (28/11 sera): caditoie lungo i marciapiedi, tombini, segni di frenata, cassonetti e scatoloni ----------
   { const dec=(w,d,x,y,z,yaw,col)=>box(w,0.02,d,x,y,z,col,yaw,'mark');
@@ -5066,7 +5084,7 @@ function hwRo(t){ if(t<0.2) return 246.4; if(t<0.3) return 246.4-(246.4-244)*(t-
 function hwRamp(x,z,pad=0){ const dx=x-MIL.X, dz=z-MIL.Z, r=Math.hypot(dx,dz); if(r<234.3-pad||r>HW.R0+pad) return null; const a=Math.atan2(dz,dx)*180/Math.PI; for(let i=0;i<HW.A.length;i++){ const t=((((HW.A[i].d*(a-HW.A[i].a))%360)+360)%360)/HW.span; if(t>1) continue; if(r>=hwRi(t)-pad&&r<=hwRo(t)+pad) return {i,t,r}; } return null; }
 function hwGround(x,z){ if(!MIL.on||HW.L==='g') return null; const r=Math.hypot(x-MIL.X,z-MIL.Z); if(r<235||r>HW.R1+2) return null; if(HW.L==='d'&&r>HW.R0-1.6) return HW.H; if(r>HW.R0-0.5){ const q0=hwRamp(x,z,0.3); if(!q0||q0.t>=0.7) return HW.H; } const q=hwRamp(x,z,1.2); if(q) return hwH(q.t); return null; }
 function hwCorr(x,z){ const [r,a]=milPolar(x,z), ang=c=>Math.abs((((a-c)%360)+540)%360-180)*Math.PI/180*r; if(x<MIL.X&&Math.abs(z-MIL.Z)<8.5&&r<425) return true; if(ang(-152.1)<5.5&&r<300) return true; if(MIL.stadium&&Math.hypot(x-MIL.stadium[0],z-MIL.stadium[1])<50) return true; if(ang(105)<3.5||ang(127.8)<3.5) return r<HW.R1+6; return false; }
-function hwCars(dt){ if(!HW.made){ HW.made=true; const MF=['berlina','suv','wagon','citycar','sportiva','furgone','camion','berlina','taxi','wagon','bus','suv']; const LN=[[248.8,1,12],[251.75,1,15.5],[254.7,1,19],[258.3,-1,12],[261.25,-1,15.5],[264.2,-1,19]], per=ECO?6:10; let k=0; const W0=ECO?170:260, pa0=Math.atan2((player.veh?player.veh.z:player.pos.z)-MIL.Z,(player.veh?player.veh.x:player.pos.x)-MIL.X); /* 05/12 Teo: «fanne abbastanza da fare la chicane tra di loro» */
+function hwCars(dt){ if(!HW.made){ HW.made=true; const MF=['berlina','suv','wagon','citycar','sportiva','furgone','camion','berlina','taxi','wagon','bus','suv']; const LN=[[248.8,1,12],[251.75,1,15.5],[254.7,1,19],[258.3,-1,12],[261.25,-1,15.5],[264.2,-1,19]], per=ECO?4:7; let k=0; const W0=ECO?170:260, pa0=Math.atan2((player.veh?player.veh.z:player.pos.z)-MIL.Z,(player.veh?player.veh.x:player.pos.x)-MIL.X); /* 05/12 Teo: «fanne abbastanza da fare la chicane tra di loro» */
     for(const [li,[r,dir,vm]] of LN.entries()) for(let i=0;i<per;i++){ const V=makeTrafficVehicle(MF[k%MF.length],k+300); MIL.group.add(V.m); if(ECO) V.m.traverse(o=>{ o.castShadow=false; }); HW.cars.push({...V,r,dir,li,vmax:vm*(0.88+((k*0.61)%1)*0.24),sp:vm,a:pa0+((i+0.3+((k*0.37)%1)*0.4)/per*2-1)*W0/r,x:0,z:0,yaw:0,hit:0}); k++; } }
   /* chi sta davanti nella stessa corsia: si rallenta per non tamponarlo */
   /* traffico "a finestra": le auto restano entro ~170 m (telefono) / 260 m (PC) da te lungo l'anello; chi esce dalla finestra rientra dall'altra parte, così sono fitte dove sei e poche in tutto */
@@ -5079,9 +5097,9 @@ function hwCars(dt){ if(!HW.made){ HW.made=true; const MF=['berlina','suv','wago
   for(const b of HW.arms){ const near=v&&(b.x-px)**2+(b.z-pz)**2<120; b.lift+=((near?1.35:0)-b.lift)*Math.min(1,dt*4); b.p.rotation.z=b.lift; } }
 function hwNearTop(x,z){ const a=Math.atan2(z-MIL.Z,x-MIL.X)*180/Math.PI; return HW.A.some(s0=>{ const t=((((s0.d*(a-s0.a))%360)+360)%360)/HW.span; return t>=0.7&&t<=1.15; }); }
 function hwCheck(x,z,L0){ const r=Math.hypot(x-MIL.X,z-MIL.Z), q=hwRamp(x,z); if(L0==='d'&&!q) HW.lt=1; let ok=true, L=L0;
-  if(L==='g'){ if(q){ if(q.t>=0.08) ok=false; else L='r'; } else if(r>HW.R0-0.6&&!hwCorr(x,z)) ok=false; }
+  if(L==='g'){ if(q){ if(q.t>=0.08||HW.A[q.i].d<0) ok=false; else L='r'; } /* 05/12 Teo: niente contromano: dalla strada si sale solo dalle entrate */ else if(r>HW.R0-0.6&&!hwCorr(x,z)) ok=false; }
   else if(L==='r'){ if(q){ if(q.t>=0.72&&r>HW.R0-0.3) L='d'; } else if(HW.lt<0.08&&r<HW.R0-0.6) L='g'; else if(HW.lt>=0.7&&r>=HW.R0-0.5&&r<=HW.R1-0.6) L='d'; else ok=false; }
-  else { if(r<HW.R0+0.45){ const q2=hwRamp(x,z,0.6); if(q2&&q2.t>=0.72&&r<HW.R0-0.2){ L='r'; HW.lt=q2.t; } else if(!(hwNearTop(x,z)&&r>=HW.R0-0.7)) ok=false; } else if(r>HW.R1-0.55||Math.abs(r-HW.RM)<0.8) ok=false; }
+  else { if(r<HW.R0+0.45){ const q2=hwRamp(x,z,0.6); if(q2&&q2.t>=0.72&&r<HW.R0-0.2&&HW.A[q2.i].d<0){ L='r'; HW.lt=q2.t; } else if(!(hwNearTop(x,z)&&r>=HW.R0-0.7&&!(q2&&HW.A[q2.i].d>0&&r<HW.R0-0.2))) ok=false; } else if(r>HW.R1-0.55||Math.abs(r-HW.RM)<0.8) ok=false; }
   if(ok&&L==='d'&&player.veh){ for(const c of HW.cars) if((c.x-x)**2+(c.z-z)**2<7){ ok=false; c.hit=1.2; break; } }
   return ok?{L,q,r}:null; }
 function hwStep(dt){ if(!MIL.on) return; try{ hwCars(dt); }catch(e){ console.warn('tangenziale',e); } if(HOME.active||DRONE.on||CANIM.on||player.taxi) return;
