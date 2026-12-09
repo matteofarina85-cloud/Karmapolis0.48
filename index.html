@@ -68,7 +68,7 @@ html body #dash .dcol{border-left:2px solid rgba(255,255,255,.12)!important;bord
 html body #dash #hornBtn{background:radial-gradient(circle at 35% 30%,#ffffff 0%,#d7dce2 30%,#8d949e 70%,#c9ced5 100%)!important;border:2px solid #5c636d!important;box-shadow:0 0 0 2px #e9edf2,0 3px 0 #1a1d22,inset 0 -3px 6px rgba(0,0,0,.35)!important}
 html body #dash #hornBtn:active{background:radial-gradient(circle at 50% 45%,#ffe58a 0%,#ffd84d 60%,#c9a227 100%)!important;transform:translateY(2px)}
 html body #dash.on.foot{border-radius:18px}
-html body #dash.on{transform:translateX(-50%) scale(1.15);transform-origin:50% 100%} /* 09/12 Teo «un po' più grosso» */
+html body #dash.on{transform:translateX(-50%) scale(1.09);transform-origin:50% 100%}#msg:empty{display:none} /* 09/12 Teo «un po' più grosso» */
 @media (orientation:landscape) and (max-height:380px){ html body #dash.on{transform:translateX(-50%) scale(1.05)} }
 html body.tdrv #fps{bottom:calc(124px + env(safe-area-inset-bottom,0px))!important}html body #dash .spd small{bottom:0!important}html body #dash .spd b{bottom:9px!important}
 
@@ -530,7 +530,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.159.4</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.159.5</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -559,7 +559,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.159.4',d:'9 dicembre',t:['🚌 La trasparenza vale solo per palazzi, alberi e tettoie: i veicoli davanti alla telecamera non diventano più trasparenti']},
+ {v:'0.159.5',d:'9 dicembre',t:['🚗 Cruscotto un pochino più piccolo','🏙️ Il messaggio di benvenuto a Milanopolis sparisce dopo 12 secondi','📺 La nuvoletta «Tocca la TV: addestramento!» non compare più a chi ha finito l\'addestramento']},
+{v:'0.159.4',d:'9 dicembre',t:['🚌 La trasparenza vale solo per palazzi, alberi e tettoie: i veicoli davanti alla telecamera non diventano più trasparenti']},
 {v:'0.159.3',d:'9 dicembre',t:['🚗 Cruscotto un po\' più grande','🎥 In auto veloce la telecamera si allontana meno (con la nebbia si vede meglio)']},
 {v:'0.159.2',d:'9 dicembre',t:['🚗 Cruscotto cromato: plancia scura con bordo cromato, anelli cromati attorno al tachimetro e al clacson']},
 {v:'0.159.1',d:'9 dicembre',t:['🚗 Cruscotto riordinato: tachimetro, benzina e danni, clacson in tre parti ben separate e più grandi','📯 Il tuo clacson si sente molto di più']},
@@ -2008,7 +2009,7 @@ function enterMilano(foot){ HW.L='g'; HW.last=null; HW.lq=null; HW.rd=0; FPSG.gr
   controls.ready=false; controls.zoom=Math.min(0.74,ZOOM_DEF); syncCar(); const c=foot?null:carV(); if(foot){ const cv=carV(); if(cv) cv.group.visible=false; player.pos.set(MIL.X-46,0.15,MIL.Z+8); holder.position.copy(player.pos); } else if(c){ c.x=MIL.X-299; c.z=MIL.Z+4; c.yaw=Math.PI/2; c.speed=0; c.lastG=null; c.group.position.set(c.x,0,c.z); c.group.rotation.set(0,c.yaw,0); c.group.visible=true; player.pos.set(c.x,0.15,c.z+1.6); holder.position.copy(player.pos); enter(c); }
   else if(!foot){ player.pos.set(MIL.X-299,0.15,MIL.Z+4); holder.position.copy(player.pos); }
   try{ setWorld(true); if(gameOver||HOME.pendingLevel){ HOME.pendingLevel=false; const k=c?{x:c.x,z:c.z,yaw:c.yaw}:null; document.getElementById('restart').click(); if(c&&k){ c.x=k.x; c.z=k.z; c.yaw=k.yaw; c.group.position.set(c.x,0,c.z); c.group.rotation.set(0,c.yaw,0); c.group.visible=true; player.pos.set(c.x,0.15,c.z+1.6); enter(c); } } compassEl.hidden=false; document.getElementById('greyHud').hidden=false; }catch(e){ console.warn('Milanopolis gioco',e); }
-  copMsgT=8; msg.innerHTML='🏙️ <b>Benvenuto a Milanopolis!</b> Qui si gioca come a Borgo Karma: il <b>Grigio</b> sta nascendo nei quartieri intorno al <b>Duomo</b>, guarda la bussola. In piazza del Duomo si entra solo a piedi o in monopattino. 🏠 per tornare a casa.'; }
+  copMsgT=8; msg.innerHTML='🏙️ <b>Benvenuto a Milanopolis!</b> Qui si gioca come a Borgo Karma: il <b>Grigio</b> sta nascendo nei quartieri intorno al <b>Duomo</b>, guarda la bussola. In piazza del Duomo si entra solo a piedi o in monopattino. 🏠 per tornare a casa.'; setTimeout(()=>{ if(msg.innerHTML.indexOf('Benvenuto a Milanopolis')>=0) msg.innerHTML=''; },12000); /* 09/12 Teo: il benvenuto occupa troppo schermo, dopo 12 s sparisce */ }
 const MIL_FUEL=10, MIL_LV=5; /* 04/12 Teo: Milanopolis si sblocca dal livello 5 (prima 15) */ // Milanopolis si sblocca al livello 15 (Teo, 27/11) // il viaggio costa il 10% di benzina (da tarare)
 function milLights(dt){ if(!MIL.lens) return; MIL.lightT=(MIL.lightT+dt)%24; const t=MIL.lightT, ph=t<10?'Ag':t<12?'Ay':t<22?'Bg':'By'; MIL.phase=ph; // 10 s verde, 2 s giallo per gruppo
   const on={Ar:ph[0]!=='A',Ay:ph==='Ay',Ag:ph==='Ag',Br:ph[0]!=='B',By:ph==='By',Bg:ph==='Bg'}, COL={r:0xff3b30,y:0xffc400,g:0x34d158};
@@ -4588,7 +4589,7 @@ function trShow(){ const S=TRS[TR.step]; TRD.title.textContent=S.t; trNum(); if(
   if(S.last){ trMsgEl.hidden=true; trMsgT=0; } { const jy=document.getElementById('joy'), jr=jy&&jy.offsetParent!==null?bcr(jy):null; TRD.card.style.maxHeight=Math.max(150,(jr?jr.top-22:innerHeight-120)-(parseFloat(getComputedStyle(TRD.card).top)||8))+'px'; }
   TRD.btns.innerHTML=S.last?'<button id="trPlay" type="button">▶ Gioca liv. '+LV.n+'</button><button id="trHome" class="ghost" type="button">🏠 Casa</button>':!S.ok?'<button id="trNext" type="button">Avanti ▶</button>':S.skip?'<button id="trNext" class="ghost" type="button">Salta ▶</button>':'';
   TRD.card.hidden=false; TRD.card.classList.remove('pop'); void TRD.card.offsetWidth; TRD.card.classList.add('pop'); }
-function trGo(i){ const P=TRS[TR.step]; if(P&&P.end) P.end(); TR.step=i; TR.done=false; TR.wait=0; const S=TRS[i]; if(S.go) S.go(); trShow(); sfx('pick');
+function trGo(i){ const P=TRS[TR.step]; if(P&&P.end) P.end(); TR.step=i; if(i>=TRS.length-1){ try{ localStorage.setItem('karmapolis_addestr_fine','1'); }catch(e){} TVHINT.seen=true; } /* 09/12 Teo: la nuvoletta della TV non torna a chi ha finito l'addestramento */ TR.done=false; TR.wait=0; const S=TRS[i]; if(S.go) S.go(); trShow(); sfx('pick');
   /* zoomata sull'obiettivo (Teo, 27/11: "frecce, indicatori e zoomate sugli obiettivi") */ const t=S.tgt?S.tgt():null; if(t&&S.zoom!==0){ const x=Array.isArray(t)?t[0]:t.x, z=Array.isArray(t)?t[1]:t.z; if(x!==undefined && Math.hypot(x-player.pos.x,z-player.pos.z)>2.5) camFocus(x,z,S.zt||2.2,S.zoom||(Array.isArray(t)?0.42:0.34)); } }
 TRD.btns.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.id==='trNext') trGo(TR.step+1); else if(b.id==='trPlay'){ trainStop(); document.getElementById('restart').click(); copMsgT=4; msg.innerHTML='🎯 <b>Livello '+LV.n+'</b>: adesso si fa sul serio. Forza!'; } else if(b.id==='trHome') goHome(false); });
 document.getElementById('trExit').onclick=()=>{ if(TOUR.on){ tourEnd(); return; } goHome(false); };
@@ -5700,8 +5701,8 @@ function endTread(fell){ const gain=Math.round(T.pts*(fell?0.5:1)); T.on=false; 
   player.sta=Math.max(0,player.sta-20); saveHome(); copMsgT=5; msg.innerHTML=(fell?'😅 Caduto! Metà punti: ':'💪 <b>Allenamento finito!</b> ')+'cardio <b>+'+gain+'</b> (totale '+HOME.cardio+') → in partita il fiato dura <b>+'+staBonus()+'%</b>.'; }
 // --- giro del mondo in casa
 // 📺 nuvoletta con freccia verso la TV (Teo, 26/11): finché non hai guardato il tutorial almeno una volta
-const TVHINT={el:document.getElementById('tvHint'),seen:false,v:new THREE.Vector3()}; TVHINT.el.addEventListener('click',()=>{ if(HOME.active && !HOME.busy) openTV(); }); // (Teo, 26/11: la nuvoletta deve esserci sempre: ricompare a ogni avvio finché non apri la TV)
-function updateTvHint(){ const el=TVHINT.el; if(!el) return; const show=HOME.active && !TVHINT.seen && !HOME.busy && !HOME.editor && !window.__newsOpen && !TOUR.on && (FIRST.done||!!PNAME.v) && document.getElementById('tourAsk').hidden;
+const TVHINT={el:document.getElementById('tvHint'),seen:false,fine:(()=>{ try{ return localStorage.getItem('karmapolis_addestr_fine')==='1'||localStorage.getItem('karmapolis_addestramento')==='1'; }catch(e){ return false; } })(),v:new THREE.Vector3()}; TVHINT.el.addEventListener('click',()=>{ if(HOME.active && !HOME.busy) openTV(); }); // (Teo, 26/11: la nuvoletta deve esserci sempre: ricompare a ogni avvio finché non apri la TV)
+function updateTvHint(){ const el=TVHINT.el; if(!el) return; const show=HOME.active && !TVHINT.seen && !TVHINT.fine && !HOME.busy && !HOME.editor && !window.__newsOpen && !TOUR.on && (FIRST.done||!!PNAME.v) && document.getElementById('tourAsk').hidden;
   if(!show){ if(el.style.display!=='none') el.style.display='none'; return; }
   const v=TVHINT.v.set(tvScreen.position.x,tvScreen.position.y+0.75,tvScreen.position.z).project(camera); const W=innerWidth, H=innerHeight;
   let x=(v.x*0.5+0.5)*W, y=(-v.y*0.5+0.5)*H; const behind=v.z>1; if(behind){ x=W-x; y=H; }
