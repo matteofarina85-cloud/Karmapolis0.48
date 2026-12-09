@@ -54,6 +54,21 @@ html body #dash #hornBtn{pointer-events:auto;flex:none;width:64px;height:64px;mi
 html body #dash #hornBtn:active{transform:translateY(2px);box-shadow:0 0 0 var(--line)!important;background:#ffd84d!important}
 html body #dash #hornBtn svg{width:100%;height:100%;display:block}
 #dash.foot #hornBtn,#radioCard{display:none!important}
+/* 09/12 Teo «un effetto cromato, come il cruscotto della macchina»: plancia scura con bordo cromato, anelli cromati attorno al tachimetro e al clacson */
+html body #dash.on{border:3px solid transparent;background:radial-gradient(120% 90% at 50% 0%,#3a404a 0%,#22262d 55%,#15181d 100%) padding-box,linear-gradient(180deg,#ffffff 0%,#c9ced6 18%,#7d848f 40%,#eef1f5 55%,#8a919c 75%,#d9dde3 100%) border-box;box-shadow:0 3px 0 #1a1d22,0 6px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -6px 12px rgba(0,0,0,.45)}
+html body #dash .spd{border-radius:50%!important;background:radial-gradient(circle at 50% 60%,#1d2026 0%,#0f1114 70%)!important;box-shadow:0 0 0 3px #9aa1ab,0 0 0 4px #e9edf2,0 0 0 5px #6b727c,inset 0 2px 6px rgba(0,0,0,.6)!important;width:96px!important;height:66px!important;border-radius:48px 48px 14px 14px!important}
+html body #dash .spd svg{width:96px!important;height:66px!important}
+html body #dash .spd b{color:#f4f6f8!important;text-shadow:0 0 6px rgba(120,200,255,.55)}
+html body #dash .spd small{color:#cfd6df;opacity:.8}
+html body #dash #dashNeedle{stroke:#ff5a3d}html body #dash .spd circle{fill:#e9edf2}
+html body #dash .spd path:first-child{stroke:#3b414b}
+html body #dash .fuel{color:#eef2f6!important}
+html body #dash .fuel .bar{border:2px solid #b9c0c9!important;background:#0f1114!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.7)}
+html body #dash .dcol{border-left:2px solid rgba(255,255,255,.12)!important;border-right:2px solid rgba(255,255,255,.12)!important}
+html body #dash #hornBtn{background:radial-gradient(circle at 35% 30%,#ffffff 0%,#d7dce2 30%,#8d949e 70%,#c9ced5 100%)!important;border:2px solid #5c636d!important;box-shadow:0 0 0 2px #e9edf2,0 3px 0 #1a1d22,inset 0 -3px 6px rgba(0,0,0,.35)!important}
+html body #dash #hornBtn:active{background:radial-gradient(circle at 50% 45%,#ffe58a 0%,#ffd84d 60%,#c9a227 100%)!important;transform:translateY(2px)}
+html body #dash.on.foot{border-radius:18px}
+
 html body #fps{left:calc(50% + 230px)!important}html body.tdrv #fps{left:50%!important;bottom:calc(98px + env(safe-area-inset-bottom,0px))!important}
 body.tdrv #tdGas{top:auto!important;bottom:calc(62px + env(safe-area-inset-bottom,0px))!important;right:calc(env(safe-area-inset-right,0px) + 118px)!important;width:92px!important;height:128px!important}
 body.tdrv #hbBtn{top:auto!important;bottom:calc(68px + env(safe-area-inset-bottom,0px))!important;right:calc(env(safe-area-inset-right,0px) + 16px)!important;width:94px!important;height:94px!important}
@@ -512,7 +527,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.159.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.159.2</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -541,7 +556,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.159.1',d:'9 dicembre',t:['🚗 Cruscotto riordinato: tachimetro, benzina e danni, clacson in tre parti ben separate e più grandi','📯 Il tuo clacson si sente molto di più']},
+ {v:'0.159.2',d:'9 dicembre',t:['🚗 Cruscotto cromato: plancia scura con bordo cromato, anelli cromati attorno al tachimetro e al clacson']},
+{v:'0.159.1',d:'9 dicembre',t:['🚗 Cruscotto riordinato: tachimetro, benzina e danni, clacson in tre parti ben separate e più grandi','📯 Il tuo clacson si sente molto di più']},
 {v:'0.159.0',d:'9 dicembre',t:['🚗 Nuovo cruscotto unico al centro, solo in auto: tachimetro, benzina, danni e il pulsante del clacson (disegnato) sulla destra','📱 In auto sul telefono: Gas e Freno più in basso, Scendi tondo e grande sopra il Freno','⭐ Le stelle della polizia tornano al centro, sotto la barra del focolaio']},
 {v:'0.158.3',d:'9 dicembre',t:['🎥 Quando un palazzo ti copre la telecamera si gira un po\' più lentamente']},
 {v:'0.158.2',d:'9 dicembre',t:['🎥 Telecamera un po\' più vicina','🏢 Quando passi dietro a un palazzo la telecamera si gira subito dalla parte opposta (resta anche la trasparenza)','🏷️ Tolto il tuo nome sopra la testa']},
