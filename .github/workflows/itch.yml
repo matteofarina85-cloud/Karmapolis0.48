@@ -1,0 +1,26 @@
+name: Carica su itch.io
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  itch:
+    runs-on: ubuntu-latest
+    if: ${{ vars.ITCH_USER != '' && vars.ITCH_GAME != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepara la cartella del gioco
+        run: |
+          mkdir -p build
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'strumenti' --exclude 'build' ./ build/
+          VER=$(grep -o 'Karmapolis [0-9.]*</h1>' index.html | head -1 | sed 's/Karmapolis //; s/<\/h1>//')
+          echo "VER=$VER" >> $GITHUB_ENV
+      - name: Scarica butler
+        run: |
+          curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butlerbin
+          chmod +x butlerbin/butler
+      - name: Carica
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: ./butlerbin/butler push build "${{ vars.ITCH_USER }}/${{ vars.ITCH_GAME }}:html5" --userversion "$VER"
