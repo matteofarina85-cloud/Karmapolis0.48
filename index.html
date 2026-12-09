@@ -37,23 +37,30 @@
 </style>
 <script>(function(){ function v(){ var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight; document.documentElement.style.setProperty('--vh',(h/100)+'px'); } v(); addEventListener('resize',v); addEventListener('orientationchange',function(){ setTimeout(v,300); }); if(window.visualViewport) visualViewport.addEventListener('resize',v); })();</script>
 <style id="hud0158">
-/* 09/12 Teo (bozza F4, clacson a destra): cruscotto unico al centro con tachimetro, benzina, danni e clacson; Gas/Freno più in basso, Scendi tondo e grande; stelle al centro sotto la barra del focolaio */
-#dash.on{background:var(--paper);border:2.5px solid var(--line);border-radius:60px 60px 22px 22px;box-shadow:3px 3px 0 var(--line);padding:6px 10px 6px 12px;align-items:center;gap:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}
-#dash.on.foot{border-radius:18px;padding:4px 8px}
-#dash .spd,#dash .fuel{border:0!important;box-shadow:none!important;background:none!important}
-#dash .fuel{padding:2px!important}#dash .dcol{gap:2px!important}
-html body #dash .spd svg{top:-10px!important}html body #dash .spd b{bottom:4px!important;font-size:17px!important}html body #dash .spd small{bottom:-3px!important}
-#dash #hornBtn{pointer-events:auto;flex:none;width:58px;height:58px;min-width:0;border-radius:50%;background:#f4f1ea!important;color:var(--ink)!important;border:2.5px solid var(--line)!important;box-shadow:2px 2px 0 var(--line)!important;padding:8px!important;margin:0;font-size:0;line-height:0;display:block}
-#dash #hornBtn:active{transform:translateY(2px);box-shadow:0 0 0 var(--line)!important;background:#ffd84d!important}
-#dash #hornBtn svg{width:100%;height:100%;display:block}
+/* 09/12 Teo (bozza F4, clacson a destra) + 09/12 sera «sistemali meglio, anche a livello di grandezza»: cruscotto unico diviso in 3 settori uguali in altezza (tachimetro | benzina e danni | clacson) con separatori sottili */
+html body #dash.on{background:var(--paper);border:2.5px solid var(--line);border-radius:56px 56px 20px 20px;box-shadow:3px 3px 0 var(--line);padding:6px 10px 6px 14px;align-items:center;gap:0;bottom:calc(8px + env(safe-area-inset-bottom,0px));height:84px;box-sizing:border-box}
+html body #dash.on.foot{border-radius:18px;padding:4px 10px;height:auto}
+html body #dash .spd,html body #dash .fuel{border:0!important;box-shadow:none!important;background:none!important}
+html body #dash .spd{width:104px!important;height:66px!important;flex:none}
+html body #dash .spd svg{width:104px!important;height:66px!important;top:-6px!important}
+html body #dash .spd b{bottom:6px!important;font-size:18px!important}
+html body #dash .spd small{bottom:-4px!important;font-size:9px!important}
+html body #dash .dcol{gap:8px!important;padding:0 14px;margin:0 12px;border-left:2px solid rgba(42,34,51,.14);border-right:2px solid rgba(42,34,51,.14);align-self:stretch;justify-content:center}
+html body #dash.foot .dcol{border:0;margin:0;padding:0}
+html body #dash .fuel{padding:0!important;font-size:14px!important;gap:7px!important}
+html body #dash .fuel .bar{width:96px!important;height:14px!important}
+html body #dash .fuel span:last-child{min-width:38px;text-align:right}
+html body #dash #hornBtn{pointer-events:auto;flex:none;width:64px;height:64px;min-width:0;border-radius:50%;background:#fff3c4!important;color:var(--ink)!important;border:2.5px solid var(--line)!important;box-shadow:2px 3px 0 var(--line)!important;padding:9px!important;margin:0;font-size:0;line-height:0;display:block}
+html body #dash #hornBtn:active{transform:translateY(2px);box-shadow:0 0 0 var(--line)!important;background:#ffd84d!important}
+html body #dash #hornBtn svg{width:100%;height:100%;display:block}
 #dash.foot #hornBtn,#radioCard{display:none!important}
-html body #fps{left:calc(50% + 200px)!important}
+html body #fps{left:calc(50% + 230px)!important}html body.tdrv #fps{left:50%!important;bottom:calc(98px + env(safe-area-inset-bottom,0px))!important}
 body.tdrv #tdGas{top:auto!important;bottom:calc(62px + env(safe-area-inset-bottom,0px))!important;right:calc(env(safe-area-inset-right,0px) + 118px)!important;width:92px!important;height:128px!important}
 body.tdrv #hbBtn{top:auto!important;bottom:calc(68px + env(safe-area-inset-bottom,0px))!important;right:calc(env(safe-area-inset-right,0px) + 16px)!important;width:94px!important;height:94px!important}
 body.tdrv #hbBtn span{font-size:8px;line-height:1.1}
 body.tdrv #actCard{position:fixed!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;top:auto!important;left:auto!important;right:calc(env(safe-area-inset-right,0px) + 16px)!important;bottom:calc(176px + env(safe-area-inset-bottom,0px))!important}
 body.tdrv #act{width:94px;height:94px;border-radius:50%;font-size:16px;padding:0 6px;white-space:normal;line-height:1.1}
-@media (orientation:landscape) and (max-height:380px){ body.tdrv #tdGas{width:72px!important;height:98px!important;right:calc(env(safe-area-inset-right,0px) + 96px)!important;bottom:calc(52px + env(safe-area-inset-bottom,0px))!important} body.tdrv #hbBtn{width:74px!important;height:74px!important;bottom:calc(56px + env(safe-area-inset-bottom,0px))!important} body.tdrv #actCard{bottom:calc(140px + env(safe-area-inset-bottom,0px))!important} body.tdrv #act{width:74px;height:74px;font-size:13px} #dash #hornBtn{width:46px;height:46px;padding:6px!important} html body #fps{left:calc(50% + 170px)!important} }
+@media (orientation:landscape) and (max-height:380px){ body.tdrv #tdGas{width:72px!important;height:98px!important;right:calc(env(safe-area-inset-right,0px) + 96px)!important;bottom:calc(52px + env(safe-area-inset-bottom,0px))!important} body.tdrv #hbBtn{width:74px!important;height:74px!important;bottom:calc(56px + env(safe-area-inset-bottom,0px))!important} body.tdrv #actCard{bottom:calc(140px + env(safe-area-inset-bottom,0px))!important} body.tdrv #act{width:74px;height:74px;font-size:13px} html body #dash.on{height:66px;padding:4px 8px 4px 10px} html body #dash .spd,html body #dash .spd svg{width:84px!important;height:54px!important} html body #dash .fuel .bar{width:70px!important;height:11px!important} html body #dash .fuel{font-size:12px!important} html body #dash .dcol{gap:5px!important;padding:0 10px;margin:0 8px} html body #dash #hornBtn{width:50px;height:50px;padding:7px!important} html body #fps{left:calc(50% + 185px)!important} html body.tdrv #fps{left:50%!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important} }
 </style>
 </head>
 <body>
@@ -505,7 +512,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.159.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.159.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -534,7 +541,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.159.0',d:'9 dicembre',t:['🚗 Nuovo cruscotto unico al centro, solo in auto: tachimetro, benzina, danni e il pulsante del clacson (disegnato) sulla destra','📱 In auto sul telefono: Gas e Freno più in basso, Scendi tondo e grande sopra il Freno','⭐ Le stelle della polizia tornano al centro, sotto la barra del focolaio']},
+ {v:'0.159.1',d:'9 dicembre',t:['🚗 Cruscotto riordinato: tachimetro, benzina e danni, clacson in tre parti ben separate e più grandi','📯 Il tuo clacson si sente molto di più']},
+{v:'0.159.0',d:'9 dicembre',t:['🚗 Nuovo cruscotto unico al centro, solo in auto: tachimetro, benzina, danni e il pulsante del clacson (disegnato) sulla destra','📱 In auto sul telefono: Gas e Freno più in basso, Scendi tondo e grande sopra il Freno','⭐ Le stelle della polizia tornano al centro, sotto la barra del focolaio']},
 {v:'0.158.3',d:'9 dicembre',t:['🎥 Quando un palazzo ti copre la telecamera si gira un po\' più lentamente']},
 {v:'0.158.2',d:'9 dicembre',t:['🎥 Telecamera un po\' più vicina','🏢 Quando passi dietro a un palazzo la telecamera si gira subito dalla parte opposta (resta anche la trasparenza)','🏷️ Tolto il tuo nome sopra la testa']},
 {v:'0.158.1',d:'9 dicembre',t:['✨ Bagliori del sole sulle carrozzerie ridotti al minimo: al massimo 3, piccoli e appena accennati']},
@@ -6489,7 +6497,8 @@ document.getElementById('droneOff').onclick=()=>droneSet(false);
 addEventListener('keydown',e=>{ if(DRONE.on&&e.code==='Escape') droneSet(false); });
 // 📯 CLACSON (Teo, 29/11): serve agli incroci (ferma le auto che stanno per svoltare) e a far spostare i pedoni. In tutte le città.
 const HORN={cd:0};
-function playerHorn(){ const v=player.veh; if(!v||HORN.cd>0) return; HORN.cd=1.2; try{ audioInit(); if(AUD.ready&&soundOn){ horn(0); setTimeout(()=>horn(0),160); } }catch(e){} rumble(0.2,0.35,120);
+function myHorn(len){ const t=AC.currentTime+0.01, lp=AC.createBiquadFilter(), g=AC.createGain(); lp.type='lowpass'; lp.frequency.value=2600; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.16,t+0.015); g.gain.setValueAtTime(0.16,t+len); g.gain.exponentialRampToValueAtTime(0.0001,t+len+0.08); lp.connect(g); g.connect(AUD.master); for(const f of [415,523]){ const o=AC.createOscillator(); o.type='sawtooth'; o.frequency.value=f; o.connect(lp); o.start(t); o.stop(t+len+0.1); } } /* 09/12 Teo «il clacson fallo più alto, non si sente»: il clacson del giocatore ha un suono suo, circa 13 volte più forte del clacson del traffico (che passa dal volume dei rumori di fondo) */
+function playerHorn(){ const v=player.veh; if(!v||HORN.cd>0) return; HORN.cd=1.2; try{ audioInit(); if(AUD.ready&&soundOn){ myHorn(0.26); setTimeout(()=>myHorn(0.4),330); } }catch(e){} rumble(0.2,0.35,120);
   const fx=Math.sin(v.yaw)*Math.sign(v.speed||1), fz=Math.cos(v.yaw)*Math.sign(v.speed||1); let nc=0, np=0;
   /* 📯 05/12 Teo: «se passo a un incrocio e arriva un autobus da destra, suono e lui si deve fermare; i passanti si spostano»: si fermano per 3,5 s tutti i veicoli entro 38 m che stanno venendo verso di te o verso l'incrocio dove sei (anche già in curva) */
   const towardMe=(cx,cz,cyaw)=>{ const dx=v.x-cx, dz=v.z-cz, d=Math.hypot(dx,dz); if(d>38||d<1) return false; return (Math.sin(cyaw)*dx+Math.cos(cyaw)*dz)/d>0.35; };
