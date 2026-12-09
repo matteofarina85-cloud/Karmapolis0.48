@@ -68,6 +68,9 @@ html body #dash .dcol{border-left:2px solid rgba(255,255,255,.12)!important;bord
 html body #dash #hornBtn{background:radial-gradient(circle at 35% 30%,#ffffff 0%,#d7dce2 30%,#8d949e 70%,#c9ced5 100%)!important;border:2px solid #5c636d!important;box-shadow:0 0 0 2px #e9edf2,0 3px 0 #1a1d22,inset 0 -3px 6px rgba(0,0,0,.35)!important}
 html body #dash #hornBtn:active{background:radial-gradient(circle at 50% 45%,#ffe58a 0%,#ffd84d 60%,#c9a227 100%)!important;transform:translateY(2px)}
 html body #dash.on.foot{border-radius:18px}
+html body #dash.on{transform:translateX(-50%) scale(1.15);transform-origin:50% 100%} /* 09/12 Teo «un po' più grosso» */
+@media (orientation:landscape) and (max-height:380px){ html body #dash.on{transform:translateX(-50%) scale(1.05)} }
+html body.tdrv #fps{bottom:calc(124px + env(safe-area-inset-bottom,0px))!important}html body #dash .spd small{bottom:0!important}html body #dash .spd b{bottom:9px!important}
 
 html body #fps{left:calc(50% + 230px)!important}html body.tdrv #fps{left:50%!important;bottom:calc(98px + env(safe-area-inset-bottom,0px))!important}
 body.tdrv #tdGas{top:auto!important;bottom:calc(62px + env(safe-area-inset-bottom,0px))!important;right:calc(env(safe-area-inset-right,0px) + 118px)!important;width:92px!important;height:128px!important}
@@ -527,7 +530,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.159.2</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.159.4</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -556,7 +559,9 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.159.2',d:'9 dicembre',t:['🚗 Cruscotto cromato: plancia scura con bordo cromato, anelli cromati attorno al tachimetro e al clacson']},
+ {v:'0.159.4',d:'9 dicembre',t:['🚌 La trasparenza vale solo per palazzi, alberi e tettoie: i veicoli davanti alla telecamera non diventano più trasparenti']},
+{v:'0.159.3',d:'9 dicembre',t:['🚗 Cruscotto un po\' più grande','🎥 In auto veloce la telecamera si allontana meno (con la nebbia si vede meglio)']},
+{v:'0.159.2',d:'9 dicembre',t:['🚗 Cruscotto cromato: plancia scura con bordo cromato, anelli cromati attorno al tachimetro e al clacson']},
 {v:'0.159.1',d:'9 dicembre',t:['🚗 Cruscotto riordinato: tachimetro, benzina e danni, clacson in tre parti ben separate e più grandi','📯 Il tuo clacson si sente molto di più']},
 {v:'0.159.0',d:'9 dicembre',t:['🚗 Nuovo cruscotto unico al centro, solo in auto: tachimetro, benzina, danni e il pulsante del clacson (disegnato) sulla destra','📱 In auto sul telefono: Gas e Freno più in basso, Scendi tondo e grande sopra il Freno','⭐ Le stelle della polizia tornano al centro, sotto la barra del focolaio']},
 {v:'0.158.3',d:'9 dicembre',t:['🎥 Quando un palazzo ti copre la telecamera si gira un po\' più lentamente']},
@@ -936,6 +941,9 @@ vec3 paintDetail(vec3 c,vec3 n,vec3 wp){ float lum=dot(c,vec3(0.3,0.59,0.11)); f
 `;
 /* 🏢 09/12 Teo: «se proprio c'è il palazzo che si para davanti fallo diventare trasparente»: tutto quello che sta tra la telecamera e il giocatore (palazzi, alberi, tettoie) si «buca» a puntini, a 1,2 m da terra in su */
 const CUTU={p:{value:new THREE.Vector3()},r:{value:0}};
+/* 09/12 Teo: «il trucchetto della trasparenza non farlo attraverso i veicoli»: le parti dei veicoli spengono il taglio mentre vengono disegnate */
+const VROOTS=new Set(); let ncSave=0; function ncB(){ ncSave=CUTU.r.value; CUTU.r.value=0; } function ncA(){ CUTU.r.value=ncSave; }
+let ncT=0; function ncTag(dt){ if((ncT-=dt)>0) return; ncT=1; for(const r of VROOTS) r.traverse(o=>{ if(o.isMesh&&!o.isSkinnedMesh&&!o.userData.nc){ o.userData.nc=1; o.onBeforeRender=ncB; o.onAfterRender=ncA; } }); }
 function richToon(m,spec,paint,wear,refl,ground){ m.onBeforeCompile=sh=>{ sh.uniforms.uCutP=CUTU.p; sh.uniforms.uCutR=CUTU.r; if(ground){ sh.uniforms.uGA={value:plainAsph}; sh.uniforms.uGG={value:grassTex}; } if(refl){ sh.uniforms.uEnv=ENVR.u; sh.uniforms.uEnvK=ENVR.k; } sh.uniforms.uRimCol=RIM.uRimCol; sh.uniforms.uGrey=GREYU.uGrey; sh.uniforms.uGO=GREYU.uGO; sh.uniforms.uComic=COMIC.uComic; sh.uniforms.uPx=COMIC.uPx; sh.uniforms.uComicA=COMIC.uComicA;
     sh.vertexShader='varying vec3 vWP; varying vec3 vWN; uniform vec3 uCutP; varying vec3 vCR; varying vec3 vCC;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vWP=(modelMatrix*vec4(transformed,1.0)).xyz; vWN=normalize(mat3(modelMatrix)*objectNormal); vCR=vWP-uCutP; vCC=cameraPosition-uCutP;');
     if(paint) sh.fragmentShader=PAINT_GLSL+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n diffuseColor.rgb=paintDetail(diffuseColor.rgb,normalize(vWN),vWP);');
@@ -1095,7 +1103,7 @@ const _edV=new THREE.Vector3(); const controls={target:new THREE.Vector3(),look:
     this.target.set(px,py,pz); /* 29/11 Teo: "micro zoom avanti e indietro": l'altezza (cordoli, sospensioni dell'auto) e la velocità ora entrano nella telecamera molto smussate, e il campo visivo non dipende più dalla velocità */ this.sy=this.ready&&this.sy!==undefined?THREE.MathUtils.damp(this.sy,py,3,dt):py; const pyS=this.sy;
     // inquadratura del momento: entra in 0,4 s, resta, esce piano
     this.focusT=Math.max(0,this.focusT-dt); this.fk=THREE.MathUtils.damp(this.fk,this.focusT>0?1:0,this.focusT>0?5:2.2,dt);
-    this.vz=THREE.MathUtils.damp(this.vz||0,v?Math.min(0.34,Math.round(Math.abs(v.speed)/4)*4*0.013):0,0.7,dt); const zBase=Math.min(v?0.9:0.74,Math.min(0.74,this.zoom)+this.vz); // più vai veloce, più la telecamera si allontana (morbida, senza scatti)
+    this.vz=THREE.MathUtils.damp(this.vz||0,v?Math.min(0.2,Math.round(Math.abs(v.speed)/4)*4*0.0085):0,0.7,dt); const zBase=Math.min(v?0.9:0.74,Math.min(0.74,this.zoom)+this.vz); // più vai veloce, più la telecamera si allontana (morbida, senza scatti)
     this.z=THREE.MathUtils.lerp(zBase,this.focusZoom,this.fk); const z=this.z;
     const D=THREE.MathUtils.lerp(6.5,92,z*z), el=THREE.MathUtils.lerp(0.3,0.96,Math.min(1,z*1.7));
     // da vicino la telecamera si mette alle spalle (come prima); da lontano resta ferma a 45° e la giri tu
@@ -2496,7 +2504,7 @@ const V3=THREE.Vector3; const veh=[];
 const qSpin=new THREE.Quaternion(), AX=new V3(1,0,0);
 function makeVehicle(cfg){ const v=Object.assign({group:new THREE.Group(),leanG:new THREE.Group(),body:new THREE.Group(),seat:new THREE.Group(),wheels:[],
     speed:0,steer:0,spin:0,lean:0,pitch:0,pv:0,roll:0,rv:0,sus:0,sv:0,accel:0,yawRate:0,lastG:null},cfg);
-  v.group.rotation.order='YXZ'; v.group.add(v.leanG); v.leanG.add(v.body); v.body.add(v.seat); v.seat.position.set(...cfg.seatPos); scene.add(v.group); veh.push(v); return v; }
+  v.group.rotation.order='YXZ'; v.group.add(v.leanG); v.leanG.add(v.body); v.body.add(v.seat); v.seat.position.set(...cfg.seatPos); scene.add(v.group); veh.push(v); VROOTS.add(v.group); return v; }
 function addWheel(v,obj,parent,front,steerG){ const piv=new THREE.Group(); parent.add(piv); v.group.updateMatrixWorld(true);
   piv.position.copy(parent.worldToLocal(obj.getWorldPosition(new V3()))); piv.attach(obj); v.wheels.push({piv,obj,front,base:obj.quaternion.clone(),steerG}); }
 function vehCircles(v,x,z,yaw){ const s=Math.sin(yaw), c=Math.cos(yaw); return v.circles.map(([cx,cz,r])=>[x+cx*c+cz*s, z-cx*s+cz*c, r]); }
@@ -3084,7 +3092,7 @@ function makeTrafficVehicle(kind,i){ const col=VCOL[(i*5+3)%VCOL.length]; let B,
   const fw=(B.fronts||[]).map(f=>{ const piv=new THREE.Group(); piv.position.set(f.x,f.y,f.z); const w=new THREE.Mesh(wheelGeo(f.r,f.w,B.rim||0),WHEELMAT); w.castShadow=true; piv.add(w); m.add(piv); return {piv,w,r:f.r}; }); m.userData.fw=fw; m.userData.wb=B.wb||2.6;
   addHeadlights(m,B.len,B.w||1.8,B.bike?0.95:kind==='bus'||kind==='camion'?0.85:0.72,!!B.bike);
   if(kind==='moto' && chars&&chars.xlo) try{ addMotoRider(m,i); }catch(e){ console.warn('pilota moto',e); }
-  return {m,kind,len:B.len,vmax:B.vmax,w:B.w,bike:!!B.bike}; }
+  VROOTS.add(m); return {m,kind,len:B.len,vmax:B.vmax,w:B.w,bike:!!B.bike}; }
 const WHEELMAT=toon({vertexColors:true}), WGC={};
 function wheelGeo(r,w,st=0){ const k=r+'_'+w+'_'+st; if(WGC[k]) return WGC[k]; const t=new THREE.CylinderGeometry(r,r,w,16); t.rotateZ(Math.PI/2);
   return WGC[k]=mergeGeometries([paintGeo(t,0x24242a,false),...rimGeos(r,w,st)]); }
@@ -6287,6 +6295,7 @@ const _bcrM=new WeakMap(); function bcr(el){ const now=performance.now(), c=_bcr
 function loop(ts){ if(ts!==undefined && !window.__pause && ts-lastTs<1000/FPS_CAP-1.2){ requestAnimationFrame(loop); return; } if(ts!==undefined) lastTs=ts;
   const dt=Math.min(clock.getDelta(),0.05), t=clock.elapsedTime; try{ pollPad(dt); }catch(e){} try{ updatePhone(dt); }catch(e){ console.warn('telefono',e); } try{ updateFsHint(); }catch(e){} wU.uTime.value=t; wU.uCam.value.copy(camera.position);
   updateLife(t); if(window.__ready && !PORTRAIT_MQ.matches){ updateWorld(dt); try{ hwStep(dt); }catch(e){ console.warn('hw',e); } try{ updateSparks(dt); }catch(e){} }
+  try{ ncTag(dt); }catch(e){}
   { const pv=player.veh, on=window.__ready&&!HOME.active&&!DRONE.on&&!FPV.on; CUTU.r.value=(on&&!window.__nocut)?(pv?0.2:0.14):0; /* mezza apertura del cono di «vista libera» (radianti) */ if(on) CUTU.p.value.set(pv?pv.x:player.pos.x,(pv?pv.group.position.y:player.pos.y)+1.1,pv?pv.z:player.pos.z);
     const zb=DRONE.on; if(ZBTN.on!==zb){ ZBTN.on=zb; for(const id of ['zin','zout']){ const e=document.getElementById(id); if(e) e.style.display=zb?'':'none'; } } } // in verticale sul telefono il gioco resta in pausa
   if(ECO && ((++frameN)%(GFX_MIN?3:2)===0 || (player.veh?Math.abs(player.veh.speed)>3:player.speed>2.2))) renderer.shadowMap.needsUpdate=true; // sul telefono le ombre si ridisegnano a fotogrammi alterni, ma se corri o guidi ogni fotogramma: altrimenti l'ombra del corpo "salta" sulle gambe (le gambe che vibravano)
