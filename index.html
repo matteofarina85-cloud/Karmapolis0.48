@@ -486,7 +486,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.158.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.158.2</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -515,7 +515,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.158.1',d:'9 dicembre',t:['✨ Bagliori del sole sulle carrozzerie ridotti al minimo: al massimo 3, piccoli e appena accennati']},
+ {v:'0.158.2',d:'9 dicembre',t:['🎥 Telecamera un po\' più vicina','🏢 Quando passi dietro a un palazzo la telecamera si gira subito dalla parte opposta (resta anche la trasparenza)','🏷️ Tolto il tuo nome sopra la testa']},
+{v:'0.158.1',d:'9 dicembre',t:['✨ Bagliori del sole sulle carrozzerie ridotti al minimo: al massimo 3, piccoli e appena accennati']},
 {v:'0.158.0',d:'9 dicembre',t:['🚓 Polizia: a Milanopolis le volanti arrivano davvero dove hai combinato il guaio (anche nel giro libero); prima partivano dal Duomo e restavano bloccate','🚶 Più passanti a Milanopolis (130 su PC, 75 sul telefono)','⚡ Più fps: le auto lontane e nascoste si muovono una volta ogni 3 fotogrammi','🪟 PC: i vetri dei palazzi riflettono un cielo semplice, molto più leggero; auto invariate']},
 {v:'0.157.0',d:'9 dicembre',t:['🎥 <b>Una sola visuale</b>: dall\'alto, sempre alla stessa distanza (si allontana solo quando vai veloce). Niente più zoom, prima e terza persona: si risparmia potenza','🏢 Se un palazzo, un albero o una tettoia si mette tra te e la telecamera, nel punto dove sei diventa trasparente e ti vedi sempre','👥 Multigiocatore: la modalità la sceglie chi crea la partita e vale per tutti (anche il giro libero); il focolaio della bussola è lo stesso per tutti','🪃 Giro libero: tornando a casa ritrovi il tuo karma vero (prima a volte restavano 99999; chi li aveva è stato riportato a 300)']},
 {v:'0.156.9',d:'5 dicembre',t:['🛣️ Corretto il falso «contromano» all\'uscita San Babila (lì la fine di un\'entrata e l\'inizio dell\'uscita sono vicine): ora si esce senza bloccarsi','🎫 Al casello si alza solo la sbarra della corsia dove passi','⭐ In auto il tuo nome non compare più sopra la macchina (a piedi resta)','🌉 Dall\'alto, quando passi sotto la tangenziale, il ponte diventa trasparente e vedi la tua auto','✨ Strisciando contro un muro, un palo o il guardrail l\'auto fa le scintille (e anche negli urti forti)']},
@@ -984,7 +985,7 @@ const sun=new THREE.DirectionalLight(0xffffff,2); sun.castShadow=true; sun.shado
 Object.assign(sun.shadow.camera,{left:-34,right:34,top:34,bottom:-34,near:1,far:220}); sun.shadow.bias=-0.0006; sun.shadow.normalBias=0.05; sun.shadow.radius=LOW?2:4.5; scene.add(sun,sun.target); // ombre dai bordi morbidi (sul PC di più)
 // ---------- TELECAMERA ISOMETRICA "che respira": dall'alto per vedere il Grigio, zoom fino quasi alla terza persona,
 // e nei momenti importanti (caramella, panchina, campane…) si avvicina da sola per farti vedere la scena, poi torna su ----------
-const ZOOM_DEF=0.38; /* Teo 27/11: la telecamera era troppo lontana (prima 0.62-0.66) */
+const ZOOM_DEF=0.33; /* 09/12 Teo: «avvicina ancora un pochino» (prima 0.38) */ /* Teo 27/11: la telecamera era troppo lontana (prima 0.62-0.66) */
 /* 🚁 MODALITÀ DRONE (Teo, 29/11: "devo poter volare sopra la città per vedere se è tutto ok"): da 📱 → Opzioni, solo in città (non in casa). Il personaggio resta fermo, la levetta muove il drone, + e − alzano e abbassano */
 const DRONE={on:false,x:0,z:0,h:0.45,rd:false};
 const MFOG={k:0,phase:'off',t:0,next:70,acc:0}; /* 🌫️ nebbia di Milanopolis (vedi updateMilFog) */
@@ -1055,11 +1056,12 @@ const _edV=new THREE.Vector3(); const controls={target:new THREE.Vector3(),look:
     // da vicino la telecamera si mette alle spalle (come prima); da lontano resta ferma a 45° e la giri tu
     const close=1-THREE.MathUtils.smoothstep(z,0.22,0.42); this.userT+=dt;
     const sp=v?Math.abs(v.speed):player.speed; if(close>0.01 && sp>0.6 && this.userT>1.2){ const head=(v?v.yaw+(v.speed<-1?Math.PI:0):player.yaw)+Math.PI; const d=Math.atan2(Math.sin(head-this.azT),Math.cos(head-this.azT)); this.azT+=d*Math.min(1,dt*2.6*close); }
-    this.occT=(this.occT||0)-dt; this.occCD=(this.occCD||0)-dt; if(this.occT<=0 && this.occCD<=0 && this.userT>2.5 && close<0.5){ this.occT=0.2; const hidden=a=>occluded(px,py,pz,a,D,el);
-      if(hidden(this.azT)){ this.occN=(this.occN||0)+1; if(this.occN>=6){ this.occN=0; /* gira ESATTAMENTE dalla parte opposta (mezzo giro); solo se anche di là c'è un palazzo prova di lato */ for(const off of [Math.PI,Math.PI/2,-Math.PI/2]){ if(!hidden(this.azT+off)){ this.azT+=off; this.occCD=5; break; } } } } else this.occN=0; }
+    this.occT=(this.occT||0)-dt; this.occCD=(this.occCD||0)-dt; if(this.occT<=0 && this.occCD<=0 && this.userT>1.2 && close<0.5){ this.occT=0.08; const hidden=a=>occluded(px,py,pz,a,D,el);
+      if(hidden(this.azT)){ this.occN=(this.occN||0)+1; if(this.occN>=2){ this.occN=0; /* 09/12 Teo «quando va dietro al palazzo la telecamera si gira già dalla parte opposta, veramente reattiva»: controllo ogni 0,08 s, gira dopo 2 controlli; prima la parte opposta, poi di lato */ for(const off of [Math.PI,Math.PI/2,-Math.PI/2,Math.PI*0.75,-Math.PI*0.75,Math.PI/4,-Math.PI/4]){ if(!hidden(this.azT+off)){ this.azT+=off; this.occCD=1.6; this.occFast=0.9; break; } } } } else this.occN=0; }
+    this.occFast=(this.occFast||0)-dt;
     // in auto, dall'alto: la telecamera si gira piano alle spalle dell'auto quando vai dritto (se sterzi forte col joystick resta ferma, così la guida "a direzione" non gira in tondo)
-    if(v && close<=0.01 && sp>5 && this.userT>2){ const inp=readInput(); if(inp.kb||inp.m<0.12||Math.abs(inp.x)<0.35*inp.m){ const head=v.yaw+(v.speed<-1?Math.PI:0)+Math.PI; const d=Math.atan2(Math.sin(head-this.azT),Math.cos(head-this.azT)); this.azT+=d*Math.min(1,dt*0.75); } }
-    const da=Math.atan2(Math.sin(this.azT-this.az),Math.cos(this.azT-this.az)); this.az+=da*Math.min(1,dt*(this.userT<0.3?8:2.2));
+    if(v && close<=0.01 && sp>5 && this.userT>2 && !(this.occCD>-1.5)){ const inp=readInput(); if(inp.kb||inp.m<0.12||Math.abs(inp.x)<0.35*inp.m){ const head=v.yaw+(v.speed<-1?Math.PI:0)+Math.PI; const d=Math.atan2(Math.sin(head-this.azT),Math.cos(head-this.azT)); this.azT+=d*Math.min(1,dt*0.75); } }
+    const da=Math.atan2(Math.sin(this.azT-this.az),Math.cos(this.azT-this.az)); this.az+=da*Math.min(1,dt*(this.userT<0.3||this.occFast>0?8:2.2));
     // guarda un po' avanti, dove sta andando l'auto (più veloce = più avanti)
     if(!this.ahead) this.ahead=new THREE.Vector3(); const ak=v?THREE.MathUtils.clamp(v.speed*0.28,-3,6):0; /* 05/12 Teo: dall'alto l'auto restava troppo indietro nello schermo: guarda avanti meno (max 6 m, prima 13) */ this.ahead.x=THREE.MathUtils.damp(this.ahead.x,v?Math.sin(v.yaw)*ak:0,1.1,dt); this.ahead.z=THREE.MathUtils.damp(this.ahead.z,v?Math.cos(v.yaw)*ak:0,1.1,dt);
     const lt=new THREE.Vector3(px+this.ahead.x,pyS+THREE.MathUtils.lerp(1.2,0.5,z),pz+this.ahead.z).lerp(this.focus,this.fk*0.6); if(!this.ready){ this.look.copy(lt); this.ready=true; } else if(!v&&this.fk<0.01){ this.look.x=lt.x; this.look.z=lt.z; this.look.y=THREE.MathUtils.damp(this.look.y,lt.y,8,dt); } /* 29/11 Teo: "quando corro zooma avanti e indietro": a piedi la telecamera inseguiva il personaggio con un ritardo che cambiava con la velocità (sembrava uno zoom); ora lo segue rigida */ else this.look.lerp(lt,Math.min(1,dt*(v?14:8)));
@@ -1073,6 +1075,7 @@ const _edV=new THREE.Vector3(); const controls={target:new THREE.Vector3(),look:
     this.dist=D; sun.target.position.set(this.look.x,0,this.look.z); sun.position.copy(sun.target.position).addScaledVector(sunDir,80); } };
 // il personaggio è coperto? controllo la linea telecamera→testa contro le sagome degli edifici (con la loro altezza)
 function occluded(px,py,pz,az,D,el){ const c=Math.cos(el)*D, cx=px+Math.sin(az)*c, cy=py+1.2+Math.sin(el)*D, cz=pz+Math.cos(az)*c;
+  if(MIL.on){ /* 09/12: a Milanopolis contano gli isolati (altezza stimata per zona come per il sole) */ for(let t=0.04;t<0.92;t+=0.04){ const x=px+(cx-px)*t, y=py+1.2+(cy-py-1.2)*t, z=pz+(cz-pz)*t; const [r,a]=milPolar(x,z); const H=r<75?22:r<120?16:r<190?20:28; if(y>=H) break; for(const b of MIL.blocks){ if(r<b.r0||r>b.r1) continue; if(milAngIn(a,b.a0,b.a1)) return true; } } return false; }
   for(let t=0.04;t<0.92;t+=0.04){ const x=px+(cx-px)*t, y=py+1.2+(cy-py-1.2)*t, z=pz+(cz-pz)*t; for(const b of BOXES){ if(x>b.x0&&x<b.x1&&z>b.z0&&z<b.z1&&y<(b.h??8)) return true; } } return false; }
 // inquadra un momento: vicino (zoom 0.12) o lontano (es. le campane: zoom 0.9 per vedere tutto il paese che si ferma)
 function camFocus(x,z,dur=2.4,zoom=0.13){ controls.focus.set(x,1.1,z); controls.focusT=dur; controls.focusZoom=zoom; }
@@ -5761,7 +5764,7 @@ function plateRedraw(){ for(const T of (window.__PT||[])){ const c=T.image, g=c&
 const PNAME={v:'',tag:null,tagV:''}; try{ PNAME.v=localStorage.getItem('karmapolis_name')||''; }catch(e){}
 const pnameClean=v=>String(v).replace(/[^0-9A-Za-zÀ-ÖØ-öø-ÿ_.\- ]/g,'').replace(/\s{2,}/g,' ').slice(0,16);
 function pnameSet(v){ PNAME.v=v; try{ localStorage.setItem('karmapolis_name',v); }catch(e){} try{ plateRedraw(); }catch(e){} }
-function updatePTag(){ const on=!!PNAME.v&&!player.veh&&!HOME.active&&!FPV.on&&!HOME.editor&&!(typeof DRONE!=='undefined'&&DRONE.on);
+function updatePTag(){ const on=false&&!!PNAME.v&&!player.veh&&!HOME.active&&!FPV.on&&!HOME.editor&&!(typeof DRONE!=='undefined'&&DRONE.on);
   if(on&&PNAME.tagV!==PNAME.v){ if(PNAME.tag){ scene.remove(PNAME.tag); PNAME.tag.material.map.dispose(); PNAME.tag.material.dispose(); } PNAME.tag=nameTag('⭐ '+PNAME.v,'rgba(255,216,77,.95)'); PNAME.tag.scale.multiplyScalar(0.85); scene.add(PNAME.tag); PNAME.tagV=PNAME.v; }
   if(!PNAME.tag) return; PNAME.tag.visible=on; if(!on) return; const V=player.veh;
   if(V){ /* 05/12 Teo: zoomando dall'alto il nome copriva l'auto → il nome sta sopra l'auto nello schermo: spostato verso l'«alto» della telecamera di mezza auto, e appoggiato con il bordo di sotto */
