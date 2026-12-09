@@ -76,9 +76,10 @@ html body #fps{left:calc(50% + 230px)!important}html body.tdrv #fps{left:50%!imp
 body.tdrv #tdGas{top:auto!important;bottom:calc(62px + env(safe-area-inset-bottom,0px))!important;right:calc(env(safe-area-inset-right,0px) + 118px)!important;width:92px!important;height:128px!important}
 body.tdrv #hbBtn{top:auto!important;bottom:calc(68px + env(safe-area-inset-bottom,0px))!important;right:calc(env(safe-area-inset-right,0px) + 16px)!important;width:94px!important;height:94px!important}
 body.tdrv #hbBtn span{font-size:8px;line-height:1.1}
-body.tdrv #actCard{position:fixed!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;top:auto!important;left:auto!important;right:calc(env(safe-area-inset-right,0px) + 16px)!important;bottom:calc(176px + env(safe-area-inset-bottom,0px))!important}
+body.tdrv #actCard{position:fixed!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;top:auto!important;left:auto!important;right:calc(env(safe-area-inset-right,0px) + 16px)!important;bottom:calc(198px + env(safe-area-inset-bottom,0px))!important;zoom:1!important} /* 09/12: Scendi più in alto, si sovrapponeva al Freno */
+.right>.card{zoom:1.2} @media (max-width:1000px){ .right>.card{zoom:1.12} } /* 09/12 Teo: pulsanti in basso a destra (telefono, casa, schermo intero) e azioni come «Sali» più grandi */
 body.tdrv #act{width:94px;height:94px;border-radius:50%;font-size:16px;padding:0 6px;white-space:normal;line-height:1.1}
-@media (orientation:landscape) and (max-height:380px){ body.tdrv #tdGas{width:72px!important;height:98px!important;right:calc(env(safe-area-inset-right,0px) + 96px)!important;bottom:calc(52px + env(safe-area-inset-bottom,0px))!important} body.tdrv #hbBtn{width:74px!important;height:74px!important;bottom:calc(56px + env(safe-area-inset-bottom,0px))!important} body.tdrv #actCard{bottom:calc(140px + env(safe-area-inset-bottom,0px))!important} body.tdrv #act{width:74px;height:74px;font-size:13px} html body #dash.on{height:66px;padding:4px 8px 4px 10px} html body #dash .spd,html body #dash .spd svg{width:84px!important;height:54px!important} html body #dash .fuel .bar{width:70px!important;height:11px!important} html body #dash .fuel{font-size:12px!important} html body #dash .dcol{gap:5px!important;padding:0 10px;margin:0 8px} html body #dash #hornBtn{width:50px;height:50px;padding:7px!important} html body #fps{left:calc(50% + 185px)!important} html body.tdrv #fps{left:50%!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important} }
+@media (orientation:landscape) and (max-height:380px){ body.tdrv #tdGas{width:72px!important;height:98px!important;right:calc(env(safe-area-inset-right,0px) + 96px)!important;bottom:calc(52px + env(safe-area-inset-bottom,0px))!important} body.tdrv #hbBtn{width:74px!important;height:74px!important;bottom:calc(56px + env(safe-area-inset-bottom,0px))!important} body.tdrv #actCard{bottom:calc(156px + env(safe-area-inset-bottom,0px))!important} .right>.card{zoom:1.08} body.tdrv #act{width:74px;height:74px;font-size:13px} html body #dash.on{height:66px;padding:4px 8px 4px 10px} html body #dash .spd,html body #dash .spd svg{width:84px!important;height:54px!important} html body #dash .fuel .bar{width:70px!important;height:11px!important} html body #dash .fuel{font-size:12px!important} html body #dash .dcol{gap:5px!important;padding:0 10px;margin:0 8px} html body #dash #hornBtn{width:50px;height:50px;padding:7px!important} html body #fps{left:calc(50% + 185px)!important} html body.tdrv #fps{left:50%!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important} }
 </style>
 </head>
 <body>
@@ -530,7 +531,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.159.5</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.160.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -559,7 +560,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.159.5',d:'9 dicembre',t:['🚗 Cruscotto un pochino più piccolo','🏙️ Il messaggio di benvenuto a Milanopolis sparisce dopo 12 secondi','📺 La nuvoletta «Tocca la TV: addestramento!» non compare più a chi ha finito l\'addestramento']},
+ {v:'0.160.0',d:'9 dicembre',t:['🚓 Le volanti ti inseguono anche in tangenziale: vanno al casello dietro di te, salgono la rampa, ti stanno dietro cambiando corsia; se scendi escono dalla prima uscita','⭐ Quando prendi una stella compare grande al centro e poi va al suo posto sotto la barra del focolaio','📯 Il clacson fa spostare le auto davanti a te: tre su quattro accostano e ti lasciano passare, alcune subito, altre dopo un po\'; in tangenziale cambiano corsia','📱 Pulsanti in basso a destra e «Sali» più grandi; «Scendi» più in alto, non tocca più il Freno','🌗 Giorno e notte tre volte più lenti (un giro completo dura circa 27 minuti)','🖥️ PC: più leggero (riflessi aggiornati più di rado, niente taglio della vista libera su prati e asfalto) e meno sfarfallio delle crepe sull\'asfalto da lontano']},
+{v:'0.159.5',d:'9 dicembre',t:['🚗 Cruscotto un pochino più piccolo','🏙️ Il messaggio di benvenuto a Milanopolis sparisce dopo 12 secondi','📺 La nuvoletta «Tocca la TV: addestramento!» non compare più a chi ha finito l\'addestramento']},
 {v:'0.159.4',d:'9 dicembre',t:['🚌 La trasparenza vale solo per palazzi, alberi e tettoie: i veicoli davanti alla telecamera non diventano più trasparenti']},
 {v:'0.159.3',d:'9 dicembre',t:['🚗 Cruscotto un po\' più grande','🎥 In auto veloce la telecamera si allontana meno (con la nebbia si vede meglio)']},
 {v:'0.159.2',d:'9 dicembre',t:['🚗 Cruscotto cromato: plancia scura con bordo cromato, anelli cromati attorno al tachimetro e al clacson']},
@@ -869,8 +871,8 @@ const ENV_T=matchMedia('(pointer:coarse)').matches; const ENVR={rt:new THREE.Web
 function envStep(dt){ if(ENV_T) return; try{ if(!ENVR.cam){ ENVR.cam=new THREE.CubeCamera(0.5,ENV_T?70:220,ENVR.rt); ENVR.cam.coordinateSystem=renderer.coordinateSystem; ENVR.cam.updateCoordinateSystem(); scene.add(ENVR.cam); }
   const v=player.veh, px=DRONE.on?DRONE.x:(v?v.x:player.pos.x), pz=DRONE.on?DRONE.z:(v?v.z:player.pos.z), py=(v?v.group.position.y:player.pos.y)+2.2, key=HOME.active?'h':(MIL.on?'m':'b');
   if(key!==ENVR.key){ ENVR.key=key; ENVR.k.value=0; ENVR.face=-1; ENVR.t=99; }
-  ENVR.t+=dt; if(ENVR.face<0){ if(ENVR.t<(ENV_T?10:1.2)&&(px-ENVR.cx)**2+(pz-ENVR.cz)**2<(ENV_T?2500:625)) return; ENVR.face=0; ENVR.t=0; ENVR.cx=px; ENVR.cz=pz; ENVR.cam.position.set(px,py,pz); ENVR.cam.updateMatrixWorld(true); }
-  if(ENV_T&&(ENVR.skip=!ENVR.skip)) return; /* sul telefono una faccia ogni 2 fotogrammi */
+  ENVR.t+=dt; if(ENVR.face<0){ if(ENVR.t<(ENV_T?10:3.5)&&(px-ENVR.cx)**2+(pz-ENVR.cz)**2<(ENV_T?2500:900)) return; ENVR.face=0; ENVR.t=0; ENVR.cx=px; ENVR.cz=pz; ENVR.cam.position.set(px,py,pz); ENVR.cam.updateMatrixWorld(true); }
+  if(ENV_T&&(ENVR.skip=!ENVR.skip)) return; if(!ENV_T){ ENVR.sk3=((ENVR.sk3||0)+1)%3; if(ENVR.sk3) return; } /* 09/12: sul PC una faccia ogni 3 fotogrammi e un giro ogni 3,5 s (prima 6 facce di fila ogni 1,2 s: piccoli scatti) */ /* sul telefono una faccia ogni 2 fotogrammi */
   const hide=[]; const H=o=>{ if(o&&o.visible){ o.visible=false; hide.push(o); } }; H(holder); if(v) H(v.group); for(const n of (window.__envHide||[])) H(n);
   const sm=renderer.shadowMap, au=sm.autoUpdate, nu=sm.needsUpdate, prev=renderer.getRenderTarget(); sm.autoUpdate=false; sm.needsUpdate=false;
   renderer.setRenderTarget(ENVR.rt,ENVR.face); renderer.render(scene,ENVR.cam.children[ENVR.face]); renderer.setRenderTarget(prev); sm.autoUpdate=au; sm.needsUpdate=nu; for(const o of hide) o.visible=true;
@@ -908,19 +910,19 @@ vec3 wearDetail(vec3 c,vec3 n,vec3 wp){ float lum=dot(c,vec3(0.3,0.59,0.11)); fl
     c*=0.93+0.1*cfb(p*1.7);
     /* graffi: segno chiaro con un filo d'ombra */
     float sc=max(scratch(p,0.45,0.4),scratch(p+vec2(0.21,0.13),0.3,0.25)); c=mix(c,c*1.25+0.06,sc*0.8); c*=1.0-0.3*max(scratch(p+vec2(0.005,-0.007),0.45,0.4),scratch(p+vec2(0.215,0.123),0.3,0.25))*(1.0-sc);
-  } else if(n.y>0.9){ vec2 q=wp.xz;
+  } else if(n.y>0.9){ vec2 q=wp.xz; float lk=1.0-smoothstep(0.035,0.12,length(fwidth(q))); /* 09/12 Teo «artefatti sull'asfalto su PC»: crepe e graffi sottili sfarfallavano da lontano (più sottili di un pixel): ora sfumano quando un pixel copre troppi centimetri */
     if(c.g>c.r*1.05&&c.g>c.b*1.05){ /* prato: chiazze di terra e d'erba secca */
       float t=cfb(q*0.18); c=mix(c,vec3(0.55,0.47,0.33),smoothstep(0.62,0.72,t)*0.6); c=mix(c,c*vec3(1.12,1.08,0.8),smoothstep(0.5,0.7,cfb(q*0.4+3.0))*0.35); c*=0.9+0.16*cfb(q*1.2);
     } else if(sat<0.25&&lum<0.5){ /* asfalto: macchie d'olio, rattoppi, crepe, segni d'usura */
       float oil=smoothstep(0.66,0.8,cfb(q*0.35+7.0)); c=mix(c,c*0.6,oil*0.6);
       vec2 rc=floor(q/3.3); float pch=step(0.86,ch21(rc)); vec2 rf=fract(q/3.3); float inP=pch*step(0.12,rf.x)*step(rf.x,0.12+0.5*ch21(rc+1.0)+0.2)*step(0.2,rf.y)*step(rf.y,0.55+0.3*ch21(rc+2.0));
       c=mix(c,c*0.82,inP);
-      float cr=abs(cfb(q*0.5)-0.5+0.06*cvn(q*7.0)); c*=1.0-0.28*(1.0-smoothstep(0.003,0.009,cr))*smoothstep(0.74,0.82,cvn(q*0.09));
-      c*=0.92+0.14*cfb(q*1.5); c=mix(c,c*1.15,scratch(q,0.8,0.12)*0.6);
+      float cr=abs(cfb(q*0.5)-0.5+0.06*cvn(q*7.0)); c*=1.0-0.28*lk*(1.0-smoothstep(0.003,0.009,cr))*smoothstep(0.74,0.82,cvn(q*0.09));
+      c*=0.92+0.14*cfb(q*1.5); c=mix(c,c*1.15,scratch(q,0.8,0.12)*0.6*lk);
     } else { /* marciapiedi e lastricato: macchie, crepe sottili, sporco ai bordi */
       float st=smoothstep(0.64,0.78,cfb(q*0.45+3.0)); c=mix(c,c*dirt*1.7,st*0.35);
-      float cr=abs(cfb(q*0.6+4.0)-0.5+0.06*cvn(q*8.0)); c*=1.0-0.3*(1.0-smoothstep(0.003,0.009,cr))*smoothstep(0.68,0.78,cvn(q*0.12));
-      c*=0.92+0.12*cfb(q*1.3); c=mix(c,c*0.75,step(0.985,ch21(floor(q*3.0)))*0.4);
+      float cr=abs(cfb(q*0.6+4.0)-0.5+0.06*cvn(q*8.0)); c*=1.0-0.3*lk*(1.0-smoothstep(0.003,0.009,cr))*smoothstep(0.68,0.78,cvn(q*0.12));
+      c*=0.92+0.12*cfb(q*1.3); c=mix(c,c*0.75,step(0.985,ch21(floor(q*3.0)))*0.4*lk);
     }
   } else { c*=0.9+0.16*cfb(wp.xz*0.9); c=mix(c,c*0.8,smoothstep(0.65,0.8,cfb(wp.xz*0.3))*0.5); } /* tetti: macchie e anni di sole */
   return c; }
@@ -945,13 +947,13 @@ const CUTU={p:{value:new THREE.Vector3()},r:{value:0}};
 /* 09/12 Teo: «il trucchetto della trasparenza non farlo attraverso i veicoli»: le parti dei veicoli spengono il taglio mentre vengono disegnate */
 const VROOTS=new Set(); let ncSave=0; function ncB(){ ncSave=CUTU.r.value; CUTU.r.value=0; } function ncA(){ CUTU.r.value=ncSave; }
 let ncT=0; function ncTag(dt){ if((ncT-=dt)>0) return; ncT=1; for(const r of VROOTS) r.traverse(o=>{ if(o.isMesh&&!o.isSkinnedMesh&&!o.userData.nc){ o.userData.nc=1; o.onBeforeRender=ncB; o.onAfterRender=ncA; } }); }
-function richToon(m,spec,paint,wear,refl,ground){ m.onBeforeCompile=sh=>{ sh.uniforms.uCutP=CUTU.p; sh.uniforms.uCutR=CUTU.r; if(ground){ sh.uniforms.uGA={value:plainAsph}; sh.uniforms.uGG={value:grassTex}; } if(refl){ sh.uniforms.uEnv=ENVR.u; sh.uniforms.uEnvK=ENVR.k; } sh.uniforms.uRimCol=RIM.uRimCol; sh.uniforms.uGrey=GREYU.uGrey; sh.uniforms.uGO=GREYU.uGO; sh.uniforms.uComic=COMIC.uComic; sh.uniforms.uPx=COMIC.uPx; sh.uniforms.uComicA=COMIC.uComicA;
+function richToon(m,spec,paint,wear,refl,ground){ m.extensions=Object.assign(m.extensions||{},{derivatives:true}); m.onBeforeCompile=sh=>{ sh.uniforms.uCutP=CUTU.p; sh.uniforms.uCutR=CUTU.r; if(ground){ sh.uniforms.uGA={value:plainAsph}; sh.uniforms.uGG={value:grassTex}; } if(refl){ sh.uniforms.uEnv=ENVR.u; sh.uniforms.uEnvK=ENVR.k; } sh.uniforms.uRimCol=RIM.uRimCol; sh.uniforms.uGrey=GREYU.uGrey; sh.uniforms.uGO=GREYU.uGO; sh.uniforms.uComic=COMIC.uComic; sh.uniforms.uPx=COMIC.uPx; sh.uniforms.uComicA=COMIC.uComicA;
     sh.vertexShader='varying vec3 vWP; varying vec3 vWN; uniform vec3 uCutP; varying vec3 vCR; varying vec3 vCC;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vWP=(modelMatrix*vec4(transformed,1.0)).xyz; vWN=normalize(mat3(modelMatrix)*objectNormal); vCR=vWP-uCutP; vCC=cameraPosition-uCutP;');
     if(paint) sh.fragmentShader=PAINT_GLSL+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n diffuseColor.rgb=paintDetail(diffuseColor.rgb,normalize(vWN),vWP);');
     if(paint||wear) sh.fragmentShader=COMIC_GLSL+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n if(uComic>0.5) diffuseColor.rgb=wearDetail(diffuseColor.rgb,normalize(vWN),vWP);');
     if(ground) sh.fragmentShader=GROUND_GLSL+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n diffuseColor.rgb=groundDetail(diffuseColor.rgb,normalize(vWN),vWP);');
     if(refl) sh.fragmentShader=ENV_GLSL+sh.fragmentShader;
-    sh.fragmentShader=sh.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n if(uCutR>0.0&&vCR.y+uCutP.y>1.2){ vec3 fv=vCR-vCC; float fd=length(fv), pd=length(vCC); if(fd<pd-1.6){ float ca=dot(fv/fd,-vCC/pd); float a=smoothstep(cos(uCutR*1.25),cos(uCutR*0.8),ca); if(a>0.0){ float h=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453); if(h<a) discard; } } }');
+    if(!ground) sh.fragmentShader=sh.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n if(uCutR>0.0&&vCR.y+uCutP.y>1.2){ vec3 fv=vCR-vCC; float fd=length(fv), pd=length(vCC); if(fd<pd-1.6){ float ca=dot(fv/fd,-vCC/pd); float a=smoothstep(cos(uCutR*1.25),cos(uCutR*0.8),ca); if(a>0.0){ float h=fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453); if(h<a) discard; } } }'); /* 09/12 Teo «su PC cala di frame»: il taglio della vista libera (che con il discard toglie alla scheda video una scorciatoia) non serve su prati e asfalto */
     sh.fragmentShader='uniform vec3 uRimCol; uniform sampler2D uGrey; uniform vec3 uGO; uniform float uComic; uniform float uPx; uniform float uComicA; uniform vec3 uCutP; uniform float uCutR; varying vec3 vWP; varying vec3 vWN; varying vec3 vCR; varying vec3 vCC;\n'+sh.fragmentShader.replace('#include <opaque_fragment>',`
 
     #if NUM_DIR_LIGHTS > 0
@@ -976,8 +978,8 @@ vec3 groundDetail(vec3 c,vec3 n,vec3 wp){ if(n.y<0.85) return c; float mx=max(c.
     float rl=dot(texture2D(uGG,wp.xz/5.3).rgb,vec3(0.3,0.59,0.11))/0.37; c*=rl*(0.82+0.34*gn1(wp.xz*0.045))*(0.9+0.2*gn1(wp.xz*0.21+7.3)); return c;
   #else
     vec3 t=texture2D(uGG,wp.xz/5.3).rgb, ta=texture2D(uGG,wp.xz/5.3,6.0).rgb; float r=dot(t,vec3(0.3,0.59,0.11))/max(dot(ta,vec3(0.3,0.59,0.11)),1e-3);
-    float big=gn1(wp.xz*0.045), mid=gn1(wp.xz*0.21+7.3), tuft=gn1(wp.xz*2.3);
-    c*=mix(1.0,r,1.0)*(0.82+0.34*big)*(0.9+0.2*mid)*(0.93+0.14*tuft);
+    float big=gn1(wp.xz*0.045), mid=gn1(wp.xz*0.21+7.3), tuft=gn1(wp.xz*2.3), tk=1.0-smoothstep(0.06,0.2,length(fwidth(wp.xz)));
+    c*=mix(1.0,r,1.0)*(0.82+0.34*big)*(0.9+0.2*mid)*(0.93+0.14*mix(0.5,tuft,tk));
     c=mix(c,c*vec3(1.12,1.0,0.72),smoothstep(0.58,0.85,gn1(wp.xz*0.11+3.1))*0.6); /* chiazze d'erba più secca */
     c=mix(c,c*vec3(0.82,0.95,0.8),smoothstep(0.6,0.9,gn1(wp.xz*0.33+11.0))*0.4); /* ciuffi più scuri */
   #endif
@@ -1838,7 +1840,7 @@ function milLife(dt0){ if(!MLIFE.ready) return; let dt=dt0; mFrame++; const cars
     { const fw=c.m.userData.fw; if(fw&&fw.length) for(const f of fw) f.w.rotation.x+=c.speed*dt/f.r; }
     try{ trafficHits(c); }catch(e){}
     { const lb=c.m.userData.lb; if(lb){ const tt=performance.now()/1000, on=!!c.mission||c.sirenT>0, bl=Math.floor(tt*5)%2; lb.a.color.set(on&&bl?0xff2a2a:0x551010); lb.b.color.set(on&&!bl?0x3a6bff:0x112255); } }
-    c.m.position.set(c.x,0,c.z); c.m.rotation.set(-THREE.MathUtils.clamp((target-c.speed)*0.004,-0.03,0.03),c.yaw,0,'YXZ'); if(c.m.userData.rider&&!c.m.userData.rider.posed) poseMotoRider(c.m); }
+    hornPull(c,dt); c.m.position.set(c.x,0,c.z); c.m.rotation.set(-THREE.MathUtils.clamp((target-c.speed)*0.004,-0.03,0.03),c.yaw,0,'YXZ'); if(c.m.userData.rider&&!c.m.userData.rider.posed) poseMotoRider(c.m); }
   dt=dt0;
   if(MLIFE.tour&&MLIFE.tour.length){ const BB=MIL.plazaPigeons, near=Math.abs(VX-(BB.x0+BB.x1)/2)<(DRONE.on?400:130)&&Math.abs(VZ-(BB.z0+BB.z1)/2)<(DRONE.on?400:110);
     for(const p of MLIFE.tour){ p.g.visible=near; if(!near) continue; let sp=0;
@@ -3207,7 +3209,7 @@ function updateTraffic(dt,t){ for(const c of TRAFFIC){ let target=c.mode==='turn
     const py=c.prevYaw??c.yaw, yr=Math.atan2(Math.sin(c.yaw-py),Math.cos(c.yaw-py))/Math.max(dt,1e-3); c.prevYaw=c.yaw; c.lean=THREE.MathUtils.damp(c.lean,c.bike?THREE.MathUtils.clamp(-yr*c.speed*0.05,-0.45,0.45):0,6,dt);
     knockApply(c,dt);
     trafficHits(c);
-    c.m.position.set(c.x,0,c.z); c.m.rotation.set(-THREE.MathUtils.clamp((target-c.speed)*0.004,-0.03,0.03),c.yaw,c.lean,'YXZ'); if(c.m.userData.rider&&!c.m.userData.rider.posed) poseMotoRider(c.m);
+    hornPull(c,dt); c.m.position.set(c.x,0,c.z); c.m.rotation.set(-THREE.MathUtils.clamp((target-c.speed)*0.004,-0.03,0.03),c.yaw,c.lean,'YXZ'); if(c.m.userData.rider&&!c.m.userData.rider.posed) poseMotoRider(c.m);
     const lb=c.m.userData.lb; if(lb){ const on=!!c.mission||c.sirenT>0||Math.sin((t||0)*0.25+c.x)>0.85, bl=Math.floor((t||0)*5)%2; lb.a.color.set(on&&bl?0xff2a2a:0x551010); lb.b.color.set(on&&!bl?0x3a6bff:0x112255); } } trafficSeparate(); }
 /* 🚗 03/12 Teo: «ho visto ancora auto che entravano dentro altre auto a Borgo Karma»: ultimo controllo a ogni fotogramma con le sagome vere (rettangoli girati).
    Se due veicoli si toccano, quello dietro si ferma e, se è in corsia, torna indietro quel tanto che basta. Chi sta girando nell'incrocio ha la precedenza. */
@@ -3859,7 +3861,7 @@ function spawnCop(x,z,yaw){ const g=new THREE.Group(); const body=new THREE.Mesh
   const c={g,red,blue,glowR,x,z,yaw,home:{x,z,yaw},speed:0,state:'parked',t:0,lostT:0,roll:0,yawRate:0,hp:10,fireT:0,smokeT:0,
     off:{...officer,state:'in',x,z,yaw:0,speed:0,hp:3,koT:0,fireT:0,taseT:0}}; POLICE.push(c); place(c); return c; }
 function copBlocked(x,z,m=1.0){ if(!MIL.on) return hitBox(x,z,m); MIL.skipSmall=true; const h=milHit(x,z,m); MIL.skipSmall=false; return h; } /* a Milanopolis le volanti passano tra paletti e lampioni (escono dalla piazza pedonale) */
-function place(c){ c.g.position.set(c.x,height(c.x,c.z),c.z); c.g.rotation.order='YXZ'; c.g.rotation.set(c.pitch||0,c.yaw,c.roll); }
+function place(c){ c.g.position.set(c.x,(c.hw&&c.hw!=='g'&&c.hy!=null)?c.hy:height(c.x,c.z),c.z); c.g.rotation.order='YXZ'; c.g.rotation.set(c.pitch||0,c.yaw,c.roll); }
 const nearestNode=(x,z)=>{ const NN=MIL.on&&MLIFE.ready?milNodes():NODES; let b=NN[0],bd=1e9; for(const n of NN){ const d=(n.x-x)**2+(n.z-z)**2; if(d<bd){ bd=d; b=n; } } return b; };
 function nextNodeToward(from,to){ if(from.nb) return milNextToward(from,to); if(from===to) return to; const prev=new Map([[key(from.x,from.z),null]]), q=[from];
   while(q.length){ const n=q.shift(); if(n.x===to.x&&n.z===to.z) break; for(const m of NB[key(n.x,n.z)]){ const k=key(m.x,m.z); if(!prev.has(k)){ prev.set(k,n); q.push(m); } } }
@@ -3955,7 +3957,37 @@ function copFire(fromPos,dist,acc){ const pv=player.veh; const tgt=pv?new THREE.
   if(hitIt){ if(pv){ pv.damage=Math.min(100,(pv.damage||0)+5); if(pv.paint) for(const p of pv.paint) p.m.color.copy(p.base).multiplyScalar(1-0.35*pv.damage/100); for(let k=0;k<2;k++) puff(tgt.x,tgt.y,tgt.z,false,0xffd84d); copMsgT=1.5; msg.innerHTML='💥 Colpi sulla carrozzeria! Danni '+Math.round(pv.damage)+'%'; }
     else hurt(12); } }
 
-function updatePolice(dt,t){ if(gameOver) return; shootCD=Math.max(0,shootCD-dt); updateFx(dt);
+/* 🛣️ 09/12 Teo: «prova a fare andare le volanti anche in tangenziale». Se sei in tangenziale la volante va all'entrata (col casello) che sta subito dietro di te, sale la rampa, ti insegue sulla carreggiata interna (il verso delle entrate), schiva le auto cambiando corsia; se scendi, esce dalla prossima uscita e torna a inseguirti a terra. In tangenziale l'agente non scende: ti ferma solo se l'auto è rotta o a secco */
+function copRoadPath(x0,z0,x1,z1){ const L=milNodes(); if(!L.length) return null; if(!MILG.rnU){ for(const n of L) n.nu=[]; for(const n of L) for(const m of n.nb){ if(!n.nu.includes(m)) n.nu.push(m); if(!m.nu.includes(n)) m.nu.push(n); } MILG.rnU=true; } /* strade della città (per le volanti dirette al casello: la rete a piedi non arriva fuori dai Bastioni) */
+  const pol=(x,z)=>[Math.hypot(x-MIL.X,z-MIL.Z),Math.atan2(z-MIL.Z,x-MIL.X)], [,ga]=pol(x1,z1), angD=(p,q)=>Math.abs(Math.atan2(Math.sin(p-q),Math.cos(p-q)));
+  { const [r0,a0]=pol(x0,z0); if(Math.abs(r0-227)<10){ const dd=Math.atan2(Math.sin(ga-a0),Math.cos(ga-a0)), n=Math.max(1,Math.ceil(Math.abs(dd)/0.06)), r=[]; for(let i=1;i<=n;i++){ const aa=a0+dd*i/n; r.push([MIL.X+Math.cos(aa)*227,MIL.Z+Math.sin(aa)*227]); } r.push([x1,z1]); return r; } } /* già sulla circonvallazione: si va dritti lungo l'anello */
+  let a=null,b=null,da=1e9,db=1e9; for(const n of L){ const d0=(n.x-x0)**2+(n.z-z0)**2; if(d0<da){ da=d0; a=n; } const [nr,na]=pol(n.x,n.z); if(Math.abs(nr-227)<6){ const d1=angD(na,ga); if(d1<db){ db=d1; b=n; } } } if(!a||!b) return null; /* arrivo: il nodo della circonvallazione più vicino al casello, poi lungo l'anello */ const prev=new Map([[a,null]]), Q=[a]; while(Q.length){ const x=Q.shift(); if(x===b) break; for(const m of x.nu){ if(prev.has(m)) continue; prev.set(m,x); Q.push(m); } } if(!prev.has(b)) return null; const r=[]; let y=b; while(y){ r.unshift([y.x,y.z]); y=prev.get(y); } { const [br,ba]=pol(b.x,b.z), dd=Math.atan2(Math.sin(ga-ba),Math.cos(ga-ba)), n=Math.ceil(Math.abs(dd)/0.08); for(let i=1;i<=n;i++){ const aa=ba+dd*i/n; r.push([MIL.X+Math.cos(aa)*br,MIL.Z+Math.sin(aa)*br]); } } r.push([x1,z1]); while(r.length>=2&&Math.hypot(r[1][0]-x0,r[1][1]-z0)<Math.hypot(r[1][0]-r[0][0],r[1][1]-r[0][1])+3) r.shift(); /* non tornare indietro al nodo più vicino se è già alle spalle */ return r; }
+function copHwReset(c){ c.hw='g'; c.hy=null; c.hwBase=null; }
+function copHwRampPos(c){ const s0=HW.A[c.hwI], t=c.ht, ang=(s0.a+s0.d*t*HW.span)*Math.PI/180, r=(hwRi(t)+hwRo(t))/2; c.x=MIL.X+Math.cos(ang)*r; c.z=MIL.Z+Math.sin(ang)*r; c.hy=hwH(t); c.yaw=Math.atan2(-Math.sin(ang),Math.cos(ang)); }
+function copHw(c,dt,pv,px,pz,d){ if(!HW.A||!HW.A.length) return false; if(!c.hw) c.hw='g'; const pOn=HW.L!=='g', PI2=Math.PI*2, deg=Math.PI/180, pa=Math.atan2(pz-MIL.Z,px-MIL.X), pr=Math.hypot(px-MIL.X,pz-MIL.Z);
+  const Lr=HW.span*deg*242; /* lunghezza di una rampa (circa 150 m) */
+  if(c.hw==='g'){ if(!pOn){ c.hwBase=null; return false; }
+    let best=-1, bd=1e9; HW.A.forEach((s0,i)=>{ if(s0.d!==1) return; const top=(s0.a+HW.span)*deg, behind=((pa-top)%PI2+PI2)%PI2; if(behind<bd){ bd=behind; best=i; } });
+    if(best<0) return false; if(c.hwI!==best){ c.hwI=best; c.route=null; c.rT=0; } const s0=HW.A[best], t0=0.03, a0=(s0.a+t0*HW.span)*deg, r0=(hwRi(t0)+hwRo(t0))/2; c.hwBase=[MIL.X+Math.cos(a0)*r0,MIL.Z+Math.sin(a0)*r0]; c.hwGate=[MIL.X+Math.cos(a0)*226,MIL.Z+Math.sin(a0)*226]; /* il piazzale del casello è fuori dalla rete dei percorsi: prima si va sulla circonvallazione davanti al casello, poi dritti */
+    if(Math.hypot(c.x-c.hwBase[0],c.z-c.hwBase[1])<7){ c.hw='r'; c.ht=t0; c.speed=Math.max(c.speed,8); copHwRampPos(c); return true; } return false; }
+  const sp0=c.speed; let tgt=36;
+  if(c.hw==='r'){ c.ht+=Math.max(4,c.speed)/Lr*dt; if(c.ht>=1){ c.hw='d'; c.ha=Math.atan2(c.z-MIL.Z,c.x-MIL.X); c.hr=HW.R0+1.8; c.hrT=c.hr; } else copHwRampPos(c); c.speed=THREE.MathUtils.damp(c.speed,Math.min(tgt,22),1.2,dt); if(c.hw==='r') return true; }
+  if(c.hw==='x'){ c.ht-=Math.max(4,c.speed)/Lr*dt; c.speed=THREE.MathUtils.damp(c.speed,16,1.5,dt); if(c.ht<=0.04){ c.ht=0.04; copHwRampPos(c); c.hw='g'; c.hy=null; c.hwBase=null; c.route=null; c.rT=0; return true; } copHwRampPos(c); return true; }
+  if(c.hw==='d'){ const ahead=((pa-c.ha)%PI2+PI2)%PI2*c.hr;
+    if(pOn&&HW.L==='d'){ c.hrT=THREE.MathUtils.clamp(pr,HW.R0+0.9,HW.RM-1.2); const behind=PI2*c.hr-ahead; const pvs=pv?Math.abs(pv.speed):0;
+      if(behind<30) tgt=Math.max(0,pvs*0.7); else if(ahead<14) tgt=pvs<4?0:Math.max(6,pvs); else tgt=Math.min(40,pvs+10+ahead*0.05); }
+    else { let ex=-1, ed=1e9; HW.A.forEach((s0,i)=>{ if(s0.d!==-1) return; const top=(s0.a-HW.span)*deg, dd=((top-c.ha)%PI2+PI2)%PI2*c.hr; if(dd<ed){ ed=dd; ex=i; } }); c.hrT=ed<80?HW.R0+0.9:HW.R0+1.8; tgt=ed<40?18:30;
+      if(ex>=0&&ed<4){ c.hw='x'; c.hwI=ex; c.ht=0.99; copHwRampPos(c); return true; } }
+    for(const o of HW.cars){ const dr=o.r-c.hr; if(Math.abs(dr)>1.8) continue; const oa=((o.a-c.ha)%PI2+PI2)%PI2*c.hr; if(oa>2&&oa<14){ if(o.dir===1){ const alt=c.hrT+(c.hr<251.7?3:-3); c.hrT=THREE.MathUtils.clamp(alt,HW.R0+0.9,HW.RM-1.2); } tgt=Math.min(tgt,Math.max(0,(o.sp||0)-1)); } }
+    for(const o of POLICE){ if(o===c||o.hw!=='d') continue; const oa=((o.ha-c.ha)%PI2+PI2)%PI2*c.hr; if(oa>0.5&&oa<7&&Math.abs(o.hr-c.hr)<1.8) tgt=Math.min(tgt,o.speed*0.8); }
+    c.speed=THREE.MathUtils.damp(c.speed,tgt,tgt<c.speed?2.5:1.1,dt); c.hr+=(c.hrT-c.hr)*Math.min(1,dt*1.4); c.ha=(c.ha+c.speed/c.hr*dt)%PI2;
+    c.x=MIL.X+Math.cos(c.ha)*c.hr; c.z=MIL.Z+Math.sin(c.ha)*c.hr; c.hy=HW.H; const ny=Math.atan2(-Math.sin(c.ha),Math.cos(c.ha))+Math.atan2(c.hrT-c.hr,8)*0.5; c.yawRate=Math.atan2(Math.sin(ny-c.yaw),Math.cos(ny-c.yaw))/Math.max(dt,1e-3); c.yaw=ny;
+    if(pv&&HW.L==='d'&&d<12&&typeof carStuck==='function'&&carStuck(pv)&&!GAME_ARREST_T){ GAME_ARREST_T=4; arrestChoice('🚗 L\'auto si è fermata in tangenziale: la volante ti ha raggiunto.'); }
+    c.roll=THREE.MathUtils.damp(c.roll||0,THREE.MathUtils.clamp(c.yawRate*c.speed*0.01,-0.07,0.07),5,dt); { const ac=(c.speed-sp0)/Math.max(dt,1e-3); c.pitch=THREE.MathUtils.damp(c.pitch||0,THREE.MathUtils.clamp(-ac*0.006,-0.05,0.05),5,dt); }
+    return true; }
+  return false; }
+let GAME_ARREST_T=0;
+function updatePolice(dt,t){ GAME_ARREST_T=Math.max(0,GAME_ARREST_T-dt); if(gameOver) return; shootCD=Math.max(0,shootCD-dt); updateFx(dt);
   const pv=player.veh, kmh=pv?Math.abs(pv.speed)*3.6:0; const px=pv?pv.x:player.pos.x, pz=pv?pv.z:player.pos.z; let anyChase=false, nearest=1e9; let tasing=false;
   /* 🎨 03/12 Teo: arrivato a ~10 m dalla carrozzeria, la polizia non ti segue fin dentro: si ferma a distanza e aspetta (e l'agente non scende) */
   const safe=!!pv&&((SHOP.auto&&SHOP.auto.g&&SHOP.auto.g.kind==='vernice')||garList().some(g=>{ if(g.kind!=='vernice') return false; const [lx,lz]=gLocal(g,pv.x,pv.z); return Math.abs(lx)<9&&lz>-7&&lz<18; }));
@@ -3964,21 +3996,24 @@ function updatePolice(dt,t){ if(gameOver) return; shootCD=Math.max(0,shootCD-dt)
     if(c.state==='parked'){ if((pv && kmh>=COP_TRIGGER_KMH && d<22) || (WANT.aggro && d<45)){ c.state='chase'; c.lostT=0; copMsgT=4; msg.innerHTML=WANT.aggro?'🚨 <b>Altre volanti in arrivo!</b>':'🚨 <b>Polizia!</b> Ti hanno visto sfrecciare a '+Math.round(kmh)+' km/h. Seminali!'; } }
     if(c.state==='disabled'){ c.smokeT-=dt; if(c.smokeT<=0){ c.smokeT=0.12; puff(c.x,1.4,c.z,false,0x3a3346); } c.glowR.material.opacity=0; }
     if(c.state==='chase'){ anyChase=true; nearest=Math.min(nearest,d);
-      let tx=px, tz=pz; if(MIL.on&&MILG.ready){ c.rT=(c.rT||0)-dt; if(c.rT<=0){ c.rT=1.2; c.route=milWalkPath(c.x,c.z,px,pz)||[]; } while(c.route&&c.route.length&&Math.hypot(c.route[0][0]-c.x,c.route[0][1]-c.z)<2.5) c.route.shift(); if(c.route&&c.route.length){ tx=c.route[0][0]; tz=c.route[0][1]; }
+      if(MIL.on&&copHw(c,dt,pv,px,pz,d)){ if(d>110&&!HELI.on){ c.lostT+=dt; if(c.lostT>6){ copMsgT=4; msg.innerHTML='😎 <b>Seminati!</b> La volante rinuncia.'; c.state='parked'; c.speed=0; if(c.extra) c.remove=true; if(!POLICE.some(o=>o.state==='chase')){ WANT.aggro=false; WANT.level=0; } } } else c.lostT=0;
+        const blink=Math.floor(t*6)%2; c.red.color.set(blink?0xff2a2a:0x551010); c.blue.color.set(blink?0x15235a:0x3a6bff); c.glowR.material.color.set(blink?0xff3030:0x3060ff); c.glowR.material.opacity=0.55; place(c); continue; }
+      const hwB=MIL.on&&c.hwBase&&HW.L!=='g'; const nearGate=hwB&&Math.hypot(c.x-c.hwGate[0],c.z-c.hwGate[1])<20; const gx=hwB?(nearGate?c.hwBase[0]:c.hwGate[0]):px, gz=hwB?(nearGate?c.hwBase[1]:c.hwGate[1]):pz; if(nearGate) c.route=[];
+      let tx=gx, tz=gz; if(MIL.on&&MILG.ready){ c.rT=(c.rT||0)-dt; if(c.rT<=0&&!nearGate){ c.rT=1.2; c.route=(hwB?copRoadPath(c.x,c.z,gx,gz):milWalkPath(c.x,c.z,gx,gz))||[]; } while(c.route&&c.route.length&&Math.hypot(c.route[0][0]-c.x,c.route[0][1]-c.z)<2.5) c.route.shift(); if(c.route&&c.route.length){ tx=c.route[0][0]; tz=c.route[0][1]; }
         c.stT=(c.stT||0)+dt; if(c.stT>2.5){ if(Math.hypot(c.x-(c.sx||0),c.z-(c.sz||0))<0.8 && d>26 && O.state==='in' && !safe && c.route&&c.route.length){ /* 04/12: solo se è davvero incastrata lontano da te (prima scattava anche quando si fermava apposta vicino a te: «salto» e rotazione) */ const q=c.route.shift(); c.x=q[0]; c.z=q[1]; if(c.route.length) c.yaw=Math.atan2(c.route[0][0]-c.x,c.route[0][1]-c.z); } c.stT=0; c.sx=c.x; c.sz=c.z; } } /* incastrata in un vicolo stretto: salta al punto successivo del percorso (non si nota, e non resta ferma) */ /* a Milanopolis la volante segue il percorso libero (vicoli, ponti), non la linea retta */
       else if(d>28){ const a=nearestNode(c.x,c.z), b=nearestNode(px,pz); let n=nextNodeToward(a,b); if(Math.hypot(a.x-c.x,a.z-c.z)>6) n=a; tx=n.x; tz=n.z; }
       const want=Math.atan2(tx-c.x,tz-c.z); let diff=Math.atan2(Math.sin(want-c.yaw),Math.cos(want-c.yaw));
-      const maxTurn=(c.speed>20?1.6:2.4)*dt*Math.min(1,Math.abs(c.speed)/5); const turn=THREE.MathUtils.clamp(diff,-maxTurn,maxTurn); c.yaw+=turn; c.yawRate=turn/dt; /* 04/12 Teo: le volanti ferme ruotavano su se stesse verso di te: ora sterzano solo se si muovono, come un'auto vera */
-      const slowTarget=!pv || Math.abs(pv.speed)<4; let target=Math.abs(diff)>0.6?12:(d<14?(slowTarget?0:Math.max(6,Math.abs(pv.speed))):38); if(safe&&d<30) target=0;
+      const maxTurn=(c.speed>20?1.6:2.4)*dt*Math.max(hwB?0.35:0,Math.min(1,Math.abs(c.speed)/5)); const turn=THREE.MathUtils.clamp(diff,-maxTurn,maxTurn); c.yaw+=turn; c.yawRate=turn/dt; /* 04/12 Teo: le volanti ferme ruotavano su se stesse verso di te: ora sterzano solo se si muovono, come un'auto vera */
+      const slowTarget=!pv || Math.abs(pv.speed)<4; let target=Math.abs(diff)>0.6?12:(d<14?(slowTarget?0:Math.max(6,Math.abs(pv.speed))):38); if(safe&&d<30) target=0; if(hwB) target=Math.abs(diff)>0.6?12:30;
       if(!pv&&d<20) target=0; if(O.state!=='in') target=0; /* 04/12 Teo: a piedi la volante ti si ferma vicino e l'agente scende (prima continuava a girarti intorno) */
       c.speed=THREE.MathUtils.damp(c.speed,target,target<c.speed?3:1.4,dt);
       const nx=c.x+Math.sin(c.yaw)*c.speed*dt, nz=c.z+Math.cos(c.yaw)*c.speed*dt;
-      const bump=(pv && Math.hypot(nx-pv.x,nz-pv.z)<4.6) || POLICE.some(o=>o!==c && Math.hypot(nx-o.x,nz-o.z)<4.4) || (MIL.on&&typeof TRANSIT!=='undefined'&&TRANSIT.ready&&[0,1.6,-1.6].some(k=>transitHit(nx+Math.sin(c.yaw)*k,nz+Math.cos(c.yaw)*k,0.9))); /* 03/12 Teo: le volanti passavano attraverso il tram */
-      if(bump) c.speed*=0.6; else if((!copBlocked(nx,nz)||(MIL.on&&copBlocked(c.x,c.z)&&!copBlocked(nx,nz,0.4))) && !OBST.some(o=>o.r>1&&(o.x-nx)**2+(o.z-nz)**2<(o.r+1)**2) && height(nx,nz)>-0.05){ c.x=nx; c.z=nz; } else { c.speed*=0.5; const bx=c.x-Math.sin(c.yaw)*1.6*dt, bz=c.z-Math.cos(c.yaw)*1.6*dt; if(target>1&&!copBlocked(bx,bz)){ /* manovra solo se vuole muoversi: ferma non si gira */ c.x=bx; c.z=bz; c.yaw-=Math.sign(diff||1)*dt*0.9; } } /* bloccata: fa manovra in retro sterzando (prima girava su se stessa) */
+      const bump=(pv && Math.hypot(nx-pv.x,nz-pv.z)<4.6) || POLICE.some(o=>o!==c && Math.hypot(nx-o.x,nz-o.z)<4.4 && ((o.x-c.x)*Math.sin(c.yaw)+(o.z-c.z)*Math.cos(c.yaw))>0.3) || (MIL.on&&typeof TRANSIT!=='undefined'&&TRANSIT.ready&&[0,1.6,-1.6].some(k=>transitHit(nx+Math.sin(c.yaw)*k,nz+Math.cos(c.yaw)*k,0.9))); /* 03/12 Teo: le volanti passavano attraverso il tram */
+      if(bump) c.speed*=0.6; else if(hwB||(!copBlocked(nx,nz)||(MIL.on&&copBlocked(c.x,c.z)&&!copBlocked(nx,nz,0.4))) && !OBST.some(o=>o.r>1&&(o.x-nx)**2+(o.z-nz)**2<(o.r+1)**2) && height(nx,nz)>-0.05){ c.x=nx; c.z=nz; } else { c.speed*=0.5; const bx=c.x-Math.sin(c.yaw)*1.6*dt, bz=c.z-Math.cos(c.yaw)*1.6*dt; if(target>1&&!copBlocked(bx,bz)){ /* manovra solo se vuole muoversi: ferma non si gira */ c.x=bx; c.z=bz; c.yaw-=Math.sign(diff||1)*dt*0.9; } } /* bloccata: fa manovra in retro sterzando (prima girava su se stessa) */
       // l'agente scende quando sei fermo (o a piedi) e la volante è vicina
-      if(((d<16 && slowTarget && c.speed<3)||(!pv && d<24 && c.speed<4)) && O.state==='in' && !safe){ O.state='out'; const [ox,oz]=[c.x+Math.cos(c.yaw)*1.6,c.z-Math.sin(c.yaw)*1.6]; O.x=ox; O.z=oz; O.g.visible=true; O.yaw=c.yaw; copMsgT=3; msg.innerHTML=WANT.aggro?'👮 <b>Agente a piedi, armato!</b>':'👮 <b>Un agente scende!</b> Se ti prende col taser è finita.'; }
+      if(((d<16 && slowTarget && c.speed<3)||(!pv && d<24 && c.speed<4)) && O.state==='in' && !safe && !hwB){ O.state='out'; const [ox,oz]=[c.x+Math.cos(c.yaw)*1.6,c.z-Math.sin(c.yaw)*1.6]; O.x=ox; O.z=oz; O.g.visible=true; O.yaw=c.yaw; copMsgT=3; msg.innerHTML=WANT.aggro?'👮 <b>Agente a piedi, armato!</b>':'👮 <b>Un agente scende!</b> Se ti prende col taser è finita.'; }
       if(WANT.aggro && d<28 && O.state==='in'){ c.fireT-=dt; if(c.fireT<=0){ c.fireT=1.1; copFire(new THREE.Vector3(c.x,1.4,c.z),d,0.38); } }
-      if(d>110&&!HELI.on){ c.lostT+=dt; if(c.lostT>4 && O.state==='in'){ copMsgT=4; msg.innerHTML='😎 <b>Seminati!</b> La volante rinuncia.'; c.state='parked'; if(c.extra) c.remove=true; if(!POLICE.some(o=>o.state==='chase')){ WANT.aggro=false; WANT.level=0; } } } else c.lostT=0;
+      if(d>110&&!HELI.on&&!(hwB&&d<420)){ c.lostT+=dt; if(c.lostT>4 && O.state==='in'){ copMsgT=4; msg.innerHTML='😎 <b>Seminati!</b> La volante rinuncia.'; c.state='parked'; if(c.extra) c.remove=true; if(!POLICE.some(o=>o.state==='chase')){ WANT.aggro=false; WANT.level=0; } } } else c.lostT=0;
       c.roll=THREE.MathUtils.damp(c.roll,THREE.MathUtils.clamp(c.yawRate*c.speed*0.01,-0.07,0.07),5,dt); /* 05/12 Teo: «le volanti curvano come le moto»: un'auto in curva si inclina verso l'esterno (sospensioni), poco, non verso l'interno */
       { const ac=(c.speed-(c.lastSp??c.speed))/Math.max(dt,1e-3); c.lastSp=c.speed; c.pitch=THREE.MathUtils.damp(c.pitch||0,THREE.MathUtils.clamp(-ac*0.006,-0.05,0.05),5,dt); } /* e affonda il muso in frenata, lo alza in accelerazione */
       const blink=Math.floor(t*6)%2; c.red.color.set(blink?0xff2a2a:0x551010); c.blue.color.set(blink?0x15235a:0x3a6bff); c.glowR.material.color.set(blink?0xff3030:0x3060ff); c.glowR.material.opacity=0.55; }
@@ -4096,7 +4131,7 @@ function spikeMake(x,z,yaw,len){ const g=new THREE.Group(); const base=new THREE
   const cone=(cx)=>{ const c=new THREE.Mesh(new THREE.ConeGeometry(0.22,0.6,10),new THREE.MeshLambertMaterial({color:0xff6a2a})); c.position.set(cx,0.45,0); g.add(c); }; cone(-len/2-0.5); cone(len/2+0.5);
   g.position.set(x,0,z); g.rotation.y=yaw; scene.add(g); return g; }
 function roadAhead(px,pz,fx,fz,dist){ const NN=MIL.on&&MLIFE.ready?milNodes():NODES; let best=null,bs=-1e9; for(const n of NN){ const dx=n.x-px, dz=n.z-pz, d=Math.hypot(dx,dz); if(d<dist*0.6||d>dist*1.6) continue; const s=(dx*fx+dz*fz)/d-Math.abs(d-dist)/dist*0.5; if(s>bs){ bs=s; best=n; } } return bs>0.4?best:null; }
-function spikeUpdate(dt){ if(WANT.level<4||!player.veh||HOME.active){ return; } const v=player.veh; SPIKE.t-=dt;
+function spikeUpdate(dt){ if(WANT.level<4||!player.veh||HOME.active||(MIL.on&&HW.L!=='g')){ return; } const v=player.veh; SPIKE.t-=dt;
   if(SPIKE.t<=0 && SPIKE.list.length<2 && Math.abs(v.speed)>4){ SPIKE.t=18+Math.random()*10; const fx=Math.sin(v.yaw)*Math.sign(v.speed), fz=Math.cos(v.yaw)*Math.sign(v.speed); const n=roadAhead(v.x,v.z,fx,fz,55);
     /* 03/12 Teo: «le strisce chiodate devono stare semplicemente di traverso sulla strada»: si cerca un punto sulla strada davanti, la sua direzione, e la striscia si mette perpendicolare, al centro della carreggiata */
     let R=null; for(const dd of [45,35,58,28,70]){ const q=roadSnap(v.x+fx*dd,v.z+fz*dd); if(q&&q.off<7&&((q.x-v.x)*fx+(q.z-v.z)*fz)>18){ R=q; break; } }
@@ -4129,14 +4164,14 @@ function heliUpdate(dt,t){ heliOn(WANT.level>=5&&!HOME.active&&!gameOver); if(!H
   if(!HELI.el){ const e=document.createElement('div'); e.id='heliTimer'; e.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 120px);transform:translateX(-50%);z-index:20;background:#2a2233;color:#fffaf0;border:3px solid #ffd84d;border-radius:14px;padding:6px 14px;font:700 16px Fredoka,system-ui,sans-serif;pointer-events:none;text-align:center'; document.body.appendChild(e); HELI.el=e; }
   const NEED=8; if(under){ HELI.hideT+=dt; const left=Math.max(0,NEED-HELI.hideT); HELI.el.hidden=false; HELI.el.innerHTML='🚁 Nascosto! L\'elicottero ti cerca… <span style="color:#ffd84d">'+left.toFixed(1)+' s</span>'; if(HELI.hideT>=NEED){ HELI.el.hidden=true; loseCops(); copMsgT=4; msg.innerHTML='😎 <b>Seminati!</b> L\'elicottero ti ha perso e le volanti tornano indietro.'; } }
   else { if(HELI.hideT>0){ HELI.hideT=Math.max(0,HELI.hideT-dt*2); } HELI.el.hidden=!(HELI.hideT>0); if(HELI.hideT>0) HELI.el.innerHTML='🚁 Ti ha rivisto! Torna sotto la tettoia… '+(NEED-HELI.hideT).toFixed(1)+' s'; } }
-function wantedUp(why){ WANT.level=Math.min(5,WANT.level+1); copMsgT=3; msg.innerHTML='🚨 <b>'+why+'</b> Ricercato: '+'⭐'.repeat(WANT.level)+' — arrivano altre volanti!';
+function wantedUp(why){ WANT.level=Math.min(5,WANT.level+1); copMsgT=3; msg.innerHTML='🚨 <b>'+why+'</b> Ricercato: '+'⭐'.repeat(WANT.level)+' — arrivano altre volanti!'; try{ updateWantedHUD(); banner('<span style="font-size:1.6em;letter-spacing:2px">'+'⭐'.repeat(WANT.level)+'</span><small>🚨 Ricercato · '+why.replace(/<[^>]*>/g,'')+'</small>','wanted','#3a6bff',null); rumble(0.5,0.4,160); }catch(e){} /* 09/12 Teo: la stella prima grande al centro, poi si rimpicciolisce e va sotto la barra del focolaio */
   const px=player.veh?player.veh.x:player.pos.x, pz=player.veh?player.veh.z:player.pos.z; const NN=MIL.on&&MLIFE.ready?milNodes():NODES;
   /* 09/12 Teo: «nel giro libero investo le persone, arriva l'ambulanza ma non la polizia»: a Milanopolis le due volanti ferme in piazza del Duomo partivano anche se eri dall'altra parte della città e restavano bloccate tra i paletti; contavano come inseguitori e quindi non ne arrivavano altre → partono solo se sei vicino, e si contano solo le volanti entro 150 m */
   for(const c of POLICE) if(c.state==='parked' && c.hp>0 && (!MIL.on||Math.hypot(c.x-px,c.z-pz)<70)) c.state='chase';
   const near=()=>POLICE.filter(c=>c.state==='chase'&&Math.hypot(c.x-px,c.z-pz)<150).length;
   for(const c of POLICE) if(MIL.on&&c.state==='chase'&&!c.extra&&Math.hypot(c.x-px,c.z-pz)>=150){ c.state='parked'; c.speed=0; }
   for(let g=0;g<5&&near()<WANT.level&&POLICE.filter(c=>c.extra&&c.state!=='block').length<5;g++){ // una volante in più per ogni stella, da un incrocio lontano
-    const far=NN.filter(n=>Math.hypot(n.x-px,n.z-pz)>60&&(!MIL.on||Math.hypot(n.x-px,n.z-pz)<95)); const n=far[Math.floor(Math.random()*far.length)]||NN[0];
+    const far0=NN.filter(n=>Math.hypot(n.x-px,n.z-pz)>60&&(!MIL.on||Math.hypot(n.x-px,n.z-pz)<95)), far1=far0.filter(n=>!POLICE.some(o=>Math.hypot(o.x-n.x,o.z-n.z)<10)), far=far1.length?far1:far0; const n=far[Math.floor(Math.random()*far.length)]||NN[0]; /* 09/12: due volanti nello stesso incrocio si bloccavano a vicenda */
     const c=spawnCop(n.x+LANE,n.z,Math.atan2(px-n.x,pz-n.z)); c.extra=true; c.state='chase'; }
   if(WANT.level===4){ copMsgT=4; msg.innerHTML='🚨 Ricercato: ⭐⭐⭐⭐ — <b>posti di blocco</b> con le strisce chiodate: occhio alle gomme!'; SPIKE.t=3; } }
 function loseCops(){ WANT.level=0; WANT.aggro=false; for(const S of [...SPIKE.list]) spikeRemove(S); heliOn(false); for(const c of [...POLICE]){ if(c.extra){ removeCop(c); continue; } if(c.state==='chase'){ c.state='parked'; c.speed=0; } if(c.off.state!=='in'&&c.off.state!=='ko'){ c.off.state='return'; } } bolt.visible=false; }
@@ -5187,7 +5222,7 @@ function hwRo(t){ if(t<0.2) return 246.4; if(t<0.3) return 246.4-(246.4-244)*(t-
 function hwRamp(x,z,pad=0,dir=0){ const dx=x-MIL.X, dz=z-MIL.Z, r=Math.hypot(dx,dz); if(r<234.3-pad||r>HW.R0+pad) return null; const a=Math.atan2(dz,dx)*180/Math.PI; for(let i=0;i<HW.A.length;i++){ if(dir&&HW.A[i].d!==dir) continue; const t=((((HW.A[i].d*(a-HW.A[i].a))%360)+360)%360)/HW.span; if(t>1) continue; if(r>=hwRi(t)-pad&&r<=hwRo(t)+pad) return {i,t,r}; } return null; }
 function hwGround(x,z){ if(!MIL.on||HW.L==='g') return null; const r=Math.hypot(x-MIL.X,z-MIL.Z); if(r<235||r>HW.R1+2) return null; if(HW.L==='d'&&r>HW.R0-1.6) return HW.H; if(r>HW.R0-0.5){ const q0=hwRamp(x,z,0.3,HW.rd||0); if(!q0||q0.t>=0.7) return HW.H; } const q=hwRamp(x,z,1.2,HW.rd||0); if(q) return hwH(q.t); return null; }
 function hwCorr(x,z){ const [r,a]=milPolar(x,z), ang=c=>Math.abs((((a-c)%360)+540)%360-180)*Math.PI/180*r; if(x<MIL.X&&Math.abs(z-MIL.Z)<8.5&&r<425) return true; if(ang(-152.1)<5.5&&r<300) return true; if(MIL.stadium&&Math.hypot(x-MIL.stadium[0],z-MIL.stadium[1])<50) return true; if(ang(105)<3.5||ang(127.8)<3.5) return r<HW.R1+6; return false; }
-function hwCars(dt){ if(!HW.made){ HW.made=true; const MF=['berlina','suv','wagon','citycar','sportiva','furgone','camion','berlina','taxi','wagon','bus','suv']; const LN=[[248.8,1,12],[251.75,1,15.5],[254.7,1,19],[258.3,-1,12],[261.25,-1,15.5],[264.2,-1,19]], per=ECO?4:7; let k=0; const W0=ECO?170:260, pa0=Math.atan2((player.veh?player.veh.z:player.pos.z)-MIL.Z,(player.veh?player.veh.x:player.pos.x)-MIL.X); /* 05/12 Teo: «fanne abbastanza da fare la chicane tra di loro» */
+function hwCars(dt){ if(!HW.made){ HW.made=true; const MF=['berlina','suv','wagon','citycar','sportiva','furgone','camion','berlina','taxi','wagon','bus','suv']; const LN=[[248.8,1,12],[251.75,1,15.5],[254.7,1,19],[258.3,-1,12],[261.25,-1,15.5],[264.2,-1,19]], per=ECO?4:7; HW.LN=LN; let k=0; const W0=ECO?170:260, pa0=Math.atan2((player.veh?player.veh.z:player.pos.z)-MIL.Z,(player.veh?player.veh.x:player.pos.x)-MIL.X); /* 05/12 Teo: «fanne abbastanza da fare la chicane tra di loro» */
     for(const [li,[r,dir,vm]] of LN.entries()) for(let i=0;i<per;i++){ const V=makeTrafficVehicle(MF[k%MF.length],k+300); MIL.group.add(V.m); if(ECO) V.m.traverse(o=>{ o.castShadow=false; }); HW.cars.push({...V,r,dir,li,vmax:vm*(0.88+((k*0.61)%1)*0.24),sp:vm,a:pa0+((i+0.3+((k*0.37)%1)*0.4)/per*2-1)*W0/r,x:0,z:0,yaw:0,hit:0}); k++; } }
   /* chi sta davanti nella stessa corsia: si rallenta per non tamponarlo */
   /* traffico "a finestra": le auto restano entro ~170 m (telefono) / 260 m (PC) da te lungo l'anello; chi esce dalla finestra rientra dall'altra parte, così sono fitte dove sei e poche in tutto */
@@ -5195,7 +5230,8 @@ function hwCars(dt){ if(!HW.made){ HW.made=true; const MF=['berlina','suv','wago
     for(const c of HW.cars){ const rel=((c.a-pa)%PI2+PI2*1.5)%PI2-Math.PI, arc=rel*c.r; if(arc>W) c.a-=2*W/c.r; else if(arc<-W) c.a+=2*W/c.r; else continue; c.a=((c.a%PI2)+PI2)%PI2; c.sp=c.vmax; } }
   const byL=[[],[],[],[],[],[]]; for(const c of HW.cars) byL[c.li].push(c); for(const L of byL){ L.sort((a,b)=>a.dir*(a.a-b.a)); const n=L.length; for(let i=0;i<n;i++){ const c=L[i], nx=L[(i+1)%n]; let ga=((c.dir*(nx.a-c.a))%(Math.PI*2)+Math.PI*2)%(Math.PI*2); c.gap=n>1?ga*c.r:1e9; c.lead=nx; } }
   const v=player.veh, px=v?v.x:player.pos.x, pz=v?v.z:player.pos.z, pd=HW.L==='d';
-  for(const c of HW.cars){ let sp=c.vmax; if(c.gap<16) sp=Math.min(sp,c.lead.sp*(c.gap<9?0.3:0.95)); if(c.gap<6.5) sp=0; if(c.hit>0){ c.hit-=dt; sp=0; } else if(pd){ const ax=c.x+Math.sin(c.yaw)*6, az=c.z+Math.cos(c.yaw)*6; if((ax-px)**2+(az-pz)**2<26) sp=0; }
+  for(const c of HW.cars){ if(c.lcT!=null){ c.lcT-=dt; if(c.lcT<=0){ c.li=c.lcLi; c.rT=HW.LN[c.li][0]; c.lcT=null; } } if(c.rT!=null){ c.r+=(c.rT-c.r)*Math.min(1,dt*1.3); if(Math.abs(c.rT-c.r)<0.03){ c.r=c.rT; c.rT=null; } }
+    let sp=c.vmax; if(c.gap<16) sp=Math.min(sp,c.lead.sp*(c.gap<9?0.3:0.95)); if(c.gap<6.5) sp=0; if(c.hit>0){ c.hit-=dt; sp=0; } else if(pd){ const ax=c.x+Math.sin(c.yaw)*6, az=c.z+Math.cos(c.yaw)*6; if((ax-px)**2+(az-pz)**2<26) sp=0; }
     c.sp+=(sp-c.sp)*Math.min(1,dt*(sp<c.sp?5:0.7)); c.a+=c.dir*c.sp/c.r*dt; c.a=((c.a%(Math.PI*2))+Math.PI*2)%(Math.PI*2); c.x=MIL.X+Math.cos(c.a)*c.r; c.z=MIL.Z+Math.sin(c.a)*c.r; c.yaw=Math.atan2(-Math.sin(c.a)*c.dir,Math.cos(c.a)*c.dir); c.m.position.set(c.x,HW.H,c.z); c.m.rotation.y=c.yaw; const d2c=(c.x-px)**2+(c.z-pz)**2; c.m.visible=(d2c<(ECO?165:255)**2||DRONE.on)&&!((HW.fade||1)<0.9&&d2c<20*20); /* sotto il ponte trasparente non si vedono le auto lassù proprio sopra di te */ }
   for(const b of HW.arms){ const near=v&&(b.x-px)**2+(b.z-pz)**2<110&&Math.abs(Math.hypot(px-MIL.X,pz-MIL.Z)-b.rc)<b.hw; /* 05/12 Teo: si alza solo la sbarra della corsia dove passi */ b.lift+=((near?1.35:0)-b.lift)*Math.min(1,dt*4); b.p.rotation.z=b.lift; } }
 function hwNearTop(x,z){ const a=Math.atan2(z-MIL.Z,x-MIL.X)*180/Math.PI; return HW.A.some(s0=>{ const t=((((s0.d*(a-s0.a))%360)+360)%360)/HW.span; return t>=0.7&&t<=1.15; }); }
@@ -5741,7 +5777,7 @@ const DAY=[[240,'giorno','giorno'],[40,'giorno','tramonto'],[30,'tramonto','tram
 const DAY_LEN=DAY.reduce((s,d)=>s+d[0],0); let dayT=20, dayAcc=1;
 // ☀️ il sole si muove davvero durante il giorno (Teo, 26/11: "ombre in tempo reale"): le ombre girano e si allungano piano piano; sul PC a ogni fotogramma, sul telefono 4 volte al secondo
 function sunSwing(t){ const D1=240, N0=DAY_LEN-90; if(t<D1) return -0.55+1.1*t/D1; if(t<N0) return 0.55; return 0.55-1.1*(t-N0)/90; }
-function updateDayCycle(dt){ dayT=(dayT+dt)%DAY_LEN; dayAcc+=dt; if(dayAcc<(ECO?0.25:0)) return; dayAcc=0; let t=dayT;
+function updateDayCycle(dt){ dayT=(dayT+dt/3)%DAY_LEN; /* 09/12 Teo: «il ciclo giorno e notte molto più lento»: 3 volte più lento (giro completo ~27 minuti invece di 9; giorno pieno ~12 minuti, notte ~4,5) */ dayAcc+=dt; if(dayAcc<(ECO?0.25:0)) return; dayAcc=0; let t=dayT;
   for(const [d,a,b] of DAY){ if(t<d){ const k=t/d, e=k*k*(3-2*k); applyPreset(a===b?PRESET[a]:mixPreset(PRESET[a],PRESET[b],e)); break; } t-=d; }
   sunDir.applyAxisAngle(_yAx,sunSwing(dayT)); wU.uSun.value.copy(sunDir); }
 const _yAx=new THREE.Vector3(0,1,0);
@@ -6523,6 +6559,9 @@ document.getElementById('droneOff').onclick=()=>droneSet(false);
 addEventListener('keydown',e=>{ if(DRONE.on&&e.code==='Escape') droneSet(false); });
 // 📯 CLACSON (Teo, 29/11): serve agli incroci (ferma le auto che stanno per svoltare) e a far spostare i pedoni. In tutte le città.
 const HORN={cd:0};
+/* 📯 09/12 Teo: «il clacson faccia spostare le automobili, non tutte: alcune subito, alcune meno»: chi ti sta davanti nel tuo stesso verso, 3 su 4, accosta a destra (dopo un attimo diverso per ognuna), rallenta e ti lascia passare, poi torna in corsia */
+function hornPull(c,dt){ const P=c.pull; if(!P) return; if(P.d>0){ P.d-=dt; return; } P.t+=dt; const T=P.t; if(T>=5.6){ c.pull=null; return; } let k=T<1?T:T<4.4?1:1-(T-4.4)/1.2; k=Math.max(0,Math.min(1,k)); k=k*k*(3-2*k); const off=P.off*k; c.x+=-Math.cos(c.yaw)*off; c.z+=Math.sin(c.yaw)*off; if(T>0.3&&T<4.4) c.speed=Math.min(c.speed,2.2); }
+function hornAsk(c){ if(c.pull||c.mission) return; if(Math.random()<0.25){ c.pull=null; return; } const r=Math.random(); c.pull={d:r<0.4?Math.random()*0.25:r<0.8?0.5+Math.random()*0.8:1.4+Math.random()*1.4,t:0,off:1.0+Math.random()*0.5}; }
 function myHorn(len){ const t=AC.currentTime+0.01, lp=AC.createBiquadFilter(), g=AC.createGain(); lp.type='lowpass'; lp.frequency.value=2600; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.16,t+0.015); g.gain.setValueAtTime(0.16,t+len); g.gain.exponentialRampToValueAtTime(0.0001,t+len+0.08); lp.connect(g); g.connect(AUD.master); for(const f of [415,523]){ const o=AC.createOscillator(); o.type='sawtooth'; o.frequency.value=f; o.connect(lp); o.start(t); o.stop(t+len+0.1); } } /* 09/12 Teo «il clacson fallo più alto, non si sente»: il clacson del giocatore ha un suono suo, circa 13 volte più forte del clacson del traffico (che passa dal volume dei rumori di fondo) */
 function playerHorn(){ const v=player.veh; if(!v||HORN.cd>0) return; HORN.cd=1.2; try{ audioInit(); if(AUD.ready&&soundOn){ myHorn(0.26); setTimeout(()=>myHorn(0.4),330); } }catch(e){} rumble(0.2,0.35,120);
   const fx=Math.sin(v.yaw)*Math.sign(v.speed||1), fz=Math.cos(v.yaw)*Math.sign(v.speed||1); let nc=0, np=0;
@@ -6533,7 +6572,13 @@ function playerHorn(){ const v=player.veh; if(!v||HORN.cd>0) return; HORN.cd=1.2
   if(MIL.on&&MLIFE.ready){ for(const p of MLIFE.peds){ if(p.ko>0||p.fly) continue; const dx=p.x-v.x, dz=p.z-v.z, f=dx*fx+dz*fz, l=dx*fz-dz*fx; if(f>-4&&f<22&&Math.abs(l)<8){ p.hornT=2.6; p.hornSide=Math.sign(l)||1; np++; } }
     for(const c of MLIFE.cars){ const dx=c.x-v.x, dz=c.z-v.z, f=dx*fx+dz*fz, l=Math.abs(dx*fz-dz*fx); if(f>2&&f<22&&l<3&&c.speed<1.5){ c.wait=(c.wait||0)+6; c.stall=(c.stall||0)+6; c.meWait=0; nc++; } } } /* 02/12 Teo: il clacson a Milanopolis sposta anche i passanti e sveglia le auto ferme davanti */
   for(const p of PEDS){ if(p.ko>0||p.fly||p.goto||p.gone) continue; const dx=p.x-v.x, dz=p.z-v.z, f=dx*fx+dz*fz, l=dx*fz-dz*fx; if(f>-4&&f<22&&Math.abs(l)<8){ p.hornT=2.6; p.hornSide=Math.sign(l)||1; np++; if(!p.act&&p.reactCD<=0){ startAct(p,'startle',0.8,{x:v.x,z:v.z}); p.reactCD=3; } } }
-  copMsgT=2; msg.innerHTML='📯 <b>Biiip!</b>'+(nc?' I veicoli si fermano.':'')+(np?' I pedoni si spostano.':''); }
+  { const ahead=(cx,cz,cyaw)=>{ const dx=cx-v.x, dz=cz-v.z, f=dx*fx+dz*fz, l=Math.abs(dx*fz-dz*fx); return f>3&&f<26&&l<4&&(Math.sin(cyaw)*fx+Math.cos(cyaw)*fz)>0.6; }; let mv=0;
+    if(MIL.on&&MLIFE.ready&&HW.L==='g'){ for(const c of MLIFE.cars) if(c.mode==='lane'&&ahead(c.x,c.z,c.yaw)){ hornAsk(c); mv++; } }
+    else if(!MIL.on){ for(const c of TRAFFIC){ const cx=c.m?c.m.position.x:c.x, cz=c.m?c.m.position.z:c.z, cy=c.m?c.m.rotation.y:(c.yaw||0); if(c.mode==='lane'&&ahead(cx,cz,cy)){ hornAsk(c); mv++; } } }
+    if(MIL.on&&HW.L==='d'&&HW.LN){ const PI2=Math.PI*2, pa=Math.atan2(v.z-MIL.Z,v.x-MIL.X); for(const c of HW.cars){ if(c.lcT!=null) continue; const da=((c.a-pa)*c.dir%PI2+PI2)%PI2*c.r; if(da<3||da>40) continue; if(Math.abs(Math.hypot(v.x-MIL.X,v.z-MIL.Z)-c.r)>2.2) continue; if(Math.random()<0.25) continue;
+        const opts=[c.li+1,c.li-1].filter(li=>li>=0&&li<6&&HW.LN[li][1]===c.dir&&!HW.cars.some(o=>o!==c&&o.li===li&&Math.abs(((o.a-c.a)%PI2+PI2*1.5)%PI2-Math.PI)*c.r<14)); if(!opts.length) continue; const r=Math.random(); c.lcT=r<0.4?Math.random()*0.3:r<0.8?0.6+Math.random()*0.9:1.6+Math.random()*1.4; c.lcLi=opts[0]; mv++; } } /* in tangenziale: chi ti sta davanti nella tua corsia cambia corsia, se c'è posto */
+    nc+=mv; }
+  copMsgT=2; msg.innerHTML='📯 <b>Biiip!</b>'+(nc?' I veicoli si spostano.':'')+(np?' I pedoni si spostano.':''); }
 document.getElementById('hornBtn').onclick=playerHorn;
 /* 🅿️ pulsante del freno a mano sul telefono: si tiene premuto col pollice destro */
 { const b=document.createElement('button'); b.id='hbBtn'; b.type='button'; b.innerHTML='<b>🅿️</b><span>Freno<br>a mano</span>'; b.hidden=true; document.body.appendChild(b);
