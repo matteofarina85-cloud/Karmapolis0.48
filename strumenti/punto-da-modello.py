@@ -99,6 +99,35 @@ for mir in (False,True):
         V,F,L,B=cut(V,F,L,B,circf(cx,cy,rr,*HD,mir),4,frm=3)     # lente accesa
     V,F,L,B=cut(V,F,L,B,circf(347,377,8,*HD,mir),6,frm=2)  # freccia arancione
     V,F,L,B=cut(V,F,L,B,projf(TAIL,[0,0.17,-0.985],[0,0.75,-2.0+DZ],1.2,mir),5)
+# --- 5 porte (13/12): linee delle portiere uguali alle porte che si aprono nel gioco, montante centrale nero, maniglie
+def arcpts():
+    import math
+    a0=math.atan2(0.42-0.31,-0.80+1.31); a1=math.atan2(0.828-0.31,-1.27+1.31); return [(-1.31+0.52*math.cos(a0+(a1-a0)*t/8),0.31+0.52*math.sin(a0+(a1-a0)*t/8)) for t in range(9)]
+DOORS=[[(-0.37,0.42),(0.63,0.42),(0.63,0.99),(0.3275,1.40),(-0.37,1.40)],
+       [(-0.45,0.42)]+arcpts()+[(-1.27,0.99),(-1.024,1.40),(-0.45,1.40)]]
+def sdf(poly,sx,off):
+    Q=np.array(poly); pth=Path(Q)
+    def f(V,F):
+        uv=V[:,[2,1]]; ins=pth.contains_points(uv); dmin=np.full(len(V),1e9)
+        for i in range(len(Q)):
+            A=Q[i];Bq=Q[(i+1)%len(Q)]; AB=Bq-A; t=np.clip(((uv-A)@AB)/(AB@AB),0,1); dmin=np.minimum(dmin,np.linalg.norm(uv-(A+t[:,None]*AB),axis=1))
+        n=vnorm(V,F); return np.minimum(np.minimum(np.where(ins,dmin,-dmin)+off, V[:,0]*sx-0.5), n[:,0]*sx+0.2)
+    return f
+def boxf(z0,z1,y0,y1,sx):
+    def f(V,F):
+        n=vnorm(V,F); return np.minimum.reduce([V[:,2]-z0,z1-V[:,2],V[:,1]-y0,y1-V[:,1],V[:,0]*sx-0.5,n[:,0]*sx-0.25])
+    return f
+for sx in (1,-1):
+    for d in DOORS:
+        V,F,L,B=cut(V,F,L,B,sdf(d,sx,0.006),9)          # dentro la porta + bordo
+        V,F,L,B=cut(V,F,L,B,sdf(d,sx,-0.006),0,frm=9)   # dentro la porta torna vernice: resta solo la riga
+        L[L==9]=2
+    for it in range(2): near=boxf(-0.50,-0.32,0.9,1.5,sx)(V,F)>-0.01; V,F,L,B=subdiv(V,F,L,B,B&(L==1)&near[F].any(1))
+    V,F,L,B=cut(V,F,L,B,boxf(-0.475,-0.345,0.9,1.5,sx),2,frm=1)   # montante centrale nero tra i finestrini
+    for z0 in (-0.34,-0.62):   # maniglie più grandi (16 x 4,5 cm), cromate
+        for it in range(2): near=boxf(z0-0.02,z0+0.18,0.90,0.99,sx)(V,F)>-0.005; V,F,L,B=subdiv(V,F,L,B,B&(L==0)&near[F].any(1))
+        V,F,L,B=cut(V,F,L,B,boxf(z0,z0+0.16,0.92,0.965,sx),3)
+print('5 porte',len(F))
 mesh=trimesh.Trimesh(V,F,process=False); lab=L; dec=[]
 print('labels',np.bincount(lab,minlength=7))
 parts=[(mesh,lab)]+[(m,np.full(len(m.faces),l)) for m,l in dec]
