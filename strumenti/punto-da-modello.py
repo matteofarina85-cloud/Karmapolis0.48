@@ -1,6 +1,7 @@
 import trimesh, numpy as np, json, sys
 from matplotlib.path import Path
-import fast_simplification as fs
+import fast_simplification as fs, os
+LOD=os.environ.get('LOD')=='1'
 s=trimesh.load('/tmp/punto/in.glb'); g0=list(s.geometry.values())[0]
 T=s.graph[s.graph.nodes_geometry[0]][0]; g0=g0.copy(); g0.apply_transform(T)
 xmin,xmax=2.0,52.5331; S=4.03/(xmax-xmin); xc=(xmin+xmax)/2; zc=-14.305; DZ=0.06
@@ -20,6 +21,15 @@ for c in range(len(cnt)):
     if sz[0]>1.2 and sz[1]<0.15 and ctr[1]<0.25: lab[idx]=2
 lab[comps==body]=0
 mesh=trimesh.Trimesh(g.vertices,g.faces[keep],process=False); lab=lab[keep]; BODY=comps[keep]==body
+if LOD:  # versione telefono: si alleggerisce PRIMA di disegnare vetri, fari e linee, così i bordi restano netti
+    VV=[];FF=[];LL=[];BB=[];base=0
+    for isb in (True,False):
+        for k in np.unique(lab[BODY==isb]):
+            sel=(BODY==isb)&(lab==k); sub=trimesh.Trimesh(mesh.vertices,mesh.faces[sel],process=False); sub.remove_unreferenced_vertices(); sub.merge_vertices()
+            if len(sub.faces)>300:
+                v2,f2=fs.simplify(sub.vertices.astype(np.float32),sub.faces.astype(np.int32),target_reduction=0.72); sub=trimesh.Trimesh(v2,f2,process=False)
+            VV.append(sub.vertices);FF.append(sub.faces+base);LL.append(np.full(len(sub.faces),k));BB.append(np.full(len(sub.faces),isb)); base+=len(sub.vertices)
+    mesh=trimesh.Trimesh(np.vstack(VV),np.vstack(FF),process=False); lab=np.concatenate(LL); BODY=np.concatenate(BB)
 def vnorm(V,F): return trimesh.Trimesh(V,F,process=False).vertex_normals
 # taglio esatto dei triangoli lungo f=0: dove f>0 diventa newlab (solo facce della carrozzeria ancora vernice)
 def cut(V,F,L,B,f,newlab,frm=0):
@@ -146,8 +156,9 @@ def pack(lod):
         P.append(sub.vertices); N.append(sub.vertex_normals); M.append(np.full(len(sub.vertices),k)); I.append(sub.faces+base); base+=len(sub.vertices)
     P=np.vstack(P);N=np.vstack(N);M=np.concatenate(M);I=np.vstack(I)
     return P,N,M,I
-j=json.load(open('/home/claude/karmapolis0.48/auto/auto.json')); b=bytearray(open('/home/claude/karmapolis0.48/auto/auto.bin','rb').read())
-for nm,lod in (('punto',False),('punto_lo',True)):
+SRC='/tmp/punto/' if LOD else '/home/claude/karmapolis0.48/auto/'
+j=json.load(open(SRC+'auto.json')); b=bytearray(open(SRC+'auto.bin','rb').read())
+for nm,lod in (('punto',False),('punto_lo',False)):   # 13/12: sul telefono la stessa (alleggerita si rompevano le linee delle portiere)
     P,N,M,I=pack(lod); n=len(P); i32=n>65535
     def add(arr):
         global b
@@ -162,4 +173,4 @@ for nm,lod in (('punto',False),('punto_lo',True)):
 open('/tmp/punto/auto.bin','wb').write(b); json.dump(j,open('/tmp/punto/auto.json','w'),separators=(',',':'))
 # preview glb
 cols=np.array([[40,90,200],[18,26,38],[45,45,52],[200,204,210],[255,244,194],[216,48,42],[255,165,58]],np.uint8)
-P,N,M,I=pack(False); u=trimesh.Trimesh(P[I.ravel()],np.arange(I.size).reshape(-1,3),process=False); u.visual.vertex_colors=np.c_[cols[M[I.ravel()]],np.full(I.size,255,np.uint8)]; u.export('/tmp/punto/prev2.glb')
+P,N,M,I=pack(False); u=trimesh.Trimesh(P[I.ravel()],np.arange(I.size).reshape(-1,3),process=False); u.visual.vertex_colors=np.c_[cols[M[I.ravel()]],np.full(I.size,255,np.uint8)]; u.export('/tmp/punto/prev_lo.glb' if LOD else '/tmp/punto/prev2.glb')
