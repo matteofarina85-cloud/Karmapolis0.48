@@ -22,7 +22,7 @@ lab[comps==body]=0
 mesh=trimesh.Trimesh(g.vertices,g.faces[keep],process=False); lab=lab[keep]; BODY=comps[keep]==body
 def vnorm(V,F): return trimesh.Trimesh(V,F,process=False).vertex_normals
 # taglio esatto dei triangoli lungo f=0: dove f>0 diventa newlab (solo facce della carrozzeria ancora vernice)
-def cut(V,F,L,B,f,newlab):
+def cut(V,F,L,B,f,newlab,frm=0):
     fv=f(V,F); Vn=list(V); Fn=[];Ln=[];Bn=[]; cache={}
     def mid(i,j):
         k=(min(i,j),max(i,j))
@@ -30,7 +30,7 @@ def cut(V,F,L,B,f,newlab):
             t=fv[i]/(fv[i]-fv[j]); Vn.append(V[i]+(V[j]-V[i])*t); cache[k]=len(Vn)-1
         return cache[k]
     for tri,l,bb in zip(F,L,B):
-        if not (bb and l==0): Fn.append(list(tri));Ln.append(l);Bn.append(bb); continue
+        if not (bb and l==frm): Fn.append(list(tri));Ln.append(l);Bn.append(bb); continue
         p=[fv[v]>0 for v in tri]
         if all(p) or not any(p): Fn.append(list(tri));Ln.append(newlab if all(p) else l);Bn.append(bb); continue
         for r in range(3):
@@ -42,22 +42,63 @@ def cut(V,F,L,B,f,newlab):
     return np.array(Vn),np.array(Fn),np.array(Ln),np.array(Bn)
 def beltY(z): return 0.99+0.07*np.clip((0.4-z)/2.2,0,1)
 def fglass(V,F):
-    n=vnorm(V,F); return np.minimum(np.minimum(V[:,1]-beltY(V[:,2]), 0.80-n[:,1]), 1.455-V[:,1])
-def projf(poly_px,d,C,hw,mirror):
+    n=vnorm(V,F); ws=np.minimum(0.95-n[:,1], np.minimum(V[:,2]+0.2, 1.25-V[:,2])); return np.minimum(np.minimum(V[:,1]-beltY(V[:,2]), np.maximum(0.80-n[:,1], ws)), 1.455-V[:,1]) # 13/12: anche il parabrezza (molto inclinato) è vetro
+def frame(d,C,hw):
+    d=np.array(d,float); d/=np.linalg.norm(d); up=np.array([0,1,0.]); xa=np.cross(up,d); xa/=np.linalg.norm(xa); ya=np.cross(d,xa); return d,xa,ya,hw*700/1200,np.array(C)
+def circf(px,py,rpx,d,C,hw,mirror):
+    d,xa,ya,hh,C=frame(d,C,hw); px=(1200-px) if mirror else px; c=np.array([(px/1200*2-1)*hw,(1-py/700*2)*hh]); r=rpx/600*hw
+    def f(V,F):
+        R=V-C; uv=np.c_[R@xa,R@ya]; return np.minimum(r-np.linalg.norm(uv-c,axis=1),(vnorm(V,F)@d)-0.1)
+    return f
+def projf(poly_px,d,C,hw,mirror,inset=0.0):
     d=np.array(d,float); d/=np.linalg.norm(d); up=np.array([0,1,0.]); xa=np.cross(up,d); xa/=np.linalg.norm(xa); ya=np.cross(d,xa); hh=hw*700/1200; C=np.array(C)
     Q=np.array([[(((1200-px) if mirror else px)/1200*2-1)*hw,(1-py/700*2)*hh] for px,py in poly_px]); pth=Path(Q)
     def f(V,F):
         R=V-C; uv=np.c_[R@xa,R@ya]; ins=pth.contains_points(uv); dmin=np.full(len(V),1e9)
         for i in range(len(Q)):
             A=Q[i];Bq=Q[(i+1)%len(Q)]; AB=Bq-A; t=np.clip(((uv-A)@AB)/(AB@AB),0,1); dmin=np.minimum(dmin,np.linalg.norm(uv-(A+t[:,None]*AB),axis=1))
-        return np.minimum(np.where(ins,dmin,-dmin),(vnorm(V,F)@d)-0.15)
+        return np.minimum(np.where(ins,dmin,-dmin)-inset,(vnorm(V,F)@d)-0.15)
     return f
 V,F,L,B=mesh.vertices.copy(),mesh.faces.copy(),lab.copy(),BODY.copy()
 V,F,L,B=cut(V,F,L,B,fglass,1)
-HEAD=[(250,130),(275,190),(310,270),(355,350),(380,400),(330,408),(270,402),(225,392),(208,340),(206,270),(222,190)]
+HEAD=[(258,160),(285,215),(318,285),(360,360),(375,392),(340,396),(300,385),(262,360),(240,320),(232,265),(240,205)]
 TAIL=[(190,200),(260,210),(290,230),(292,330),(270,345),(200,330),(185,280)]
-for poly,dd,C,l in ((HEAD,[0,0.574,0.819],[0,0.6,1.7+DZ],4),(TAIL,[0,0.17,-0.985],[0,0.75,-2.0+DZ],5)):
-    for mir in (False,True): V,F,L,B=cut(V,F,L,B,projf(poly,dd,C,1.2,mir),l)
+HD=([0,0.574,0.819],[0,0.6,1.7+DZ],1.2)
+def subdiv(V,F,L,B,sel):
+    Vn=list(V); cache={}; Fn=[];Ln=[];Bn=[]
+    def m(i,j):
+        k=(min(i,j),max(i,j))
+        if k not in cache: Vn.append((V[i]+V[j])/2); cache[k]=len(Vn)-1
+        return cache[k]
+    for t,(tri,l,bb) in enumerate(zip(F,L,B)):
+        if not sel[t]: Fn.append(list(tri));Ln.append(l);Bn.append(bb); continue
+        a,b,c=tri; ab,bc,ca=m(a,b),m(b,c),m(c,a)
+        Fn+=[[a,ab,ca],[ab,b,bc],[ca,bc,c],[ab,bc,ca]]; Ln+=[l]*4; Bn+=[bb]*4
+    # chiude le crepe: i vicini con un lato spezzato vengono divisi in due/tre
+    Fo=[];Lo=[];Bo=[]
+    for tri,l,bb in zip(Fn,Ln,Bn):
+        e=[cache.get((min(tri[i],tri[(i+1)%3]),max(tri[i],tri[(i+1)%3]))) for i in range(3)]
+        if all(x is None for x in e): Fo.append(tri);Lo.append(l);Bo.append(bb); continue
+        # ventaglio dal vertice: poligono con i punti medi inseriti
+        poly=[]
+        for i in range(3):
+            poly.append(tri[i])
+            if e[i] is not None: poly.append(e[i])
+        for k in range(1,len(poly)-1): Fo.append([poly[0],poly[k],poly[k+1]]);Lo.append(l);Bo.append(bb)
+    return np.array(Vn),np.array(Fo),np.array(Lo),np.array(Bo)
+for mir in (False,True):
+    for it in range(2):
+        near=projf(HEAD,*HD,mir,inset=-0.008)(V,F)>0
+        sel=B&(L==0)&near[F].any(1); V,F,L,B=subdiv(V,F,L,B,sel)
+print('dopo suddivisione',len(F))
+for mir in (False,True):
+    V,F,L,B=cut(V,F,L,B,projf(HEAD,*HD,mir),3)             # cornice argento
+    V,F,L,B=cut(V,F,L,B,projf(HEAD,*HD,mir,inset=0.010),2,frm=3)   # interno scuro (fumé)
+    for (cx,cy,rr) in ((265,318,21),(307,348,18)):
+        V,F,L,B=cut(V,F,L,B,circf(cx,cy,rr+5,*HD,mir),3,frm=2)   # anello cromato
+        V,F,L,B=cut(V,F,L,B,circf(cx,cy,rr,*HD,mir),4,frm=3)     # lente accesa
+    V,F,L,B=cut(V,F,L,B,circf(347,377,8,*HD,mir),6,frm=2)  # freccia arancione
+    V,F,L,B=cut(V,F,L,B,projf(TAIL,[0,0.17,-0.985],[0,0.75,-2.0+DZ],1.2,mir),5)
 mesh=trimesh.Trimesh(V,F,process=False); lab=L; dec=[]
 print('labels',np.bincount(lab,minlength=7))
 parts=[(mesh,lab)]+[(m,np.full(len(m.faces),l)) for m,l in dec]
@@ -91,5 +132,5 @@ for nm,lod in (('punto',False),('punto_lo',True)):
     j['cars'][nm]=c; print(nm,n,len(I),np.bincount(M[I[:,0]],minlength=7), P.min(0).round(3),P.max(0).round(3))
 open('/tmp/punto/auto.bin','wb').write(b); json.dump(j,open('/tmp/punto/auto.json','w'),separators=(',',':'))
 # preview glb
-cols=np.array([[40,90,200],[18,26,38],[45,45,52],[200,204,210],[255,244,194],[216,48,42],[24,24,28]],np.uint8)
+cols=np.array([[40,90,200],[18,26,38],[45,45,52],[200,204,210],[255,244,194],[216,48,42],[255,165,58]],np.uint8)
 P,N,M,I=pack(False); u=trimesh.Trimesh(P[I.ravel()],np.arange(I.size).reshape(-1,3),process=False); u.visual.vertex_colors=np.c_[cols[M[I.ravel()]],np.full(I.size,255,np.uint8)]; u.export('/tmp/punto/prev2.glb')
