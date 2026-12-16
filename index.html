@@ -578,7 +578,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copRun" type="button" hidden style="background:#e0483e">🏃 Mi rifiuto di pagare <small>hai 5 secondi per scappare, poi ti inseguono di nuovo</small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.182.3</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.182.4</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -608,7 +608,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.182.3',d:'16/12/2026',t:['🌈 Il lampo della cronaca ha le sfumature colorate: dall\'azzurro al verde acqua per i Blu, dal fucsia al giallo per i Rossi']},
+ {v:'0.182.4',d:'16/12/2026',t:['📣 La cronaca racconta solo quello che fanno compagni e avversari, mai le tue azioni (vale per ogni giocatore della partita)']},
+{v:'0.182.3',d:'16/12/2026',t:['🌈 Il lampo della cronaca ha le sfumature colorate: dall\'azzurro al verde acqua per i Blu, dal fucsia al giallo per i Rossi']},
 {v:'0.182.2',d:'16/12/2026',t:['📣 Cronaca rifatta: le notizie importanti (focolaio spento, sorpasso) compaiono grandi al centro, lampeggiano e volano sotto il punteggio; le altre compaiono direttamente lì, in una pillola piccola con la frase corta. Niente più avvisi sopra i contatori']},
 {v:'0.182.1',d:'16/12/2026',t:['🔆 Quando ci sono più frecce, quella del focolaio più vicino è un po\' più luminosa']},
 {v:'0.182.0',d:'16/12/2026',t:['📣 Cronaca della sfida: il gioco ti racconta cosa fanno gli avversari anche se non li incroci mai. Chi entra in un focolaio, chi lo spegne e quanti punti bonus prende ogni squadra, chi è in serie di cure e quando una squadra passa in testa','🎨 Gli avvisi hanno il colore della squadra di cui parlano; quelli della squadra avversaria hanno il fondo rosato, e accanto alla tua squadra c\'è scritto «(voi)»','⏱️ Al massimo un avviso ogni 3,5 secondi, così non diventano una raffica']},
@@ -6383,7 +6384,7 @@ function rivalsStart(){ const KEEPR=botsKeep(RIV.list); if(!KEEPR) newsReset(); 
 const ST={m:new Map()};
 function stReset(){ ST.m.clear(); for(const q of ZONES) q._who=null; }
 function stE(id){ let e=ST.m.get(id); if(!e){ e={id,cure:{nervo:0,soli:0,ansia:0,gossip:0},tot:0,wrong:0,foc:0,candy:0,knock:0}; ST.m.set(id,e); } return e; }
-function stAdd(id,kind,p){ if(!id) return; const e=stE(id); if(e.cure[kind]!=null) e.cure[kind]++; e.tot++; if(VS.on&&NET.role!=='guest'){ e._st=(e._st||[]).filter(t=>G.time-t<25); e._st.push(G.time); if(e._st.length===5){ const w=whoInfo(id); if(w) newsPush(w.t,'💪 <b>'+w.n+'</b> '+tDot(w.t)+' in serie: <b>5 cure!</b>'); } } if(p){ const q=ZONES.find(z=>z.hot&&z.num&&zHas(z,p.x,p.z)); if(q){ q._lastId=id; (q._who=q._who||new Set()).add(id); } } }
+function stAdd(id,kind,p){ if(!id) return; const e=stE(id); if(e.cure[kind]!=null) e.cure[kind]++; e.tot++; if(VS.on&&NET.role!=='guest'){ e._st=(e._st||[]).filter(t=>G.time-t<25); e._st.push(G.time); if(e._st.length===5){ const w=whoInfo(id); if(w) newsPush(w.t,'💪 <b>'+w.n+'</b> '+tDot(w.t)+' in serie: <b>5 cure!</b>',false,null,id); } } if(p){ const q=ZONES.find(z=>z.hot&&z.num&&zHas(z,p.x,p.z)); if(q){ q._lastId=id; (q._who=q._who||new Set()).add(id); } } }
 function stWrong(id){ if(id) stE(id).wrong++; } function stCandy(id){ if(id) stE(id).candy++; } function stKnock(id){ if(id) stE(id).knock++; }
 function stFoc(q){ if(!q||!q._who) return; for(const id of q._who) stE(id).foc++; q._who=null; }
 function myAvCode(){ try{ return avEncode(PLAYER_AV||(LOOKS[lookI]&&LOOKS[lookI].av)||AVC_DEF); }catch(e){ return ''; } }
@@ -6437,27 +6438,28 @@ function whoInfo(id){ const ht=NET.role?hostTeam():'b', ot=ht==='b'?'r':'b'; if(
 const tTag=t=>'<b class="tmN" data-t="'+t+'" style="color:'+TEAMC[t].c+'">'+TEAMC[t].e+' '+TEAMC[t].n+'</b>';
 const wTag=w=>'<b>'+w.n+'</b> ('+tTag(w.t)+')';
 const fTag=q=>'<b>🔥 '+q.num+' · '+q.short+'</b>';
-function newsPush(t,html,pri,big){ if(!VS.on||NET.role==='guest') return; if(pri) NEWS.q.unshift({t,html,big}); else { if(NEWS.q.length>=3) return; NEWS.q.push({t,html,big}); } }
+function newsPush(t,html,pri,big,who){ if(!VS.on||NET.role==='guest') return; if(pri) NEWS.q.unshift({t,html,big,who}); else { if(NEWS.q.length>=3) return; NEWS.q.push({t,html,big,who}); } }
 const tDot=t=>'<span class="tmN" data-t="'+t+'">'+TEAMC[t].e+'</span>';
 /* 16/12 Teo: le notizie importanti lampeggiano grandi al centro e poi volano nella pillola sotto il punteggio; le altre vanno subito nella pillola */
 function newsShow(n){ if(NET.role==='host'&&NET.started&&!HOME.active) netSend({t:'news',n});
+  if(n.who&&n.who===(NET.role==='guest'?NET.myId:'me')) return; /* 16/12 Teo: la cronaca racconta solo compagni e avversari, mai quello che hai fatto tu */
   const my=NET.role==='guest'?NET.team:(NET.role?hostTeam():'b'), mark=el=>el.querySelectorAll('.tmN').forEach(x=>{ if(x.dataset.t===my) x.insertAdjacentHTML('beforeend',' <small style="font-size:.75em">voi</small>'); });
   const pill=()=>{ let B=document.getElementById('newsBar'); if(!B){ B=document.createElement('div'); B.id='newsBar'; document.body.appendChild(B); } const e=document.createElement('div'); e.className='newsP'+(n.t!==my?' foe':''); e.style.borderColor=TEAMC[n.t].c; e.innerHTML=n.html; mark(e); B.prepend(e); while(B.children.length>2) B.lastChild.remove(); setTimeout(()=>{ e.classList.add('out'); setTimeout(()=>e.remove(),400); },6000); };
   if(n.big){ document.getElementById('newsFlash')?.remove(); const f=document.createElement('div'); f.id='newsFlash'; f.style.background=n.t==='r'?'linear-gradient(120deg,#ff3d6e,#ff9a3d 55%,#ffd93d)':'linear-gradient(120deg,#2f6bff,#21c4e8 60%,#5cf0c0)'; /* 16/12 Teo: bozza 6, sfumature colorate (fredda per i Blu, calda per i Rossi) */ f.innerHTML=n.big; mark(f); document.body.appendChild(f); setTimeout(()=>{ f.remove(); pill(); },1850); } else pill(); }
 function newsLead(){ const l=VS.us>VS.them?'us':VS.them>VS.us?'them':null; if(!l) return; if(NEWS.lead&&l!==NEWS.lead){ const ht=NET.role?hostTeam():'b', t=l==='us'?ht:(ht==='b'?'r':'b'), a=l==='us'?VS.us:VS.them, b=l==='us'?VS.them:VS.us; newsPush(t,'⚡ '+tDot(t)+' <b>'+TEAMC[t].n+'</b> in testa · <b>'+a+' a '+b+'</b>',true,'⚡ '+tDot(t)+' '+TEAMC[t].n+' passa in testa!<small>'+a+' a '+b+'</small>'); } NEWS.lead=l; }
 function newsStep(dt){ if(!VS.on||NET.role==='guest'||!G.started||gameOver||HOME.active||OVW.on) return;
-  NEWS.t-=dt; if(NEWS.t<=0&&NEWS.q.length){ const n=NEWS.q.shift(); newsShow(n); NEWS.t=n.big?3.2:2.6; }
+  NEWS.t-=dt; if(NEWS.t<=0&&NEWS.q.length){ const n=NEWS.q.shift(); newsShow(n); NEWS.t=n.who==='me'&&!NET.started?0:(n.big?3.2:2.6); }
   NEWS.a-=dt; if(NEWS.a>0) return; NEWS.a=0.5; const M=[['me',player.pos.x,player.pos.z]];
   if(NET.remotes) for(const [id,R] of NET.remotes) M.push([id,R.x,R.z]);
   BOTS.list.forEach((b,i)=>{ if(b&&b.h&&b.h.g.visible&&!b.car) M.push(['bot'+i,b.h.g.position.x,b.h.g.position.z]); });
   RIV.list.forEach((r,i)=>{ if(r&&r.h&&r.h.g.visible) M.push(['riv'+i,r.h.g.position.x,r.h.g.position.z]); });
-  for(const q of hotZ()){ let S=NEWS.arr.get(q); if(!S){ S={}; NEWS.arr.set(q,S); } for(const [id,x,z] of M){ const w=whoInfo(id); if(!w||S[w.t]||!zHas(q,x,z)) continue; S[w.t]=1; newsPush(w.t,'👀 <b>'+w.n+'</b> '+tDot(w.t)+' entra in <b>🔥'+q.num+' '+q.short+'</b>'); } } }
+  for(const q of hotZ()){ let S=NEWS.arr.get(q); if(!S){ S={}; NEWS.arr.set(q,S); } for(const [id,x,z] of M){ const w=whoInfo(id); if(!w||S[w.t]||!zHas(q,x,z)) continue; S[w.t]=1; newsPush(w.t,'👀 <b>'+w.n+'</b> '+tDot(w.t)+' entra in <b>🔥'+q.num+' '+q.short+'</b>',false,null,id); } } }
 function vsZone(x,z){ return ZONES.find(q=>q.num&&zHas(q,x,z))||null; }
 function vsCure(team,p){ if(!VS.on||!p) return; VS[team]++; const q=vsZone(p.x,p.z); if(q){ const v=q._vs=q._vs||{us:0,them:0,last:null}; v[team]++; v.last=team; } vsDraw(); try{ newsLead(); }catch(e){} }
 function vsFocDone(q){ if(!VS.on) return; const v=q&&q._vs; if(!v||v.us+v.them<=0) return; const tot=v.us+v.them, a=Math.round(VS.BON*v.us/tot), b=VS.BON-a, x=Math.max(1,Math.round(VS.BON*0.1)), ea=a+(v.last==='us'?x:0), eb=b+(v.last==='them'?x:0);
   VS.us+=ea; VS.them+=eb; q._vs=null; vsDraw();
   { const ht=NET.role?hostTeam():'b', ot=ht==='b'?'r':'b', lt=v.last==='us'?ht:ot, w=q._lastId?whoInfo(q._lastId):null; /* 16/12 Teo: chi ha spento il focolaio, con i nomi delle squadre (vale per tutti i giocatori, non solo per l'host) */
-    newsPush(lt,'🏁 <b>'+(w?w.n:TEAMC[lt].n)+'</b> '+tDot(lt)+' ha spento <b>🔥'+q.num+' '+q.short+'</b> · '+tDot(ht)+'+'+ea+' '+tDot(ot)+'+'+eb,true,'🏁 '+(w?w.n+' '+tDot(lt):TEAMC[lt].n)+' ha spento<small>🔥 '+q.num+' · '+q.short+'</small>'); q._lastId=null; NEWS.arr.delete(q); try{ newsLead(); }catch(e){} } }
+    newsPush(lt,'🏁 <b>'+(w?w.n:TEAMC[lt].n)+'</b> '+tDot(lt)+' ha spento <b>🔥'+q.num+' '+q.short+'</b> · '+tDot(ht)+'+'+ea+' '+tDot(ot)+'+'+eb,true,'🏁 '+(w?w.n+' '+tDot(lt):TEAMC[lt].n)+' ha spento<small>🔥 '+q.num+' · '+q.short+'</small>',q._lastId||null); q._lastId=null; NEWS.arr.delete(q); try{ newsLead(); }catch(e){} } }
 function vsDraw(force){ if(!VS.on){ if(VS.el) VS.el.hidden=true; return; } let el=VS.el; if(!el){ el=VS.el=document.createElement('div'); el.id='vsScore'; document.body.appendChild(el); }
   const k=VS.us+'/'+VS.them; if(force||el._k!==k){ el._k=k; { const mt=NET.role?NET.team:'b', ot=mt==='b'?'r':'b'; el.innerHTML='<span class="u">'+TEAMC[mt].e+' Noi <b>'+VS.us+'</b></span><i>–</i><span class="t"><b>'+VS.them+'</b> Loro '+TEAMC[ot].e+'</span>'; } el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
   el.hidden=HOME.active||!G.started; const ci=document.getElementById('cinfo'), r0=ci&&ci.style.display!=='none'?ci.getBoundingClientRect():null, r=r0&&r0.height?r0:document.getElementById('compass').getBoundingClientRect(); el.style.top=Math.round(r&&r.height?r.bottom+6:64)+'px'; }
