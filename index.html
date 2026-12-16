@@ -582,7 +582,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copRun" type="button" hidden style="background:#e0483e">🏃 Mi rifiuto di pagare <small>hai 5 secondi per scappare, poi ti inseguono di nuovo</small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.183.3</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.183.4</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -612,7 +612,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.183.3',d:'16/12/2026',t:['📣 Le notizie della cronaca stanno sempre sotto la nuvoletta, con un po\' di spazio, e la seguono quando cambia','📏 L\'indicatore degli FPS è più attaccato al contachilometri']},
+ {v:'0.183.4',d:'16/12/2026',t:['☁️ Niente più nuvole nel cielo: con la visuale dall\'alto coprivano i focolai durante il conto alla rovescia, e senza il telefono lavora un po\' meno']},
+{v:'0.183.3',d:'16/12/2026',t:['📣 Le notizie della cronaca stanno sempre sotto la nuvoletta, con un po\' di spazio, e la seguono quando cambia','📏 L\'indicatore degli FPS è più attaccato al contachilometri']},
 {v:'0.183.2',d:'16/12/2026',t:['📣 La cronaca si sposta a sinistra, sotto la nuvoletta dei messaggi, e non passa più in mezzo allo schermo: le notizie importanti lampeggiano lì, con le sfumature colorate']},
 {v:'0.183.1',d:'16/12/2026',t:['🏆 Punteggio Noi–Loro più grande, si legge meglio','🏙️ Nome del quartiere più piccolo e subito sotto il punteggio; le pillole della cronaca scendono di una riga per non sovrapporsi']},
 {v:'0.183.0',d:'16/12/2026',t:['🏙️ Come in GTA: quando entri in un quartiere ne compare il nome in grande, bianco, in alto, e poi sfuma. Vale in tutte le città; se fai avanti e indietro sul confine non si ripete di continuo']},
@@ -6956,7 +6957,7 @@ function sunBlocked(ex,ey,ez){ const hx=sunDir.x, hz=sunDir.z, hl=Math.hypot(hx,
   const sk=MIL.skipSmall; MIL.skipSmall=true; let res=false; for(let d=4;d<170;d+=3){ const y=ey+d*tn; if(y>48) break; const px=ex+hx/hl*d, pz=ez+hz/hl*d; if(!hitBox(px,pz,0)) continue;
     let H=9; if(MIL.on){ const r=Math.hypot(px-MIL.X,pz-MIL.Z); H=r<75?22:r<120?16:r<190?20:28; } if(y<H){ res=true; break; } } MIL.skipSmall=sk; return res; }
 function updateSkyFx(dt){ const home=typeof HOME!=='undefined'&&HOME.active, day=1-SKYFX.night;
-  /* nuvole */ const im=SKYFX.cim; im.visible=!home; if(!home){ SKYFX.wind=(SKYFX.wind||0)+dt*2.2; const cx=camera.position.x, cz=camera.position.z, R=460; let k=0; const M=_sfM;
+  /* nuvole: 16/12 Teo le ha tolte (con la visuale dall'alto coprivano i focolai, e così il telefono lavora meno) */ const im=SKYFX.cim; im.visible=false; if(false){ SKYFX.wind=(SKYFX.wind||0)+dt*2.2; const cx=camera.position.x, cz=camera.position.z, R=460; let k=0; const M=_sfM;
     for(const C of SKYFX.cl){ let x=C.ox+SKYFX.wind-cx, z=C.oz-cz; x=((x%(2*R))+3*R)%(2*R)-R; z=((z%(2*R))+3*R)%(2*R)-R; const X=cx+x, Z=cz+z, co=Math.cos(C.rot), si=Math.sin(C.rot), S=C.sc;
       for(const [bx,by,bz,sx,sy,sz] of C.B){ _sfP.set(X+(bx*co+bz*si)*S, C.y+by*S, Z+(-bx*si+bz*co)*S); _sfS.set(sx*S,sy*S,sz*S); _sfQ.setFromAxisAngle(_sfY,C.rot); M.compose(_sfP,_sfQ,_sfS); im.setMatrixAt(k++,M); } }
     im.instanceMatrix.needsUpdate=true; const U=SKYFX.cU; U.uSun.value.copy(sunDir.y>0?sunDir:_sfN.set(0,1,0)); U.uCam.value.copy(camera.position); U.uSunCol.value.copy(SKYFX.sc);
