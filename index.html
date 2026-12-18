@@ -202,6 +202,9 @@ body.tdrv #tdGas{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important} 
 #pickTags .pk.me{background:#ffd84d;box-shadow:0 0 0 3px #fff,0 0 18px 6px rgba(255,216,77,.8);font-size:19px;animation:pkP 1s ease-in-out infinite}
 @keyframes pkP{0%,100%{transform:translate(-50%,-100%) scale(1)}50%{transform:translate(-50%,-100%) scale(1.1)}}
 </style>
+<style>/* 18/12 Teo: con la visuale dall'alto per scegliere i focolai niente cruscotto, pedali e frecce di guida */
+body.ovw #dash,body.ovw #joy,body.ovw #tdGas,body.ovw #hbBtn,body.ovw #tdL,body.ovw #tdR,body.ovw #actCard,body.ovw #micBtn,body.ovw #procBtn{display:none!important}
+</style>
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -655,7 +658,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copRun" type="button" hidden style="background:#e0483e">🏃 Mi rifiuto di pagare <small>hai 5 secondi per scappare, poi ti inseguono di nuovo</small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.187.2</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.187.3</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -685,7 +688,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.187.2',d:'18/12/2026',t:['🎙️ In auto il tasto Squadra sta di fianco alla portiera: portiera a sinistra, Squadra a destra','📯 Col clacson i passanti non si buttano più sotto l\'auto: scelgono subito da che parte stare e si allontanano dalla tua traiettoria, senza cambiare lato; se c\'è un muro si fermano lì','🚶 Niente più scatti quando scappano dal clacson: si spostano con una camminata morbida e poi tornano piano sul loro percorso']},
+ {v:'0.187.3',d:'18/12/2026',t:['🚪 La portiera non balla più a destra e sinistra: portiera e tasto Squadra stanno fermi, affiancati sopra l\'acceleratore','🗺️ Nella visuale dall\'alto per scegliere il focolaio spariscono cruscotto, pedali, frecce di guida e levetta']},
+{v:'0.187.2',d:'18/12/2026',t:['🎙️ In auto il tasto Squadra sta di fianco alla portiera: portiera a sinistra, Squadra a destra','📯 Col clacson i passanti non si buttano più sotto l\'auto: scelgono subito da che parte stare e si allontanano dalla tua traiettoria, senza cambiare lato; se c\'è un muro si fermano lì','🚶 Niente più scatti quando scappano dal clacson: si spostano con una camminata morbida e poi tornano piano sul loro percorso']},
 {v:'0.187.1',d:'18/12/2026',t:['🛣️ La squadra avversaria non parte più nell\'erba: dal suo lato c\'è una stradina d\'asfalto che porta alla tangenziale']},
 {v:'0.187.1',d:'18/12/2026',t:['🔴 La squadra avversaria (e i compagni bot) partono sempre su una strada, non più in mezzo all\'erba']},
 {v:'0.187.0',d:'18/12/2026',t:['🎯 Durante il conto alla rovescia dall\'alto tocca il focolaio dove vuoi andare (puoi cambiare idea): si illumina «⭐ Tu» e i compagni vedono il tuo nome','➡️ Quando si parte, la freccia del focolaio scelto è più grande e piena, le altre più tenui. Torna normale quando quel focolaio si spegne o se entri in un altro','🎓 Tutorial: nuova tappa «🎯 Scegli il focolaio»']},
@@ -7528,7 +7532,7 @@ function pickFocAt(cx,cy){ if(!OVW.on) return; _pkV.set(cx/innerWidth*2-1,-(cy/i
 renderer.domElement.addEventListener('pointerdown',e=>{ if(OVW.on) PICK.tap={x:e.clientX,y:e.clientY,t:performance.now()}; });
 renderer.domElement.addEventListener('pointerup',e=>{ const T=PICK.tap; PICK.tap=null; if(!T||!OVW.on) return; if(Math.hypot(e.clientX-T.x,e.clientY-T.y)<14&&performance.now()-T.t<600) pickFocAt(e.clientX,e.clientY); });
 /* sopra le colonne di luce, durante il conto alla rovescia: «⭐ Tu» e i nomi dei compagni */
-function pickStep(){ let el=PICK.el; if(!OVW.on){ if(el&&!el.hidden) el.hidden=true; return; }
+function pickStep(){ if(document.body.classList.contains('ovw')!==!!OVW.on) document.body.classList.toggle('ovw',!!OVW.on); let el=PICK.el; if(!OVW.on){ if(el&&!el.hidden) el.hidden=true; return; }
   if(!el){ el=PICK.el=document.createElement('div'); el.id='pickTags'; document.body.appendChild(el); } el.hidden=false;
   const tm=myTm(), by=new Map(); if(PICK.q) by.set(PICK.q,['⭐ Tu']); for(const [id,o] of PICK.net){ if(o.tm!==tm) continue; const q=ZONES[o.z]; if(!q||!q.hot) continue; if(!by.has(q)) by.set(q,[]); by.get(q).push(o.n); }
   let h=''; for(const q of ZONES){ if(!q.hot||!q.num) continue; _pkH.set(focX(q),14,focZ(q)).project(camera); if(_pkH.z>1) continue; const x=(_pkH.x*0.5+0.5)*innerWidth, y=(-_pkH.y*0.5+0.5)*innerHeight, who=by.get(q), me=q===PICK.q;
@@ -7578,12 +7582,6 @@ function hornFlee(p,dt,x,z,blocked){ if(p.hx==null){ p.hx=0; p.hz=0; p.hvx=0; p.
   const k=1-Math.exp(-3.5*dt); p.hvx+=(tvx-p.hvx)*k; p.hvz+=(tvz-p.hvz)*k; let hx=p.hx+p.hvx*dt, hz=p.hz+p.hvz*dt;
   if(!(p.hornT>0)){ const kk=1-Math.exp(-0.6*dt); hx-=p.hx*kk; hz-=p.hz*kk; } const m=Math.hypot(hx,hz); if(m>5.5){ hx*=5.5/m; hz*=5.5/m; }
   if((Math.abs(hx)+Math.abs(hz)>0.02)&&blocked(x+hx,z+hz)){ p.hvx*=0.2; p.hvz*=0.2; } else { p.hx=hx; p.hz=hz; } return Math.hypot(p.hvx,p.hvz); }
-/* 🎙️ 18/12 Teo: «il tasto per comunicare con la squadra mettilo di fianco alla portiera: lui a destra, la portiera a sinistra» */
-setInterval(()=>{ try{ const ac=document.getElementById('actCard'), mb=document.getElementById('micBtn'), on=document.body.classList.contains('tdrv')&&mb&&!mb.hidden&&getComputedStyle(mb).display!=='none';
-  if(!ac||!mb) return; if(!on){ if(mb.dataset.side){ mb.dataset.side=''; ac.style.removeProperty('right'); for(const k of ['top','right','bottom','left']) mb.style.removeProperty(k); } return; }
-  const W=mb.offsetWidth||76; if(!mb.dataset.side){ const r0=ac.getBoundingClientRect(); if(!r0.width) return; mb.dataset.side=String(Math.max(6,Math.round(innerWidth-r0.right))); }
-  const g=+mb.dataset.side; ac.style.setProperty('right',(g+W+10)+'px','important'); const r=ac.getBoundingClientRect(); if(!r.width) return;
-  mb.style.setProperty('top',Math.round(r.top+r.height/2-(mb.offsetHeight||W)/2)+'px','important'); mb.style.setProperty('left',Math.round(innerWidth-g-W)+'px','important'); mb.style.setProperty('right','auto','important'); mb.style.setProperty('bottom','auto','important'); }catch(e){} },200);
 function playerHorn(){ const v=player.veh; if(!v||HORN.cd>0) return; HORN.cd=1.2; try{ audioInit(); if(AUD.ready&&soundOn){ myHorn(0.26); setTimeout(()=>myHorn(0.4),330); } }catch(e){} rumble(0.2,0.35,120);
   const fx=Math.sin(v.yaw)*Math.sign(v.speed||1), fz=Math.cos(v.yaw)*Math.sign(v.speed||1); let nc=0, np=0;
   /* 📯 05/12 Teo: «se passo a un incrocio e arriva un autobus da destra, suono e lui si deve fermare; i passanti si spostano»: si fermano per 3,5 s tutti i veicoli entro 38 m che stanno venendo verso di te o verso l'incrocio dove sei (anche già in curva) */
@@ -7609,11 +7607,14 @@ document.getElementById('hornBtn').onclick=playerHorn;
 addEventListener('keydown',e=>{ if(e.code==='KeyH'&&!e.repeat) playerHorn(); });
 /* 09/12 sera Teo: «tasto Scendi ancora sormonta» il Gas. Il pulsante stava dentro .right, che su alcuni telefoni è rimpicciolito: la posizione non corrispondeva. In auto lo sposto fuori e lo metto sopra il Gas misurando dove sta davvero. */
 const TDACT={home:null,next:null};
+function tdMicFree(){ const mb=document.getElementById('micBtn'); if(mb&&mb.dataset.side){ mb.dataset.side=''; for(const k of ['top','right','bottom','left']) mb.style.removeProperty(k); } }
 function tdActPlace(on,G){ const c=document.getElementById('actCard'); if(!c) return;
   if(on){ if(c.parentElement!==document.body){ TDACT.home=c.parentElement; TDACT.next=c.nextSibling; document.body.appendChild(c); c.style.zIndex='6'; }
     if(c.hidden||!G||G.hidden) return; const g=G.getBoundingClientRect(), w=c.offsetWidth||94; if(!g.width) return;
-    c.style.setProperty('bottom',Math.round(innerHeight-g.top+12)+'px','important'); c.style.setProperty('right',Math.round(innerWidth-(g.left+g.right)/2-w/2)+'px','important'); }
-  else if(TDACT.home&&c.parentElement===document.body){ TDACT.home.insertBefore(c,TDACT.next&&TDACT.next.parentElement===TDACT.home?TDACT.next:null); c.style.removeProperty('bottom'); c.style.removeProperty('right'); c.style.zIndex=''; TDACT.home=null; } }
+    const mb=document.getElementById('micBtn'), mOn=mb&&!mb.hidden&&getComputedStyle(mb).display!=='none', mw=mOn?(mb.offsetWidth||76):0, gap=mOn?10:0, cx=(g.left+g.right)/2, pairR=Math.max(8,Math.round(innerWidth-cx-(w+gap+mw)/2)), bot=Math.round(innerHeight-g.top+12);
+    c.style.setProperty('bottom',bot+'px','important'); c.style.setProperty('right',(pairR+mw+gap)+'px','important'); /* 🎙️ 18/12 Teo: portiera a sinistra, tasto Squadra a destra, affiancati sopra l'acceleratore */
+    if(mOn){ const ch=c.offsetHeight||w, mh=mb.offsetHeight||mw; mb.dataset.side='1'; mb.style.setProperty('right',pairR+'px','important'); mb.style.setProperty('bottom',Math.round(bot+(ch-mh)/2)+'px','important'); mb.style.setProperty('top','auto','important'); mb.style.setProperty('left','auto','important'); } else tdMicFree(); }
+  else { tdMicFree(); } if(!on&&TDACT.home&&c.parentElement===document.body){ TDACT.home.insertBefore(c,TDACT.next&&TDACT.next.parentElement===TDACT.home?TDACT.next:null); c.style.removeProperty('bottom'); c.style.removeProperty('right'); c.style.zIndex=''; TDACT.home=null; } }
 { const mk=(id,html)=>{ const b=document.createElement('button'); b.id=id; b.type='button'; b.className='tdB'; b.innerHTML=html; b.hidden=true; document.body.appendChild(b); return b; };
   const L=mk('tdL','<b>◀</b>'), R=mk('tdR','<b>▶</b>'), G=mk('tdGas','<b>'+SVG_GAS+'</b><span>Gas</span>');
   const bind=(b,f)=>{ const on=e=>{ e.preventDefault(); e.stopPropagation(); f(true); b.classList.add('on'); }, off=e=>{ f(false); b.classList.remove('on'); }; b.addEventListener('pointerdown',on); b.addEventListener('pointerup',off); b.addEventListener('pointercancel',off); b.addEventListener('pointerleave',off); b.addEventListener('contextmenu',e=>e.preventDefault()); };
