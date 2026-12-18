@@ -192,6 +192,9 @@ body.tdrv #hbBtn{right:calc(env(safe-area-inset-right,0px) + 118px)!important}
 body.tdrv #tdGas{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important} body.tdrv #hbBtn{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important} /* 18/12 Teo: pedali più su, la scritta del freno toccava i pulsanti sotto */
 @media (orientation:landscape) and (max-height:380px){ body.tdrv #tdGas{right:calc(env(safe-area-inset-right,0px) + 12px)!important} body.tdrv #hbBtn{right:calc(env(safe-area-inset-right,0px) + 92px)!important} body.tdrv #tdGas{bottom:calc(60px + env(safe-area-inset-bottom,0px))!important} body.tdrv #hbBtn{bottom:calc(64px + env(safe-area-inset-bottom,0px))!important} }
 </style>
+<style>/* 18/12 Teo: sul telefono il fumetto della macchina è più piccolo */
+@media (pointer:coarse){ #carStats{min-width:0!important;width:214px;padding:6px 9px 7px!important;font-size:11px!important;line-height:1.15!important;border-width:2px!important;box-shadow:0 3px 0 #2a2233!important} #carStats h4{font-size:14px!important;margin:0!important} #carStats small{font-size:10px!important} #carStats .r{margin:1px 0!important;grid-template-columns:74px 1fr 50px!important;gap:4px!important} #carStats .v{font-size:9.5px!important} #carStats .csb b{height:7px!important;min-width:3px!important} #carStats h4{font-size:17px!important} }
+</style>
 </head>
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -645,7 +648,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copRun" type="button" hidden style="background:#e0483e">🏃 Mi rifiuto di pagare <small>hai 5 secondi per scappare, poi ti inseguono di nuovo</small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.186.4</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.186.5</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -659,7 +662,7 @@ body.tdrv #joy{display:none!important}
 <button id="droneOff" type="button" hidden>🚁 Drone · tocca qui per tornare al personaggio</button>
   <div class="card seg" id="towCard" hidden><button id="towBtn" type="button">🚛 Carro attrezzi</button></div>
   <div id="carStats" hidden></div>
-  <div class="card seg" id="homeCard" hidden><button id="homeBtn" type="button">🏠</button></div>
+  <div class="card seg" id="homeCard" hidden><button id="homeBtn" type="button">🏠</button><button id="homeFixBtn" type="button" hidden style="background:#2f7de1;color:#fff">🔧 Ripara</button></div>
   <div class="card seg" id="buyCard" hidden><button id="buyBtn" type="button">🍬 Compra caramelle</button></div>
   <div class="card seg" id="anthCard" hidden><button id="anthBtn" type="button">💪 Proteine da Antony · 40</button></div>
   <div class="card seg" id="taxiCard" hidden><button id="taxiBtn" type="button">😗 Fischia al taxi</button><button id="taxiOut" class="ghost" type="button" hidden>🚪 Scendi</button></div>
@@ -675,7 +678,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.186.4',d:'18/12/2026',t:['🦶 Pedali alzati appena un poco (layout di prima), giusto per leggere la scritta del freno; il tasto Squadra torna al suo posto']},
+ {v:'0.186.5',d:'18/12/2026',t:['🔧 Riparazione in garage: ora è un tasto blu in più, accanto a «fai benzina» quando ti avvicini all\'auto (il fumetto torna com\'era)','📱 Sul telefono il fumetto delle caratteristiche dell\'auto è più piccolo']},
+{v:'0.186.4',d:'18/12/2026',t:['🦶 Pedali alzati appena un poco (layout di prima), giusto per leggere la scritta del freno; il tasto Squadra torna al suo posto']},
 {v:'0.186.3',d:'18/12/2026',t:['🦶 Pedali un po\' più in alto: la scritta del freno non tocca più i pulsanti sotto','🎙️ In auto il tasto Squadra si sposta a sinistra del freno, non copre più acceleratore e portiera']},
 {v:'0.186.2',d:'18/12/2026',t:['🦶 Pedali invertiti come in macchina: acceleratore a destra, freno a sinistra']},
 {v:'0.186.1',d:'18/12/2026',t:['🔧 Ripari la macchina anche nel garage di casa: avvicinati all\'auto, nel fumetto delle caratteristiche c\'è il pulsante «Ripara qui» (20 karma, come l\'officina; tasto R su PC)']},
@@ -5955,22 +5959,22 @@ const CARINFO={auto:{name:'Virgola <b>GT</b>',sub:'La tua prima auto · trazione
 const carStatsEl=document.getElementById('carStats'); document.body.appendChild(carStatsEl); /* 13/12: sul telefono il contenitore in basso a destra lo trascinava giù: ora sta direttamente nella pagina */ let carStatsKey='';
 function carStatsHTML(v){ const I=CARINFO[v.name]||{name:v.name,sub:'',res:0.5}, kmh=I.top||v.vmax*3.6, cl=x=>Math.max(0.05,Math.min(1,x));
   const rows=[['Velocità',cl(kmh/250),Math.round(kmh)+' km/h'],['Accelerazione',cl((12-Math.min(12,13.9/Math.max(0.1,v.acc)))/10),'0-50 '+(13.9/Math.max(0.1,v.acc)).toFixed(1)+' s'],['Frenata',cl((v.brake||15)/35),''],['Tenuta',cl((v.steerMax||0.6)/0.95*(1-(v.offDrag||0)*0.15)),''],['Resistenza',cl(I.res),'']];
-  return '<h4>'+I.name+'</h4><small>'+I.sub+'</small>'+rows.map(([l,x,t])=>'<div class="r"><span>'+l+'</span><span class="csb">'+Array.from({length:10},(_,i)=>'<b'+(i<Math.round(x*10)?' class="on"':'')+'></b>').join('')+'</span><span class="v">'+t+'</span></div>').join('')
-   +((v.damage||0)>0.5||v.flat?'<button id="carFix" type="button">🔧 Ripara qui · '+SHOP_PRICE+' karma<small>danni '+Math.round(v.damage||0)+'%'+(matchMedia('(pointer:fine)').matches?' · tasto R':'')+'</small></button>':'<div class="carOk">✨ Nessun danno</div>'); }
+  return '<h4>'+I.name+'</h4><small>'+I.sub+'</small>'+rows.map(([l,x,t])=>'<div class="r"><span>'+l+'</span><span class="csb">'+Array.from({length:10},(_,i)=>'<b'+(i<Math.round(x*10)?' class="on"':'')+'></b>').join('')+'</span><span class="v">'+t+'</span></div>').join(''); }
 /* 🔧 18/12 Teo: «fai in modo che si può riparare la macchina dal garage» — stesso prezzo dell'officina */
 function homeFix(){ const car=veh.find(v=>v.name==='auto'); if(!car||!HOME.active||!((car.damage||0)>0.5||car.flat)) return; if((G.karma||0)<SHOP_PRICE){ try{ bigAlert('🔧 Servono '+SHOP_PRICE+' karma<small>ne hai '+(G.karma||0)+': fai una partita e torna</small>','#ffd84d'); }catch(e){} return; }
   G.karma-=SHOP_PRICE; if(G.karmaReal!=null) G.karmaReal-=SHOP_PRICE; repair(car); carStatsKey=''; try{ sfx('coin'); saveHome(); bigAlert('✨ Come nuova!<small>Riparata in garage · −'+SHOP_PRICE+' karma</small>','#7be08a'); }catch(e){} }
-document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#carFix'); if(b){ e.preventDefault(); homeFix(); } });
-addEventListener('keydown',e=>{ if(e.code==='KeyR'&&!e.repeat&&HOME.active&&!carStatsEl.hidden) homeFix(); });
+document.getElementById('homeFixBtn').onclick=e=>{ e.preventDefault(); homeFix(); };
+addEventListener('keydown',e=>{ if(e.code==='KeyR'&&!e.repeat&&HOME.active&&HOME.spot&&HOME.spot.id==='car') homeFix(); });
 function updateCarStats(){ const car=homeCar&&veh.find(v=>v.name==='auto'); let show=false;
   if(HOME.active&&car&&!HOME.busy&&!HOME.carOut&&homeCar.visible!==false){ const d=Math.hypot(homeCar.position.x-player.pos.x,homeCar.position.z-player.pos.z); show=d<3.6; }
   if(!show){ if(!carStatsEl.hidden) carStatsEl.hidden=true; return; }
-  const k=car.vmax+'|'+car.acc+'|'+Math.round(car.damage||0)+'|'+(car.flat?1:0)+'|'+(G.karma||0); if(k!==carStatsKey){ carStatsKey=k; carStatsEl.innerHTML=carStatsHTML(car); }
+  const k=car.vmax+'|'+car.acc; if(k!==carStatsKey){ carStatsKey=k; carStatsEl.innerHTML=carStatsHTML(car); }
   carStatsEl.hidden=false; } /* 13/12 Teo: fisso in alto a destra, bello grande (prima era sopra l'auto e finiva nascosto) */
 function nearSpot(){ let b=null, bd=1e9; for(const s of HSPOTS){ const [x,z]=HP(s.x,s.z), d=Math.hypot(x-player.pos.x,z-player.pos.z); if(d<s.r&&d<bd){ bd=d; b=s; } } return b; }
 let lastHomeLbl='';
 function updateHomeUI(){ const s=(HOME.busy)?null:nearSpot(); HOME.spot=s; let lbl=s?s.label:''; if(s&&s.id==='car') lbl='⛽ Benzina '+Math.round(HOME.fuel)+'% · fai benzina'; if(s&&s.id==='tread') lbl='🏃 Tapis roulant (cardio '+HOME.cardio+' · fiato +'+staBonus()+'%)';
-  if(lbl!==lastHomeLbl){ lastHomeLbl=lbl; homeCard.hidden=!lbl; homeBtn.textContent=lbl; } }
+  const car=s&&s.id==='car'?veh.find(v=>v.name==='auto'):null, dm=car?Math.round(car.damage||0):0, fl=lbl+'|'+(car?dm+(car.flat?'f':''):'');
+  if(fl!==lastHomeLbl){ lastHomeLbl=fl; homeCard.hidden=!lbl; homeBtn.textContent=lbl; const fb=document.getElementById('homeFixBtn'); fb.hidden=!car; if(car) fb.innerHTML=(dm>0||car.flat)?'🔧 Vai a riparare la macchina<small style="display:block;font-size:.78em;opacity:.9">danni '+dm+'% · '+SHOP_PRICE+' karma</small>':'🔧 Macchina senza danni'; } } /* 18/12 Teo: un tasto blu in più accanto a «fai benzina» */
 function openDoor(){ HOME.busy=true; HOME.doorT=0; say('👋'); }
 function updateDoor(dt){ if(HOME.doorT===undefined) return; HOME.doorT+=dt; const k=Math.min(1,HOME.doorT/0.9); if(HOME.viaGarage) HOME.shutter.position.y=1.2+k*k*(3-2*k)*2.2; else HOME.doorPivot.rotation.y=-k*k*(3-2*k)*1.35; const f=document.getElementById('fade');
   if(HOME.doorT>0.7&&f.hidden){ f.hidden=false; f.firstElementChild.textContent='🚪'; f.style.opacity=0; requestAnimationFrame(()=>f.style.opacity=1); }
