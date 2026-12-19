@@ -659,7 +659,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copRun" type="button" hidden style="background:#e0483e">🏃 Mi rifiuto di pagare <small>hai 5 secondi per scappare, poi ti inseguono di nuovo</small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.189.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.189.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -689,7 +689,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.189.0',d:'19/12/2026',t:['🛣️ A Milanopolis si parte più vicino: non più da dietro il cavalcavia ma dal viale dentro la tangenziale, a piedi come in auto','🎲 Ogni partita il punto di partenza è a caso; la squadra avversaria parte esattamente dalla parte opposta, quindi siete sempre alla stessa distanza dai focolai']},
+ {v:'0.189.1',d:'19/12/2026',t:['🎯 Toccare un nome nel pannello funziona anche quando sei già dentro un focolaio (es. Duomo): la freccia scelta diventa grande e lampeggia']},
+{v:'0.189.0',d:'19/12/2026',t:['🛣️ A Milanopolis si parte più vicino: non più da dietro il cavalcavia ma dal viale dentro la tangenziale, a piedi come in auto','🎲 Ogni partita il punto di partenza è a caso; la squadra avversaria parte esattamente dalla parte opposta, quindi siete sempre alla stessa distanza dai focolai']},
 {v:'0.188.2',d:'19/12/2026',t:['🎯 La freccia del focolaio scelto ora è molto più grande e lampeggia forte finché non ci arrivi; le altre due restano normali']},
 {v:'0.188.1',d:'19/12/2026',t:['🎨 Ogni focolaio ha un suo colore fisso, uguale per la barra nel pannello in alto a sinistra e per la sua freccia (l\'icona resta del colore del malessere)','🎯 Tocca un nome nel pannello: diventa il focolaio scelto (🎯 accanto al nome) e la sua freccia lampeggia, più grande delle altre']},
 {v:'0.188.0',d:'19/12/2026',t:['🧔 Editor del viso: 7 barbe nuove — di tre giorni, corta completa, lunga completa, folta da boscaiolo, pizzetto, collare (solo mascella) e basettoni, col loro colore. Si abbinano ai baffi','🚶 Anche i passanti hanno le barbe nuove']},
@@ -6780,7 +6781,7 @@ const NEWS={q:[],t:0,a:0,lead:null,arr:new Map()};
 const ZN={cur:null,cand:null,ct:0,a:0,last:new Map(),pend:null};
 /* 🗂️ 17/12 Teo: pannello dei focolai in alto a sinistra, come i simboli delle gang in GTA 2: icona del male, quartiere, metri e barra del tempo che resta */
 const FP={a:0,key:''};
-function focPanelStep(dt){ { const T=document.getElementById('titleCard'); if(T&&(FP.tt=(FP.tt||0)-dt)<=0){ FP.tt=0.5; T.style.visibility=T.innerText.trim()?'':'hidden'; } } /* senza la versione il riquadro in alto a sinistra resta vuoto: lo nascondo */ let P=document.getElementById('focPanel'); if(!P){ P=document.createElement('div'); P.id='focPanel'; document.body.appendChild(P); P.addEventListener('click',e=>{ const r=e.target.closest&&e.target.closest('.fpR'); if(!r) return; const q=ZONES[+r.dataset.z]; if(!q||!q.hot) return; pickSet(q); PICK.flash=G.time+3.5; FP.key=''; FP.a=0; }); } /* 🎯 19/12 Teo: tocchi il nome nel pannello → quella diventa la tua scelta e la sua freccia lampeggia */
+function focPanelStep(dt){ { const T=document.getElementById('titleCard'); if(T&&(FP.tt=(FP.tt||0)-dt)<=0){ FP.tt=0.5; T.style.visibility=T.innerText.trim()?'':'hidden'; } } /* senza la versione il riquadro in alto a sinistra resta vuoto: lo nascondo */ let P=document.getElementById('focPanel'); if(!P){ P=document.createElement('div'); P.id='focPanel'; document.body.appendChild(P); P.addEventListener('pointerdown',e=>{ e.stopPropagation(); const r=e.target.closest&&e.target.closest('.fpR'); if(!r) return; const q=ZONES[+r.dataset.z]; if(!q||!q.hot) return; pickSet(q); PICK.flash=G.time+3.5; FP.key=''; FP.a=0; }); } /* 🎯 19/12 Teo: tocchi il nome nel pannello → quella diventa la tua scelta e la sua freccia lampeggia */
   const on=G.started&&!HOME.active&&!gameOver&&MODE.cur!=='free'&&!(typeof TR!=='undefined'&&TR.on&&!TR.foc); if(!on){ P.hidden=true; FP.key=''; return; }
   FP.a-=dt; if(FP.a>0) return; FP.a=0.3; const v=player.veh, px=v?v.x:player.pos.x, pz=v?v.z:player.pos.z;
   let Z=multiFoc()?ACTZ.filter(q=>q.hot&&q.num):(TGT&&TGT.zone?[TGT.zone]:[]); Z=Z.map(q=>{ const t=TGT&&TGT.zone===q, x=t?TGT.sx:focX(q), z=t?TGT.sz:focZ(q); return {q,d:Math.hypot(x-px,z-pz)}; }).sort((a,b)=>a.d-b.d).slice(0,3);
@@ -7563,7 +7564,7 @@ const OVW={t:null,on:false};
    scelto è più visibile delle altre». Si può cambiare idea durante il conto alla rovescia; i compagni vedono il tuo nome sul focolaio scelto;
    la scelta finisce quando quel focolaio si spegne o quando entri in un altro focolaio. Se non scegli niente, le frecce restano tutte uguali. */
 const PICK={q:null,net:new Map(),el:null,tap:null};
-function pickSet(q,silent){ PICK.q=q||null; if(!silent){ try{ netSend({t:'pick',id:NET.myId||'host',n:PNAME.v||'Tu',tm:myTm(),z:q?ZONES.indexOf(q):-1}); }catch(e){} if(q){ try{ sfx('tick'); }catch(e){} } } }
+function pickSet(q,silent){ PICK.q=q||null; PICK.from=undefined; if(!silent){ try{ netSend({t:'pick',id:NET.myId||'host',n:PNAME.v||'Tu',tm:myTm(),z:q?ZONES.indexOf(q):-1}); }catch(e){} if(q){ try{ sfx('tick'); }catch(e){} } } }
 function pickNet(d){ if(d.z<0) PICK.net.delete(d.id); else PICK.net.set(d.id,{z:d.z,n:d.n,tm:d.tm}); }
 const _pkR=new THREE.Raycaster(), _pkV=new THREE.Vector2(), _pkP=new THREE.Plane(new THREE.Vector3(0,1,0),0), _pkH=new THREE.Vector3();
 function pickFocAt(cx,cy){ if(!OVW.on) return; _pkV.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1); _pkR.setFromCamera(_pkV,camera); if(!_pkR.ray.intersectPlane(_pkP,_pkH)) return;
@@ -7579,7 +7580,7 @@ function pickStep(){ if(document.body.classList.contains('ovw')!==!!OVW.on) docu
     h+='<div class="pk'+(me?' me':'')+(who?' on':'')+'" style="left:'+x.toFixed(0)+'px;top:'+y.toFixed(0)+'px">'+(who?who.join(' · '):'👆 tocca')+'</div>'; }
   if(el._h!==h){ el._h=h; el.innerHTML=h; } }
 /* la scelta finisce quando il focolaio si spegne o quando entri in un altro focolaio */
-function pickKeep(px,pz){ const q=PICK.q; if(!q) return; if(!q.hot){ pickSet(null); return; } if(px!=null&&!OVW.on){ const h=hereZone(px,pz); if(h&&h!==q&&h.hot&&h.num) pickSet(null); } }
+function pickKeep(px,pz){ const q=PICK.q; if(!q) return; if(!q.hot){ pickSet(null); return; } if(px!=null&&!OVW.on){ const h=hereZone(px,pz); if(PICK.from===undefined) PICK.from=h||null; if(h&&h!==q&&h!==PICK.from&&h.hot&&h.num) pickSet(null); else if(h!==PICK.from&&h!==q) PICK.from=h||null; } } /* 19/12 Teo: se scegli un focolaio mentre sei dentro un altro (es. Duomo) la scelta non si cancella più subito: vale solo se poi entri in un focolaio NUOVO */
 
 /* ⏳ 10/12 Teo: «con la scusa che guardi dall'alto la città e studi i focolai, intanto ti carica la mappa». Mentre scorre il conto alla rovescia la partita è ferma
    e il gioco prepara in anticipo tutti i programmi di disegno di Milanopolis (anche dei quartieri lontani, che di solito non si disegnano): così partendo in auto non ci sono più scatti */
