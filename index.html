@@ -700,7 +700,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copRun" type="button" hidden style="background:#e0483e">🏃 Mi rifiuto di pagare <small>hai 5 secondi per scappare, poi ti inseguono di nuovo</small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.192.4</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.192.5</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -730,7 +730,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.192.4',d:'19/12/2026',t:['🖼️ I quadri della solidarietà stanno tutti sul muro (prima il primo usciva sulla porta del bagno); sparite la riga sul muro e le righine tremolanti sopra le porte','🚆 Porta Nuova: i vagoni del fascio dei binari non escono più sul viale']},
+ {v:'0.192.5',d:'19/12/2026',t:['🅿️ Porta Nuova: tolti i vagoni e i binari, ora c\'è un parcheggio con due file di strisce per le auto']},
+{v:'0.192.4',d:'19/12/2026',t:['🖼️ I quadri della solidarietà stanno tutti sul muro (prima il primo usciva sulla porta del bagno); sparite la riga sul muro e le righine tremolanti sopra le porte','🚆 Porta Nuova: i vagoni del fascio dei binari non escono più sul viale']},
 {v:'0.192.3',d:'19/12/2026',t:['🤠 Scendendo dall\'auto il cappello c\'è subito, non compare più dopo un attimo','🚕 Se il taxi chiamato tira dritto e si allontana, la chiamata finisce e il tasto sparisce']},
 {v:'0.192.2',d:'19/12/2026',t:['🚪 La portiera del tasto «Sali/Scendi» ha il colore attuale della tua auto: se la riverniciai, cambia anche lei','🚕 Mentre il taxi arriva, toccando il tasto annulli la chiamata; targhetta TAXI più piccola']},
 {v:'0.192.1',d:'19/12/2026',t:['💬 I fumetti per comprare (bancarelle e Antony) ora si spostano a destra, sinistra, sopra o sotto come quelli dei passanti, per non coprire la visuale','🚋 Sul tram non resta più il tasto «Sali» del taxi o dell\'auto']},
@@ -1571,7 +1572,7 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
   const SITES=[
     {k:'galleria',r0:29,r1:47,a0:-113.7,a1:-66.3,g:0xe6dccb}, {k:'scala',r0:50,r1:72,a0:-101.3,a1:-78.7,g:0xe6dccb},
     {k:'castello',r0:92,r1:155,a0:-149.5,a1:-127,g:0x9ccc78}, {k:'sempione',r0:170,r1:220,a0:-150,a1:-117,g:0x8cc46e},
-    {k:'torri',r0:196,r1:220,a0:-178.2,a1:-154.2,g:0xdcd6cc}, {k:'stazione',r0:170,r1:193,a0:-87.8,a1:-68.8,g:0xe2d9c6}, {k:'binari',r0:196,r1:220,a0:-88.3,a1:-68.3,g:0xa89f92},
+    {k:'torri',r0:196,r1:220,a0:-178.2,a1:-154.2,g:0xdcd6cc}, {k:'stazione',r0:170,r1:193,a0:-87.8,a1:-68.8,g:0xe2d9c6}, {k:'binari',r0:196,r1:220,a0:-88.3,a1:-68.3,g:0x6c6f76},
     {k:'nuova',r0:170,r1:220,a0:-64.5,a1:-44,g:0xd8dde2}, {k:'giardini',r0:136,r1:155,a0:-40,a1:-22,g:0x8cc46e}, {k:'brera',r0:90,r1:110,a0:-122,a1:-110,g:0xe6dccb},
     {k:'darsena',r0:170,r1:193,a0:103.5,a1:129.3,g:0xd3c7b0}, {k:'bocconi',r0:196,r1:220,a0:60,a1:76,g:0xe2d9c6},
     {k:'concess',r0:196,r1:220,a0:26,a1:40,g:0x9a9ea6}, {k:'benzina',r0:196,r1:220,a0:160,a1:178.2,g:0x8f939a},
@@ -1784,8 +1785,9 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     [x,z]=f.at(26,0); for(let i=0;i<14;i++){ const [bx,bz]=f.at(26+Math.sin(i/13*Math.PI)*4,0); box(8,3,8,bx,1.65+i*3,bz,0x9fb9e2); } MIL.solids.push({x,z,r:6.3}); treesIn(s,10,3,(qx,qz)=>[[-26,0],[0,0],[26,0]].some(([a,b])=>{ const [px,pz]=f.at(a,b); return Math.hypot(qx-px,qz-pz)<9; })); }
   // 9 Stazione Centralona (facciata verso il centro) e il fascio dei binari dietro
   { const f=F(184,-78.5); /* 09/12 Teo (screenshot dal drone): la stazione sporgeva sul viale accanto → più stretta (46 → 38 m) */ boxF(f,0,0,38,20,14,10.15,0xe0d6bf); for(const dx of [-12,0,12]) boxF(f,dx,-7.1,9,13,0.6,6.65,0x8a8070); boxF(f,0,0,40,1.2,16,20.7,0xbfb39a); boxF(f,-16,-1,6,24,6,12.15,0xd5c9ae); boxF(f,16,-1,6,24,6,12.15,0xd5c9ae); solidF(f,0,0,40,16);
-    const s=S('binari'); for(let i=0;i<7;i++){ const a=s.a0+2+i*(s.a1-s.a0-4)/6, t=T(a), L=s.r1-s.r0-3, m=s.r0+L/2; for(const o of [-0.75,0.75]){ const g=new THREE.PlaneGeometry(L,0.15); g.rotateX(-Math.PI/2); g.rotateY(-t); g.translate(CX+Math.cos(t)*m-Math.sin(t)*o,0.2,CZ+Math.sin(t)*m+Math.cos(t)*o); parts.mark.push(paintGeo(g,0xcfd2d8,false)); }
-      const [bx,bz]=P(s.r1-2.5,a); box(2.2,1,0.8,bx,0.65,bz,0xd9483e,-t+Math.PI/2); } for(let k=0;k<3;k++){ const a=s.a0+4+k*5, [x,z]=P(211.5+k*0.8,a); /* 19/12 Teo: i vagoni uscivano sul viale (r 196-198) → più dentro il fascio */ /* 09/12: i treni restano dentro il fascio dei binari (prima l'ultimo arrivava sulla strada) */ box(3,3.4,14,x,1.85,z,pick([0xd9483e,0x2f7de1,0xe9e1cf]),-T(a)+Math.PI/2); MIL.solids.push({x,z,r:1.6}); } }
+    /* 🅿️ 19/12 Teo: «a Porta Nuova togli i container (i vagoni) e fai un parcheggio: solo le strisce per le auto» */
+    const s=S('binari'); { const line=(r0,r1,a,w=0.15)=>{ const t=T(a), L=r1-r0, m=(r0+r1)/2, g=new THREE.PlaneGeometry(L,w); g.rotateX(-Math.PI/2); g.rotateY(-t); g.translate(CX+Math.cos(t)*m,0.2,CZ+Math.sin(t)*m); parts.mark.push(paintGeo(g,0xf2efe6,false)); };
+      const da=2.6/208*180/Math.PI; for(let a=s.a0+1.2;a<=s.a1-1.2;a+=da){ line(199.5,204.5,a); line(211.5,216.5,a); } } }
   // 8 Porta Nuovissima: la torre con la guglia, il Bosco in verticale e la piazza
   { const f=F(195,-52); let [x,z]=f.at(-8,-6); cyl(6,6,52,x,26.15,z,0x5f86b8,24); cyl(0.3,1.5,14,x,59,z,0xdfe8f0,8); MIL.solids.push({x,z,r:6.2});
     { /* 🏢 Palazzo della Regione (Teo, 29/11: "più dettagli"): torre di vetro con le lamelle verticali, i piani segnati, il coronamento con l'eliporto, e le "ali" basse curve tutto intorno come a Città di Lombardia */
