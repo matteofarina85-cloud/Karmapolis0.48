@@ -418,6 +418,7 @@ body:not(.gp) #protBtn .k.pad{display:none} body.gp #protBtn .k.kb{display:none}
 .boing{animation:boing .55s cubic-bezier(.3,1.5,.5,1) both}.boing button{animation:glowRing .9s ease-out .25s 2,nudge 3s ease-in-out 1.2s infinite}
 /* 🖥️ PC (mouse e tastiera): niente levetta a schermo e HUD tutto ai bordi, così il centro resta libero */
 #helpBtn{display:none}
+body.gp #howto{display:none!important} /* 19/12 Teo: col joypad il riquadro dei comandi della tastiera copriva l'addestramento */
 @media (hover:hover) and (pointer:fine){
   #joy{display:none!important}
   #helpBtn{display:inline-block;padding:2px 9px;font-size:12px;margin-left:6px;box-shadow:none;vertical-align:middle}
@@ -732,7 +733,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copRun" type="button" hidden style="background:#e0483e">🏃 Mi rifiuto di pagare <small>hai 5 secondi per scappare, poi ti inseguono di nuovo</small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.196.2</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.197.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -762,7 +763,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.196.2',d:'19/12/2026',t:['🏠 Se torni a casa durante una partita, la porta ora dice <b>«▶ Torna alla partita»</b> e ti riporta dritto dov\'eri, nella stessa città, senza il menu di scelta. Dal garage torni in auto (a Milanopolis serve la benzina del viaggio, se no vai in treno)']},
+ {v:'0.197.0',d:'19/12/2026',t:['🎮 <b>Modalità console</b> (Xbox, anche la One del 2013): il gioco la riconosce da solo. L\'immagine non supera mai 960×540, così a schermo intero la memoria non si riempie più e la grafica non si blocca; bordi levigati con un filtro leggero (meno scalette) e ombre più morbide; a Milanopolis si vedono meno auto lontane','⚠️ Schermata d\'errore: dice «dispositivo» invece di «telefono» e il pulsante «Riprova» ora si legge','🎮 Giocando col joypad non compare più il riquadro dei comandi della tastiera sopra l\'addestramento']},
+{v:'0.196.2',d:'19/12/2026',t:['🏠 Se torni a casa durante una partita, la porta ora dice <b>«▶ Torna alla partita»</b> e ti riporta dritto dov\'eri, nella stessa città, senza il menu di scelta. Dal garage torni in auto (a Milanopolis serve la benzina del viaggio, se no vai in treno)']},
 {v:'0.196.1',d:'19/12/2026',t:['🔥 Quando nasce un focolaio non compare più la scritta FOCOLAIO! al centro: il suo nome lampeggia in giallo nel pannello in alto a sinistra per qualche secondo. Le campane suonano ancora']},
 {v:'0.196.0',d:'19/12/2026',t:['🧭 HUD nuovo in alto: bussola, tempo e punteggio sono un pezzo solo. Sotto la bussola una piastra con <b>🔵 NOI</b> e il vostro punteggio (blu), il <b>tempo</b> al centro (scuro, numeri gialli, rosso negli ultimi 30 secondi) e il punteggio di <b>LORO 🔴</b> (rosso). Quando un punteggio cambia il blocco fa un saltino. Senza la Sfida resta solo il tempo sotto la bussola']},
 {v:'0.195.3',d:'19/12/2026',t:['🔵🔴 «Noi» ora sta a sinistra della bussola e «Loro» a destra; il tempo della partita sta sotto la bussola','📱 Sul telefono il pannello dei focolai non si sovrappone più alla nuvoletta del livello']},
@@ -1081,10 +1083,10 @@ document.addEventListener('DOMContentLoaded',function(){ fill(); var g=document.
 })();
 </script>
 <script>/* se qualcosa va storto (soprattutto su iPhone/Safari) lo scrivo sullo schermo, così si può fare uno screenshot */
-(function(){ function show(t){ try{ var L=document.getElementById('load'); if(!L){ L=document.createElement('div'); L.id='load'; document.body.appendChild(L); } L.dataset.err='1'; L.style.display='grid'; L.hidden=false; L.style.zIndex=99; L.style.fontSize='15px'; L.style.padding='20px'; L.style.textAlign='center'; L.innerHTML='⚠️ Errore: '+String(t).slice(0,220).replace(/</g,'&lt;')+'<br><br><small>'+(window.__devLine?window.__devLine():'')+'<br>'+navigator.userAgent.replace(/</g,'')+'</small><br><br>📸 Fai uno screenshot e mandalo a Teo!<br><br><button type="button" onclick="location.reload()" style="font:700 15px system-ui;padding:8px 14px;border-radius:999px;border:2.5px solid #2a2233;background:#fff">🔄 Riprova</button> <button type="button" onclick="try{localStorage.setItem(\'karmapolis_gfxmin\',\'1\')}catch(e){};location.reload()" style="font:700 15px system-ui;padding:8px 14px;border-radius:999px;border:2.5px solid #2a2233;background:#ffd84d">🐢 Riprova con la grafica minima</button>'; }catch(e){} }
+(function(){ function show(t){ try{ var L=document.getElementById('load'); if(!L){ L=document.createElement('div'); L.id='load'; document.body.appendChild(L); } L.dataset.err='1'; L.style.display='grid'; L.hidden=false; L.style.zIndex=99; L.style.fontSize='15px'; L.style.padding='20px'; L.style.textAlign='center'; L.innerHTML='⚠️ Errore: '+String(t).slice(0,220).replace(/</g,'&lt;')+'<br><br><small>'+(window.__devLine?window.__devLine():'')+'<br>'+navigator.userAgent.replace(/</g,'')+'</small><br><br>📸 Fai uno screenshot e mandalo a Teo!<br><br><button type="button" onclick="location.reload()" style="font:700 15px system-ui;padding:8px 14px;border-radius:999px;border:2.5px solid #2a2233;background:#fff;color:#2a2233">🔄 Riprova</button> <button type="button" onclick="try{localStorage.setItem(\'karmapolis_gfxmin\',\'1\')}catch(e){};location.reload()" style="font:700 15px system-ui;padding:8px 14px;border-radius:999px;border:2.5px solid #2a2233;background:#ffd84d">🐢 Riprova con la grafica minima</button>'; }catch(e){} }
   window.addEventListener('error',function(e){ show((e.message||'errore')+(e.filename?' ('+e.filename.split('/').pop()+':'+e.lineno+')':'')); });
   window.addEventListener('unhandledrejection',function(e){ show(e.reason&&e.reason.message||e.reason); });
-  document.addEventListener('DOMContentLoaded',function(){ var c=document.getElementById('c'); if(c) c.addEventListener('webglcontextlost',function(e){ try{ e.preventDefault(); localStorage.setItem('karmapolis_gfxmin','1'); }catch(x){} show('la grafica 3D si è bloccata (memoria del telefono piena). Ho acceso la grafica minima: tocca «Riprova».'); }); });
+  document.addEventListener('DOMContentLoaded',function(){ var c=document.getElementById('c'); if(c) c.addEventListener('webglcontextlost',function(e){ try{ e.preventDefault(); localStorage.setItem('karmapolis_gfxmin','1'); }catch(x){} show('la grafica 3D si è bloccata (memoria del dispositivo piena). Ho acceso la grafica minima: premi «Riprova».'); }); });
   window.__showErr=show;
   /* diario di avvio: se il telefono si blocca o ricarica la pagina, la volta dopo dico a che punto era arrivato */
   var KB='karmapolis_boot', prev=null; try{ prev=localStorage.getItem(KB); }catch(e){}
@@ -1120,6 +1122,7 @@ document.addEventListener('DOMContentLoaded',function(){ fill(); var g=document.
   else if(!D.gl) block('😕 Niente grafica 3D','<p>Il browser non riesce ad accendere la grafica 3D (WebGL), che serve al gioco.</p>'+how);
   /* 3) se l'ultima volta il gioco si era bloccato a metà caricamento (memoria piena), riparto con la grafica minima */
   try{ var pb=localStorage.getItem('karmapolis_boot'); if(pb && pb!=='pagina aperta' && localStorage.getItem('karmapolis_gfxmin')!=='0'){ localStorage.setItem('karmapolis_gfxmin','1'); window.__safeBoot=pb; } }catch(e){}
+  /* 🎮 19/12 Teo: Xbox (One 2013) e console: browser con pochissima memoria per la grafica */ window.__console=/SraKmd|Xbox/i.test(String(D.gpu)+' '+ua)||/[?&]console=1/.test(location.search); if(window.__console){ try{ if(localStorage.getItem('karmapolis_gfxmin')===null) localStorage.setItem('karmapolis_gfxmin','1'); }catch(e){} }
   if(D.gl===1||D.mem!=='?'&&D.mem<=2){ try{ if(localStorage.getItem('karmapolis_gfxmin')===null) localStorage.setItem('karmapolis_gfxmin','1'); }catch(e){} window.__weak=true; }
   if(window.__safeBoot) document.addEventListener('DOMContentLoaded',function(){ var b=document.querySelector('#news .nhead'); if(!b) return; var w=document.createElement('div'); w.className='inapp'; w.innerHTML='🐢 L\'ultima volta il gioco si è fermato durante il caricamento («'+String(window.__safeBoot).replace(/</g,'')+'»): ho acceso la <b>grafica minima</b>. Si spegne da 📱 → Opzioni.'; b.appendChild(w); });
   /* 4) avviso per i browser dentro le app (non blocca) */
@@ -1179,7 +1182,9 @@ if(!GL2){ /* telefoni vecchi senza WebGL2: three.js 0.160 anima i personaggi con
   THREE.Skeleton.prototype.computeBoneTexture=function(){ const S=32, bm=new Float32Array(S*S*4); bm.set(this.boneMatrices.subarray(0,Math.min(this.boneMatrices.length,bm.length))); const t=new THREE.DataTexture(bm,S,S,THREE.RGBAFormat,THREE.FloatType); t.needsUpdate=true; this.boneMatrices=bm; this.boneTexture=t; return this; }; }
 const FMT1=GL2?THREE.RedFormat:THREE.LuminanceFormat; /* texture a un canale: in WebGL1 «Red» non esiste */
 const PR_MAX=Math.min(devicePixelRatio,LOW?1.4:2); let PR_MIN=LOW?0.9:1, ECO=LOW; let PR=IOS?1:(LOW?Math.min(PR_MAX,1.3):PR_MAX); renderer.setPixelRatio(PR);
-renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFShadowMap; renderer.shadowMap.autoUpdate=!LOW;
+/* 🎮 19/12 Teo: modalità console (Xbox One): l'immagine non supera mai 960×540 (la TV la ingrandisce da sola, la memoria non si riempie a schermo intero), bordi levigati con un filtro leggero e ombre più morbide */
+const CONSOLE=!!window.__console; if(CONSOLE){ const _sp=renderer.setPixelRatio.bind(renderer); renderer.setPixelRatio=v=>_sp(Math.min(v,960/Math.max(1,innerWidth),540/Math.max(1,innerHeight))); renderer.setPixelRatio(PR); }
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=CONSOLE?THREE.PCFSoftShadowMap:THREE.PCFShadowMap; renderer.shadowMap.autoUpdate=!LOW;
 const scene=new THREE.Scene(); scene.matrixAutoUpdate=false; /* 09/12 tappa 1: la scena non si muove mai; così non obbliga a ricalcolare tutti i 24.000 oggetti a ogni fotogramma */ scene.fog=new THREE.Fog(0xc9ecff,90,230);
 const camera=new THREE.PerspectiveCamera(30,1,1,600);
 // ---------- materiali cartone ----------
@@ -2228,7 +2233,7 @@ function milLife(dt0){ if(!MLIFE.ready||OVW.on) return; let dt=dt0; mFrame++; co
       const p=mBez(K.p0,K.p1,K.p2,c.k), q=mBez(K.p0,K.p1,K.p2,Math.min(1,c.k+0.03)); c.x=p.x; c.z=p.z; if(Math.hypot(q.x-p.x,q.z-p.z)>1e-4) c.yaw=Math.atan2(q.x-p.x,q.z-p.z);
       if(c.k>=1){ if(lock[K.key]===c) delete lock[K.key]; c.e=K.next; c.u=0; c.mode='lane'; if(c.mission&&c.mission.route&&c.mission.route[0]===c.e) c.mission.route.shift(); let a=byE.get(c.e); if(!a) byE.set(c.e,a=[]); a.unshift(c); } }
     knockApply(c,dt);
-    const d2=(c.x-VX)**2+(c.z-VZ)**2, vis=d2<(ECO?125*125:(TOUCH?170*170:230*230)); c.m.visible=vis; if(!vis) continue;
+    const d2=(c.x-VX)**2+(c.z-VZ)**2, vis=d2<(CONSOLE?90*90:ECO?125*125:(TOUCH?170*170:230*230)); c.m.visible=vis; if(!vis) continue;
     { const fw=c.m.userData.fw; if(fw&&fw.length) for(const f of fw) f.w.rotation.x+=c.speed*dt/f.r; const rw=c.m.userData.rw; if(rw) rw.w.rotation.x+=c.speed*dt/rw.r; }
     try{ trafficHits(c); }catch(e){}
     { const lb=c.m.userData.lb; if(lb){ const tt=performance.now()/1000, on=!!c.mission||c.sirenT>0, bl=Math.floor(tt*5)%2; lb.a.color.set(on&&bl?0xff2a2a:0x551010); lb.b.color.set(on&&!bl?0x3a6bff:0x112255); } }
@@ -6623,7 +6628,7 @@ const _yAx=new THREE.Vector3(0,1,0);
 setTime('giorno'); // poi il ciclo del giorno va avanti da solo
 
 // ---------- ciclo ----------
-function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+function resize(){ const w=innerWidth,h=innerHeight; if(CONSOLE) renderer.setPixelRatio(PR); renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
 addEventListener('resize',resize); resize();
 const clock=new THREE.Clock(); let lastTs=-1e9, frameN=0, fAcc=0, fN=0, settle=0;
 let FPS_CAP=60;
@@ -7694,10 +7699,10 @@ function renderOLP(){ renderer.getDrawingBufferSize(AA.size); const w=AA.size.x|
   if(--olChT<=0){ olChT=30; olChars(); }
   renderer.setRenderTarget(OLP.rt); renderer.render(scene,camera); OLP.st=[renderer.info.render.calls,renderer.info.render.triangles];
   renderer.setRenderTarget(null); renderer.render(OLP.scene,OLP.cam); }
-function renderAA(){ try{ hatCheck(); }catch(e){} procPoseAll(); try{ pickStep(); }catch(e){}  COMIC.uPx.value=renderer.getPixelRatio(); if(OLP.on&&GL2&&!OLP.fail){ try{ renderOLP(); return; }catch(e){ OLP.fail=true; olSet(false); console.warn('contorni',e); } } const want=ECO && !GFX_MIN && GL2 && PR<Math.min(devicePixelRatio,2)-0.05 && !AA.fail;
+function renderAA(){ try{ hatCheck(); }catch(e){} procPoseAll(); try{ pickStep(); }catch(e){}  COMIC.uPx.value=renderer.getPixelRatio(); if(OLP.on&&GL2&&!OLP.fail){ try{ renderOLP(); return; }catch(e){ OLP.fail=true; olSet(false); console.warn('contorni',e); } } const want=GL2 && !AA.fail && (CONSOLE || (ECO && !GFX_MIN && PR<Math.min(devicePixelRatio,2)-0.05));
   if(!want){ renderer.render(scene,camera); return; }
   try{ renderer.getDrawingBufferSize(AA.size); const w=AA.size.x|0, h=AA.size.y|0;
-    if(!AA.rt){ AA.rt=new THREE.WebGLRenderTarget(w,h,{samples:4,type:THREE.UnsignedByteType}); AA.rt.texture.colorSpace=THREE.SRGBColorSpace;
+    if(!AA.rt){ AA.rt=new THREE.WebGLRenderTarget(w,h,{samples:CONSOLE?0:4,type:THREE.UnsignedByteType}); /* su console senza multicampionamento: basta il filtro, e la memoria resta poca */ AA.rt.texture.colorSpace=THREE.SRGBColorSpace;
       AA.mat=new THREE.ShaderMaterial({uniforms:{tDiffuse:{value:AA.rt.texture},res:{value:new THREE.Vector2(1/w,1/h)}},depthTest:false,depthWrite:false,
         vertexShader:'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }',
         fragmentShader:`uniform sampler2D tDiffuse; uniform vec2 res; varying vec2 vUv;
