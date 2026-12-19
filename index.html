@@ -658,7 +658,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copRun" type="button" hidden style="background:#e0483e">🏃 Mi rifiuto di pagare <small>hai 5 secondi per scappare, poi ti inseguono di nuovo</small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.187.5</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.188.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -688,7 +688,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.187.5',d:'19/12/2026',t:['🎩 Col cappello i capelli non bucano più: si nascondono sotto e restano solo quelli che escono sotto','👮 Visiera del berretto da poliziotto più corta e dritta, non cade più sugli occhi','🧢 Basco rifatto: calza la testa, niente più pelata che spunta']},
+ {v:'0.188.0',d:'19/12/2026',t:['🧔 Editor del viso: 7 barbe nuove — di tre giorni, corta completa, lunga completa, folta da boscaiolo, pizzetto, collare (solo mascella) e basettoni, col loro colore. Si abbinano ai baffi','🚶 Anche i passanti hanno le barbe nuove']},
+{v:'0.187.5',d:'19/12/2026',t:['🎩 Col cappello i capelli non bucano più: si nascondono sotto e restano solo quelli che escono sotto','👮 Visiera del berretto da poliziotto più corta e dritta, non cade più sugli occhi','🧢 Basco rifatto: calza la testa, niente più pelata che spunta']},
 {v:'0.187.4',d:'19/12/2026',t:['🎩 Cappelli ancora un po\' più calati sulla testa']},
 {v:'0.187.3',d:'18/12/2026',t:['🚪 La portiera non balla più a destra e sinistra: portiera e tasto Squadra stanno fermi, affiancati sopra l\'acceleratore','🗺️ Nella visuale dall\'alto per scegliere il focolaio spariscono cruscotto, pedali, frecce di guida e levetta']},
 {v:'0.187.2',d:'18/12/2026',t:['🎙️ In auto il tasto Squadra sta di fianco alla portiera: portiera a sinistra, Squadra a destra','📯 Col clacson i passanti non si buttano più sotto l\'auto: scelgono subito da che parte stare e si allontanano dalla tua traiettoria, senza cambiare lato; se c\'è un muro si fermano lì','🚶 Niente più scatti quando scappano dal clacson: si spostano con una camminata morbida e poi tornano piano sul loro percorso']},
@@ -3595,7 +3596,7 @@ const AV={
   glasses:['nessuno','tondi','squadrati','da sole','da vista sottili']};
 // valori di partenza (il "Seminatore" di Teo: testa rasata e barba)
 const AVC_DEF={sex:'m',skin:2,shape:0,eyes:0,eyeCol:0,brows:0,nose:0,mouth:0,freckles:0,blush:0,lashes:0,hair:3,hairCol:1,beard:2,beardCol:1,hat:0,hatCol:7,glasses:0,glassCol:15,earrings:0,
-  top:0,topCol:1,bottom:0,bottomCol:8,shoes:0,shoesCol:11,height:1,build:1,um:0,hd:0,bd:0,lg:0,ft:0,top2:3,tat:0,tatCol:0,gl:0,glc:15,ns:0,wr:0,mo:0,bald:0,mus:0,bnd:0,bndCol:0}; /* 16/12 Teo: pelata totale, baffi e bandana (in fondo, così i codici vecchi restano validi) */
+  top:0,topCol:1,bottom:0,bottomCol:8,shoes:0,shoesCol:11,height:1,build:1,um:0,hd:0,bd:0,lg:0,ft:0,top2:3,tat:0,tatCol:0,gl:0,glc:15,ns:0,wr:0,mo:0,bald:0,mus:0,bnd:0,bndCol:0,brd:0}; /* 16/12 Teo: pelata totale, baffi e bandana (in fondo, così i codici vecchi restano validi) */
 const AVKEYS=Object.keys(AVC_DEF);
 const avEncode=c=>'KP1-'+AVKEYS.map(k=>k==='sex'?(c.sex==='f'?'f':'m'):((v=>v<0?'z':(v%36).toString(36))(c[k]??AVC_DEF[k]))).join(''); // 'z' = scelta automatica (es. scarpe abbinate)
 function avDecode(s){ const c={...AVC_DEF}; if(!s||!s.startsWith('KP1-')) return c; const b=s.slice(4); AVKEYS.forEach((k,i)=>{ const ch=b[i]; if(ch===undefined) return; c[k]=k==='sex'?(ch==='f'?'f':'m'):ch==='z'?-1:parseInt(ch,36)||0; }); return c; }
@@ -3749,7 +3750,7 @@ function avRand(seed){ let s=Math.abs(Math.floor(seed*9301+49297))%233280||1; re
 function avRandom(seed){ const r=avRand(seed), pick=n=>Math.floor(r()*n), f=r()<0.5; const c={...AVC_DEF,sex:f?'f':'m',skin:pick(AV.skin.length),shape:pick(4),eyes:pick(AV.eyes.length),eyeCol:pick(AV.eyeCol.length),brows:pick(AV.brows.length),nose:pick(4),mouth:[0,0,0,1,2,3][pick(6)],
   freckles:r()<0.15?1:0,blush:f&&r()<0.4?1:0,lashes:f?1:0,hairCol:r()<0.08?8+pick(2):pick(8),hat:r()<0.18?1+pick(5):0,hatCol:pick(AV.clothCol.length),glasses:0,glassCol:[15,13,9,7][pick(4)],earrings:f&&r()<0.5?1:0,
   top:pick(4),topCol:pick(AV.clothCol.length),bottom:f?pick(4):pick(2),bottomCol:[8,14,15,12,13,7,0][pick(7)],shoesCol:[11,15,13,0,4][pick(5)]};
-  c.hair=f?[1,4,6,7,7,8,9,10,2][pick(9)]:[0,0,1,2,3,3,4,5,11][pick(9)]; c.beard=f?0:[0,0,0,1,2,2,3,4,5,6][pick(10)]; c.beardCol=c.hairCol; if(c.hat && [6,7,8,9].includes(c.hair)===false && r()<0.5) c.hat=0; c.um=pick(24); c.hd=pick(24); c.bd=pick(24); c.lg=pick(24); c.tat=r()<0.15?1+pick(5):0; c.tatCol=pick(4); c.ft=-1; c.top2=pick(AV.clothCol.length); return c; }
+  c.hair=f?[1,4,6,7,7,8,9,10,2][pick(9)]:[0,0,1,2,3,3,4,5,11][pick(9)]; c.beard=f?0:[0,0,0,1,2,2,3,4,5,6][pick(10)]; c.beardCol=c.hairCol; c.brd=f?0:[0,0,0,0,0,1,1,2,2,3,5,6,7,4][pick(14)]; /* 19/12: anche i passanti hanno le barbe nuove */ if(c.hat && [6,7,8,9].includes(c.hair)===false && r()<0.5) c.hat=0; c.um=pick(24); c.hd=pick(24); c.bd=pick(24); c.lg=pick(24); c.tat=r()<0.15?1+pick(5):0; c.tatCol=pick(4); c.ft=-1; c.top2=pick(AV.clothCol.length); return c; }
 const nearestIdx=(arr,col)=>{ const a=new THREE.Color(col); let b=0,bd=9; arr.forEach((x,i)=>{ const c=new THREE.Color(x), d=(c.r-a.r)**2+(c.g-a.g)**2+(c.b-a.b)**2; if(d<bd){ bd=d; b=i; } }); return b; };
 // i personaggi già esistenti (agenti, meccanici…) descritti alla vecchia maniera diventano avatar
 function lookToAv(look,o,seed){ const c=avRandom(seed); c.sex=look.long?'f':'m'; c.lashes=c.sex==='f'?1:0; c.blush=0; c.earrings=0; c.skin=nearestIdx(AV.skin,look.skin); c.hairCol=nearestIdx(AV.hairCol,look.hair===look.skin?0x3b2a20:look.hair); c.beardCol=c.hairCol;
@@ -3816,7 +3817,7 @@ async function umLoad(base){ const get=async f=>{ const r=await fetch(base+f+'?v
     UM.parts[m.sex][m.kind].push(P); }
   UM.ready=true; }
 const UM_NAMES={Casual_2:'Casual',Casual_Hoodie:'Felpa',Suit:'Elegante',Worker:'Operaio',Farmer:'Contadino',Beach:'Spiaggia',Punk:'Punk',Adventurer:'Avventura',Adventurer_Long:'Avventura capelli lunghi',Marines:'Marines (lati rasati)',Spazzola:'Spazzola corta (lati rasati)',Calvo_Lati:'Calvo in mezzo',Casual:'Casual',Formal:'Vestito',Medieval:'Treccia',Soldier:'Sportiva',Witch:'Stivali'};
-AV.glUM=['nessuno','rettangolari','tondi']; AV.musUM=['nessuno','classici','a manubrio','folti','sottili']; AV.mouthUM=['nessuna','sorriso','seria','arrabbiata','grande sorriso','sorpresa']; AV.noseUM=['normale','grande','piccolo']; AV.wrinkles=['no','poche','tante'];
+AV.glUM=['nessuno','rettangolari','tondi']; AV.brdUM=['nessuna','di tre giorni','corta completa','lunga completa','folta da boscaiolo','pizzetto','collare (solo mascella)','basettoni']; AV.musUM=['nessuno','classici','a manubrio','folti','sottili']; AV.mouthUM=['nessuna','sorriso','seria','arrabbiata','grande sorriso','sorpresa']; AV.noseUM=['normale','grande','piccolo']; AV.wrinkles=['no','poche','tante'];
 AV.tattoo=['nessuno','braccio destro','braccio sinistro','entrambe le braccia','collo','braccia e collo','lupo WOLF e colori']; AV.tatCol=[0x1c2230,0x2a3f6e,0x5a1f24,0x23452e];
 const UMKEY={Head:'hd',Body:'bd',Legs:'lg',Feet:'ft'};
 function umPart(c,kind){ const L=UM.parts[c.sex==='f'?'f':'m'][kind]; let i=c[UMKEY[kind]]|0; if(kind==='Head'&&c.bald){ for(const nm of ['Spazzola','Marines','Calvo_Lati']){ const j=L.findIndex(p=>p.name===nm); if(j>=0){ i=j; break; } } }
@@ -3834,6 +3835,23 @@ function umColor(P,c){ const lin=x=>new THREE.Color(x), sk=lin(AV.skin[c.skin]),
 const UMMAT=toon({vertexColors:true}); let UM_HATK=1.12, UM_HATY=-0.006, UM_HAIRCUT=1.715; /* 17/12 Teo: cappelli un po più infilati nella testa */ const UM_HANDK=0.72, UM_LEGIN=0;
 // 👓 occhiali (per Carlo: rettangolari) costruiti sugli occhi del modello: montatura sottile, lenti appena azzurrine
 /* 🥸 baffi (16/12 Teo) */
+/* 🧔 19/12 Teo: «nell'editor del viso aggiungi vari tipi di barba, completa e non». La barba è un guscio ricavato dalla pelle del viso stesso
+   (i triangoli della zona giusta, spinti un po' in fuori), quindi segue sempre la forma di ogni testa. */
+function umBeard(st,HP,col){ const P=HP.pos, N=HP.nor, R=HP.roles, T=HP.part, isSk=i=>{ const r=R[T[i]]; return r==='skin'||r==='skin2'; };
+  const th=[0,0.0016,0.0042,0.005,0.0075,0.0045,0.004,0.0042][st]||0.004;
+  const mask=(x,y,z)=>{ const ax=Math.abs(x); if(z<-0.035) return false; const lips=ax<0.026&&y>1.6&&y<1.623&&z>0.12;
+    const neck=y<1.56||(y<1.59&&z<0.06); if(neck) return false;
+    switch(st){ case 1: case 2: case 3: case 4: return !lips&&y<1.64-(ax>0.05?0.0:0.004)&&y>1.53&&!(ax<0.012&&y>1.626);
+      case 5: return ax<0.03&&y<1.6&&y>1.545&&z>0.07;
+      case 6: return y>1.53&&((ax>0.06&&y<1.612)||(y<1.58&&z>0.03));
+      case 7: return ax>0.05&&y<1.685&&y>1.592&&z<0.11&&z>-0.012; } return false; };
+  const ix=[], map=new Map(), pos=[]; const vtx=i=>{ if(map.has(i)) return map.get(i); let x=P[i*3], y=P[i*3+1], z=P[i*3+2]; const nx=N[i*3]/127, ny=N[i*3+1]/127, nz=N[i*3+2]/127; let t=th;
+      if(st===3||st===4){ const drop=Math.max(0,1.6-y)/0.06; const fr=Math.max(0,Math.min(1,(z+0.01)/0.12)); y-=drop*(st===4?0.05:0.032)*(0.5+fr*0.5); z+=drop*(st===4?0.018:0.012)*fr; t+=drop*(st===4?0.008:0.004); }
+      x+=nx*t; y+=ny*t; z+=nz*t; const k=pos.length/3; pos.push(x,y,z); map.set(i,k); return k; };
+  for(let f=0;f<HP.ind.length;f+=3){ const a=HP.ind[f], b=HP.ind[f+1], c=HP.ind[f+2]; if(!isSk(a)||!isSk(b)||!isSk(c)) continue; let m=0; for(const i of [a,b,c]) if(mask(P[i*3],P[i*3+1],P[i*3+2])) m++; if(m<(st===5||st===6||st===7?1:2)) continue; ix.push(vtx(a),vtx(b),vtx(c)); }
+  if(!ix.length) return null; const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(ix); g.computeVertexNormals();
+  const cc=new THREE.Color(col).multiplyScalar(st===1?1:0.92); const mat=st===1?new THREE.MeshLambertMaterial({color:cc,transparent:true,opacity:0.45,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}):toon({color:cc});
+  if(st!==1){ mat.polygonOffset=true; mat.polygonOffsetFactor=-1; } const m=new THREE.Mesh(g,mat); m.renderOrder=st===1?2:0; return m; }
 function umMustache(st,col){ const g=new THREE.Group(), c=new THREE.Color(col).multiplyScalar(0.9), m=toon({color:c}), sp=(rx,ry,rz,x,y,z,rot)=>{ const e=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),m); e.scale.set(rx,ry,rz); e.position.set(x,y,z); e.rotation.z=rot||0; g.add(e); };
   if(st===1){ sp(0.017,0.0065,0.007,-0.014,0,0,0.25); sp(0.017,0.0065,0.007,0.014,0,0,-0.25); }
   else if(st===2){ sp(0.016,0.006,0.007,-0.013,0,0,0.12); sp(0.016,0.006,0.007,0.013,0,0,-0.12); for(const s of [-1,1]){ const t=new THREE.Mesh(new THREE.TorusGeometry(0.008,0.0028,6,12,Math.PI*1.3),m); t.position.set(s*0.031,0.006,-0.002); t.rotation.set(0,0,s>0?-0.4:Math.PI+0.4); g.add(t); } }
@@ -3992,8 +4010,10 @@ function umBody(model,cfg){ let ref=model.userData.umRef;
   const mk=(mat)=>{ const m=new THREE.SkinnedMesh(g2,mat); m.position.copy(ref.pos); m.quaternion.copy(ref.quat); m.scale.copy(ref.scl); m.userData.um=true; m.frustumCulled=false; ref.parent.add(m); m.bind(sk,ref.bind); return m; };
   // cappelli (e orecchini) di prima, appoggiati sulla testa del modello: agganciati all'osso della testa
   if((cfg.mo|0)>0){ const hi=idx.Head, HP=PARTS[0]; let mz=0.16; for(let i=0;i<HP.n;i++){ const r=HP.roles[HP.part[i]]; if((r==='skin'||r==='skin2') && Math.abs(HP.pos[i*3])<0.016 && Math.abs(HP.pos[i*3+1]-1.612)<0.012 && HP.pos[i*3+2]>mz) mz=HP.pos[i*3+2]; }
-    const mm=umMouth(cfg.mo); const my=(SX==='f'?1.607:1.612)-(cfg.ns===1?0.004:0); const D=new THREE.Matrix4().compose(new THREE.Vector3(0*k+off.x,my*k+off.y,(mz+0.0025)*k+off.z),new THREE.Quaternion(),new THREE.Vector3(k,k,k));
+    const mm=umMouth(cfg.mo); const my=(SX==='f'?1.607:1.612)-(cfg.ns===1?0.004:0); const bz=[0,0.001,0,0,0,0,0,0][cfg.brd|0]||0; /* con la barba folta la bocca resta sotto, come nella realtà */ const D=new THREE.Matrix4().compose(new THREE.Vector3(0*k+off.x,my*k+off.y,(mz+0.0025+bz)*k+off.z),new THREE.Quaternion(),new THREE.Vector3(k,k,k));
     const w=new THREE.Group(); w.add(mm); w.userData.um=true; w.matrixAutoUpdate=false; w.matrix.copy(Bn[hi].clone().invert().multiply(D)); B[hi].add(w); }
+  if((cfg.brd|0)>0){ try{ const hi=idx.Head, HP=PARTS.find(P=>P.kind==='Head')||PARTS[0], bm=umBeard(cfg.brd|0,HP,AV.hairCol[cfg.beardCol??cfg.hairCol]); if(bm){ const D=new THREE.Matrix4().compose(new THREE.Vector3(off.x,off.y,off.z),new THREE.Quaternion(),new THREE.Vector3(k,k,k));
+    const w=new THREE.Group(); w.add(bm); w.userData.um=true; w.matrixAutoUpdate=false; w.matrix.copy(Bn[hi].clone().invert().multiply(D)); B[hi].add(w); } }catch(e){ console.warn('barba',e); } }
   if((cfg.mus|0)>0){ const hi=idx.Head, HP=PARTS[0]; let mz=0.16; for(let i=0;i<HP.n;i++){ const r=HP.roles[HP.part[i]]; if((r==='skin'||r==='skin2') && Math.abs(HP.pos[i*3])<0.016 && Math.abs(HP.pos[i*3+1]-1.625)<0.014 && HP.pos[i*3+2]>mz) mz=HP.pos[i*3+2]; }
     const mg=umMustache(cfg.mus|0,AV.hairCol[cfg.hairCol]), my=(SX==='f'?1.607:1.612)+0.017; const D=new THREE.Matrix4().compose(new THREE.Vector3(0*k+off.x,my*k+off.y,(mz+0.003)*k+off.z),new THREE.Quaternion(),new THREE.Vector3(k,k,k));
     const w=new THREE.Group(); w.add(mg); w.userData.um=true; w.matrixAutoUpdate=false; w.matrix.copy(Bn[hi].clone().invert().multiply(D)); B[hi].add(w); }
@@ -6188,7 +6208,7 @@ const ED_TABS=[['🧍 Corpo',[['sex','Sesso',['Uomo','Donna']],['skin','Pelle','
 const edEl=document.getElementById('avEd'), edTabs=document.getElementById('edTabs'), edBody=document.getElementById('edBody');
 // v0.70: con le teste vere i tagli e la barba disponibili sono quelli del pacchetto
 function edRows(t){ if(UM.ready){ const sx=ED.cfg.sex; if(t===0) return ED_TABS[0][1];
-    if(t===1) return [['hd','Viso e capelli',umList(sx,'Head')],['hairCol','Colore capelli','hairCol'],['eyeCol','Colore occhi','eyeCol'],['ns','Naso',AV.noseUM],['mo','Bocca',AV.mouthUM],['wr','Rughe',AV.wrinkles],['bald','Pelata',['no','sì, totale']],['mus','Baffi',AV.musUM],['bnd','Bandana',['no','sì']],['bndCol','Colore bandana','clothCol']];
+    if(t===1) return [['hd','Viso e capelli',umList(sx,'Head')],['hairCol','Colore capelli','hairCol'],['eyeCol','Colore occhi','eyeCol'],['ns','Naso',AV.noseUM],['mo','Bocca',AV.mouthUM],['wr','Rughe',AV.wrinkles],['bald','Pelata',['no','sì, totale']],['brd','Barba',AV.brdUM],['beardCol','Colore barba','hairCol'],['mus','Baffi',AV.musUM],['bnd','Bandana',['no','sì']],['bndCol','Colore bandana','clothCol']];
     if(t===4) return [['hat','Cappello',AV.hat],['hatCol','Colore cappello','clothCol'],['gl','Occhiali',AV.glUM],['glc','Colore occhiali','clothCol'],['earrings','Orecchini',['no','sì']],['tat','Tatuaggi',AV.tattoo],['tatCol','Colore tatuaggi','tatCol']];
     if(t===5) return [['bd','Sopra',umList(sx,'Body')],['topCol','Colore','clothCol'],['top2','Secondo colore','clothCol'],['lg','Sotto',umList(sx,'Legs')],['bottomCol','Colore','clothCol'],['ft','Scarpe',umList(sx,'Feet')],['shoesCol','Colore','clothCol']]; }
   return ED_TABS[t][1].map(r=>{ if(!QH.ready) return r; if(r[0]==='hair') return [r[0],r[1],QHAIR_ED[ED.cfg.sex==='f'?'f':'m'].map(x=>x[0])]; if(r[0]==='beard') return [r[0],r[1],['nessuna','barba']]; return r; }); }
