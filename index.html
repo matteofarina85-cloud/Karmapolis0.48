@@ -735,7 +735,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copRun" type="button" hidden style="background:#e0483e">🏃 Mi rifiuto di pagare <small>hai 5 secondi per scappare, poi ti inseguono di nuovo</small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.197.9</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.197.10</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -765,7 +765,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.197.9',d:'20/12/2026',t:['🚗 Sulla bussola la tua auto è disegnata con la sua sagoma vera, del colore della carrozzeria, senza il cerchio intorno']},
+ {v:'0.197.10',d:'20/12/2026',t:['📱 Il bonus Procrastinazione si carica con 7 cure di fila (prima 10)']},
+{v:'0.197.9',d:'20/12/2026',t:['🚗 Sulla bussola la tua auto è disegnata con la sua sagoma vera, del colore della carrozzeria, senza il cerchio intorno']},
 {v:'0.197.8',d:'20/12/2026',t:['🚗 Sulla bussola c\'è la tua auto: quando sei a piedi la vedi segnata col suo colore e la distanza, così la ritrovi sempre']},
 {v:'0.197.7',d:'20/12/2026',t:['🎩 Il cappello resta in testa per tutta l\'animazione di salita e di discesa dall\'auto (prima spariva perché il personaggio contava già come «dentro»)']},
 {v:'0.197.6',d:'20/12/2026',t:['🔥 Quando nasce un focolaio a Milanopolis ci sono già 3–5 persone da curare (circa metà di quelle del quartiere), non più solo una o due','😤 Dentro il focolaio i simboli dei malesseri sulle teste restano sempre accesi: prima lampeggiavano e a piedi si vedevano solo da vicino, così entrando sembrava che non ci fosse nessuno']},
@@ -6972,11 +6973,11 @@ function rivalsStart(){ PROC.have=false; PROC.slow=0; PROC.imm=0; PROC.bots.clea
   vsDraw(true); }
 /* 📊 16/12 Teo: statistiche per giocatore (umani e bot) per il resoconto di fine partita alla Worms */
 
-/* 📱 18/12 Teo: bonus PROCRASTINAZIONE (articolo «Come Smettere di Procrastinare»). Con una COMBO di 10 cure di fila (al massimo 20 s
+/* 📱 18/12 Teo: bonus PROCRASTINAZIONE (articolo «Come Smettere di Procrastinare»). Con una COMBO di 7 cure di fila (al massimo 20 s
    tra una e l'altra, nessuna sbagliata) lo guadagni e lo usi quando vuoi: gli avversari nel TUO stesso focolaio per 5 s guardano il
    telefono a testa china: a piedi camminano piano e non curano, in auto rallentano («se stai al cellulare mentre guidi rischi»).
    Dopo, 20 s di immunità. Lo usano anche i bot (compagni e avversari). */
-const PROC={have:false,slow:0,imm:0,dur:5,immD:20,need:10,gap:20,btn:null,bots:new Map()};
+const PROC={have:false,slow:0,imm:0,dur:5,immD:20,need:7,gap:20,btn:null,bots:new Map()};
 const procOn=()=>MODE.cur==='sfida'&&MIL.on&&G.started&&!gameOver&&!HOME.active;
 function myTm(){ if(NET.role==='guest'){ const L=(NET.teamsL||[]).find(t=>t[0]===NET.myId); return (L&&L[2])||NET.team||'b'; } return NET.team||'b'; }
 function peerTm(id){ if(NET.role==='host'){ const R=NET.remotes.get(id); return R&&R.team||'b'; } const L=(NET.teamsL||[]).find(t=>t[0]===id); return (L&&L[2])||'b'; }
