@@ -735,7 +735,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copRun" type="button" hidden style="background:#e0483e">🏃 Mi rifiuto di pagare <small>hai 5 secondi per scappare, poi ti inseguono di nuovo</small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.197.13</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.197.14</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -765,7 +765,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.197.13',d:'20/12/2026',t:['📱 Il tasto della Procrastinazione ora è tondo e compare al posto della proteina di Antony, oppure accanto se hai anche la proteina; non copre più il microfono']},
+ {v:'0.197.14',d:'20/12/2026',t:['📱 Quando prendi il bonus Procrastinazione il telefono vola fino al suo tasto, come la proteina di Antony: si vede subito dove va (anche nel tutorial)']},
+{v:'0.197.13',d:'20/12/2026',t:['📱 Il tasto della Procrastinazione ora è tondo e compare al posto della proteina di Antony, oppure accanto se hai anche la proteina; non copre più il microfono']},
 {v:'0.197.12',d:'20/12/2026',t:['🚗 La sagoma della tua auto sulla bussola è più grande']},
 {v:'0.197.11',d:'20/12/2026',t:['🏠 A partita in pausa, la porta di casa ora chiede: <b>▶ Torna alla partita</b>, <b>🗺️ Nuova partita</b> (si apre il menu per scegliere città e modalità) oppure <b>Resto a casa</b>']},
 {v:'0.197.10',d:'20/12/2026',t:['📱 Il bonus Procrastinazione si carica con 7 cure di fila (prima 10)']},
@@ -5279,8 +5280,8 @@ const TRS=[
  {t:'🔢 I quartieri',x:()=>'Ogni quartiere ha un <b>numero</b> e un <b>nome</b>. Quando ci entri, il nome compare in alto. '+(MIL.on?'A Milanopolis Brera è l\'1, il Duomo il 2…':'Qui la piazza è l\'1.')},
  {t:'⭐ Tempo e stelle',x:()=>'In basso vedi ⏳ il <b>tempo</b> e 🎨 quanto paese è a colori. A fine partita: ⭐ 50% · ⭐⭐ 70% · ⭐⭐⭐ 90%.'},
  {t:'⚔️ La sfida a squadre',x:()=>'A Milanopolis puoi giocare la <b>⚔️ Sfida</b>: la tua squadra contro tre bot avversari. Ogni persona curata è un punto. In alto il gioco ti racconta cosa fanno gli altri.'},
- {t:'📱 La Procrastinazione',x:()=>'Fai una <b>combo di 10 cure</b> di fila e vinci il bonus <b>📱 Procrastinazione</b>. Usalo in un focolaio: gli avversari lì con te guardano il telefono per <b>5 s</b> (a piedi vanno piano, in auto rallentano). Ora prova: tocca <b>📱</b>'+(matchMedia('(pointer:fine)').matches?' (o il tasto <b>Q</b>)':'')+'.',
-  go(){ TR.procUsed=false; PROC.have=true; procUi(); }, ok:()=>!!TR.procUsed},
+ {t:'📱 La Procrastinazione',x:()=>'Fai una <b>combo di 7 cure</b> di fila e vinci il bonus <b>📱 Procrastinazione</b>. Usalo in un focolaio: gli avversari lì con te guardano il telefono per <b>5 s</b> (a piedi vanno piano, in auto rallentano). Ora prova: tocca <b>📱</b>'+(matchMedia('(pointer:fine)').matches?' (o il tasto <b>Q</b>)':'')+'.',
+  go(){ TR.procUsed=false; PROC.have=true; procUi(); setTimeout(()=>{ try{ procPlace(); flyIcon('📱',PROC.btn,null,true); }catch(e){} },350); }, ok:()=>!!TR.procUsed},
  {t:'💸 PayKarma',x:()=>'Senza karma per benzina o caramelle? Apri l\'app <b>💸 PayKarma</b> nel telefono, o di\' «<b>ho bisogno di 20 karma</b>»: i compagni te li mandano.'},
  {t:'⚡ Il fiato',x:()=>'La barra del <b>fiato</b> ⚡ cala se corri e torna camminando. Se ti investono ne perdi un pezzo 🩹, che torna solo <b>riposandoti a casa</b>.'},
  {t:'🏠 Casa e telefono',x:()=>'🏠 ti riporta <b>a casa</b> (la partita va in pausa). Dal 📱 <b>telefono</b> trovi livelli, opzioni e aiuto.'},
@@ -6993,7 +6994,7 @@ function peerTm(id){ if(NET.role==='host'){ const R=NET.remotes.get(id); return 
 function procCombo(id,ok){ if(!procOn()) return; const e=stE(id); if(!ok){ e._pc=0; return; } e._pc=(G.time-(e._pl||-99)<=PROC.gap)?(e._pc||0)+1:1; e._pl=G.time;
   if(id==='me'){ if(e._pc>=PROC.need&&!PROC.have){ e._pc=0; procGive(); } else if(e._pc>=5&&!PROC.have) floatText('📱 '+e._pc+'/'+PROC.need,player.pos.x,player.pos.z); }
   else if(e._pc>=PROC.need){ e._pc=0; if(NET.role!=='guest'&&/^(bot|riv)\d$/.test(id)&&!PROC.bots.has(id)) PROC.bots.set(id,G.time+1+Math.random()*4); } }
-function procGive(){ PROC.have=true; procUi(); try{ bigAlert('📱 Bonus Procrastinazione!<small>Combo di '+PROC.need+' cure · usalo quando un avversario è nel tuo focolaio</small>','#9b7bff'); }catch(e){} }
+function procGive(){ PROC.have=true; procUi(); try{ procPlace(); flyIcon('📱',PROC.btn,null,true); }catch(e){} /* 20/12 Teo: come la proteina di Antony, il telefono vola fino al suo tasto così si vede dove va */ try{ bigAlert('📱 Bonus Procrastinazione!<small>Combo di '+PROC.need+' cure · usalo quando un avversario è nel tuo focolaio</small>','#9b7bff'); }catch(e){} }
 function procUi(){ setTimeout(()=>{ try{ procPlace(); }catch(e){} },0); let b=PROC.btn; if(!b){ b=PROC.btn=document.createElement('button'); b.id='procBtn'; b.type='button'; b.innerHTML='<i>📱</i><span>Procrastinazione</span><b>Q</b>'; b.title='Procrastinazione (Q)'; b.onclick=e=>{ e.preventDefault(); procUse(); }; document.body.appendChild(b); }
   const on=PROC.have&&(procOn()||TR.on); if(b.hidden!==!on) b.hidden=!on; }
 function procZone(x,z){ return ZONES.find(q=>q.hot&&q.num&&zHas(q,x,z))||null; }
