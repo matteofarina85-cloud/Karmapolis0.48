@@ -740,7 +740,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copRun" type="button" hidden style="background:#e0483e">🏃 Mi rifiuto di pagare <small>hai 5 secondi per scappare, poi ti inseguono di nuovo</small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.221.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.222.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -770,7 +770,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.221.1',d:'23/12',t:['🐎 Statua equestre in piazza del Duomo rifatta: piedistallo con cornici e bassorilievi, cavallo con forme morbide (collo, testa, orecchie, criniera, coda, una zampa alzata), cavaliere col cappello e il braccio verso il Duomo','✨ Madonnina più dettagliata: veste con le pieghe, mantello, velo, viso, braccia e mani morbide, mezzaluna e stelle a cinque punte']},
+ {v:'0.222.0',d:'23/12',t:['⛽ Quando entri in auto sotto la pensilina del benzinaio la telecamera va in terza persona dietro la macchina; uscendo torna dall\'alto','⛽ Benzinai rifatti (Milanopolis e Borgo Karma): colonne tonde, isole col bordo giallo, distributori con display, pistole e tubi; a Milanopolis il negozietto ha vetrina, porta e tettoia, e il totem dei prezzi']},
+{v:'0.221.1',d:'23/12',t:['🐎 Statua equestre in piazza del Duomo rifatta: piedistallo con cornici e bassorilievi, cavallo con forme morbide (collo, testa, orecchie, criniera, coda, una zampa alzata), cavaliere col cappello e il braccio verso il Duomo','✨ Madonnina più dettagliata: veste con le pieghe, mantello, velo, viso, braccia e mani morbide, mezzaluna e stelle a cinque punte']},
 {v:'0.221.0',d:'23/12',t:['🅿️ Attico: la torre è dritta rispetto alla strada; il parcheggio è fatto con lo stesso asfalto delle strade, col marciapiede verso il semaforo e il lampione, e gli stalli a spina di pesce attaccati all\'edificio, larghi 3 m (l\'auto ci sta comoda)','🌳 Niente più alberi nel lotto dell\'attico','⛪ Facciata del Duomo un po\' più larga (il retro resta uguale) e Duomo un filo meno alto','🚕 Menu del taxi leggibile: scritte scure, i focolai in rosso pieno; in partita mostra solo i focolai accesi (in giro libero tutti i quartieri)']},
 {v:'0.220.2',d:'23/12',t:['🌳 Attico: tolto l\'alberello finito nel parcheggio']},
 {v:'0.220.1',d:'23/12',t:['🛁 Uscendo dall\'idromassaggio il personaggio non resta più sdraiato e non cammina in orizzontale','🛁 In piscina e nell\'idromassaggio resti quanto vuoi: esci col pulsante «Esci dalla vasca», muovendoti, con Esc/E o col joypad (A o B)','🅿️ Attico: parcheggio rifatto tutto in asfalto, dritto lungo i bordi del lotto, con gli stalli a spina di pesce']},
@@ -2009,10 +2010,18 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
   // ⛽ benzinai (si fa il pieno con il karma) · 03/12 Teo: 4 benzinai, ognuno con accanto un'officina 🔧 o una carrozzeria 🎨 vere (come a Borgo Karma: serranda che si alza, meccanico dentro, l'auto entra da sola)
   MIL.fuels=[]; MIL.garages=[]; MIL.covers=MIL.covers||[];
   const svcLot=(key,kind)=>{ const st=S(key), f=F(208,(st.a0+st.a1)/2), O=5; /* pensilina spostata verso +dx, garage sul lato -dx */
-    boxF(f,O,0.2,18,0.5,12,5.4,0xfaf7f0); boxF(f,O,0.2,18.2,1,12.2,5.9,0x2f9b5a); /* 05/12: pensilina 1,2 m più verso fuori (l'angolo arrivava sul marciapiede dell'anello) */ for(const [dx,dr] of [[-7,-3.8],[7,-3.8],[-7,4.2],[7,4.2]]){ const [x,z]=f.at(O+dx,dr); box(0.45,5.2,0.45,x,2.75,z,0xd9d2c4); MIL.solids.push({x,z,r:0.3}); }
-    for(const dx of [-3,3]){ const [x,z]=f.at(O+dx,0.2); box(0.9,1.7,1.4,x,1,z,0xe0483e,f.th); MIL.solids.push({x,z,r:0.8}); } boxF(f,O+4,9,8,3.6,5,1.95,0xf4efe6); solidF(f,O+4,9,8,5);
+    boxF(f,O,0.2,18,0.5,12,5.4,0xfaf7f0); boxF(f,O,0.2,18.2,1,12.2,5.9,0x2f9b5a); /* 05/12: pensilina 1,2 m più verso fuori (l'angolo arrivava sul marciapiede dell'anello) */ /* ⛽ 23/12 Teo «dettaglia bene la pompa di benzina, non cubi»: colonne tonde, isole, distributori con display, pistole e tubi */
+    const LG=(g,u,v,y,col,key='furn')=>{ g.rotateY(f.th); const [x,z]=f.at(u,v); g.translate(x,y,z); parts[key].push(paintGeo(g,col,true)); }, RB=(w,h,d,r)=>mergeVertices(new RoundedBoxGeometry(w,h,d,2,r));
+    for(const [dx,dr] of [[-7,-3.8],[7,-3.8],[-7,4.2],[7,4.2]]){ const [x,z]=f.at(O+dx,dr); LG(new THREE.CylinderGeometry(0.24,0.26,5.2,16),O+dx,dr,2.75,0xdcd6cc); LG(new THREE.CylinderGeometry(0.38,0.42,0.35,16),O+dx,dr,0.33,0xbfb8ab); LG(new THREE.CylinderGeometry(0.34,0.26,0.3,16),O+dx,dr,5.2,0xdcd6cc); MIL.solids.push({x,z,r:0.3}); }
+    LG(RB(18.3,0.22,12.3,0.1),O,0.2,5.0,0xffffff); /* bordo bianco sotto la pensilina */
+    for(const dx of [-3,3]){ const [x,z]=f.at(O+dx,0.2); MIL.solids.push({x,z,r:0.8});
+      LG(RB(1.5,0.24,3.0,0.12),O+dx,0.2,0.27,0xcfcac0); LG(RB(1.6,0.05,3.1,0.03),O+dx,0.2,0.41,0xe8c34a); /* isola col bordo giallo */
+      LG(RB(0.82,1.55,1.15,0.12),O+dx,0.2,1.2,0xe0483e); LG(RB(0.92,0.26,1.25,0.1),O+dx,0.2,2.08,0xf6f2ea); LG(RB(0.7,0.12,1.0,0.05),O+dx,0.2,2.28,0x2f9b5a); /* corpo, testa bianca, fascia verde */
+      for(const sx of [-1,1]){ LG(RB(0.05,0.42,0.62,0.02),O+dx+sx*0.42,0.2,1.62,0x1d2a33); LG(RB(0.05,0.12,0.62,0.02),O+dx+sx*0.42,0.2,1.3,0xf6f2ea); /* display e tastierino */
+        for(const sz of [-0.32,0.32]){ LG(RB(0.12,0.3,0.14,0.04),O+dx+sx*0.47,0.2+sz,1.05,0x2a2a2e); LG(new THREE.CylinderGeometry(0.025,0.025,0.22,8),O+dx+sx*0.52,0.2+sz,0.86,0x2a2a2e); /* pistole */
+          const c=new THREE.CatmullRomCurve3([new THREE.Vector3(sx*0.42,1.7,sz*0.5),new THREE.Vector3(sx*0.62,1.2,sz*0.7),new THREE.Vector3(sx*0.6,0.62,sz*0.8),new THREE.Vector3(sx*0.5,0.85,sz)]); LG(new THREE.TubeGeometry(c,10,0.025,6,false),O+dx,0.2,0,0x222226); } } } /* tubi che scendono a festone */ boxF(f,O+4,9,8,3.6,5,1.95,0xf4efe6); solidF(f,O+4,9,8,5); /* ⛽ 23/12: il negozietto del benzinaio con vetrina, porta, tettoia e fascia verde */ LG(RB(8.3,0.55,5.3,0.12),O+4,9,3.95,0x2f9b5a); LG(RB(5.2,1.7,0.08,0.04),O+3,6.47,1.75,0x8fc3e0); LG(RB(1.1,2.3,0.08,0.04),O+6.6,6.47,1.3,0x5a6a7c); LG(RB(7,0.12,1.2,0.05),O+4,6.0,3.0,0x2f9b5a); for(const q of [-2.4,0.1,2.6]) LG(RB(0.1,1.8,0.1,0.03),O+3+q*0.98,6.44,1.75,0xf6f2ea); LG(RB(8.2,0.3,5.2,0.1),O+4,9,0.3,0xd8d2c6);
     const [px,pz]=f.at(O,0.2); MIL.fuels.push({x:px,z:pz,r:9}); MIL.covers.push({x:px,z:pz,r:8.5});
-    const [sx,sz]=f.at(O+13,-9); box(0.3,4.5,0.3,sx,2.4,sz,0x2a2233); box(2.4,1.6,0.3,sx,5.1,sz,0x2f9b5a,f.th); MIL.solids.push({x:sx,z:sz,r:0.3});
+    const [sx,sz]=f.at(O+13,-9); LG(new THREE.CylinderGeometry(0.16,0.2,4.5,12),O+13,-9,2.4,0x2a2233); LG(RB(2.5,1.7,0.36,0.12),O+13,-9,5.1,0x2f9b5a); for(const [yy,cc] of [[5.45,0xf6f2ea],[4.85,0xf6f2ea]]) for(const sd of [-0.19,0.19]) LG(RB(1.9,0.36,0.03,0.04),O+13,-9+sd,yy,cc); /* totem coi prezzi */ MIL.solids.push({x:sx,z:sz,r:0.3});
     /* garage: porta verso l'anello interno (yaw=f.th: la z locale guarda verso il centro della città) */
     const off=kind==='officina', W=9, Dp=13, H=5.2, yaw=f.th, [gx,gz]=f.at(-21,3.0) /* 05/12 Teo: il garage sporgeva sulla circonvallazione: spostato 2,5 m verso dentro (l'angolo dietro ora è a r≈219) */, col=off?0xc9d6e3:0xf3c98b, L=(lx,lz)=>loc(gx,gz,yaw,lx,lz);
     const PB=(w,h,d,lx,ly,lz,c)=>{ const [x,z]=L(lx,lz); box(w,h,d,x,ly,z,c,yaw); };
@@ -2810,8 +2819,15 @@ const nearAny=(x,z,list,r)=>list.some(([a,b])=>Math.hypot(a-x,b-z)<r);
 { const X=-84, Z=38; const pl=(w,d,x,z,y,col)=>{ const g=new THREE.PlaneGeometry(w,d); g.rotateX(-Math.PI/2); put('fuelst',g,mat4(x,y,z),col); };
   pl(22,16,X,Z,0.025,0x8f939a); pl(16,7,X+15,Z,0.022,0x5a5f6c); for(let i=0;i<5;i++) pl(0.2,2.4,X-6+i*3,Z-6.2,0.03,0xfffaf0);
   put('fuelst',new THREE.BoxGeometry(13,0.5,9.5),mat4(X+1,5.2,Z),0xfaf7f0); put('fuelst',new THREE.BoxGeometry(13.2,1,9.7),mat4(X+1,5.7,Z),0x2f9b5a);
-  for(const [dx,dz] of [[-4.5,-3.8],[6.5,-3.8],[-4.5,3.8],[6.5,3.8]]){ put('fuelst',new THREE.BoxGeometry(0.45,5,0.45),mat4(X+dx,2.5,Z+dz),0xd9d2c4); OBST.push({x:X+dx,z:Z+dz,r:0.3}); }
-  for(const dz of [-1.8,1.8]){ put('fuelst',new THREE.BoxGeometry(1.3,1.7,0.9),mat4(X+1,0.85,Z+dz),0xe0483e); put('fuelst',new THREE.BoxGeometry(0.9,0.5,0.95),mat4(X+1,1.35,Z+dz),0xfaf7f0); OBST.push({x:X+1,z:Z+dz,r:0.75}); }
+  /* ⛽ 23/12 Teo «dettaglia bene la pompa di benzina»: colonne tonde, isole, distributori con display, pistole e tubi (come a Milanopolis) */
+  const RB=(w,h,d,r)=>mergeVertices(new RoundedBoxGeometry(w,h,d,2,r)), P0=(g,x,y,z,col)=>{ g.translate(x,y,z); put('fuelst',g,mat4(0,0,0),col); };
+  for(const [dx,dz] of [[-4.5,-3.8],[6.5,-3.8],[-4.5,3.8],[6.5,3.8]]){ P0(new THREE.CylinderGeometry(0.22,0.24,5,16),X+dx,2.5,Z+dz,0xdcd6cc); P0(new THREE.CylinderGeometry(0.36,0.4,0.32,16),X+dx,0.16,Z+dz,0xbfb8ab); OBST.push({x:X+dx,z:Z+dz,r:0.3}); }
+  P0(RB(13.1,0.2,9.6,0.09),X+1,4.92,Z,0xffffff);
+  for(const dz of [-1.8,1.8]){ P0(RB(2.6,0.22,1.4,0.1),X+1,0.13,Z+dz,0xcfcac0); P0(RB(2.7,0.04,1.5,0.02),X+1,0.26,Z+dz,0xe8c34a);
+    P0(RB(1.2,1.5,0.8,0.11),X+1,1.0,Z+dz,0xe0483e); P0(RB(1.3,0.26,0.9,0.1),X+1,1.88,Z+dz,0xfaf7f0); P0(RB(1.05,0.1,0.7,0.04),X+1,2.07,Z+dz,0x2f9b5a);
+    for(const sz of [-1,1]){ P0(RB(0.6,0.4,0.04,0.02),X+1,1.42,Z+dz+sz*0.41,0x1d2a33); P0(RB(0.6,0.11,0.04,0.02),X+1,1.12,Z+dz+sz*0.41,0xfaf7f0);
+      for(const sx of [-0.35,0.35]){ P0(RB(0.14,0.3,0.12,0.04),X+1+sx,0.85,Z+dz+sz*0.46,0x2a2a2e); const c=new THREE.CatmullRomCurve3([new THREE.Vector3(sx*0.5,1.55,sz*0.4),new THREE.Vector3(sx*0.7,1.0,sz*0.62),new THREE.Vector3(sx*0.8,0.45,sz*0.6),new THREE.Vector3(sx,0.7,sz*0.47)]); P0(new THREE.TubeGeometry(c,10,0.025,6,false),X+1,0,Z+dz,0x222226); } }
+    OBST.push({x:X+1,z:Z+dz,r:0.75}); }
   put('fuelst',new THREE.BoxGeometry(4.5,3.2,5.5),mat4(X-8.5,1.6,Z),0xf4efe6); put('fuelst',new THREE.BoxGeometry(4.7,0.4,5.7),mat4(X-8.5,3.4,Z),0x2f9b5a); BOXES.push({x0:X-10.75,x1:X-6.25,z0:Z-2.75,z1:Z+2.75});
   put('fuelst',new THREE.BoxGeometry(0.3,4.5,0.3),mat4(X+9,2.25,Z-7),0x2a2233); put('fuelst',new THREE.BoxGeometry(0.3,1.8,2.6),mat4(X+9,5.1,Z-7),0x2f9b5a);  flush('fuelst',{outline:0.04}); }
 // 2) cestini accanto a un lampione sì e uno no, e chiusini sulle strade
@@ -8941,7 +8957,10 @@ function milStopMarks(){ if(MIL.stopDone||!MLIFE.edges) return; MIL.stopDone=tru
 /* 🎥 02/12 Teo: «dall'alto, sotto la pensilina del benzinaio non vedo più niente: quando finisci sotto qualcosa, terza persona automatica alla GTA».
    Tettoie che coprono la visuale dall'alto (pensiline dei benzinai, Galleria): ci entri → terza persona; esci → si torna come prima. */
 const COVERS_BK=[{x:-83,z:38,r:7.5}];
-function coverCheck(dt){ if(CAM_ONE) return; if(TR.on||player.taxi||(typeof SHOP!=='undefined'&&SHOP.G)){ return; } FPV.covT-=dt; if(FPV.covT>0) return; FPV.covT=0.2;
+function coverCheck(dt){ if(CAM_ONE){ /* ⛽ 23/12 Teo «sotto la pompa di benzina rimetti la terza persona da dietro la macchina» */ FPV.covT-=dt; if(FPV.covT>0) return; FPV.covT=0.2; const v=player.veh; if(TR.on||player.taxi||HOME.active||(typeof SHOP!=='undefined'&&SHOP.G)) return;
+    const L=MIL.on?(MIL.fuels||[]):COVERS_BK, under=!!v&&L.some(c=>Math.hypot(v.x-c.x,v.z-c.z)<(c.r||7.5)-0.5);
+    if(under&&!FPV.on){ fpvSet(true,false,true); FPV.auto=true; FPV.coverOut=0; } else if(FPV.auto&&FPV.on){ if(under) FPV.coverOut=0; else { FPV.coverOut+=0.2; if(FPV.coverOut>=0.6||!v){ fpvSet(false); controls.zoom=ZOOM_DEF; } } } return; }
+  if(TR.on||player.taxi||(typeof SHOP!=='undefined'&&SHOP.G)){ return; } FPV.covT-=dt; if(FPV.covT>0) return; FPV.covT=0.2;
   if(FPV.on&&!FPV.auto) return; const v=player.veh, x=v?v.x:player.pos.x, z=v?v.z:player.pos.z, L=MIL.on?(MIL.covers||[]):COVERS_BK; const under=L.some(c=>Math.hypot(x-c.x,z-c.z)<c.r);
   if(under&&!FPV.on){ FPV.auto=true; fpvSet(true,false,true); FPV.auto=true; FPV.coverOut=0; }
   else if(FPV.auto&&FPV.on){ if(under) FPV.coverOut=0; else { FPV.coverOut+=0.2; if(FPV.coverOut>=0.8){ fpvSet(false); controls.zoom=Math.max(controls.zoom,0.1); } } } }
