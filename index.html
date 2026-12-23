@@ -722,7 +722,7 @@ body.tdrv #joy{display:none!important}
 <div id="exitMenu" class="menuov" hidden><div class="card exNew"><h3>🚪 Dove vuoi giocare?</h3>
 <div class="exCities"><button id="exCityBK" type="button" class="exCity" data-c="bk"><i>🏘️</i><b>Borgo Karma</b><small>la città iniziale · un focolaio</small></button><button id="exCityMil" type="button" class="exCity" data-c="mil"><i>🏙️</i><b>Milanopolis</b><small id="exMilSub">più focolai · squadre</small></button></div>
 <div class="exSw"><button id="exFoot" type="button" data-v="0">🚶 A piedi</button><button id="exAuto" type="button" data-v="1">🚗 In auto<small id="exFuel"></small></button></div>
-<div id="exModes" class="exModes"></div><div id="exStart" class="exModes" hidden></div><p id="exInfo" class="exInfo"></p>
+<div id="exModes" class="exModes"></div><div id="exSize" class="exModes" hidden></div><div id="exStart" class="exModes" hidden></div><p id="exInfo" class="exInfo"></p>
 <button id="exGo" type="button" class="exGo">▶ VIA!</button><button id="exNo" class="ghost" type="button">Resto a casa</button>
 <div hidden><h3 id="exHead"></h3><div id="exMode"></div><div id="exMilH"></div><button id="exWalk" type="button"></button><button id="exCar" type="button"></button><button id="exMilF" type="button"></button><button id="exMil" type="button"></button></div></div></div>
 <div id="pcUI" hidden><div class="card"><div class="pcbar"><span>●</span><span>●</span><span>●</span><b>uno-come-voi.com</b></div>
@@ -740,7 +740,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copRun" type="button" hidden style="background:#e0483e">🏃 Mi rifiuto di pagare <small>hai 5 secondi per scappare, poi ti inseguono di nuovo</small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.226.2</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.227.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -770,7 +770,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.226.2',d:'23/12',t:['🏠 Monolocale: l\'armadio ora è a sinistra del letto e la piantina nel vasetto a destra']},
+ {v:'0.227.0',d:'23/12',t:['👥 <b>Nuova modalità 8 contro 8</b> a Milanopolis: nel menu della porta, dopo Sfida o Insieme, scegli 👥 4 contro 4 (la classica) o 👥👥 8 contro 8. Nell\'8 contro 8 la tua squadra è fatta di 2 clan da 4 (il tuo, con Ale, Giuly e Ousman, e quello di Marta, Dario, Sofi e Luca) contro 8 avversari (Rino, Greta, Bruno, Ivo, Nadia, Tito, Vera e Gigi)','🌐 Online fino a 16 giocatori nell\'8 contro 8: gli amici prendono il posto dei bot','📖 Nel tutorial c\'è il passo nuovo «4 contro 4 o 8 contro 8»']},
+{v:'0.226.2',d:'23/12',t:['🏠 Monolocale: l\'armadio ora è a sinistra del letto e la piantina nel vasetto a destra']},
 {v:'0.226.1',d:'23/12',t:['🚪 Dalla porta di qualunque casa di Milanopolis c\'è il menu completo di Borgo Karma: città, a piedi o in auto, ⚔️ Sfida / 🤝 Insieme / 🌍 Giro libero e da dove parti (stazione o una delle tue case). Se una partita è in corso, in più c\'è ↩️ Riprendi la partita; altrimenti ▶ VIA! ne avvia una nuova']},
 {v:'0.226.0',d:'23/12',t:['🚪 Le case di Milanopolis hanno sulla porta lo stesso menu di Borgo Karma: scegli la città (Borgo Karma o resti a Milanopolis), a piedi o in auto, e sotto le tue case («Da qui, in strada» o un\'altra casa); poi ▶ VIA! In auto dalle case col garage l\'auto esce da sola fino in strada; la partita va avanti']},
 {v:'0.225.1',d:'23/12',t:['🚗 Villa: risolto il muro invisibile. Quando salivi in auto nel garage la casa restava «accesa» coi suoi muri (mancava un pezzo del codice). Ora, comunque esci in auto (dalla porta «Vai al garage» o salendo in macchina nel garage), il portellone si alza e l\'auto esce da sola lungo il vialetto fino in strada, poi guidi tu']},
@@ -5525,6 +5526,7 @@ const TRS=[
  {t:'🔢 I quartieri',x:()=>'Ogni quartiere ha un <b>numero</b> e un <b>nome</b>. Quando ci entri, il nome compare in alto. '+(MIL.on?'A Milanopolis Brera è l\'1, il Duomo il 2…':'Qui la piazza è l\'1.')},
  {t:'⭐ Tempo e stelle',x:()=>'In basso vedi ⏳ il <b>tempo</b> e 🎨 quanto paese è a colori. A fine partita: ⭐ 50% · ⭐⭐ 70% · ⭐⭐⭐ 90%.'},
  {t:'⚔️ La sfida a squadre',x:()=>'A Milanopolis puoi giocare la <b>⚔️ Sfida</b>: la tua squadra contro tre bot avversari. Ogni persona curata è un punto. In alto il gioco ti racconta cosa fanno gli altri.'},
+ {t:'👥 4 contro 4 o 8 contro 8',x:()=>'Sulla porta di casa, scegliendo Milanopolis, decidi quanti siete: <b>👥 4 contro 4</b> (la classica) o <b>👥👥 8 contro 8</b>. Nell\'8 contro 8 la tua squadra è fatta di <b>2 clan da 4</b>: il tuo e quello di Marta, Dario, Sofi e Luca. Gli amici online prendono il posto dei bot.'},
  {t:'📱 La Procrastinazione',x:()=>'Fai una <b>combo di 7 cure</b> di fila e vinci il bonus <b>📱 Procrastinazione</b>. Usalo in un focolaio: gli avversari lì con te guardano il telefono per <b>5 s</b> (a piedi vanno piano, in auto rallentano). Ora prova: tocca <b>📱</b>'+trKey('Q','croce ➡️')+'.',
   go(){ TR.procUsed=false; PROC.have=true; procUi(); setTimeout(()=>{ try{ procPlace(); flyIcon('📱',PROC.btn,null,true); }catch(e){} },350); }, ok:()=>!!TR.procUsed},
  {t:'💸 PayKarma',x:()=>'Senza karma per benzina o caramelle? Apri l\'app <b>💸 PayKarma</b> nel telefono, o di\' «<b>ho bisogno di 20 karma</b>»: i compagni te li mandano.'},
@@ -5753,8 +5755,10 @@ const saveLevels=()=>{ try{ localStorage.setItem('karmapolis_livelli',JSON.strin
 let LC=levelCfg(LV.n); const ACT=new Uint8Array(GN*GN); let ACTZ=ZONES;
 /* 🎮 MODALITÀ (Teo 30/11 e 01/12): da solo = un focolaio alla volta, che si sposta ma resta vicino; cooperativo = più focolai insieme e compagni di squadra (per ora bot);
    giro libero = niente Grigio, niente obiettivi, karma infinito, per provare l'auto e studiare la città. Borgo Karma si gioca solo in cooperativo (serve per farmare). */
-const MODE={sel:{bk:'coop',mil:'solo'},cur:'coop'}; try{ const m=JSON.parse(localStorage.getItem('karmapolis_modo')||'null'); if(m) Object.assign(MODE.sel,m); }catch(e){}
+const MODE={sel:{bk:'coop',mil:'solo',size:4},cur:'coop'}; try{ const m=JSON.parse(localStorage.getItem('karmapolis_modo')||'null'); if(m) Object.assign(MODE.sel,m); }catch(e){}
 function modeFor(mil){ let m=MODE.sel[mil?'mil':'bk']; try{ if(mil&&NET.role==='host'&&teamCount().o>0) m='sfida'; }catch(e){} if(!mil&&(m==='solo'||m==='sfida')) m='coop'; return m; } /* Borgo Karma resta solo in squadra (decisione di Teo 01/12) */
+/* 👥 23/12 Teo «aumenta i giocatori: modalità 8 contro 8 accanto alla classica 4 contro 4» (a Milanopolis; ogni squadra da 8 è fatta di 2 clan da 4) */
+function bigTeam(){ return !!MIL.on&&MODE.sel.size===8; } function botN(){ return MIL.on?(bigTeam()?7:3):2; } function rivN(){ return bigTeam()?8:3; }
 function saveMode(){ try{ localStorage.setItem('karmapolis_modo',JSON.stringify(MODE.sel)); }catch(e){} }
 function setupLevel(){ try{ stReset(); }catch(e){} try{ zoneNameReset(); }catch(e){} MODE.cur=TR.on?'solo':modeFor(!!(ZONES[0]&&ZONES[0].mil)); try{ if(!TR.on&&NET.role==='guest'&&NET.startMsg&&NET.startMsg.mode) MODE.cur=NET.startMsg.mode; else if(!TR.on&&NET.role==='host'&&NET.conns.length&&MODE.cur==='solo') MODE.cur='coop'; }catch(e){} LC=levelCfg(TR.on?1:LV.n); if(TR.on){ LC.emit=0.45; LC.time=9999; LC.kinds=['nervo','soli','ansia','gossip']; } const pz=ZONES.find(q=>q.name==='la piazza')||ZONES[0];
   ACTZ=[...ZONES].sort((a,b)=>Math.hypot(a.cx-pz.cx,a.cz-pz.cz)-Math.hypot(b.cx-pz.cx,b.cz-pz.cz)).slice(0,LC.zones);
@@ -7249,8 +7253,9 @@ function askExit(force){ if(CASA_IN!=null&&MIL.on&&!force){ casaAskExit(); retur
   document.getElementById('exFoot').classList.toggle('on',!EXS.car); const au=document.getElementById('exAuto'); au.classList.toggle('on',!!EXS.car); au.disabled=!carOk; document.getElementById('exFuel').textContent=fr?'⛽ ∞':'⛽ '+f+'%'+(carOk?(mil?' · il viaggio costa '+MIL_FUEL+'%':''):' · non basta: passa dal garage');
   const MO=mil?[['sfida','⚔️ Sfida'],['coop','🤝 Insieme'],['free','🌍 Giro libero']]:[['coop','🤝 Insieme'],['free','🌍 Giro libero']], cur=mil?(MODE.sel.mil==='solo'?'coop':MODE.sel.mil):(MODE.sel.bk==='free'?'free':'coop');
   const ME=document.getElementById('exModes'); ME.innerHTML=MO.map(([k,t])=>'<button type="button" data-m="'+k+'" class="'+(k===cur?'on':'')+'">'+t+'</button>').join('');
-  ME.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const k=b.dataset.m; if(mil) MODE.sel.mil=k; else MODE.sel.bk=k; saveMode(); askExit(); });
-  const DESC={sfida:'tu e i compagni contro la squadra avversaria: vince chi cura di più',coop:mil?'tu e i compagni bot contro il Grigio, più focolai':'tu e i compagni contro il Grigio, un focolaio alla volta',free:'niente obiettivi: giri e scopri la città, karma e benzina infiniti'};
+  ME.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const k=b.dataset.m; if(mil) MODE.sel.mil=k; else MODE.sel.bk=k; saveMode(); askExit(EXS.casa?true:undefined); if(EXS.casa) casaExitDecor(); });
+  { const SZ=document.getElementById('exSize'), on=mil&&cur!=='free'; SZ.hidden=!on; if(on){ const sz=MODE.sel.size===8?8:4; SZ.innerHTML='<button type="button" data-z="4" class="'+(sz===4?'on':'')+'">👥 4 contro 4</button><button type="button" data-z="8" class="'+(sz===8?'on':'')+'">👥👥 8 contro 8</button>'; SZ.querySelectorAll('button').forEach(b=>b.onclick=()=>{ MODE.sel.size=+b.dataset.z; saveMode(); askExit(EXS.casa?true:undefined); if(EXS.casa) casaExitDecor(); }); } } /* 👥 23/12 Teo: classica 4 contro 4 oppure 8 contro 8 (2 clan da 4 per squadra) */
+  const DESC={sfida:(mil&&MODE.sel.size===8?'8 contro 8: la tua squadra è fatta di 2 clan da 4 (il tuo e quello di Marta, Dario, Sofi e Luca) contro 8 avversari':'tu e i compagni contro la squadra avversaria')+': vince chi cura di più',coop:mil?(MODE.sel.size===8?'tu e 7 compagni (2 clan da 4) contro il Grigio, più focolai':'tu e i compagni bot contro il Grigio, più focolai'):'tu e i compagni contro il Grigio, un focolaio alla volta',free:'niente obiettivi: giri e scopri la città, karma e benzina infiniti'};
   { const SE=document.getElementById('exStart'), own=mil?CASA_DEF.filter(D=>CASA.own[D.k]):[]; if(EXS.start&&!CASA.own[EXS.start]) EXS.start=null; SE.hidden=!own.length; if(own.length){ SE.innerHTML='<small style="width:100%;opacity:.85">Da dove parti?</small><button type="button" data-s="" class="'+(!EXS.start?'on':'')+'">🚉 Stazione</button>'+own.map(D=>'<button type="button" data-s="'+D.k+'" class="'+(EXS.start===D.k?'on':'')+'">'+D.ico+' '+D.name.split(' ')[0]+'</button>').join(''); SE.querySelectorAll('button').forEach(b=>b.onclick=()=>{ EXS.start=b.dataset.s||null; askExit(); }); } }
   document.getElementById('exInfo').innerHTML=DESC[cur]+(EXS.car&&!fr?'<br><small>🚗 L\'auto è un vantaggio: la benzina costa '+FUEL_PRICE+' karma per 1% · hai 🪃 '+G.karma+'</small>':'');
   exitMenu.hidden=false; }
@@ -7634,7 +7639,7 @@ const BDOT={sp:[]};
 function botDots(){ const L=BOTS.list; let k=0; const right=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0); for(let i=0;i<L.length;i++){ const b=L[i]; if(!b||!b.h) continue; const tag=b.h.g.children.find(o=>o.isSprite); const inCar=!!(b.car&&b.car.stage==='in'&&b.h.g.visible!==false);
     if(tag) tag.visible=!inCar; let d=BDOT.sp[i]; if(!d&&inCar){ const col=BOTS.cols[i]||'#fff'; const t=canvasTex(64,64,(g)=>{ g.fillStyle=col; g.beginPath(); g.arc(32,32,24,0,Math.PI*2); g.fill(); g.lineWidth=7; g.strokeStyle='#2a2233'; g.stroke(); }); d=BDOT.sp[i]=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true})); d.renderOrder=20; scene.add(d); }
     if(d){ d.visible=inCar; if(inCar){ const v=b.car.v, S=v.pseats&&v.pseats[b.car.seat], sc=Math.max(0.55,camera.position.distanceTo(v.group?v.group.position:new THREE.Vector3(v.x,0,v.z))*0.024); if(S&&v.body){ v.body.updateMatrixWorld(); d.position.copy(v.body.localToWorld(new THREE.Vector3(Math.sign(S.x||1)*1.25,1.15,S.z))); } else { const n=L.filter(o=>o&&o.car&&o.car.stage==='in').length, off=(k-(n-1)/2)*sc*1.25; d.position.set(v.x+right.x*off,(v.group?v.group.position.y:0)+2.6,v.z+right.z*off); } d.scale.setScalar(sc); k++; } /* 13/12 Teo: il pallino sta di fianco alla portiera dove è seduto il bot */ } } }
-const BOTS={list:[],names:['🤖 Ale','🤖 Giuly','🤖 Ousman'],cols:['rgba(190,230,255,.95)','rgba(210,255,200,.95)','rgba(255,220,250,.95)']};
+const BOTS={list:[],names:['🤖 Ale','🤖 Giuly','🤖 Ousman','🤖 Marta','🤖 Dario','🤖 Sofi','🤖 Luca'],cols:['rgba(190,230,255,.95)','rgba(210,255,200,.95)','rgba(255,220,250,.95)','rgba(255,236,180,.95)','rgba(200,240,235,.95)','rgba(235,215,255,.95)','rgba(255,215,195,.95)']}; /* gli ultimi 4 sono il secondo clan della squadra nell'8 contro 8 */
 /* 16/12 Teo: a Milanopolis i bot partono in periferia come i giocatori: la nostra squadra dal lato da cui arrivi, gli avversari dal lato opposto */
 /* 🛣️ 18/12 Teo: «la squadra rossa parte nell'erba, fai una stradina anche per loro»: una stradina d'asfalto dal prato fino alla tangenziale */
 const STRAD=new Map();
@@ -7656,8 +7661,8 @@ function milPickStart(){ try{ const sm=NET.role==='guest'&&NET.startMsg; if(sm&&
 function botsKeep(L){ /* a partita già avviata (entra o esce un amico) chi era già in campo resta dov'è */ if(!G.started||HOME.active||G.time<3) return null; return L.map(b=>b&&b.h&&b.h.g.visible?b.h.g.position.clone():null); }
 function botsHide(){ for(const b of BOTS.list){ if(b.car) botUnseat(b,false); if(b.h) b.h.g.visible=false; } try{ rivalsHide(); }catch(e){} }
 const coopNow=()=>TR.on?!!TR.bots:(MODE.cur==='coop'||MODE.cur==='sfida'); /* nell'addestramento i bot compaiono solo nel passo dei compagni */
-function botsStart(){ const KEEP=botsKeep(BOTS.list); botsHide(); if(!coopNow()||!UM.ready) return; const tc=NET.role==='host'?teamCount():{h:1,o:0}, split=MIL.on&&tc.o>0, n=NET.role==='guest'?0:split?Math.min(3,Math.max(0,tc.o-tc.h)):Math.max(0,(MIL.on?3:2)-(NET.role==='host'?NET.conns.length:0)); /* 👥 gli amici prendono il posto dei bot */
-  for(let i=0;i<n;i++){ let b=BOTS.list[i]; if(!b){ b=BOTS.list[i]={h:mkSpecial(9100+i*37,i===2?{sex:'m',skin:10,height:0,build:0,hairCol:0,beard:0,tat:0,gl:0,hat:0}:{sex:i===1?'f':'m'},BOTS.names[i],BOTS.cols[i]) /* 02/12 Teo: Ousman al posto di Marco, nero, piccolino e minuto */,path:null,replan:0,tgt:null,work:0,cd:0}; }
+function botsStart(){ const KEEP=botsKeep(BOTS.list); botsHide(); if(!coopNow()||!UM.ready) return; const tc=NET.role==='host'?teamCount():{h:1,o:0}, split=MIL.on&&tc.o>0, n=NET.role==='guest'?0:split?Math.min(botN(),Math.max(0,tc.o-tc.h)):Math.max(0,botN()-(NET.role==='host'?NET.conns.length:0)); /* 👥 gli amici prendono il posto dei bot */
+  for(let i=0;i<n;i++){ let b=BOTS.list[i]; if(!b){ b=BOTS.list[i]={h:mkSpecial(9100+i*37,i===2?{sex:'m',skin:10,height:0,build:0,hairCol:0,beard:0,tat:0,gl:0,hat:0}:{sex:(i===1||i===3||i===5)?'f':'m'},BOTS.names[i],BOTS.cols[i]) /* 02/12 Teo: Ousman al posto di Marco, nero, piccolino e minuto */,path:null,replan:0,tgt:null,work:0,cd:0}; }
     if(b.car) botUnseat(b,false); const a=i/n*Math.PI*2; let x=player.pos.x+Math.cos(a)*2.2, z=player.pos.z+Math.sin(a)*2.2; if(KEEP&&KEEP[i]){ x=KEEP[i].x; z=KEEP[i].z; } else if(MIL.on){ const pd=Math.hypot(player.pos.x-MIL.X,player.pos.z-MIL.Z); if(pd<200){ [x,z]=milRingSpot(milHomeAng(),i+1); } } b.h.g.position.set(x,0.15,z); b.h.g.visible=true; b.tgt=null; b.order=null; b.work=0; b.path=null; b.replan=0.5+i*0.4; b.kw=60; } voiceHint(); try{ rivalsStart(); }catch(e){ console.warn('avversari',e); } }
 /* 🚗 03/12 Teo: «i bot posso invitarli a salire sulla mia automobile» (Grande Punto, 5 posti: tu + 3 compagni). Ognuno va alla sua portiera, la apre, sale e si siede */
 function myCar(){ return veh.find(v=>v.name==='auto'&&v.pseats&&v.group.visible)||null; }
@@ -7686,7 +7691,7 @@ function botCarStep(b,i,dt){ const C=b.car, v=C.v, h=b.h, S=v.pseats[C.seat], D=
   C.rp=(C.rp||0)-dt; if(C.rp<=0||!b.path){ C.rp=1.5; b.path=walkPath(g.x,g.z,dx,dz)||[]; }
   if(d<(anim?1.8:1.1)){ animSpecial(h,'idle',dt); h.g.rotation.y=Math.atan2(v.x-g.x,v.z-g.z); if(Math.abs(v.speed)<1){ if(anim){ C.piv=mkPiv(); caPlace(h.g,h,C.piv,-Math.PI/2,'Entering Car',CA_IN.T,seatAt()); C.stage='ain'; C.t=0; C.dd=false; } else { C.stage='enter'; C.t=0.38; botDoor(v,S.d); } } return; }
   const run=d>6; stepTo(h,b.path,dx,dz,run?4.4:1.8,dt); animSpecial(h,run?'run':'walk',dt); }
-function botCommand(ids,k,zone){ /* lo usano la voce e la nuvoletta toccando il nome del bot */ const n=MIL.on?3:2, nm=i=>BOTS.names[i].replace('🤖 ',''); if(!ids.length) return;
+function botCommand(ids,k,zone){ /* lo usano la voce e la nuvoletta toccando il nome del bot */ const n=botN(), nm=i=>BOTS.names[i].replace('🤖 ',''); if(!ids.length) return;
   if(k==='tgt'){ if(!TGT||!TGT.zone){ sideToast('🤖 «Adesso non c\'è nessun focolaio: restiamo pronti!»',4); return; } zone=TGT.zone; k='zone'; }
   const who=ids.length===1?nm(ids[0]):ids.length===n?'Squadra':ids.map(nm).join(' e '), pl=ids.length>1; let line='';
   if(k==='car'){ const v=myCar(); if(!v){ sideToast('🤖 «Non vedo la tua auto'+(player.veh?' (lì non c\'è posto)':'')+': prendi l\'auto e chiamaci!»',5); return; }
@@ -7704,7 +7709,7 @@ function tapBotTag(cx,cy){ if(!coopNow()||!G.started||HOME.active||DRONE.on) ret
   if(best<0) return false; botMenuOpen(best,cx,cy); return true; }
 function botMenuOpen(i,cx,cy){ let el=BMENU.el; if(!el){ el=BMENU.el=document.createElement('div'); el.id='botMenu'; el.hidden=true; document.body.appendChild(el);
     el.addEventListener('pointerdown',e=>e.stopPropagation()); el.addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t) return; e.stopPropagation(); const a=t.dataset.a; if(a==='x'){ botMenuClose(); return; } if(a==='all'){ BMENU.all=!BMENU.all; botMenuDraw(); return; } if(a==='foc'){ BMENU.foc=!BMENU.foc; botMenuDraw(); return; }
-      const n=MIL.on?3:2, ids=BMENU.all?[...Array(n).keys()].filter(j=>BOTS.list[j]&&BOTS.list[j].h.g.visible):[BMENU.i]; if(a.startsWith('z')){ const q=ZONES.find(z=>z.num===+a.slice(1)); if(q) botCommand(ids,'zone',q); } else botCommand(ids,a,null); botMenuClose(); }); }
+      const n=botN(), ids=BMENU.all?[...Array(n).keys()].filter(j=>BOTS.list[j]&&BOTS.list[j].h.g.visible):[BMENU.i]; if(a.startsWith('z')){ const q=ZONES.find(z=>z.num===+a.slice(1)); if(q) botCommand(ids,'zone',q); } else botCommand(ids,a,null); botMenuClose(); }); }
   BMENU.i=i; BMENU.all=false; BMENU.foc=false; BMENU.x=cx; BMENU.y=cy; botMenuDraw(); el.hidden=false; BMENU.t=G.time; try{ sfx('pop'); }catch(e){} }
 function botMenuClose(){ if(BMENU.el) BMENU.el.hidden=true; }
 function botMenuDraw(){ const el=BMENU.el, i=BMENU.i, b=BOTS.list[i], nm=BOTS.names[i], car=myCar(), inCar=BMENU.all?BOTS.list.some(o=>o.car):!!(b&&b.car);
@@ -7731,7 +7736,7 @@ function botWant(b,i,dt){ const g=b.h.g.position, seated=b.car&&b.car.stage!=='g
   if(d>120){ b.freeT=(b.freeT||0)+dt; if(b.freeT>12){ b.want=0; b.freeT=0; floatText('😎',g.x,g.z); } } else b.freeT=0;
   return false; }
 function updateBots(dt){ if(!coopNow()||!G.started||HOME.active||gameOver){ return; }
-  if(OVW.on){ for(const L of [BOTS.list,RIV.list]) for(const b of L){ if(b&&b.h&&b.h.g.visible) try{ animHuman(b.h,0,dt); }catch(e){} } return; } /* 16/12 Teo: durante il conto alla rovescia i bot stanno fermi */ try{ updateRivals(dt); }catch(e){ console.warn('avversari',e); } const n=MIL.on?3:2;
+  if(OVW.on){ for(const L of [BOTS.list,RIV.list]) for(const b of L){ if(b&&b.h&&b.h.g.visible) try{ animHuman(b.h,0,dt); }catch(e){} } return; } /* 16/12 Teo: durante il conto alla rovescia i bot stanno fermi */ try{ updateRivals(dt); }catch(e){ console.warn('avversari',e); } const n=botN();
   for(let i=0;i<Math.min(n,BOTS.list.length);i++){ const b=BOTS.list[i], h=b.h, g=h.g.position; if(!h.g.visible) continue;
     if(botWant(b,i,dt)) continue;
     if(b.car){ botCarStep(b,i,dt); continue; }
@@ -7758,7 +7763,7 @@ function updateBots(dt){ if(!coopNow()||!G.started||HOME.active||gameOver){ retu
    («ho bisogno di 20 karma») chiedi karma alla squadra: i compagni te lo mandano se ce l'hanno. Puoi anche mandarne tu a loro. Con il multigiocatore varrà tra giocatori veri. */
 const PAY={busy:false};
 function botKarmaInit(b){ if(b.kw==null) b.kw=60; }
-function payTeam(){ const n=MIL.on?3:2; return BOTS.list.slice(0,n).filter(b=>b&&b.h&&b.h.g.visible); }
+function payTeam(){ const n=botN(); return BOTS.list.slice(0,n).filter(b=>b&&b.h&&b.h.g.visible); }
 function payAsk(n){ n=Math.max(1,Math.min(500,Math.round(n||0))); const T=payTeam(); if(!coopNow()||!G.started||!T.length){ sideToast('💸 <b>PayKarma</b>: nessun compagno di squadra a cui chiedere adesso.',4); return; }
   if(PAY.busy){ sideToast('💸 <b>PayKarma</b>: la richiesta di prima è ancora in corso…',3); return; } PAY.busy=true;
   sideToast('💸 <b>PayKarma</b>: hai chiesto <b>'+n+' karma</b> alla squadra…',3); try{ sfx('pop'); }catch(e){}
@@ -7775,13 +7780,13 @@ function payVoice(t){ t=' '+t.toLowerCase().replace(/[.,!?]/g,' ')+' '; if(!/kar
 /* ⚔️ SFIDA A SQUADRE (10/12/2026, Teo: «la squadra avversaria bot, così già da simulare una partita multiplayer con più focolai»).
    Tre bot avversari (nome rosso) curano i malati per conto loro. Punteggio deciso con Teo: ogni persona curata = 1 punto
    alla squadra che l'ha curata; quando un focolaio si spegne, il suo bonus si divide in proporzione alle cure fatte lì, e chi dà l'ultima cura prende un piccolo extra. */
-const RIV={list:[],names:['🔴 Rino','🔴 Greta','🔴 Bruno'],col:'rgba(255,170,160,.95)'};
+const RIV={list:[],names:['🔴 Rino','🔴 Greta','🔴 Bruno','🔴 Ivo','🔴 Nadia','🔴 Tito','🔴 Vera','🔴 Gigi'],col:'rgba(255,170,160,.95)'};
 const VS={on:false,us:0,them:0,el:null,t:0,BON:10};
 function rivalsHide(){ for(const r of RIV.list) if(r.h) r.h.g.visible=false; VS.on=false; if(VS.el) VS.el.hidden=true; }
 function rivalsStart(){ PROC.have=false; PROC.slow=0; PROC.imm=0; PROC.bots.clear(); try{ procUi(); }catch(e){} const KEEPR=botsKeep(RIV.list); if(!KEEPR) newsReset(); for(const r of RIV.list) if(r.h) r.h.g.visible=false; VS.on=!TR.on&&MODE.cur==='sfida'&&MIL.on&&!!UM.ready&&NET.role!=='guest'; VS.us=0; VS.them=0; for(const q of ZONES) q._vs=null; if(!VS.on){ if(VS.el) VS.el.hidden=true; return; }
   const Z=ZONES.filter(z=>z.num); const PL=sfidaPlan();
-  const tcR=NET.role==='host'?teamCount():{h:1,o:0}, nR=tcR.o>0?Math.min(3,Math.max(0,tcR.h-tcR.o)):3; /* 16/12: con umani nella squadra avversaria, i bot rivali riempiono solo i posti che mancano */
-  for(let i=0;i<nR;i++){ let r=RIV.list[i]; if(!r) r=RIV.list[i]={h:mkSpecial(7300+i*53,{sex:i===1?'f':'m'},RIV.names[i],RIV.col),path:null,replan:0,tgt:null,work:0};
+  const tcR=NET.role==='host'?teamCount():{h:1,o:0}, nR=tcR.o>0?Math.min(rivN(),Math.max(0,tcR.h-tcR.o)):rivN(); /* 16/12: con umani nella squadra avversaria, i bot rivali riempiono solo i posti che mancano */
+  for(let i=0;i<nR;i++){ let r=RIV.list[i]; if(!r) r=RIV.list[i]={h:mkSpecial(7300+i*53,{sex:(i===1||i===4||i===6)?'f':'m'},RIV.names[i],RIV.col),path:null,replan:0,tgt:null,work:0};
     let [x,z]=milRingSpot(milHomeAng()+Math.PI,i); if(KEEPR&&KEEPR[i]){ x=KEEPR[i].x; z=KEEPR[i].z; } /* 16/12 Teo: gli avversari partono in periferia, dal lato opposto della città */ r.h.g.position.set(x,0.15,z); r.h.g.visible=true; r.tgt=null; r.work=0; r.path=null; r.goal=null; r.replan=0.6+i*0.5; }
   vsDraw(true); }
 /* 📊 16/12 Teo: statistiche per giocatore (umani e bot) per il resoconto di fine partita alla Worms */
@@ -7996,7 +8001,7 @@ function zoneNameStep(dt){ if(!G.started||HOME.active||gameOver){ if(HOME.active
   if(!q||q===ZN.cur){ ZN.cand=null; return; } if(ZN.cand!==q){ ZN.cand=q; ZN.ct=0; } ZN.ct+=0.3; if(ZN.ct<0.9) return; /* resta dentro un attimo prima di annunciarlo: niente sfarfallii sul confine */
   ZN.cur=q; ZN.cand=null; const t=ZN.last.get(q); if(t!=null&&G.time-t<15) return; if(document.getElementById('newsFlash')) ZN.pend=q; else zoneNameShow(q); }
 function newsReset(){ zoneNameReset(); NEWS.q=[]; NEWS.t=2; NEWS.lead=null; NEWS.arr.clear(); }
-function whoInfo(id){ const ht=NET.role?hostTeam():'b', ot=ht==='b'?'r':'b'; if(id==='me') return {n:PNAME.v||'Tu',t:ht}; let m=/^bot(\d)$/.exec(id); if(m) return {n:BOTS.names[+m[1]].replace(/^\S+ /,''),t:ht}; m=/^riv(\d)$/.exec(id); if(m) return {n:RIV.names[+m[1]].replace(/^\S+ /,''),t:ot}; const R=NET.remotes&&NET.remotes.get(id); return R?{n:R.name||'Amico',t:R.team||'b'}:null; }
+function whoInfo(id){ const ht=NET.role?hostTeam():'b', ot=ht==='b'?'r':'b'; if(id==='me') return {n:PNAME.v||'Tu',t:ht}; let m=/^bot(\d+)$/.exec(id); if(m) return {n:BOTS.names[+m[1]].replace(/^\S+ /,''),t:ht}; m=/^riv(\d+)$/.exec(id); if(m) return {n:RIV.names[+m[1]].replace(/^\S+ /,''),t:ot}; const R=NET.remotes&&NET.remotes.get(id); return R?{n:R.name||'Amico',t:R.team||'b'}:null; }
 const tTag=t=>'<b class="tmN" data-t="'+t+'" style="color:'+TEAMC[t].c+'">'+TEAMC[t].e+' '+TEAMC[t].n+'</b>';
 const wTag=w=>'<b>'+w.n+'</b> ('+tTag(w.t)+')';
 const fTag=q=>'<b>🔥 '+q.num+' · '+q.short+'</b>';
@@ -8169,7 +8174,7 @@ function vParse(raw){ const t=vNorm(raw); const bots=[]; VBOT.forEach((r,i)=>{ i
   if(out&&!car) k='out'; else if((car||carN)&&!zone) k='car'; else if(zone) k='zone'; else if(/ (aspetta|aspettate|aspettami|fermo|ferma|fermi|ferme|fermati|fermatevi|stop|resta|restate|rimani|rimanete) /.test(rest)) k='hold'; else if(/ (seguimi|seguitemi|segui me|seguire|vieni|venite|con me|dietro|da me) /.test(rest)) k='follow'; else if(/ (liberi|libero|libera|fai tu|fate voi|vai pure|andate pure|fai da solo|fate da soli|cura chi vuoi|tornate|torna) /.test(rest)) k='free'; else if(/ (focola\w*|focolar\w*) /.test(rest)) k='tgt';
   return {bots,all,k,zone}; }
 function handleVoice(alts){ alts=(alts||[]).filter(Boolean); if(!alts.length) return; for(const a of alts){ const pn=payVoice(a); if(pn){ const box=document.getElementById('micBox'); if(box){ box.innerHTML='🎙️ «'+a.replace(/</g,'')+'»'; box.hidden=false; clearTimeout(box._t); box._t=setTimeout(()=>box.hidden=true,2600); } payAsk(pn); return; } } /* 💸 «ho bisogno di 20 karma», «mi servono cinquanta karma», «mandatemi 10 karma»… */ let P=null, said=alts[0]; for(const a of alts){ const r=vParse(a); if(r.k||r.bad){ P=r; said=a; break; } }
-  const n=MIL.on?3:2, nm=i=>BOTS.names[i].replace('🤖 ',''); const box=document.getElementById('micBox');
+  const n=botN(), nm=i=>BOTS.names[i].replace('🤖 ',''); const box=document.getElementById('micBox');
   if(box){ box.innerHTML='🎙️ «'+said.replace(/</g,'')+'»'; box.hidden=false; clearTimeout(box._t); box._t=setTimeout(()=>box.hidden=true,2600); }
   if(!coopNow()||!G.started||HOME.active){ sideToast('🤖 I compagni bot ci sono solo giocando <b>👥 In squadra</b>.',4); return; }
   if(!P){ sideToast('🤖 Non ho capito. Prova: «<b>Ale, focolaio 2</b>», «<b>Giuly, vai a '+(MIL.on?'Brera':'piazza')+'</b>», «<b>tutti, seguitemi</b>».',6); return; }
@@ -8421,7 +8426,7 @@ async function netHost(){ if(NET.role) return; NET.err=''; let P; try{ P=await n
     pr.on('call',call=>vcHostCall(call)); /* 🎙️ chat vocale */
     pr.on('error',e=>{ if(e.type==='unavailable-id'&&left>0){ pr.destroy(); tryOpen(left-1); return; } NET.err=netErrTxt(e); if(!NET.role) pr.destroy(); netUi(''); });
     pr.on('disconnected',()=>{ try{ pr.reconnect(); }catch(e){} });
-    pr.on('connection',c=>{ if(NET.conns.length>=NET.maxGuests){ c.on('open',()=>{ c.send({t:'full'}); setTimeout(()=>c.close(),500); }); return; } netWire(c); }); };
+    pr.on('connection',c=>{ if(NET.conns.length>=(MODE.sel.size===8?15:NET.maxGuests)){ c.on('open',()=>{ c.send({t:'full'}); setTimeout(()=>c.close(),500); }); return; } netWire(c); }); };
   tryOpen(4); }
 async function netJoin(code){ code=String(code||'').replace(/\D/g,''); if(code.length!==4){ NET.err='Il codice ha 4 numeri'; netUi(''); return; } if(NET.role) return; NET.err=''; let P; try{ P=await netLib(); }catch(e){ NET.err=e.message; netUi(''); return; }
   const pr=new P(undefined,netOpts()); NET.peer=pr; netUi('Mi collego…');
@@ -8507,8 +8512,8 @@ function netNpcStep(dt){ if(!NETG) return; const f=Math.min(1,dt*12), Q=new THRE
     if(B.Hips){ B.Hips.position.x+=(P[6]-B.Hips.position.x)*f; B.Hips.position.y+=(P[7]-B.Hips.position.y)*f; B.Hips.position.z+=(P[8]-B.Hips.position.z)*f; } } }
 /* --- l'amico riceve --- */
 function netSnapIn(d){ const R0=NET.remotes; const seen=new Set();
-  for(const a of d.av||[]){ seen.add(a.id); let R=R0.get(a.id); if(!R&&a.riv){ const i=+a.id.slice(3); netRemoteAdd(a.id,'',null); R=R0.get(a.id); if(R&&R.h){ scene.remove(R.h.g); try{ R.h=mkSpecial(7300+i*53,{sex:i===1?'f':'m'},RIV.names[i],RIV.col); }catch(e){} } }
-    if(!R&&a.bot){ const i=+a.id.slice(3); netRemoteAdd(a.id,'',null); R=R0.get(a.id); if(R&&R.h){ scene.remove(R.h.g); try{ R.h=mkSpecial(9100+i*37,i===2?{sex:'m',skin:10,height:0,build:0,hairCol:0,beard:0,tat:0,gl:0,hat:0}:{sex:i===1?'f':'m'},BOTS.names[i]||'🤖',BOTS.cols[i]); }catch(e){} } }
+  for(const a of d.av||[]){ seen.add(a.id); let R=R0.get(a.id); if(!R&&a.riv){ const i=+a.id.slice(3); netRemoteAdd(a.id,'',null); R=R0.get(a.id); if(R&&R.h){ scene.remove(R.h.g); try{ R.h=mkSpecial(7300+i*53,{sex:(i===1||i===4||i===6)?'f':'m'},RIV.names[i],RIV.col); }catch(e){} } }
+    if(!R&&a.bot){ const i=+a.id.slice(3); netRemoteAdd(a.id,'',null); R=R0.get(a.id); if(R&&R.h){ scene.remove(R.h.g); try{ R.h=mkSpecial(9100+i*37,i===2?{sex:'m',skin:10,height:0,build:0,hairCol:0,beard:0,tat:0,gl:0,hat:0}:{sex:(i===1||i===3||i===5)?'f':'m'},BOTS.names[i]||'🤖',BOTS.cols[i]); }catch(e){} } }
     if(!R&&!a.bot&&a.id!=='host') { netRemoteAdd(a.id,'Amico',null); R=R0.get(a.id); } if(R) Object.assign(R.tgt,a); }
   for(const [id,R] of R0) if((id.startsWith('bot')||id.startsWith('riv'))&&!seen.has(id)) netRemoteDel(id);
   if(d.vs){ VS.on=!!d.vs[0]&&!HOME.active; const same=NET.team===d.vs[3]; VS.us=same?d.vs[1]:d.vs[2]; VS.them=same?d.vs[2]:d.vs[1]; if(VS.on) vsDraw(); else if(VS.el) VS.el.hidden=true; }
