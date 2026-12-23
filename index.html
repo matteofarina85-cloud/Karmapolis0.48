@@ -740,7 +740,7 @@ body.tdrv #joy{display:none!important}
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copRun" type="button" hidden style="background:#e0483e">🏃 Mi rifiuto di pagare <small>hai 5 secondi per scappare, poi ti inseguono di nuovo</small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="card"><h2 id="goTitle">Game over</h2><p id="goStars" style="font-size:34px;margin:0 0 6px;letter-spacing:4px"></p><p id="goText"></p><p id="goScore"></p><div class="tbtn"><button id="restart" type="button">Ricomincia</button><button id="goNext" type="button" hidden style="background:#3fa66b">Livello successivo ▶</button></div><button id="goHomeBtn" class="ghost" type="button" style="margin-top:8px">🏠 Torna a casa</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.219.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.220.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -770,7 +770,8 @@ body.tdrv #joy{display:none!important}
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
- {v:'0.219.0',d:'23/12',t:['🚗 Villa: l\'auto esce da sola dal garage fino in strada, poi guidi tu (niente più muro invisibile)','🅿️ Attico: parcheggio privato di fianco alla torre, la tua auto ti aspetta lì','🛁 Piscina e idromassaggio: sei già in acqua, e nell\'idromassaggio stai più basso coi gomiti sul bordo','🪜 Scale: discesa senza scatti e passo un filo più veloce','🧔 Barba: non passa più dietro al collo']},
+ {v:'0.220.0',d:'23/12',t:['⛪ Duomo più alto (+30%) e un filo più largo, Madonnina più su: dall\'attico si vede bene','⛪ Duomo meno cubettoso: spigoli smussati, cornici sui fianchi, balaustra a colonnine, pinnacoli sul tetto, archetti sotto il timpano, guglie più lavorate','🏛️ Tolto il palazzo giallo di fianco al Duomo']},
+{v:'0.219.0',d:'23/12',t:['🚗 Villa: l\'auto esce da sola dal garage fino in strada, poi guidi tu (niente più muro invisibile)','🅿️ Attico: parcheggio privato di fianco alla torre, la tua auto ti aspetta lì','🛁 Piscina e idromassaggio: sei già in acqua, e nell\'idromassaggio stai più basso coi gomiti sul bordo','🪜 Scale: discesa senza scatti e passo un filo più veloce','🧔 Barba: non passa più dietro al collo']},
 {v:'0.218.1',d:'23/12/2026',t:['⚡ Nelle case di Milanopolis la barra verde del fiato <b>non scende</b> (come a Borgo Karma).','🪜 Loft: sulle scale il personaggio non sbarella più (altezza calcolata sul passo vero) e sale/scende un po\' più svelto, sempre alla stessa velocità.']},
 {v:'0.218.0',d:'23/12/2026',t:['🏊 <b>Piscine, idromassaggio e sdraio nuovi</b>: bordo in pietra smussato, vasca piastrellata con scaletta, idromassaggio in legno con bordo morbido e bocchette, sdraio vere con materassino e schienale (attico e villa).','🫧 Attico: anche l\'idromassaggio in terrazza si usa, appoggiato coi gomiti sul bordo e le bollicine. Villa: tolto l\'idromassaggio tondo in giardino, e nella piscina si fa il bagno come nell\'attico.','🚗 Villa: tolto il muro invisibile all\'uscita del vialetto (era l\'ingombro dell\'idromassaggio tondo).','🧊 Frigo: lo sportello si apre verso l\'esterno, il personaggio si mette sempre alla giusta distanza e il bicchiere sta dentro la mano.','🚪 Vetrata scorrevole: gesto preimpostato, il personaggio si mette davanti alla maniglia, la mano destra la prende e accompagna l\'anta per tutta la corsa.','🏙️ L\'attico sta al centro della sua piazzola; 🏠 il monolocale è spostato fra la Stazione e il parco (niente più strisce del parcheggio sul giardino).','🌳 Dove il lotto di una casa lasciava un pezzetto di palazzo mozzato ora c\'è un\'aiuola con gli alberi.']},
 {v:'0.217.0',d:'23/12/2026',t:['🗺️ <b>Case sparse per Milanopolis</b>: il monolocale è verso la Stazione, l\'attico è a due passi dal Duomo con la terrazza e la vetrata rivolte verso il Duomo; loft e villa restano dov\'erano. Gli interni sono identici.','🌫️ Dalle case la città si vede più lontano (meno nebbia).','🚗 Villa: il portellone non ha più il «doppione» che restava abbassato, il varco del vialetto è più largo (niente più muro invisibile) e appena esci col garage l\'auto non si riparcheggia da sola; il vialetto è in <b>ciottolato</b>.','🛋️ Seduta: il personaggio non sta più sollevato da terra, né in piedi né seduto.','🏘️ Borgo Karma: tolto il pannello grigio nel garage (al suo posto uno scaffale aperto con gli scatoloni) e le sedie rosse del tavolo hanno seduta e gambe girate come lo schienale (non sembrano più storte).']},
@@ -1830,14 +1831,17 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
   //   Come a Milano: piazza rettangolare a ovest, facciata del Duomo verso ovest, la Galleria con l'arco trionfale sul lato nord (portici settentrionali),
   //   portici meridionali e Arengario a sud, Palazzo Reale a fianco del Duomo, la statua equestre in mezzo. Duomo in scala ridotta (il vero è ~158×93 m, guglia 108 m).
   { const U=CX, V=CZ, M1=0xf4ece4, M2=0xefe4da, SP=0xfbf7f1, BLU=0x2c3e66, DK=0x3a3530;
-    const bx=(w,h,d,u,y,v,col,key='b')=>box(w,h,d,U+u,y,V+v,col,0,key), cy=(r1,r2,h,u,y,v,col,seg=8,key='b')=>cyl(r1,r2,h,U+u,y,V+v,col,seg,key);
-    const spire=(u,v,y,h=4,r=0.32)=>{ cy(0.04,r,h,u,y+h/2,v,SP,6); cy(0.1,0.12,0.45,u,y+h+0.22,v,0xe8dfd2,5); cy(r*0.8,r*1.1,0.5,u,y+0.25,v,SP,6); };
+    let bx=(w,h,d,u,y,v,col,key='b')=>box(w,h,d,U+u,y,V+v,col,0,key); const _bx0=bx, cy=(r1,r2,h,u,y,v,col,seg=8,key='b')=>cyl(r1,r2,h,U+u,y,V+v,col,seg,key);
+    const spire=(u,v,y,h=4,r=0.32)=>{ cy(0.04,r,h,u,y+h/2,v,SP,8); cy(0.1,0.12,0.45,u,y+h+0.22,v,0xe8dfd2,6); cy(r*0.8,r*1.1,0.5,u,y+0.25,v,SP,8); for(const k of [0.3,0.6]) cy(r*(1.05-k)+0.05,r*(1.05-k)+0.05,0.12,u,y+h*k,v,SP,8); };
     const prism=(len,wid,hgt,u,y,v,col,alongX=true)=>{ const sh=new THREE.Shape(); sh.moveTo(-wid/2,0); sh.lineTo(wid/2,0); sh.lineTo(0,hgt); sh.lineTo(-wid/2,0); const g=new THREE.ExtrudeGeometry(sh,{depth:len,bevelEnabled:false}); g.translate(0,0,-len/2); if(alongX) g.rotateY(Math.PI/2); g.translate(U+u,y,V+v); parts.b.push(paintGeo(g,col,true)); };
     // --- piazza: lastricato, fasce di granito, cordolo
     bx(122,0.15,58,1,0.075,0,0xe6dfd2,'lot'); for(const [w,d,u,v] of [[122,0.3,1,-29],[122,0.3,1,29],[0.3,58,-60,0],[0.3,58,62,0]]) bx(w,0.2,d,u,0.1,v,0xb9b2a6,'side');
     for(let u=-54;u<=4;u+=6) flat(0.22,46,U+u,V,0,0xd3cab9,'mark',0.156); for(let v=-18;v<=18;v+=6) flat(62,0.22,U-25,V+v,0,0xd3cab9,'mark',0.156);
     for(const v of [-21.5,21.5]) flat(62,0.6,U-25,V+v,0,0xc9bfae,'mark',0.157);
-    const _pb=parts.b; parts.b=parts.duo; /* il Duomo ha il suo materiale di marmo gotico */
+    const _pb=parts.b; parts.b=parts.duo; const _duo0=parts.duo.length;
+    /* ⛪ 23/12 Teo «più dettagliato, meno cubettoso»: nel Duomo i blocchi hanno gli spigoli smussati */
+    const rbx=(w,h,d,u,y,v,col)=>{ const r=Math.min(0.28,w*0.22,h*0.22,d*0.22); const g=r>0.03?mergeVertices(new RoundedBoxGeometry(w,h,d,2,r)):new THREE.BoxGeometry(w,h,d); g.translate(U+u,y,V+v); parts.duo.push(paintGeo(g,col,true)); };
+    bx=(w,h,d,u,y,v,col,key='b')=>key==='b'?rbx(w,h,d,u,y,v,col):box(w,h,d,U+u,y,V+v,col,0,key); /* il Duomo ha il suo materiale di marmo gotico */
     // --- il Duomo (facciata a u=8, verso ovest)
     bx(46,14,22,31,7.15,0,M1); for(const sg of [-1,1]) bx(42,10,4.2,32,5.15,sg*13.1,M2); bx(10,14,42,41,7.15,0,M1); cy(9,9,14,54,7.15,0,M1,18);
     prism(46,22.4,2.6,31,14.15,0,0xe9e2d8); prism(42.4,10,2.6,41,14.15,0,0xe9e2d8,false); cy(0.2,9.2,2.6,54,15.45,0,0xe9e2d8,18);
@@ -1846,6 +1850,10 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
         if(u<51){ bx(0.12,5,1.8,u+2,5.3,sg*15.26,BLU); bx(0.12,0.4,1.9,u+2,8.0,sg*15.26,M1); bx(0.1,3,1.5,u+2,11.8,sg*11.16,BLU); } } /* vetrate */
       for(const u of [36,41,46]){ bx(0.9,14.2,0.9,u,7.25,sg*21.3,M1); spire(u,sg*21.3,14.35,4.5,0.34); } bx(0.12,8,5,41,6.5,sg*21.06,BLU); spire(41,sg*21,16.7,3,0.3); }
     for(let i=0;i<9;i++){ const a=-Math.PI/2+i/8*Math.PI; spire(54+Math.cos(a)*9.2,Math.sin(a)*9.2,14.15,4,0.32); }
+    for(const sg of [-1,1]){ for(const [y,vv] of [[10.3,15.25],[14.0,11.15]]) rbx(44,0.35,0.5,30,y,sg*vv,SP); rbx(44,0.25,0.4,30,3.0,sg*15.3,SP); /* cornici marcapiano sui fianchi */
+      for(let u=10;u<=52;u+=1.3){ if(u>35.5&&u<46.5) continue; cy(0.07,0.11,0.9,u,10.95,sg*15.3,SP,5); } } /* balaustra a colonnine */
+    for(let u=10;u<=52;u+=3){ if(u>35&&u<47) continue; spire(u,0,16.2,2.2,0.2); } /* pinnacoli sul colmo del tetto */
+    for(let v=-13.5;v<=13.5;v+=1.5){ if(Math.abs(v)<1.2) continue; bx(0.25,1.1,0.9,6.05,11.6,v,SP); } /* archetti sotto il timpano */
     cy(5.2,5.2,5,41,19.2,0,M1,8); for(let i=0;i<8;i++){ const a=i/8*Math.PI*2; spire(41+Math.cos(a)*5.3,Math.sin(a)*5.3,21.7,3,0.3); } /* tiburio */
     cy(0.22,3.0,15,41,29.2,0,SP,8); cy(3.3,3.3,0.35,41,22.6,0,M1,8); for(let k=0;k<3;k++) cy(2.4-k*0.6,2.4-k*0.6,0.25,41,25.5+k*3.2,0,M1,8); /* guglia maggiore */
     { /* ✨ la MADONNINA d'oro (Teo, 29/11): statua vera in cima alla guglia maggiore, oro che brilla, braccia aperte, asta con la croce, aureola di stelle */
@@ -1864,7 +1872,10 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
       if(Math.abs(v)>1){ bx(0.12,3.2,1.9,6.72,9.2,v,BLU); bx(0.3,0.3,2.3,6.6,10.95,v,SP); } } /* 5 portali con il timpano e le finestre */
     bx(0.12,6,3.4,6.72,14,0,BLU); prism(0.12,3.4,1.7,6.72,17,0,BLU,true); bx(0.3,0.3,30,6.6,10.5,0,SP); for(const v of [-11,-7,7,11]) spire(7.5,v,v>0?(v>9?12.5:14.5):(v<-9?12.5:14.5),2.6,0.26); spire(7.5,0,22,4,0.36);
     bx(1.8,0.25,32,5.0,0.27,0,0xe1d9cc,'side'); bx(1.2,0.25,32,5.6,0.52,0,0xe1d9cc,'side'); /* gradini */
-    parts.b=_pb; MIL.solids.push({x0:U+4.6,x1:U+54,z0:V-15.9,z1:V+15.9},{x0:U+36,x1:U+46,z0:V-21.8,z1:V+21.8},{x:U+54,z:V,r:9.3});
+    /* ⛪ 23/12 Teo «il Duomo un pochino più grande, più alto che largo, che dall'attico si veda bene; togli l'edificio giallo a destra» */
+    for(let i=_duo0;i<parts.duo.length;i++){ const g=parts.duo[i]; g.translate(-(U+6.8),0,-V); g.scale(1,1.3,1.05); g.translate(U+6.8,0,V); g.computeBoundingSphere?.(); }
+    if(MIL.madonnina){ MIL.madonnina.position.y=36.75*1.3; MIL.madonnina.scale.setScalar(1.55); }
+    parts.b=_pb; bx=_bx0; MIL.solids.push({x0:U+4.6,x1:U+54,z0:V-16.7,z1:V+16.7},{x0:U+36,x1:U+46,z0:V-22.9,z1:V+22.9},{x:U+54,z:V,r:9.6});
     // --- statua equestre al centro della piazza
     { const u=-30, BR=0x48574e; bx(7,1.2,4.6,u,0.75,0,0xd6cfc3); bx(5.6,3.2,3.2,u,3.15,0,0xe4ddd1); bx(6.2,0.45,3.8,u,4.95,0,0xd6cfc3); for(const sg of [-1,1]) bx(4.2,1.8,0.08,u,3.2,sg*1.62,BR);
       bx(3.4,1.3,1.1,u,6.7,0,BR); const nk=new THREE.BoxGeometry(0.9,1.5,0.7); nk.rotateZ(-0.6); nk.translate(U+u+1.9,7.6,V); parts.b.push(paintGeo(nk,BR,true)); bx(1.2,0.55,0.55,u+2.6,8.2,0,BR);
@@ -1875,7 +1886,7 @@ const bridgeDeco=(cx,cz,t,L,W)=>{ const c=Math.cos(t), s=Math.sin(t), at=(u,v)=>
     const portico=(u0,u1,v0,v1,h,col,face)=>{ const w=u1-u0, d=v1-v0, uc=(u0+u1)/2, vc=(v0+v1)/2; bx(w,h,d,uc,h/2+0.15,vc,col); bx(w+0.4,0.6,d+0.4,uc,h+0.45,vc,new THREE.Color(col).multiplyScalar(0.9).getHex());
       const fv=face>0?v1+0.05:v0-0.05; bx(w,4.6,0.12,uc,2.45,fv,0x6f6658); for(let u=u0+1;u<=u1-0.6;u+=3.4){ bx(0.6,4.6,0.6,u,2.45,fv+face*0.25,0xf1e7d4); for(const y of [7,10.2,13.4]) if(y<h-1.5&&u+1.7<u1) bx(1.3,2.0,0.12,u+1.7,y,fv,0x5a6a7c); }
       for(let u=u0+1;u<=u1-0.6;u+=2.4) bx(0.18,0.8,0.18,u,h+1.15,v0+(face>0?d-0.3:0.3),0xf1e7d4); MIL.solids.push({x0:U+u0,x1:U+u1,z0:V+v0,z1:V+v1}); };
-    portico(-58,-9,-29,-23.6,17,0xe8d9bd,1); portico(-58,-30,23.6,29,17,0xe8d9bd,-1); portico(-28,-12,23.6,29,19,0xd9c9a6,-1); portico(10,34,23.8,29,15,0xe3cfa8,-1);
+    portico(-58,-9,-29,-23.6,17,0xe8d9bd,1); portico(-58,-30,23.6,29,17,0xe8d9bd,-1); portico(-28,-12,23.6,29,19,0xd9c9a6,-1); /* 23/12: tolto il palazzo giallo di fianco al Duomo */
     { const u=-2, v0=-29, v1=-23.4; for(const [a,b] of [[-9,-5.5],[1.5,5]]){ bx(b-a,24,v1-v0,u+(a+b)/2,12.15,(v0+v1)/2,0xead7b4); MIL.solids.push({x0:U+u+a,x1:U+u+b,z0:V+v0,z1:V+v1}); }
       bx(7,9,v1-v0,u-2,19.65,(v0+v1)/2,0xead7b4); { const g=new THREE.CylinderGeometry(3.5,3.5,v1-v0+0.1,20,1,false,0,Math.PI); g.rotateX(Math.PI/2); g.rotateZ(Math.PI/2); g.rotateY(0); g.translate(U+u-2,15.15,V+(v0+v1)/2); } bx(15,3,6.2,u-2,25.6,(v0+v1)/2,0xe2cfa9);
       for(const du of [-6.4,-5.2,1.2,2.4]) bx(0.8,15,0.8,u+du,7.65,v1+0.35,0xf6ecd8); bx(14.6,0.7,0.9,u-2,15.5,v1+0.3,0xf6ecd8); for(const du of [-7,-2,3]) cy(0.25,0.3,1.6,u+du,27.9,v1-0.6,0xf6ecd8,6); }
