@@ -7,7 +7,7 @@ import { DurableObject } from 'cloudflare:workers';
 const CLIENTE = 'c75ffd96-eb8b-4328-94a3-7da3608ff855'; // numero pubblico del collegamento «Karmapolis» nel sito: non è un segreto
 const GOOGLE = '0e6a50f5-b523-4e29-990d-f37fa2ffdd69';   // l'accesso con Google secondo la documentazione di Wix
 const GIOCHI = env => ({ web: 'https://matteofarina85-cloud.github.io/Karmapolis0.48/', ...(env.PROVA ? { dev: 'http://localhost:8765/' } : {}) });
-const PESO = 60000, GIORNO = 24 * 3600 * 1000, SESSIONI = 12;
+const PESO = 60000, GIORNO = 24 * 3600 * 1000, SESSIONI = 12, MAX = 8;
 
 const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const caso = n => b64(crypto.getRandomValues(new Uint8Array(n)));
@@ -49,13 +49,16 @@ export async function carta(req, env, u, H, okOrigine) {
   if (u.pathname === '/carta' && req.method === 'POST') {
     const R = (d, status = 200) => Response.json(d, { status, headers: H }); if (!okOrigine(req.headers.get('Origin'))) return R({ err: 'origine' }, 403);
     const t = await req.text(); if (t.length > PESO + 500) return R({ err: 'troppo grande' }, 413); let d; try { d = JSON.parse(t); } catch { return R({ err: 'non valido' }, 400); }
-    const m = /^([0-9a-f]{64})\.([\w-]{43})$/.exec(String(d?.t || '')); if (!m || !['io', 'salva', 'esci', 'vecchio', 'cancella'].includes(d.f)) return R({ err: 'carta' }, 401);
+    const m = /^([0-9a-f]{64})\.([\w-]{43})$/.exec(String(d?.t || '')); if (!m || !['io', 'salva', 'esci', 'togli', 'cancella'].includes(d.f)) return R({ err: 'carta' }, 401);
     let casa; try { casa = env.CITTADINO.get(env.CITTADINO.idFromString(m[1])); } catch { return R({ err: 'carta' }, 401); }
     if (d.f === 'salva' && (typeof d.dati !== 'object' || !d.dati)) return R({ err: 'non valido' }, 400);
-    const q = await casa.fai(d.f, m[2], { dati: d.dati, base: d.base | 0, forza: !!d.forza, disp: String(d.disp || '').slice(0, 40) }); return R(q, q.err === 'carta' ? 401 : 200);
+    const q = await casa.fai(d.f, m[2], { n: /^(nuova|\d{1,6})$/.test(String(d.n || '')) ? String(d.n) : '', dati: d.dati, base: d.base | 0, disp: String(d.disp || '').slice(0, 40) }); return R(q, q.err === 'carta' ? 401 : 200);
   }
   return null;
 }
+
+/* quello che serve per disegnare le carte: nome, livello e faccia */
+const elenco = C => [...C].map(([n, v]) => { let d = {}, lv = 1, look = 0; try { d = JSON.parse(v.dati); lv = JSON.parse(d.prog || '{}').lv | 0 || 1; look = JSON.parse(d.casa || '{}').look | 0; } catch { } return { n, quando: v.quando, nome: String(d.name || '').slice(0, 24), lv, look, avatar: String(d.avatar || '').slice(0, 200) }; });
 
 /* il cassetto di un iscritto */
 export class Cittadino extends DurableObject {
@@ -63,14 +66,16 @@ export class Cittadino extends DurableObject {
   async fai(f, segreto, d) {
     const M = this.ctx.storage, S = (await M.get('sess')) || [], h = await impronta(segreto), io = S.find(x => x.h === h), ora = Date.now(); if (!io) return { err: 'carta' };
     if (ora - io.q > GIORNO) { io.q = ora; await M.put('sess', S); }
-    const v = await M.get('salva'), vec = await M.get('vecchio'), c = v && JSON.parse(v.dati), est = v ? { ver: v.ver, quando: v.quando, disp: v.disp } : { ver: 0 };
-    if (f === 'io') return { ...est, dati: c || null, vecchio: !!(vec && vec.fino > ora) };
     if (f === 'esci') { await M.put('sess', S.filter(x => x.h !== h)); return { ok: 1 }; }
     if (f === 'cancella') { await M.deleteAlarm(); await M.deleteAll(); return { ok: 1 }; }
-    if (f === 'vecchio') { if (!vec || vec.fino <= ora) return { err: 'non c\'è più' }; await M.put('vecchio', { dati: v ? v.dati : vec.dati, fino: ora + 30 * GIORNO }); const n = { dati: vec.dati, ver: est.ver + 1, quando: ora, disp: 'ripreso' }; await M.put('salva', n); await M.setAlarm(ora + 30 * GIORNO); return { ver: n.ver, quando: ora, dati: JSON.parse(vec.dati) }; }
-    if (v && d.base !== v.ver && !d.forza) return { conflitto: 1, ...est, dati: c };
-    if (v && d.forza) { await M.put('vecchio', { dati: v.dati, fino: ora + 30 * GIORNO }); await M.setAlarm(ora + 30 * GIORNO); }
-    const n = { dati: JSON.stringify(d.dati), ver: est.ver + 1, quando: ora, disp: d.disp }; await M.put('salva', n); return { ver: n.ver, quando: ora };
+    /* 🪪 29/12 Teo: «uno può avere più carte, così nessuno perde niente». Ogni personaggio è una carta c:NUMERO; il primo salvataggio (e quello tenuto da parte) della versione prima diventano carte anche loro */
+    const v0 = await M.get('salva'); if (v0) { const vec = await M.get('vecchio'); await M.put('c:1', v0); if (vec && vec.dati !== v0.dati) await M.put('c:2', { dati: vec.dati, ver: 1, quando: v0.quando, disp: '' }); await M.put('ult', 2); await M.delete(['salva', 'vecchio']); await M.deleteAlarm(); }
+    const C = new Map([...(await M.list({ prefix: 'c:' }))].map(([k, v]) => [k.slice(2), v]).sort((a, b) => a[0] - b[0])), n = d.n || C.keys().next().value || 'nuova', v = C.get(n);
+    if (f === 'togli') { if (!d.n || !v) return { err: 'sparita' }; await M.delete('c:' + n); C.delete(n); return { ok: 1, carte: elenco(C) }; }
+    if (f === 'io') return v ? { n, ver: v.ver, quando: v.quando, disp: v.disp, dati: JSON.parse(v.dati), carte: elenco(C) } : { n, ver: 0, dati: null, carte: elenco(C) };
+    const dati = JSON.stringify(d.dati);
+    if (n === 'nuova') { for (const [k, x] of C) if (x.dati === dati) return { n: k, ver: x.ver, quando: x.quando, carte: elenco(C) }; if (C.size >= MAX) return { err: 'piene', carte: elenco(C) }; const k = String(((await M.get('ult')) || 0) + 1), x = { dati, ver: 1, quando: ora, disp: d.disp }; await M.put('ult', +k); await M.put('c:' + k, x); C.set(k, x); return { n: k, ver: 1, quando: ora, carte: elenco(C) }; }
+    if (!v) return { err: 'sparita' }; if (d.base !== v.ver) return { conflitto: 1, n, ver: v.ver, quando: v.quando, disp: v.disp, dati: JSON.parse(v.dati) };
+    const x = { dati, ver: v.ver + 1, quando: ora, disp: d.disp }; await M.put('c:' + n, x); return { n, ver: x.ver, quando: ora };
   }
-  async alarm() { const x = await this.ctx.storage.get('vecchio'); if (x && x.fino <= Date.now() + 60000) await this.ctx.storage.delete('vecchio'); }
 }
