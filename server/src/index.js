@@ -4,13 +4,25 @@
      giocatore → {t:'cerca',k:'versione|modalità|città|posti',max}   server → {t:'entra',code} | {t:'ospita'} | {t:'attendi',n}
      chi ospita → {t:'stanza',code,n,max} poi {t:'agg',n} quando cambia il numero, {t:'chiudi'} quando la partita parte
      se non riesce a entrare → {t:'fallita',code}: gli si cerca un'altra stanza
-   Nessun dato personale viene salvato: lo stato sta solo nei collegamenti aperti. */
+   La sala non salva niente: lo stato sta solo nei collegamenti aperti.
+   💾 Salvataggi in viaggio (29/12): POST /salva mette da parte un salvataggio e dà un codice; POST /prendi lo restituisce. Si cancella dopo 24 ore, o appena è arrivato sull'altro dispositivo. */
 import { DurableObject } from 'cloudflare:workers';
 
 const ORIGINI = [/^https:\/\/matteofarina85-cloud\.github\.io$/, /^https:\/\/(www\.)?uno-come-voi\.com$/, /^https:\/\/[a-z0-9-]+\.itch\.(io|zone)$/, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/];
 const okOrigine = o => !!o && ORIGINI.some(r => r.test(o));
 const ATTESA_HOST = 20000; // chi deve ospitare ha 20 s per aprire la stanza
 const VIVO = 50000;        // oltre 50 s senza segnali il collegamento è morto
+
+const PESO = 60000, ALFA = '23456789ABCDEFGHJKMNPQRSTUVWXYZ'; // niente 0 O 1 I L: si confondono
+function nuovoCodice() { let c = ''; while (c.length < 8) for (const b of crypto.getRandomValues(new Uint8Array(12))) if (b < 248 && c.length < 8) c += ALFA[b % 31]; return c; }
+
+/* una cassetta per ogni codice: si svuota da sola dopo 24 ore */
+export class Cassa extends DurableObject {
+  async metti(v) { if (await this.ctx.storage.get('v')) return false; await this.ctx.storage.put('v', v); await this.ctx.storage.setAlarm(Date.now() + 24 * 3600 * 1000); return true; }
+  async leggi() { return (await this.ctx.storage.get('v')) || null; }
+  async butta() { await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); }
+  async alarm() { await this.ctx.storage.deleteAll(); }
+}
 
 export default {
   async fetch(req, env) {
@@ -23,6 +35,20 @@ export default {
       if (req.headers.get('Upgrade') !== 'websocket') return new Response('Serve un WebSocket', { status: 426, headers: H });
       if (!okOrigine(o)) return new Response('Origine non ammessa', { status: 403 });
       return sala().fetch(req);
+    }
+    if (req.method === 'POST' && (u.pathname === '/salva' || u.pathname === '/prendi')) {
+      if (!okOrigine(o)) return new Response('Origine non ammessa', { status: 403 });
+      const t = await req.text(); if (t.length > PESO) return Response.json({ err: 'troppo grande' }, { status: 413, headers: H });
+      let d; try { d = JSON.parse(t); } catch { return Response.json({ err: 'non valido' }, { status: 400, headers: H }); }
+      const cassa = c => env.CASSA.get(env.CASSA.idFromName(c), { locationHint: 'weur' });
+      if (u.pathname === '/salva') {
+        if (!d || typeof d.dati !== 'object' || !d.dati) return Response.json({ err: 'non valido' }, { status: 400, headers: H });
+        for (let k = 0; k < 3; k++) { const c = nuovoCodice(); if (await cassa(c).metti(JSON.stringify(d.dati))) return Response.json({ code: c, ore: 24 }, { headers: H }); }
+        return Response.json({ err: 'riprova' }, { status: 503, headers: H });
+      }
+      const c = String(d && d.code || '').toUpperCase(); if (!/^[2-9A-HJKMNP-Z]{8}$/.test(c)) return Response.json({ err: 'codice sbagliato' }, { status: 400, headers: H });
+      if (d.fine) { await cassa(c).butta(); return Response.json({ ok: 1 }, { headers: H }); }
+      const v = await cassa(c).leggi(); return v ? Response.json({ dati: JSON.parse(v) }, { headers: H }) : Response.json({ err: 'codice sbagliato o scaduto' }, { status: 404, headers: H });
     }
     return new Response('Non trovato', { status: 404, headers: H });
   }

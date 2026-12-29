@@ -18,4 +18,10 @@ const x = await apri('x'); cerca(x); await dorme(200); vero('stanza chiusa: non 
 await dorme(21500); vero('chi non apre la stanza in 20 s lascia il posto', d.u()?.t === 'scaduto' && x.u()?.t === 'ospita', [d.R, x.R]);
 const f = await fetch(B.replace('ws', 'http') + '/sala'); vero('senza WebSocket: rifiutato', f.status === 426, f.status);
 const o = await new Promise(r => { const w = new WebSocket(B + '/sala', { headers: { Origin: 'https://altro-sito.com' } }); w.onopen = () => r('aperto'); w.onerror = () => r('no'); }); vero('altri siti: rifiutati', o === 'no', o);
+const H = B.replace('ws', 'http'), posta = (p, d, or = 'http://localhost') => fetch(H + p, { method: 'POST', headers: { Origin: or, 'Content-Type': 'text/plain' }, body: JSON.stringify(d) });
+const q1 = await posta('/salva', { dati: { karmapolis_name: 'Teo' } }), j1 = await q1.json(); vero('salvataggio: dà un codice', /^[2-9A-Z]{8}$/.test(j1.code) && q1.headers.get('access-control-allow-origin') === 'http://localhost', j1);
+const j2 = await (await posta('/prendi', { code: j1.code })).json(); vero('salvataggio: torna uguale', j2.dati?.karmapolis_name === 'Teo', j2);
+await posta('/prendi', { code: j1.code, fine: 1 }); const q3 = await posta('/prendi', { code: j1.code }); vero('salvataggio: dopo l\'uso non c\'è più', q3.status === 404, q3.status);
+vero('codice inventato: niente', (await posta('/prendi', { code: 'AAAABBBB' })).status === 404); vero('salvataggio enorme: rifiutato', (await posta('/salva', { dati: { a: 'x'.repeat(70000) } })).status === 413);
+vero('salvataggio da altri siti: rifiutato', (await posta('/salva', { dati: {} }, 'https://altro-sito.com')).status === 403);
 console.log(male ? 'ERRORI ' + male : 'TUTTO OK'); process.exit(male ? 1 : 0);
