@@ -1,0 +1,21 @@
+// prova del centralino: npx wrangler dev, poi  node prova.mjs [indirizzo]
+const B = process.argv[2] || 'ws://127.0.0.1:8787', dorme = ms => new Promise(r => setTimeout(r, ms));
+const apri = nome => new Promise((ok, ko) => { const w = new WebSocket(B + '/sala', { headers: { Origin: 'http://localhost' } }); w.R = []; w.nome = nome; w.onmessage = e => w.R.push(e.data === 'pong' ? 'pong' : JSON.parse(e.data)); w.onopen = () => ok(w); w.onerror = () => ko(new Error('non si apre')); w.dì = o => w.send(typeof o === 'string' ? o : JSON.stringify(o)); w.u = () => w.R.at(-1); });
+let male = 0; const vero = (n, c, x) => { console.log(c ? '✅' : '❌', n, c ? '' : JSON.stringify(x)); if (!c) male++; };
+const stato = async () => (await fetch(B.replace('ws', 'http') + '/stato')).json(), K = 'v1|sfida|mil|4', cerca = (w, k = K, max = 3) => w.dì({ t: 'cerca', k, max });
+const [a, b, c, d, e] = await Promise.all('abcde'.split('').map(apri));
+cerca(a); await dorme(200); vero('il primo ospita', a.u()?.t === 'ospita', a.R);
+cerca(b); await dorme(200); vero('il secondo aspetta', b.u()?.t === 'attendi', b.R);
+a.dì({ t: 'stanza', code: '1234', n: 1, max: 3 }); await dorme(200); vero('stanza pronta: il secondo entra', b.u()?.code === '1234', b.R);
+cerca(c, 'v1|coop|bk|4'); await dorme(200); vero('altra modalità: non si mischia', c.u()?.t === 'ospita', c.R);
+cerca(d); await dorme(200); vero('il terzo entra', d.u()?.code === '1234', d.R);
+cerca(e); await dorme(200); vero('stanza piena: il quarto ne apre un\'altra', e.u()?.t === 'ospita', e.R);
+d.dì({ t: 'fallita', code: '1234' }); await dorme(200); vero('non riesce a entrare: aspetta la stanza nuova', d.u()?.t === 'attendi', d.R);
+e.close(); await dorme(300); vero('chi doveva ospitare se ne va: ospita chi aspettava', d.u()?.t === 'ospita', d.R);
+a.dì('ping'); await dorme(200); vero('ping', a.u() === 'pong', a.R);
+a.dì({ t: 'chiudi' }); c.close(); await dorme(300); const s = await stato(); vero('stato', s.stanze === 0 && s.cercano === 1, s);
+const x = await apri('x'); cerca(x); await dorme(200); vero('stanza chiusa: non ci manda nessuno', x.u()?.t === 'attendi', x.R);
+await dorme(21500); vero('chi non apre la stanza in 20 s lascia il posto', d.u()?.t === 'scaduto' && x.u()?.t === 'ospita', [d.R, x.R]);
+const f = await fetch(B.replace('ws', 'http') + '/sala'); vero('senza WebSocket: rifiutato', f.status === 426, f.status);
+const o = await new Promise(r => { const w = new WebSocket(B + '/sala', { headers: { Origin: 'https://altro-sito.com' } }); w.onopen = () => r('aperto'); w.onerror = () => r('no'); }); vero('altri siti: rifiutati', o === 'no', o);
+console.log(male ? 'ERRORI ' + male : 'TUTTO OK'); process.exit(male ? 1 : 0);
