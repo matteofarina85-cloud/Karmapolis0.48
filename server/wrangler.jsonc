@@ -3,6 +3,6 @@
   "name": "karmapolis",
   "main": "src/index.js",
   "compatibility_date": "2026-10-01",
-  "durable_objects": { "bindings": [{ "name": "SALA", "class_name": "Sala" }, { "name": "CASSA", "class_name": "Cassa" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sala"] }, { "tag": "v2", "new_sqlite_classes": ["Cassa"] }]
+  "durable_objects": { "bindings": [{ "name": "SALA", "class_name": "Sala" }, { "name": "CASSA", "class_name": "Cassa" }, { "name": "CITTADINO", "class_name": "Cittadino" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sala"] }, { "tag": "v2", "new_sqlite_classes": ["Cassa"] }, { "tag": "v3", "new_sqlite_classes": ["Cittadino"] }]
 }

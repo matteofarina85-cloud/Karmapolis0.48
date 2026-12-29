@@ -7,6 +7,8 @@
    La sala non salva niente: lo stato sta solo nei collegamenti aperti.
    💾 Salvataggi in viaggio (29/12): POST /salva mette da parte un salvataggio e dà un codice; POST /prendi lo restituisce. Si cancella dopo 24 ore, o appena è arrivato sull'altro dispositivo. */
 import { DurableObject } from 'cloudflare:workers';
+import { carta, Cittadino } from './carta.js';
+export { Cittadino };
 
 const ORIGINI = [/^https:\/\/matteofarina85-cloud\.github\.io$/, /^https:\/\/(www\.)?uno-come-voi\.com$/, /^https:\/\/[a-z0-9-]+\.itch\.(io|zone)$/, /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/];
 const okOrigine = o => !!o && ORIGINI.some(r => r.test(o));
@@ -18,7 +20,8 @@ function nuovoCodice() { let c = ''; while (c.length < 8) for (const b of crypto
 
 /* una cassetta per ogni codice: si svuota da sola dopo 24 ore */
 export class Cassa extends DurableObject {
-  async metti(v) { if (await this.ctx.storage.get('v')) return false; await this.ctx.storage.put('v', v); await this.ctx.storage.setAlarm(Date.now() + 24 * 3600 * 1000); return true; }
+  async metti(v, ms = 24 * 3600 * 1000) { if (await this.ctx.storage.get('v')) return false; await this.ctx.storage.put('v', v); await this.ctx.storage.setAlarm(Date.now() + ms); return true; }
+  async prendi() { const v = await this.leggi(); if (v) await this.butta(); return v; }
   async leggi() { return (await this.ctx.storage.get('v')) || null; }
   async butta() { await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); }
   async alarm() { await this.ctx.storage.deleteAll(); }
@@ -50,6 +53,7 @@ export default {
       if (d.fine) { await cassa(c).butta(); return Response.json({ ok: 1 }, { headers: H }); }
       const v = await cassa(c).leggi(); return v ? Response.json({ dati: JSON.parse(v) }, { headers: H }) : Response.json({ err: 'codice sbagliato o scaduto' }, { status: 404, headers: H });
     }
+    const q = await carta(req, env, u, H, okOrigine); if (q) return q;
     return new Response('Non trovato', { status: 404, headers: H });
   }
 };
