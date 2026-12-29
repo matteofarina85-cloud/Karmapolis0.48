@@ -9,7 +9,7 @@ const GOOGLE = '0e6a50f5-b523-4e29-990d-f37fa2ffdd69';   // l'accesso con Google
 const GIOCHI = env => ({ web: 'https://matteofarina85-cloud.github.io/Karmapolis0.48/', ...(env.PROVA ? { dev: 'http://localhost:8765/' } : {}) });
 const PESO = 60000, GIORNO = 24 * 3600 * 1000, SESSIONI = 12, MAX = 8;
 /* 🔏 le due caselle del gioco (iscrizione al blog e informativa privacy): senza non si entra, e nel cassetto resta scritto quale testo e quando */
-const CLAUSOLE = '2026-12-29';
+const CLAUSOLE = '2026-12-29b';
 
 const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const caso = n => b64(crypto.getRandomValues(new Uint8Array(n)));
