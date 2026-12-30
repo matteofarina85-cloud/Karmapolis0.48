@@ -1,4 +1,5 @@
 [
+ {v:'0.301.0',d:'30 Dec',t:['👑 <b>Online, whoever is ready first leads</b>: if the host is slow to load, the lead passes to another player','🐢 Anyone who takes more than 90 seconds is out, even the host. The others play on']},
  {v:'0.300.0',d:'30 Dec',t:['🌍 <b>Karmapolis now speaks English!</b> The game picks your device\'s language, and you can change it in 📱 → Options','👥 English and Italian players can play together']},
  {v:'0.299.0',d:'30 Dec',t:['🏠 <b>Invite friends to your home</b>: phone, Friends app. They come in through the door, you see each other and talk by voice','🐾 Visitors can <b>pet your animals</b>','🛴 Crash hard on a <b>kick scooter</b> or <b>scooter</b> and you fall off, out of stamina']},
  {v:'0.298.0',d:'30 Dec',t:['👑 <b>Online matches no longer drop</b>: if the host leaves or loses the connection, the lead passes to another player','📨 <b>Call back</b>: one button to bring back whoever lost the connection']},

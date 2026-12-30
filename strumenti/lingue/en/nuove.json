@@ -5,5 +5,7 @@
 "qui!": "here!",
 "🌍 La lingua": "🌍 Language",
 "Italiano o inglese: il gioco sceglie quella del dispositivo. La cambi, da casa, in telefono 📱 → <b>Opzioni</b> → <b>Lingua</b>. Chi gioca in italiano e chi gioca in inglese possono stare nella stessa partita.": "Italian or English: the game picks your device's language. Change it from home in phone 📱 → <b>Options</b> → <b>Language</b>. English and Italian players can be in the same match.",
-"Grafica e lingua": "Graphics and language"
+"Grafica e lingua": "Graphics and language",
+"👑 <b>Ora guidi tu la partita:</b> eri pronto per primo": "👑 <b>You're leading the match now:</b> you were ready first",
+"Il gioco riprova da solo e un bot tiene il posto. Se cade chi ha creato la partita, il <b>comando</b> 👑 passa a un altro e si continua. Succede anche se è molto lento a caricare: guida chi è pronto per primo. Chi è in partita può toccare <b>📨 Richiama</b>. Chi esce apposta non viene richiamato.": "The game retries by itself and a bot keeps your place. If the one who created the match drops, the <b>lead</b> 👑 passes to someone else and you keep playing. It also happens if they're very slow to load: whoever is ready first leads. Players in the match can tap <b>📨 Call back</b>. Whoever leaves on purpose isn't called back."
 }
