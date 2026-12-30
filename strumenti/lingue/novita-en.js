@@ -1,4 +1,5 @@
 [
+ {v:'0.303.2',d:'30 Dec',t:['👁️ At home your character <b>blinks</b>, in the mirror too']},
  {v:'0.303.1',d:'30 Dec',t:['🌴 <b>New palm trees on the Borgo Karma seafront</b>: curved ringed trunks, arching leaves and coconuts']},
  {v:'0.303.0',d:'30 Dec',t:['🗺️ <b>The map is now in free roam too</b>, in Borgo Karma and Milanopolis: tap a friend\'s name and an arrow takes you to them','🏡 Online, when you go home you choose: <b>your home or your friend\'s</b>. At their home you stay together and keep playing']},
  {v:'0.302.0',d:'30 Dec',t:['🚕 <b>Taxi with friends</b>: whoever gets in first picks the destination. The others choose whether to ride along, and then the fare is split','🎶 <b>Good Leo</b> no longer talks: a little tune plays when he heals someone','💙 In co-op you also see the <b>heart</b> on people healed by your teammates','🔁 After a match, <b>Restart</b> takes you back to the waiting room, with your friends still inside','🔌 If your internet drops, getting back into the match is quicker']},
