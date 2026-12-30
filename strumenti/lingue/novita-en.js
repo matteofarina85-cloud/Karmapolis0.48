@@ -1,4 +1,5 @@
 [
+ {v:'0.304.0',d:'30 Dec',t:['🏘️ <b>In Borgo Karma you can lose the police in the alleys</b>, on foot or by car: if they don\'t see you go in, they give up after 8 seconds. Then the body shop 🎨 lets you in','❤️ Every home now has <b>the Kindness Board</b> instead of the posters: tap it and choose who to help']},
  {v:'0.303.3',d:'30 Dec',t:['🎨 <b>Murals in Milanopolis</b>: ten big paintings on the sides of the buildings, and colourful lettering on the ring road wall']},
  {v:'0.303.2',d:'30 Dec',t:['👁️ At home your character <b>blinks</b>, in the mirror too']},
  {v:'0.303.1',d:'30 Dec',t:['🌴 <b>New palm trees on the Borgo Karma seafront</b>: curved ringed trunks, arching leaves and coconuts']},
