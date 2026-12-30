@@ -1,4 +1,5 @@
 [
+ {v:'0.303.3',d:'30 Dec',t:['🎨 <b>Murals in Milanopolis</b>: ten big paintings on the sides of the buildings, and colourful lettering on the ring road wall']},
  {v:'0.303.2',d:'30 Dec',t:['👁️ At home your character <b>blinks</b>, in the mirror too']},
  {v:'0.303.1',d:'30 Dec',t:['🌴 <b>New palm trees on the Borgo Karma seafront</b>: curved ringed trunks, arching leaves and coconuts']},
  {v:'0.303.0',d:'30 Dec',t:['🗺️ <b>The map is now in free roam too</b>, in Borgo Karma and Milanopolis: tap a friend\'s name and an arrow takes you to them','🏡 Online, when you go home you choose: <b>your home or your friend\'s</b>. At their home you stay together and keep playing']},
