@@ -1,7 +1,7 @@
 {
   "name": "Karmapolis",
   "short_name": "Karmapolis",
-  "description": "Il gioco di Uno come Voi: riporta i colori in paese seminando il bene.",
+  "description": "Il gioco di Uno come Voi: riporta i colori in paese seminando il bene. Un curatutto.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
