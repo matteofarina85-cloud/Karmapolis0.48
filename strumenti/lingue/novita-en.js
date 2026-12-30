@@ -1,4 +1,5 @@
 [
+ {v:'0.305.1',d:'30 Dec',t:['🕹️ <b>Your character now reacts to the stick right away</b>, even from a standstill: the little turning steps are gone, they made it start late','😊 In the editor the “natural” and “smile” mouths were the same: now you can see the smile. Thanks to the player who told me!']},
  {v:'0.305.0',d:'30 Dec',t:['🧍 <b>A new posture for everyone</b>: characters breathe and stand naturally when they are still','👣 If you turn while standing you take <b>little steps</b>, instead of spinning on the spot. Your online friends see them too']},
  {v:'0.304.0',d:'30 Dec',t:['🏘️ <b>In Borgo Karma you can lose the police in the alleys</b>, on foot or by car: if they don\'t see you go in, they give up after 8 seconds. Then the body shop 🎨 lets you in','❤️ Every home now has <b>the Kindness Board</b> instead of the posters: tap it and choose who to help']},
  {v:'0.303.3',d:'30 Dec',t:['🎨 <b>Murals in Milanopolis</b>: ten big paintings on the sides of the buildings, and colourful lettering on the ring road wall']},
