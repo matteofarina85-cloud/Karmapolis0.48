@@ -7,5 +7,21 @@
 "Italiano o inglese: il gioco sceglie quella del dispositivo. La cambi, da casa, in telefono 📱 → <b>Opzioni</b> → <b>Lingua</b>. Chi gioca in italiano e chi gioca in inglese possono stare nella stessa partita.": "Italian or English: the game picks your device's language. Change it from home in phone 📱 → <b>Options</b> → <b>Language</b>. English and Italian players can be in the same match.",
 "Grafica e lingua": "Graphics and language",
 "👑 <b>Ora guidi tu la partita:</b> eri pronto per primo": "👑 <b>You're leading the match now:</b> you were ready first",
-"Il gioco riprova da solo e un bot tiene il posto. Se cade chi ha creato la partita, il <b>comando</b> 👑 passa a un altro e si continua. Succede anche se è molto lento a caricare: guida chi è pronto per primo. Chi è in partita può toccare <b>📨 Richiama</b>. Chi esce apposta non viene richiamato.": "The game retries by itself and a bot keeps your place. If the one who created the match drops, the <b>lead</b> 👑 passes to someone else and you keep playing. It also happens if they're very slow to load: whoever is ready first leads. Players in the match can tap <b>📨 Call back</b>. Whoever leaves on purpose isn't called back."
+"Il gioco riprova da solo e un bot tiene il posto. Se cade chi ha creato la partita, il <b>comando</b> 👑 passa a un altro e si continua. Succede anche se è molto lento a caricare: guida chi è pronto per primo. Chi è in partita può toccare <b>📨 Richiama</b>. Chi esce apposta non viene richiamato.": "The game retries by itself and a bot keeps your place. If the one who created the match drops, the <b>lead</b> 👑 passes to someone else and you keep playing. It also happens if they're very slow to load: whoever is ready first leads. Players in the match can tap <b>📨 Call back</b>. Whoever leaves on purpose isn't called back.",
+"👥 Con te:": "👥 With you:",
+". La corsa si divide": ". The fare is split",
+"🚕 <b>Il taxi con gli amici:</b> chi sale <b>per primo</b> decide lui dove andare. Gli altri possono salire con lui, e allora la corsa si divide, oppure restare giù.": "🚕 <b>Taxi with friends:</b> whoever gets in <b>first</b> decides where to go. The others can ride along, and then the fare is split, or stay behind.",
+"🚕 <b>Il taxi con gli amici</b>: chi sale <b>per primo</b> decide lui dove andare. Gli altri possono salire con lui, e allora la corsa si divide, oppure restare giù.": "🚕 <b>Taxi with friends</b>: whoever gets in <b>first</b> decides where to go. The others can ride along, and then the fare is split, or stay behind.",
+"è salito per primo su questo taxi. Se vuoi, sali con lui: la corsa si divide.": "got in this taxi first. You can ride along if you like: the fare is split.",
+"🚕 Questo taxi l'ha già preso": "🚕 This taxi was already taken by",
+": fischia a un altro.": ": whistle for another one.",
+"è salito prima di te: fischia a un altro taxi.": "got in before you: whistle for another taxi.",
+"è sul taxi e sceglie dove andare. Se vuoi, sali con lui: la corsa si divide": "is in the taxi and picks the destination. Ride along if you like: the fare is split",
+"🚕 Corsa divisa con": "🚕 Fare split with",
+": la tua parte è": ": your share is",
+"🚕 Non hai karma: la corsa la offre": "🚕 You have no karma: the ride is on",
+"paga la sua parte: +": "pays their share: +",
+" a testa": " each",
+"a testa": "each",
+"Online ti avvicini all'auto ferma di un compagno e tocchi <b>Sali con…</b>: viaggi da passeggero, guida solo il proprietario. Sul <b>taxi</b> chi sale per primo sceglie dove andare; gli altri possono salire con lui, e la corsa si divide. Per scendere: <b>Fammi scendere</b>.": "Online, walk up to a teammate's parked car and tap <b>Ride with…</b>: you travel as a passenger, only the owner drives. In a <b>taxi</b>, whoever gets in first picks the destination; the others can ride along, and the fare is split. To get out: <b>Let me out</b>."
 }
