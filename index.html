@@ -932,7 +932,7 @@ body.training :is(#useCard,#taxiCard,#radioCard,#restart),body.training :is(#mil
 <div id="copMenu" class="menuov" hidden><div class="card"><h3>👮 Fermato dalla polizia!<small id="copWhy">"Documenti, prego. Può pagare la multa… oppure viene con noi."</small></h3><div class="exl"><button id="copFine" type="button">💸 Paga la multa <small id="copFineTxt"></small></button><button id="copRun" type="button" hidden style="background:#e0483e">🏃 Mi rifiuto di pagare <small>5 secondi per scappare · vale una volta sola: se ti riprendono vai in prigione</small></button><button id="copJail" type="button" style="background:#5d5468">🔒 Vado in prigione <small>da solo nessuno può pagarti la cauzione: livello perso</small></button></div></div></div>
 <div id="over" hidden><div class="ovT"><h2 id="goTitle">Game over</h2><p id="goText"></p></div><div class="ovM" id="ovM"><section class="ovL"><p id="goStars"></p><div id="goScore"></div></section><section class="ovR" id="goPE"></section></div><div class="ovB tbtn"><button id="goHomeBtn" class="ghost" type="button">🏠 Torna a casa</button><button id="restart" type="button">↻ Ricomincia</button><button id="goRic" type="button" hidden>↻ Ricomincia</button><button id="goNext" type="button" hidden>Partita successiva ▶</button></div></div>
 <div class="hud top"><div class="row">
-  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.303.0</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
+  <div class="card" id="titleCard"><h1 id='devTitle'>Karmapolis 0.303.1</h1><button id='helpBtn' class='ghost' type='button' hidden>❔ Comandi</button><button id='devReset' type='button' hidden style='background:#e0483e;color:#fff;font-weight:700;margin:4px 0'>🛠️ RESET TOTALE (sviluppatore)</button>
     <p id='howto'>Joystick (o frecce/WASD) per muoverti. Vicino all'auto o allo scooter premi <b>Sali</b> (tasto E): in guida spingi il joystick dove vuoi andare (da vicino: su = gas, lati = sterzo). Trascina per ruotare la città, pizzica per lo zoom. Vicino ai passanti: la cura giusta (😄 nervosi, 👂 solitari, 🌬️ ansiosi, 🗣️ pettegoli); a chi sta già bene dai la 🍬 caramella e diventa un portatore di bene ✨. Prova anche campane, fontana e panchine in piazza. Tocca per andare, <b>doppio tocco o levetta tutta in fondo per lo scatto</b>.</p></div>
   <div class="card" id="msg">Benvenuto in paese!</div>
 </div></div>
@@ -962,6 +962,7 @@ body.training :is(#useCard,#taxiCard,#radioCard,#restart),body.training :is(#mil
 <script>/* 📋 Novità della versione (Teo, 26/11/2026: "come fanno tutti quando un programma è in beta") — la prima voce è la versione attuale */
 (function(){
 var NEWS=[
+ {v:'0.303.1',d:'30/12',t:['🌴 <b>Palme nuove sul lungomare di Borgo Karma</b>: tronco curvo ad anelli, foglie ad arco e cocchi']},
  {v:'0.303.0',d:'30/12',t:['🗺️ <b>La mappa c\'è anche nel giro libero</b>, a Borgo Karma e a Milanopolis: tocca il nome di un amico e una freccia ti porta da lui','🏡 Online, quando torni a casa scegli: <b>a casa tua o a casa del tuo amico</b>. A casa sua restate insieme e continuate a giocare']},
 {v:'0.302.0',d:'30/12',t:['🚕 <b>Il taxi con gli amici</b>: chi sale per primo sceglie dove andare. Gli altri decidono se salire, e se salgono la corsa si divide','🎶 Il <b>Leo buono</b> non parla più: quando cura qualcuno senti una musichetta','💙 In cooperativa vedi il <b>cuoricino</b> anche sulle persone curate dai compagni','🔁 A fine partita <b>Ricomincia</b> riporta alla sala d\'attesa, con gli amici ancora dentro','🔌 Se cade internet, il rientro in partita è più svelto']},
 {v:'0.301.0',d:'30/12',t:['👑 <b>Online guida chi è pronto per primo</b>: se chi ha creato la partita è lento a caricare, il comando passa da solo a un altro giocatore','🐢 Chi ci mette più di 90 secondi esce, anche se la partita l\'ha creata lui. Gli altri giocano']},
@@ -3741,8 +3742,20 @@ const glowMat=new THREE.MeshBasicMaterial({map:glowTex,transparent:true,opacity:
 // ---------- lungomare: ringhiera, palme, pontile con barche, mare ----------
 for(let x=PROM.x0+1;x<PROM.x1;x+=2.2){ if(Math.abs(x)<2.2) continue; put('rail',new THREE.BoxGeometry(0.1,0.9,0.1),mat4(x,0.6,SEA_Z-0.3),0xffffff); }
 put('rail',new THREE.BoxGeometry(PROM.x1-PROM.x0-2,0.08,0.12),mat4(0,1.05,SEA_Z-0.3),0xffffff);
-for(let x=-56;x<=56;x+=16){ put('trunks',new THREE.CylinderGeometry(0.16,0.25,5,8),mat4(x,2.6,SEA_Z-2.5),0xa07850,BARK);
-  for(let k=0;k<6;k++){ const a=k/6*Math.PI*2; const g=new THREE.BoxGeometry(0.5,0.08,2.6); g.translate(0,0,1.2); put('leaves',g,mat4r(x,5.1,SEA_Z-2.5,0.45,a),0x4fa64a,LEAF); } OBST.push({x,z:SEA_Z-2.5,r:0.3}); }
+/* 🌴 30/12 Teo: «sistema anche la grafica delle palme a Borgo Karma». Prima: un cilindro e sei assi piatte. Adesso: tronco curvo ad anelli, foglie ad arco con le foglioline, ciuffo nuovo in cima, foglie secche sotto e cocchi. Tutto calcolato dal numero della palma, senza caso: è uguale su ogni dispositivo */
+function palmaFoglia(L,su,giu,W,n){ const P=[], q=(a,b,c)=>P.push(...a,...b,...c), mid=t=>[0,su*Math.sin(Math.min(1,t*1.5)*Math.PI*0.5)-giu*t*t,L*t*(1-0.16*t*t)];
+  const wd=t=>W*Math.pow(Math.sin(Math.PI*Math.min(1,0.1+t*0.9)),0.6)*(1-0.3*t); for(let i=0;i<n;i++){ const t0=i/n, t1=(i+1)/n, A=mid(t0), B=mid(t1), tp=Math.min(1,t1+0.09), T=mid(tp), w=wd((t0+t1)/2);
+    for(const s of [1,-1]){ const e=[s*w,T[1]-w*0.42,T[2]], g=[s*w*0.72,(A[1]+B[1])/2-w*0.2,(A[2]+B[2])/2+0.02]; if(s>0){ q(A,B,g); q(g,B,e); q(B,A,g); q(B,g,e); } else { q(B,A,g); q(B,g,e); q(A,B,g); q(g,B,e); } } }
+  const G=new THREE.BufferGeometry(); G.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); G.computeVertexNormals(); const nr=G.attributes.normal; for(let i=0;i<nr.count;i++){ const v=new THREE.Vector3(nr.getX(i),Math.abs(nr.getY(i))+0.35,nr.getZ(i)).normalize(); nr.setXYZ(i,v.x,v.y,v.z); } G.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(nr.count*2),2)); return G; }
+function palma(x,z,i){ const h=q=>{ const v=Math.sin((i+1)*127.1+q*311.7)*43758.5453; return v-Math.floor(v); }, dir=h(1)*Math.PI*2, pend=0.35+h(2)*0.5, H=4.9+h(3)*0.9, N=9, cx=t=>x+Math.sin(dir)*pend*t*t, cz=t=>z+Math.cos(dir)*pend*t*t, m=new THREE.Matrix4();
+  for(let k=0;k<N;k++){ const t=k/N, t1=(k+1)/N, r=0.27-0.12*Math.pow(t,0.6), g=new THREE.CylinderGeometry(r*1.13,r*0.9,H/N*1.04,9); const a=new THREE.Vector3(cx(t),0.12+H*t,cz(t)), b=new THREE.Vector3(cx(t1),0.12+H*t1,cz(t1)); m.compose(a.clone().add(b).multiplyScalar(0.5),new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize()),new THREE.Vector3(1,1,1)); put('trunks',g,m,k%2?0xa9805a:0x95704c,BARK); }
+  const X=cx(1), Z=cz(1), Y=0.12+H; put('trunks',new THREE.SphereGeometry(0.24,9,6),mat4r(X,Y+0.02,Z,0,0,1,0.9,1),0x8a7a45,BARK);
+  for(let k=0;k<10;k++) put('palme',palmaFoglia(2.75+h(10+k)*0.45,0.62,1.75+h(30+k)*0.5,0.56,9),mat4r(X,Y+0.05,Z,0,(k+h(50+k)*0.35)/10*Math.PI*2+dir),[0x3f9a45,0x4fae4a,0x46a352][k%3],LEAF);
+  for(let k=0;k<6;k++) put('palme',palmaFoglia(2.0,1.15,0.75,0.42,8),mat4r(X,Y+0.12,Z,0,(k+0.5)/6*Math.PI*2+dir),k%2?0x6cc455:0x5fba52,LEAF);
+  for(let k=0;k<4;k++) put('palme',palmaFoglia(1.5,0.12,1.7,0.3,6),mat4r(X,Y-0.08,Z,0,(k+h(70+k))/4*Math.PI*2),0xb79a55,LEAF);
+  for(let k=0;k<4;k++){ const a=dir+k/4*Math.PI*2+0.4; put('trunks',new THREE.SphereGeometry(0.15,9,7),mat4r(X+Math.sin(a)*0.27,Y-0.16,Z+Math.cos(a)*0.27,0,0,1,1.15,1),k%2?0x7a5230:0x6d8f3a,BARK); }
+  OBST.push({x,z,r:0.32}); }
+for(let x=-56,i=0;x<=56;x+=16,i++) palma(x,SEA_Z-2.5,i);
 for(let d=0;d<26;d+=0.6) put('pier',new THREE.BoxGeometry(3,0.12,0.52),mat4(0,0.55,SEA_Z+d),d%1.2<0.6?0xb98a5a:0xa97b4e,BARK);
 for(let d=1;d<26;d+=3) for(const s of [1,-1]) put('pier',new THREE.CylinderGeometry(0.13,0.13,3,8),mat4(s*1.4,-0.9,SEA_Z+d),0x8a5a3c,BARK);
 flush('rail',{outline:0.015}); flush('pier',{outline:0.025});
@@ -3768,7 +3781,7 @@ const water=new THREE.Mesh(new THREE.PlaneGeometry(600,300),new THREE.ShaderMate
     gl_FragColor=vec4(col,1.0);
     #include <colorspace_fragment>
   }`})); water.rotation.x=-Math.PI/2; water.position.set(0,-0.25,SEA_Z+150); scene.add(water);
-flush('trunks',{outline:0.05}); flush('leaves',{outline:0.06,mat:LEAFMAT}); flush('bushes',{outline:0.04,mat:LEAFMAT}); flush('flowers',{outline:0,shadow:false});
+flush('palme',{outline:0,mat:LEAFMAT}); flush('trunks',{outline:0.05}); flush('leaves',{outline:0.06,mat:LEAFMAT}); flush('bushes',{outline:0.04,mat:LEAFMAT}); flush('flowers',{outline:0,shadow:false});
 flush('house',{outline:0.035,mat:PAINTMAT});
 const winMat=glassFx(new THREE.MeshBasicMaterial({vertexColors:true,color:0x9ccfe8})); flush('wins',{outline:0.02,shadow:false,mat:winMat});
 
