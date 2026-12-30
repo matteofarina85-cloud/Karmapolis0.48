@@ -1,4 +1,5 @@
 [
+ {v:'0.305.3',d:'30 Dec',t:['💈 <b>Marines haircut remade</b>: shaved sides and a brush cut on top. The short brush cut and the bald-on-top look are new too: they had skin-coloured strands']},
  {v:'0.305.2',d:'30 Dec',t:['👩 In the editor, under <b>Body</b>, women can now choose their <b>bust</b> size: small, medium or large']},
  {v:'0.305.1',d:'30 Dec',t:['🕹️ <b>Your character now reacts to the stick right away</b>, even from a standstill: the little turning steps are gone, they made it start late','😊 In the editor the “natural” and “smile” mouths were the same: now you can see the smile. Thanks to the player who told me!']},
  {v:'0.305.0',d:'30 Dec',t:['🧍 <b>A new posture for everyone</b>: characters breathe and stand naturally when they are still','👣 If you turn while standing you take <b>little steps</b>, instead of spinning on the spot. Your online friends see them too']},
