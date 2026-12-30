@@ -3,10 +3,12 @@
 <main><i>🪪</i><b id="t">Carta timbrata!</b><span id="s">Torna al gioco: ti sta aspettando.</span><a href="./">▶ Torna a Karmapolis</a></main>
 <script>
 /* ultimo passo dell'accesso: mette il timbro dove il gioco lo trova (stesso indirizzo) e chiude la finestra */
-(function(){ var t=location.hash.slice(1); try{ history.replaceState(null,'',location.pathname); }catch(e){}
-  if(!/^[0-9a-f]{64}\.[\w-]{43}$/.test(t)){ document.getElementById('t').textContent='Ops!'; document.getElementById('s').textContent='L\'accesso non è riuscito: riprova dal gioco.'; return; }
+(function(){ var en=false; try{ en=localStorage.getItem('karmapolis_lingua')==='en'||!localStorage.getItem('karmapolis_lingua')&&!/^it/i.test(navigator.language||'it'); }catch(e){}
+  if(en){ document.documentElement.lang='en'; document.title='Karmapolis · your card'; document.getElementById('t').textContent='Card stamped!'; document.getElementById('s').textContent='Go back to the game: it is waiting for you.'; document.querySelector('a').textContent='▶ Back to Karmapolis'; }
+  var t=location.hash.slice(1); try{ history.replaceState(null,'',location.pathname); }catch(e){}
+  if(!/^[0-9a-f]{64}\.[\w-]{43}$/.test(t)){ document.getElementById('t').textContent='Ops!'; document.getElementById('s').textContent=en?'The sign-in did not work: try again from the game.':'L\'accesso non è riuscito: riprova dal gioco.'; return; }
   var via=''; try{ var att=JSON.parse(localStorage.getItem('karmapolis_carta_att')||'null'); via=att&&Date.now()-att.q<20*60000?att.via:''; localStorage.removeItem('karmapolis_carta_att'); }catch(e){}
-  if(!via){ document.getElementById('t').textContent='Ops!'; document.getElementById('s').textContent='Riparti dal gioco: la richiesta è scaduta.'; return; } /* vale solo se l'accesso è partito da qui: un link mandato da altri non attacca la loro carta */
+  if(!via){ document.getElementById('t').textContent='Ops!'; document.getElementById('s').textContent=en?'Start again from the game: the request has expired.':'Riparti dal gioco: la richiesta è scaduta.'; return; } /* vale solo se l'accesso è partito da qui: un link mandato da altri non attacca la loro carta */
   try{ localStorage.setItem('karmapolis_carta',JSON.stringify({t:t,nuova:Date.now()})); }catch(e){}
   if(via==='qui'){ location.replace('./'); return; }
   document.querySelector('a').onclick=function(e){ e.preventDefault(); try{ window.close(); }catch(x){} setTimeout(function(){ location.replace('./'); },300); };

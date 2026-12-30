@@ -1,0 +1,51 @@
+/* i punti in cui il gioco riconosce o compone un testo: vanno cambiati insieme alle traduzioni */
+exports.noti=new Set(['Uno come Voi','Uno come Voi production','Lingua · Language','Giù il Cappello','" data-c="si" data-n="']);
+exports.prima=[
+["'Brera','a Brera'","'Brera','in Brera'"],
+["o.n==='Tu'?'Tu'","o.n==='You'?'You'"],
+["'la piazza del Duomo':[", "\"Piazza del Duomo\":["],["'i Navigli':[", "\"the Navigli\":["],["'il Parco Semplicione':[", "\"Parco Semplicione\":["],["'Le Torri':[", "\"The Towers\":["],["'la Stazione':[", "\"the Station\":["],["'la Concessionaria':[", "\"the Dealership\":["],["\"l'Ateneo\":[", "\"the University\":["],["({'il paese':'in paese','la piazza':'in piazza','il parco':'nel parco','il lungomare':'sul lungomare','la campagna':", "({'the town':'in paese','the square':'in piazza','the park':'nel parco','the seafront':'sul lungomare','the countryside':"],["'il quartiere '+['nord','centro','sud'][b.j]+(b.i===1?'':'-'+['ovest','','est'][b.i])", "'the '+['north','center','south'][b.j]+(b.i===1?'':'-'+['west','','east'][b.i])+' district'"],
+["content=\"Karmapolis, il curatutto di Uno come Voi: non è uno sparatutto, qui vince chi fa stare meglio gli altri.\"","content=\"Karmapolis, the heal-'em-up by Uno come Voi: it is not a shooter, here you win by making others feel better.\""],
+["<span>Focolai</span><span>Errori</span>","<span>Cleared</span><span>Errors</span>"],
+["['O',-Math.PI/2]]","['W',-Math.PI/2]]"],
+["href=\"crediti.html\"","href=\"crediti-en.html\""],
+["window.__en=EN;","window.__en=true;"],["(function(){ var EN=false;","(function(){ var EN=true;"],['<html lang="it">','<html lang="en">'],
+["'it-IT'","'en-US'",11],["/^it/i.test(v.lang)","/^en/i.test(v.lang)"],
+["/(^Scendi|Sali in auto|Sali con)/","/(^Get out|Get in the car|Ride with)/"],["includes('Scappa')","includes('Run!')"],
+["S.t.includes('Sali in macchina')","S.t.includes('Get in the car')"],["S.t.includes('botta')","S.t.includes('crash!')"],["S.t.includes('carrozziere')","S.t.includes('The body shop')"],["S.t.includes('Fermo')","S.t.includes(\"Don't move\")"],["S.t.includes('Quattro')","S.t.includes('Four')"],["S.t.includes('Chiama Carlo')","S.t.includes('Call Carlo')"],["S.t.includes('Leo buono')","S.t.includes('Good Leo')"],["S.t.includes('Scegli dove')","S.t.includes('Choose where')"],["S.t.includes('Vado qui')","S.t.includes('Go here')"],["S.t.includes('Segui qual')","S.t.includes('Follow someone')",2],["S.t.includes('Apri')","S.t.includes('Open')"],["S.t.includes('Scegli')","S.t.includes('Choose')"],
+["t.startsWith('🍬 Compra')","t.startsWith('🍬 Buy')"],["/^(🙂|⛽ Ti servono|🔋|⏳)/","/^(🙂|⛽ You need|🔋|⏳)/"],
+["n==='la piazza'?'in piazza':n==='il parco'?'nel parco':n.replace(/^il /,'nel ')","n==='the square'?'in the square':n==='the park'?'in the park':n.replace(/^the /,'in the ')"],
+["z.name.replace(/^il quartiere /,'').replace(/^(il|la) /,'')","z.name.replace(/^the /,'').replace(/ district$/,'')"],
+["q.name==='la piazza'","q.name==='the square'"],["q.short==='Parco'","q.short==='Park'"],
+["/Ha vinto la tua/","/Your team won/"],["/avversaria/","/other team/"],["indexOf('Benvenuto a Milanopolis')","indexOf('Welcome to Milanopolis')"],["/divano/.test(","/couch/.test(",2],
+["</b> second'+(left===1?'o':'i')+' per allontanarti… ⚡'","</b> second'+(left===1?'':'s')+' to get away… ⚡'"],["' quartier'+(ACTZ.length-lost===1?'e':'i')+' a colori!</b> Se diventa grigio tutto il paese, è finita.'","' district'+(ACTZ.length-lost===1?'':'s')+' left in color!</b> If the whole town turns grey, it is over.'"],["<b>Restano solo '+","<b>Only '+"],
+["return m<1?'adesso':m<60?m+' min fa':m<1440?Math.floor(m/60)+' or'+(m<120?'a':'e')+' fa'","return m<1?'just now':m<60?m+' min ago':m<1440?Math.floor(m/60)+' hour'+(m<120?'':'s')+' ago'"],["if(!q) return 'adesso';","if(!q) return 'just now';"],
+["(k>0?' e ':'')+'<b>−'+p+' punti</b> alla squadra'","(k>0?' and ':'')+'<b>−'+p+' points</b> for your team'"],["ids.map(nm).join(' e ')","ids.map(nm).join(' and ')",3],["(got.length>1?'noi':'me')+' ⭐'","(got.length>1?'us':'me')+' too ⭐'"],["<b>'+a+' a '+b+'</b>'","<b>'+a+' to '+b+'</b>'"],["<small>'+a+' a '+b+'</small>'","<small>'+a+' to '+b+'</small>'"],
+[".replace(/ e $/,' ')",".replace(/ and $/,' ')"],
+["/^(focola\\w*|focolar\\w*|numero|n|zona|quartiere|al|il|nel|nella|alla|la|vai|andate|corri|correte|va)$/","/^(outbreaks?|number|zone|area|district|to|the|at|in|go|run|no)$/"]
+];
+const T="' '";
+exports.righe=[
+["const VBOT=[","const VBOT=[/ (ale|alex|alexa|ally|alley|allay|ali|ollie|alec|al a|alay|hallie|olly) /,/ (giuly|julie|july|julia|juli|jewelry|jolie|jules|juliet|joolie|truly) /,/ (ousman|usman|osman|usmane|houseman|uzman|us man|oos man|osmond|usmaan) /];"],
+["const VALL=","const VALL=/ (all|everyone|everybody|team|squad|guys|folks|you all|y all|you two|you three|both|bots|teammates|mates|crew|gang|friends|all of you) /;"],
+["const VNUM=","const VNUM={one:1,won:1,first:1,two:2,too:2,second:2,three:3,third:3,four:4,fourth:4,five:5,fifth:5,six:6,sixth:6,seven:7,seventh:7,eight:8,ate:8,eighth:8,nine:9,ninth:9,ten:10,tenth:10};"],
+["const VZONE=","const VZONE={'Brera':['brera','brayra','brer'],'Duomo':['duomo','piazza','cathedral','piazza del duomo','gallery'],'Porta Nuova':['porta nuova','nuova','garibaldi','isola'],'Towers':['towers','the towers','tower','skyscrapers'],'Station':['station','trains','tracks'],'Dealership':['dealership','dealer','car dealer','showroom'],'University':['university','college','campus'],'Porta Venezia':['porta venezia','venezia','venice','buenos aires'],'San Babila':['san babila','babila','san babilla'],'Porta Romana':['porta romana','romana','roman'],'Navigli':['navigli','canals','canal','darsena','nabili'],'Magenta':['magenta','sant ambrogio'],'Park':['park','the park','pond','arch of peace'],"],
+["  'Piazza':[","  'Square':['square','fountain','piazza'],'North':['north'],'North-west':['north west','northwest'],'Center-east':['center east','east'],'South-east':['south east','southeast'],'South':['south'],'South-west':['south west','southwest'],'Center-west':['center west','west'],'Seafront':['seafront','sea','beach','pier','waterfront']};"],
+["  const car=T(","  const car=T(/ (get in|gets in|hop in|hop on|jump in|jump on|climb in|come in|on board|aboard|all aboard|in the car|into the car|ride with me|ride|lift|seat|sit down|buckle up|let s go|let s ride|we re leaving|i ll drive you|i ll take you|i m driving|i ll pick you up|get on) /), carN=T(/ (car|vehicle|automobile) /);"],
+["  const out=T(","  const out=T(/ (get out|gets out|hop off|hop out|jump out|get off|step out|out|leave the car|last stop|we re here|we ve arrived|here we are|on foot|end of the ride) /);"],
+["  if(T(/ non (mi |ci )?(segu","  if(T(/ (don t|do not|stop) (follow|come|following|coming)\\w* /)) k='free'; else if(T(/ (don t|do not) (get out|get off|leave) /)) k='car'; else if(T(/ (don t|do not) (get in|hop in|enter|get on) /)) k='hold';"],
+["  else if(T(/ (dove (sei|siete","  else if(T(/ (where are you|where r u|where you at|how are you|how s it going|how is it going|what are you doing|what re you doing|what s up|status|report|update|tired|situation) /)) k='stat';"],
+["  else if(T(/ (divid","  else if(T(/ (split\\w*|spread out|separate|scatter|one outbreak each|one each|divide\\w*|cover (the map|the city|everything|more)) /)) k='split';"],
+["  else if(T(/ ((focola","  else if(T(/ (nearest|closest|near by|nearby|close by) /)) k='near';"],
+["  else if(T(/ (quest[oa] (focola","  else if(T(/ (this (outbreak|district|zone|area|one)|heal (here|them here|these|everyone here)|(here|around here) (heal|help)|clean (this|here)) /)) k='here';"],
+["  else if(T(/ (aiuta(te)? (le|la","  else if(T(/ (help (them|the people|people|someone|everyone|others)|heal\\w*|cure\\w*) /)) k='free';"],
+["  else if(T(/ (segu\\w*|vien","  else if(T(/ (follow\\w*|come|come here|with me|behind me|to me|join me|escort|cover me|protect|together|by my side|help me|help|a hand|i need you|back up|backup|regroup|get over here|over here|come back) /)) k='follow';"],
+["  else if(T(/ (aspett","  else if(T(/ (wait\\w*|stay\\w*|stop|hold|halt|freeze|don t move|do not move|stand by|one moment|a moment|pause|rest|guard|slow down|easy|calm) /)) k='hold';"],
+["  else if(T(/ (liber\\w*|fai tu","  else if(T(/ (free|your call|you decide|do your thing|as you like|as you wish|whatever you want|on your own|by yourself|by yourselves|alone|work|get to work|carry on|keep going|continue|go on|go ahead) /)) k='free';"],
+["  else if(T(/ (focola\\w*|focolar\\w*|missione","  else if(T(/ (outbreak\\w*|mission|target|objective|compass) /)) k='tgt';"],
+["  else if(T(/ (grazi","  else if(T(/ (thank\\w*|thanks|good job|great job|well done|nice\\w*|great|awesome|perfect|amazing|excellent|bravo|super|fantastic|brilliant|love you|good work|you rock) /)) k='thx';"],
+["  else if(T(/ (vai|andate","  else if(T(/ (go|run|move|hurry\\w*|quick\\w*|fast\\w*|come on) /)) k='free';"],
+["  else if(T(/ (ciao|ehi","  else if(T(/ (hi|hello|hey|good morning|good evening|are you there|can you hear me|do you hear me|ready) /)||(bots.length||all)&&!rest.replace(VALL,' ').trim()) k='hi';"],
+["const NUMW=","const NUMW={one:1,a:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,fifteen:15,twenty:20,'twenty five':25,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,'a hundred':100,'one hundred':100,'two hundred':200,'three hundred':300,'five hundred':500};"],
+["function payVoice(t){","function payVoice(t){ t=' '+t.toLowerCase().replace(/[.,!?]/g,' ')+' '; if(!/karma|carma|comma|pay ?karma|money|points/.test(t)) return 0;"],
+["  if(!/(bisogno|serv","  if(!/(need|give|send|lend|ask|help|top up|pay ?karma|pass|transfer|short of|out of|spare)/.test(t)) return 0;"]
+];

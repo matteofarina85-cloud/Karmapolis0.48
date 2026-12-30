@@ -1,0 +1,817 @@
+1|Uno come Voi production
+3|Press any key
+4|Tap
+5|Click
+6|to start
+7|📋 What's new in this version
+8|Previous versions
+9|Ready!
+10|⚠️ Error:
+11|📸 Take a screenshot and send it to Teo!
+12|🔄 Try again
+13|🐢 Try again with minimum graphics
+14|the 3D graphics stopped (your device ran out of memory). I turned on minimum graphics: press "Try again".
+15|Building the town…
+16|(last time it stopped at:
+17|the game didn't start after 60 seconds. Reached:
+41|🌐 Open in Chrome
+42|Tap ⋯ (or ⎋) at the top and choose "Open in browser" / "Open in Safari".
+43|You're using the built-in browser of
+44|, which often has no 3D graphics.
+45|Things to try:
+46|<b>close the browser completely</b> (remove it from recent apps) and open it again: that's usually enough;
+47|open the game in <b>Chrome</b> (Android) or <b>Safari</b> (iPhone);
+48|update your browser and your phone;
+49|in Chrome: ⋮ → Settings → System → turn on <b>"Use hardware acceleration"</b> (on PC);
+50|close other apps and try again.
+51|📵 This phone isn't powerful enough
+52|Karmapolis is a whole 3D city, and here it would stutter too much to be playable. Better to tell you right away.
+53|What you need:
+54|🤖 <b>Android</b> with at least <b>8 GB of RAM</b>
+55|🍎 a recent <b>iPhone</b>
+56|💻 or a <b>PC</b>, with Chrome or Edge
+57|Copy the link and open it there: I'll be waiting for you in the city!
+58|🔗 Copy the game link
+59|😕 Your browser is too old
+60|This browser can't read the game's code.
+61|😕 No 3D graphics
+62|The browser can't turn on 3D graphics (WebGL), which the game needs.
+63|🐢 Last time the game stopped while loading ("
+64|this time I'm starting with <b>light graphics</b>, next time it goes back to normal.
+65|I turned on <b>minimum graphics</b>. You can turn it off in 📱 → Options.
+66|⚠️ You're playing inside
+67|: it may be slow and without full screen. Better open it in your browser.
+69|phone below requirements
+138|🔧 WORKSHOP
+139|🎨 BODY SHOP
+140|WORKSHOP
+141|BODY SHOP
+142|TOLL GATE  ·  −5 ✨ karma
+143|RING ROAD
+144|EXIT
+155|🚕 <b>The taxi driver runs the red light!</b> "Nobody's coming anyway…" 😅
+156|🚸 <b>Piazza del Duomo</b>: it's packed with people. Go slow!
+157|You ran over a pedestrian!
+158|💥 <b>You ran over a pedestrian!</b> Everyone who saw it got scared.
+159|🚪 Get off here
+160|🚋 Getting off at
+161|⛵ Getting off at
+162|🚪 Next:
+163|· Get off
+164|🚋 Board the tram ·
+166|⛵ To
+167|Board · 🪃
+168|🚋 You got off the tram.
+169|⛵ You got off the boat.
+170|🚋 A tram ticket costs
+171|⛵ The boat costs
+172|karma</b> (you have
+173|🚋 <b>You're on the Bastioni tram.</b> Press "Get off" to leave at the next stop.
+174|⛵ <b>You're on the boat</b> along the Navigli ring. Press "Get off" to leave at the next pier.
+175|raising the buildings…
+176|lighting up the streets…
+177|opening bars and shops…
+178|letting people out…
+179|final touches…
+203|🚆 By train
+204|🚗 On the road
+205|to
+207|We're here!
+211|▶ <b>The match resumes</b> right where you left it.
+212|🏙️ <b>Welcome to Milanopolis!</b> It works just like Borgo Karma: the <b>Grey</b> is rising in the districts around the <b>Duomo</b>, watch the compass. You can only enter Piazza del Duomo on foot or by kick scooter. 🏠 to go home.
+213|⛽ Tank full
+214|⛽ Refuel (
+215|In the tank:
+216|%</b> · you have <b>
+218|karma per 1%
+219|🟩 Up to 1/4
+220|🟨 Up to half
+221|🟧 Up to 3/4
+222|⛽ Full tank
+223|· you already have it
+224|karma (not enough)
+225|✕ No fuel
+226|⛽ You need at least
+227|karma</b> for 1% of fuel (you have
+228|% of fuel</b> for
+229|karma. Tank:
+230|KARMA PENITENTIARY
+231|🔒  time to reflect  🔒
+232|FIRST
+233|WE LISTEN,
+234|THEN WE REPAIR
+235|A COLOR
+236|FOR EVERY
+237|MOOD
+239|the town where kindness is contagious
+240|missing file
+241|(assets folder)
+242|The Sower
+243|The Sower
+244|The Student
+245|Grandpa
+246|👕 New look:
+248|pothole/water
+249|off the map
+251|traffic
+252|obstacle
+253|vehicle
+254|💦 <b>Aquaplaning!</b> The car floats on puddles: slow down when it rains.
+255|⚽ <b>GOOOOAL!</b>
+256|⚽ GOOOAL!
+257|⚽ <b>Out!</b> The ball goes back to the center.
+263|🛴 <b>Kick scooter rented!</b> Up = go, down = brake, sides = steer. Max 25 km/h: quiet and nimble.
+264|🛵 <b>Hop on!</b> Up = throttle, down = brake, sides = steer. Watch it lean into the corners.
+265|🚗 <b>You're at the wheel!</b> Up = gas, down = brake and reverse, sides = steer.
+266|Ride over. Getting back on costs another
+268|You got out. You can get back in whenever you like.
+269|🔒 Lv.
+270|🛴 Renting it costs
+271|karma</b> per ride (you have
+272|). Heal someone and come back!
+273|🔒 <b>The scooter unlocks at level
+274|(you're at
+275|). Every match levels you up!
+276|🛵 Renting it costs
+278|Car
+279|locked.</b> It unlocks with
+280|karma (you have
+281|): spread some good!
+282|Get out
+283|🛴 Rent (
+285|🔒 Scooter: level
+286|🛵 Rent (
+287|🛵 Get on the scooter
+288|🚗 Get in the car
+289|Ride with
+290|Get in the car
+291|Get in
+292|⛽ <b>Low fuel!</b> If you run dry you'll need the tow truck (
+294|⛽ <b>You're out of fuel!</b> Call the tow truck 🚛 (
+295|karma) to take the car back home.
+296|🔥 <b>Engine failure</b>: go to the workshop (follow the 🔧 on the compass)
+297|🌾 Off road
+298|auto.json missing
+299|auto.bin missing
+316|BAKERY
+317|GOOD MOOD
+318|bread, panettone and patience
+321|delivering smiles around town
+323|SMILE!
+324|I'm on my way too
+331|😡 <b>Heavy crash!</b> You made them angry:
+332|points</b> for your team
+333|you got lucky this time
+334|. Slow down at intersections.
+335|You knocked down a motorcyclist!
+336|📯 <b>Beeep!</b> You're stopping in the middle of the road…
+337|heart
+338|almond
+339|open smile
+340|side part
+341|three-day stubble
+342|mustache and goatee
+343|backwards cap
+344|wool beanie
+345|hard hat
+346|sunglasses
+347|thin glasses
+349|long-sleeve shirt
+350|long skirt
+351|short with parting
+352|missing
+353|skin textures missing
+355|Hoodie
+356|Elegant
+357|Worker
+358|Farmer
+359|Beach
+361|Adventure
+362|Adventure long hair
+363|Marines (shaved sides)
+364|Short brush cut (shaved sides)
+365|Bald on top
+366|Dress
+367|Braid
+368|Sporty
+369|Boots
+370|square glasses
+371|round glasses
+372|classic shades
+373|aviator
+374|big round
+375|cat-eye
+376|star
+377|stud
+378|big hoops
+379|just one
+380|three-day stubble
+381|short full
+382|long full
+383|lumberjack
+384|chin strap
+385|handlebar
+386|big smile
+387|right arm
+388|left arm
+389|both arms
+390|arms and neck
+391|WOLF and colors
+421|⚡ <b>Taser!</b> You're on the ground.
+422|🔒 <b>You already refused to pay once.</b> No fine this time: straight to jail!
+423|🔒 To jail!
+424|"Papers, please. You can pay the fine… or come with us."
+425|· you only have
+426|: you pay everything you've got
+427|, then you're free (5-second check)
+428|LIFE SENTENCE: you stay in until the match ends. You only get out if your teammates pay the bail (
+429|seconds in the nearest Karma Penitentiary, then back on the street
+430|when you play alone nobody can pay your bail: level lost
+431|🏃 <b>You refuse to pay!</b> You have <b>5 seconds</b> to run, then the officers chase you. <b>If they catch you again you go straight to jail.</b>
+432|🏃 Run!
+433|💸 <b>Fine paid
+434|.</b> They're checking your papers… and meanwhile the Grey spreads.
+435|⛓️ Life sentence!
+436|⛓️ <b>Five stars: life sentence!</b> You stay in until the match ends, unless your teammates pay the bail.
+437|🔒 <b>You're in the Karma Penitentiary.</b>
+438|seconds to reflect… your teammates carry on meanwhile.
+439|🔒 Karma Penitentiary
+440|⛓️ Life sentence
+441|karma left to pay the bail
+442|🔓 <b>You're free!</b> Go back to healing the city.
+443|A friend
+444|You
+445|got a life sentence!</b> They only get out if you pay the bail.
+446|💛 The bail was already covered: you get back
+447|put
+448|karma</b> toward your bail
+449|: you're free!
+450|💸 You have no karma for the bail: heal someone and try again.
+451|💛 You put in
+452|karma</b> for
+453|: still missing
+454|🔓 <b>You freed
+455|is in jail
+456|💸 Put in
+457|💸 You need karma
+458|left:
+459|⛓️ Pay the bail
+460|is in jail until the match ends. Still missing
+461|You have no karma right now: heal someone and come back here.
+462|🔓 The gate opens…</small><b>FREE!
+463|🔒 In jail
+464|You had already refused to pay and they caught you again
+465|You chose jail
+466|: when you play alone nobody can pay your bail, so the level is lost. In multiplayer your teammates can get you out by paying the bail.
+467|👮 Pulled over!<small>Fine
+468|of
+469|· 10 seconds stopped
+470|👮 <b>Pulled over by the police!</b> Paper check and a fine
+471|. You're stuck for 10 seconds… and meanwhile the Grey spreads.
+472|👮 "You may go. And drive slowly!" You're free again.
+473|You rear-ended a police car!
+474|POLICE
+478|💥🚓 <b>Police car out of action!</b>
+479|💥 You're hit!
+480|The officers returned fire. In the real game you'd restart from the last checkpoint.
+481|New resident
+482|Sower
+483|Kindness carrier
+484|Neighborhood angel
+485|Endless chain
+486|Half a century of good
+487|Legend
+489|Beta explorer
+490|🛴 Kick scooter rental
+491|🧢 Cap
+492|👋 "Wave" gesture
+493|🍬 Start with 1 extra candy
+494|🐈 A cat at home
+495|🛵 Scooter rental
+496|🏷️ "Sower" title
+497|🐕 A dog at home
+498|🔧 Engine 2, to install in your garage
+499|💪 1 protein shake in your pocket at the start of a match
+500|🏷️ title
+501|🏎️ Rear-wheel drive (drift), to install in your garage
+502|🚙 4x4 drive (rain and grass), to install in your garage
+503|🔧 Engine 3, to install in your garage
+504|🎩 "Hats off" gesture
+505|🏷️ "Endless chain" title
+506|🐕 The dog goes out with you
+507|🚘 Class B car
+508|🚘 Class A car
+509|👑 "Uno come Voi" title
+510|golden frame
+511|🔒 coming with the full game
+512|coming soon
+513|(coming soon)
+514|👑 Crown
+515|on your gamertag
+516|🏷️ New title
+517|Unlocks at level
+518|Only the game's creator has it
+519|Coming soon to the shop
+520|Front
+521|balanced, the middle way
+522|Rear
+523|with the handbrake it drifts from just 27 km/h; slides in the wet
+524|grips in the rain and runs on grass, slightly slower pickup
+525|Wave
+526|Hats off
+530|🚗 Your car
+531|🔧 Engine
+532|maxed out
+533|🔧 engine
+534|is waiting at the workbench, in your garage
+535|engine
+536|arrives at level
+537|🔒 level
+538|Fitted
+539|Use
+540|🔧 In the garage
+541|👋 Gestures
+542|Do it
+543|On keyboard: <b>G</b> key.
+544|🤠 Just for you, creator
+545|Change level to try the unlockables.
+546|🐾 It's waiting for you at home: go home and walk up to the pet bed.
+547|City 3
+548|🎨 City in color
+549|⭐ Stars
+550|right cure
+551|right cures
+552|outbreak cleared
+553|outbreaks cleared
+554|✨ Chain of kindness
+555|mistake
+556|mistakes
+557|skill score
+558|🏆 New record!
+559|in your ranking
+560|🏆 Your record is
+561|LEVEL
+562|XP
+563|💤 You didn't heal anyone<small>No reward and no experience: one right cure is enough to earn them.</small>
+564|The most you can gain in one match is a level and a half:
+565|🎉 You reached level
+566|🛂 Milanopolis unlocked!<small>You'll find it when you leave through your front door.</small>
+567|🛂 Passport to Milanopolis:
+568|At level
+569|🎖️ Level
+570|XP to level
+571|Every match gives XP, even if you lose. Levels never end.
+572|🛂 Passport
+573|🛠️ Developer mode: you can visit every city even without a passport.
+574|under construction ·
+575|⭐ earned here
+576|The stars from every match add up in the city where you play. With enough stars the next city opens.
+577|🔜 Next levels
+578|Lv.
+579|🔒 See what's coming
+580|"Coming soon" = it will be added later: when it arrives, anyone already at that level will find it unlocked.
+581|Off you go again! Watch your speed…
+582|🔫 <b>You shot at the police!</b> Now they're firing back.
+583|⭐ Officer down, stunned for a few seconds.
+584|💨 Police car out of action!
+585|You hit a pedestrian!
+586|💥 Hits on the bodywork! Damage
+587|🚗 The car stopped on the ring road: the police caught up with you.
+588|🚨 <b>They're chasing you!</b>
+589|🏃 <b>Run!</b>
+590|🚨 <b>More police cars on the way!</b>
+591|🚨 <b>Police!</b> They saw you speeding at
+592|km/h. Lose them!
+593|👮 <b>An officer gets out!</b> Searching for you on foot.
+594|👮 <b>Officer on foot, armed!</b>
+595|👮 <b>An officer gets out!</b> If the taser gets you, it's over.
+596|👮 <b>"Get out of the car!"</b> As long as the car runs, you can drive off.
+597|👮 <b>"Freeze!"</b> You have
+598|to get away… ⚡
+600|⚡ You ran and the officer used the taser. "Now you pay the fine… or you come with us."
+601|😮‍💨 <b>You made it:</b> the officer goes back to the car.
+602|🚗 The car is wrecked and won't start: the officer got you.
+603|⚡ You were going too slowly: taser! "Now you pay the fine… or you come with us."
+604|⚡ You tried to run on foot: taser! "Now you pay the fine… or you come with us."
+605|⚡ Tased!
+606|An officer stopped you with a taser. No shooting unless you shoot: here the police stop you, they don't hurt you.
+607|👮 <b>You're too far away:</b> the officer goes back to the car to look for you.
+608|💥 <b>You fell off!</b> You're out of stamina ⚡: it comes back on its own.
+609|On the scooter
+610|On the kick scooter
+611|you can get back on for <b>free</b>.
+612|· 🔦 headlights broken
+613|· 🔴 taillights broken
+614|💥 <b>Crash at
+615|km/h!</b> Damage
+616|· engine failure
+617|🚗 Entering
+618|the workshop
+619|the body shop
+620|🔧 <i>"She's already perfect, boss!"</i> Nothing to repair.
+621|She's in bad shape: that'll be
+622|That'll be
+623|karma, boss."</i> You have
+624|: heal someone and come back!
+625|🚗 <b>Off you go!</b> Drive safely.
+626|🚓 Police too close<small>The workshop and body shop only let you in if the police cars are at least 300 m away</small>
+627|🚗 We'll take care of it: entering
+628|🔧 Enter the workshop
+629|🎨 Enter the body shop
+630|🔧 <b>Workshop.</b> <i>"Good morning! What do you need?"</i>
+631|🎨 <b>Body shop.</b> <i>"What color shall I do?"</i>
+632|🔧 Repairing…
+633|🎨 Painting…
+634|🔧 Repair (damage
+635|🎨 Repaint ·
+636|✨ <b>Good as new!</b> <i>"There you go, drive slowly!"</i>
+637|🎨 <b>New color!</b> The police don't recognize you anymore: wanted level cleared.
+638|🎨 <b>New color!</b> Do you like it?
+639|🚧 <b>Roadblock!</b> There are <b>spike strips</b> ahead: take another road!
+640|💥 <b>Flat tires!</b> You're slow and you swerve: the <b>mechanic</b> 🔧 will change them.
+642|🚁 <b>Helicopter!</b> Stay out of its light, put a <b>building</b> between you and it, or hide <b>under cover</b> (gas station, shelter, your home). If it doesn't see you for
+643|seconds, you've lost it.
+644|🫥 Hidden!
+645|🚁 It lost sight of you!
+646|The helicopter is looking for you…
+647|😎 <b>You lost them!</b> The helicopter lost you and the police cars are heading back.
+648|👁️ It saw you go in!
+649|Get out and shake it off
+650|🚁 It spotted you again!
+651|Wanted:
+652|— more police cars on the way!
+653|🚨 Wanted
+654|🚨 Wanted: ⭐⭐⭐⭐ — <b>roadblocks</b> with spike strips: watch your tires!
+655|🚔 Police at
+656|m · stay beyond 300 m:
+657|😎 <b>You lost them!</b> The police give up.
+659|Everyone who saw it got scared and nervous.
+660|💥 <b>You got hit
+661|by the bus
+662|by a truck
+663|head-on
+664|!</b> Watch out at intersections.
+665|A pedestrian got run over!
+666|🛴💥 <b>You fell off the kick scooter!</b> You hit a pedestrian and both of you went down. The rental is over: getting back on costs another
+668|by a truck
+669|by a motorcycle
+670|by a taxi
+671|by a car
+672|🚑 <b>Run over
+673|!</b> You need a few seconds to get up
+674|and you lost a chunk of <b>stamina ⚡</b>: it only comes back by <b>resting</b> in your bed at home
+675|. Use the crosswalk, on green!
+676|🏃 <b>You're up: run!</b>
+677|😵‍💫 You're back on your feet.
+678|😵‍💫 You're back on your feet. Watch out for cars!
+679|🚑 <b>The ambulance left for the hospital.</b> That person is out for the rest of this match: one less hand to spread kindness.
+680|🚑 <b>Ambulance on its way!</b> Sirens on: everyone makes way and it runs red lights too.
+681|Nervousness
+682|Nervousness
+683|Loneliness
+684|Loneliness
+685|Anxiety
+686|Anxiety
+687|Gossip
+688|Gossip
+690|for every child
+691|Protects children in Italy and around the world: health, food, school, emergencies.
+693|cancer research
+694|AIRC Foundation: funding cancer researchers since 1965.
+696|by Nicolò Govoni
+697|Free, quality schools for refugee and vulnerable children.
+698|A WELL⏎FOR ANDREA
+699|water in Ethiopia
+700|Water wells in Ethiopia started by Andrea's mother, with VIS. In the payment reference write "Un pozzo per Andrea".
+702|🗺️ <b>All Grey!</b> Heal the sick people in a district to color it: go wherever you want. The team covering <b>the most map</b> wins.
+703|defended!
+704|is yours!
+705|They defend
+706|They take
+707|⏱️ Last minute!
+708|⏱️ 30 seconds!
+709|With
+710|you're ahead!
+711|Watch
+712|it turns the match around:
+713|<b>1 cure</b> left.
+714|cures</b>.
+715|🛡️ If they take
+716|they overtake you:
+717|they need <b>1 cure</b>.
+718|they need
+719|You need two districts!
+720|You're ahead, hold on!
+721|🩶 The Grey is back at
+722|Open the map
+723|Map
+724|of
+725|▶ Continue
+726|Your match
+727|🏆 The city is yours!
+728|🤝 Draw
+729|The city is theirs
+730|You
+731|%</b> · Them <b>
+732|· still grey
+733|🏆 Won by a whisker!
+734|📺 <b>Milan lost.</b> Nervousness in the air…
+735|📰 <b>There's a rumor going around…</b> Gossip spreads.
+736|📱 <b>Everyone gets a notification: "strike tomorrow".</b> Anxiety rises.
+737|🚧 <b>Roadworks.</b> Queues and horns: nervousness.
+738|⚠️ <b>Only
+739|district
+740|left in color!</b> If the whole town turns grey, it's over.
+741|🚗 <b>Free Roam</b>
+743|🎓 <b>Training</b> · step
+744|🎯 <b>Lv.
+745|Colors
+746|🩶 The town turned grey
+747|The Grey put out every district before time ran out. Try again: the right cure at the right time can change everything.
+748|a joke
+749|You made them laugh
+750|You listened to them
+751|breathing together
+752|You breathed together
+753|the truth
+754|You told them how things really are
+755|🍬 How many do you want to buy?<small>You have
+756|(maximum
+757|) · you have 🪃
+759|karma each
+760|You're already fully stocked: use them first! 😉
+762|candy
+763|candies
+764|You don't have enough karma: heal someone with the right cure and come back!
+765|Bought!
+766|Bought
+767|Now you have
+768|. They work on any trouble.
+770|Fully stocked 😉
+771|unlocked!</b> Now you can reach the grey areas before everyone else.
+772|🍬 <b>No candies.</b> They're a special help: you can buy them for
+773|karma at the 2 stalls with the 🍬 sign in the square. For now use the right cure!
+774|🍬 <b>Heal them first!</b> For
+775|use
+776|, then give them the candy: they'll become a kindness carrier ✨
+777|✨ They're already spreading kindness: keep the candy for someone else.
+778|<b>The other team healed them</b>: they won't take candy from you. Give it to someone you or your team healed, or to someone already feeling fine.
+779|🍬 <b>Candy!</b> Now they're a <b>kindness carrier</b> ✨: walking around town they heal whoever they meet.
+780|<b>All used up!</b> The next charge is back in
+781|seconds. Try another cure or something in town.
+782|👂 <b>You're listening…</b> stay still for a few seconds.
+783|They were already fine: a smile and off they go.
+784|✔️ It works, but they're <b>stubborn</b>: they still need
+785|!</b> No more
+786|Give them a 🍬 <b>candy</b> and they'll spread kindness to others ✨
+787|💙❤️ <b>Healed half and half with the other team</b>: 🔵
+788|. Each team gets the points for its own cures.
+789|😬 <b>Worse!</b>
+790|doesn't work for
+791|: they got angry
+792|(−3 karma, and now they need one more cure)
+793|. They needed
+794|😤 <b>You provoked them.</b> Now they're nervous… and nervousness is catching.
+795|💪 Stubborn:
+796|cures
+797|👂 You walked away: you didn't listen to the end.
+798|🍬 Candies
+799|you have
+800|· you have 🪃
+801|(gamepad:
+802|(keyboard:
+803|Practice
+804|First steps
+805|for the first steps
+806|🚶 Move
+807|Use the <b>left stick</b>
+808|Use the <b>stick</b>
+809|Use <b>W A S D</b>
+810|and reach the <b>yellow arrow</b>.
+811|🏃 Run!
+812|<b>Run</b> a bit and watch the ⚡ bar: that's your <b>stamina</b>, and it goes down.
+813|↩️ Quick turn
+814|While running, <b>suddenly reverse direction</b>:
+815|push the stick all the way to the other side
+816|press the opposite key, or push the stick to the other side
+817|. You plant your foot, turn and sprint off.
+818|😮‍💨 Catch your breath
+819|Now <b>stop</b>: your stamina comes back on its own.
+820|🩶 The Grey
+821|That patch is the <b>Grey</b>: it takes the colors away and makes people sick. <b>Go and see.</b>
+822|🔴 A nervous person
+823|They have 💢 over their head: they're <b>nervous</b>, and they're the one spreading the Grey. <b>Stand next to them.</b>
+824|😄 The right cure
+825|Nervous people need <b>a joke</b>!
+826|Press <b>X</b>.
+827|Tap 😄.
+828|Press 😄 or the <b>1</b> key.
+829|The 4 cures
+830|for the 4 cures
+831|🔵 A lonely person
+832|They have 💧: they feel <b>lonely</b>. <b>Go to them.</b>
+833|👂 Listen to them
+834|Press <b>Y</b>
+835|Tap 👂
+836|and <b>stay still</b> until they're done.
+837|🟣 An anxious person
+838|They have ❗: they're <b>anxious</b>, and anxiety is catching. <b>Go to them.</b>
+839|🌬️ Breathe together
+840|Anxiety needs <b>calm breathing</b>:
+841|press <b>B</b>.
+842|tap 🌬️.
+843|🟢 A gossip
+844|They have 💬💬: they spread <b>gossip</b>, and they're <b>stubborn</b>. <b>Go to them.</b>
+845|🗣️ Tell them the truth
+846|Two icons = <b>two cures</b>.
+847|Press <b>RB</b>
+848|Tap 🗣️
+849|<b>twice</b>.
+850|🎓 Your turn now!
+851|Look at the icon over their head and choose <b>the right cure</b>. No help this time!
+852|Candy
+853|for candy
+854|🍬 Candy
+855|This person <b>feels fine</b>.
+856|Press <b>LB</b>
+857|Tap 🍬
+858|and give them a <b>candy</b>.
+859|✨ The chain of kindness
+860|<b>Look!</b> Now they go and heal others, and whoever gets healed does the same.
+861|🛒 The stall
+862|You're out of candies. <b>Go to the stall</b> 🍬.
+863|🍬 Buy
+864|<b>Buy a candy.</b> You pay with the <b>karma</b> 🪃 you earn by healing.
+865|The car
+866|🚗 Get in the car
+867|Here's your car! Walk up to it and
+868|press <b>Y</b>.
+869|tap <b>Get in</b>.
+870|press <b>Get in</b> or the <b>E</b> key.
+871|🏁 Accelerate
+872|Hold <b>RT</b>.
+873|<b>Hold down</b> the gas pedal.
+874|Hold <b>W</b> or <b>↑</b>.
+875|hold down
+876|↩️ Turn
+877|Use <b>◀ ▶</b> while on the gas
+878|Use <b>A</b> and <b>D</b> while driving
+879|and take a nice corner.
+880|🛑 Brake
+881|Hold <b>LT</b> until you stop.
+882|Hold the <b>brake</b> until you stop.
+883|Hold <b>S</b> or <b>↓</b> until you stop.
+884|First pick up some speed
+885|⛽ You need fuel
+886|The <b>⛽ light is flashing</b>: you're almost empty! Follow the <b>yellow arrow</b> to the pump.
+887|⛽ Fill up
+888|Tap the button and choose <b>how much fuel</b> you want.
+889|😡 No crashes
+890|Hit a car <b>hard</b> and the driver gets angry 😡: <b>−
+891|karma</b> and, in the Challenge, <b>−
+892|points</b>. Small bumps don't count.
+893|💥 A crash!
+894|Ouch, the car is damaged! Take it to the <b>workshop</b> 🔧: follow the arrow. <b>The more broken it is, the more you pay.</b> A hard crash also breaks the headlights 🔦.
+895|🔧 damage
+896|🚪 Get out
+897|Good as new! Tap <b>Exit</b>, then
+898|press <b>Y</b>
+899|tap <b>Get out</b>
+900|The police
+901|for the police
+902|🚫 Never hit people!
+903|In the car you <b>can</b> run people over, but <b>you must never do it</b>: it's the worst mistake in the game.
+904|⏳ What it costs you
+905|Whoever you hit <b>leaves the match</b>, whoever saw it <b>gets sick</b>, and the <b>police</b> come. And while you're running, outbreaks keep burning: <b>you waste a lot of time</b>.
+906|🚸 Go slowly
+907|There are people on the road! Reach the arrow <b>without touching anyone</b>.
+908|😱 <b>That was close!</b> In a match you'd have hit them. Try again, slower.
+909|⭐ One star
+910|Let's pretend it happened: <b>1 star</b>, one police car. If they catch you, you end up in <b>jail</b>. The lights at the edges show where they are. <b>Run!</b>
+911|🌟 Three stars
+912|Every other mistake is <b>one more star and one more police car</b>. Keep running!
+913|🎨 The body shop
+914|You lose them by staying <b>300 m</b> away for 10 seconds, or like this: go to the <b>body shop</b> and change color.
+915|🚧 Four stars
+916|They don't recognize you anymore! Now <b>exit</b>: I'll show you real trouble.
+917|<b>Roadblock!</b> <b>Spike strips</b> puncture your tires: don't drive over them, <b>go around</b>.
+918|💥 <b>Flat tires!</b> In a match you'd have to go to the mechanic 🔧. Try again, passing on the side.
+919|🚧 spikes at
+920|🚗 keep going down the road
+921|🚁 Five stars!
+922|Here comes the <b>helicopter</b>: it sees you from above, and running far isn't enough. Hide <b>under a roof</b>: follow the arrow to the <b>gas station</b>.
+923|🫥 Don't move!
+924|Stay <b>under the roof</b> until the count reaches zero. In a match it's <b>15 seconds</b>, and it doesn't count if you go in with the <b>light on you</b>: shake it off first, or put a building in between!
+925|😎 You lost them all!
+926|See how long it takes? Every minute on the run is a minute when outbreaks grow. <b>Drive slowly near people: that's how you win.</b>
+927|Outbreaks
+928|for outbreaks
+929|🔥 An outbreak!
+930|A district got sick: here it is, with the <b>meters</b> to go.
+931|Press <b>RB</b> to select it.
+932|<b>Tap it</b> to select it.
+933|➡️ Follow the arrow
+934|The <b>arrow on the ground</b> takes you there. Its color matches the trouble: 🔵 = loneliness. <b>Go!</b>
+935|🩹 Heal everyone
+936|You're here! <b>Heal all the sick people</b>: the ring on the ground shows the nearest one.
+937|😷 left to heal:
+938|🌈 Outbreak cleared!
+939|The colors are back. In a match you have a <b>time limit</b> ⏱️: more color, more stars.<br>⭐ 50% · ⭐⭐ 70% · ⭐⭐⭐ 90%
+940|The Milanopolis map
+941|for the map
+942|🗺️ Open the map
+943|Milanopolis is <b>big</b>, and here many outbreaks happen at once. The map also shows <b>Antony</b> 🥤 and <b>Leo</b> 😠; teammates riding with you are a <b>sliced token</b>.
+944|Press the <b>left stick</b>.
+945|Tap <b>Map</b>.
+946|Tap <b>Map</b> or press <b>M</b>.
+947|🎯 Follow someone
+948|Choose a character with <b>◀ ▶</b>.
+949|Tap a character's name.
+950|A special arrow and the <b>compass</b> take you to them: teammates, opponents and even <b>Antony</b> 🥤. In a match, tapping a <b>teammate</b> also lets you give them <b>orders</b>, wherever they are.
+951|🔥 Choose where to go
+952|Switch between outbreaks with <b>LB</b> and <b>RB</b>.
+953|Tap an outbreak.
+954|The far ones are worth more: <b>×2</b> and <b>×3</b>!
+955|🎯 Go here
+956|You can see how many sick people there are and how far it is.
+957|Press <b>A</b>.
+958|Tap <b>Go here</b>.
+959|➡️ Your arrow
+960|The arrow for the outbreak you chose is <b>the biggest one</b>. <b>Follow it</b> for a bit.
+961|💙 Heal someone
+962|Whoever you heal gets a <b>heart in your team's color</b>: 💙 you, ❤️ the others. If <b>both teams</b> heal them, the heart splits and each gets its own points. <b>Try it!</b>
+963|Shortly after, in
+964|🚕 A tip
+965|For far outbreaks use the <b>car, kick scooter or taxi</b>. And at your front door choose <b>4 vs 4</b> or <b>8 vs 8</b>!
+966|Team and bonuses
+967|for the team
+968|🤖 Your teammate
+969|Ale is playing with you!
+970|Press the <b>D-pad ⬆️</b>
+971|Tap their name
+972|to give orders.
+973|🚶 Follow me
+974|The ⚡ bar is <b>their stamina</b>: they get tired too. Tell them <b>Follow me</b>.
+975|🔥 Send them to heal
+976|Tap their name again and send them to the <b>outbreak</b>.
+977|📱 Procrastination
+978|With <b>7 cures in a row</b> you win this bonus: nearby opponents get lost in their phones.
+979|Press the <b>D-pad ➡️</b>.
+980|Try it!
+981|💪 Go to Antony
+982|<b>Antony</b> sells protein shakes: one minute of running without getting tired. <b>Follow the arrow</b> to find him.
+983|🛒 Buy the shake
+984|One bottle costs
+985|karma</b>. In a match he only has <b>10 for everyone</b>, opponents included!
+986|Buy it!
+987|⚡ Drink it!
+988|You keep them in your pocket and drink them <b>whenever you want</b>.
+989|Press the <b>D-pad ⬅️</b>.
+990|Try it now!
+992|Out of karma? Your teammates can send you some. Open the <b>phone</b>
+994|and then <b>PayKarma</b>.
+995|Leo and Carlo
+996|for Leo and Carlo
+998|From <b>level 10</b> comes <b>Leo</b>: he makes the people you healed nervous again. <b>Look what he does!</b>
+999|📞 Call Carlo
+1000|Only <b>Carlo</b> can stop him! Open the <b>phone</b>
+1001|and call him.
+1002|😄 Carlo is here
+1003|On his kick scooter! He stops Leo and then cheers everyone up again. <b>Look!</b>
+1004|😇 Good Leo
+1005|Now that Leo is <b>out of action</b> you can give him a second chance. It costs <b>a fortune</b>! Open the <b>phone</b>
+1006|💛 Now he heals
+1007|Dressed in light clothes and calmer: for the rest of the match he <b>heals people for you</b>, and nobody can stop him anymore. <b>Look!</b>
+1008|Well done!
+1009|You completed <b>the whole tutorial</b>. Now the city is yours!
+1010|You completed the tutorial
+1011|Do you want to go to the next chapter?
+1012|▶ Play the level
+1013|🔁 Do it again
+1014|🏠 Go home
+1015|🎯 <b>Level
+1016|: now it gets serious. Let's go!
+1019|Chapter
+1020|Got it ▶
+1021|tap here
+1022|click here
+1024|Donate ↗
+1025|🙂 <b>Almost!</b> For
+1026|you need
+1027|. Try again!
+1028|· off to Milanopolis…
+1029|Skip this step
+1030|(right stick)
+1031|🔔 Ring the bells
+1032|⛲ Turn on the fountain
+1033|🪑 Invite two people to sit down
+1034|⏳ Wait another
+1035|seconds.
+1036|🪑 <b>You invited two people to sit together.</b> Let's see if they become friends…
+1037|🔔 <b>Ding dong!</b> The whole town stops and looks up at the bell tower.
+1038|⛲ <b>The fountain is flowing!</b> Whoever walks by stops for a moment and cheers up.
+1039|🪑 There's nobody around to invite.
+1040|🪑 There was only one person to invite: being alone on a bench isn't enough.
+1043|💛 <b>They became friends!</b> The loneliness vanished on that bench: now they're two kindness carriers.
+1044|📻 Radio on
+1046|📻 <b>Music!</b> Whoever passes near your car cheers up… except the touchy ones.

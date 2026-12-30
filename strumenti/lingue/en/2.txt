@@ -1,0 +1,968 @@
+1052|the square
+1053|the park
+1054|the district
+1055|in the square
+1056|in the park
+1057|in
+1058|the seafront
+1059|on the seafront
+1060|the north district
+1061|the north-west district
+1062|the center-east district
+1063|the south-east district
+1064|the south district
+1065|the south-west district
+1066|the center-west district
+1067|Level
+1068|square and 2 districts
+1069|square and
+1070|districts
+1071|· the whole town
+1072|🗺️ The city is yours!
+1073|% · them
+1074|· victory +30 karma
+1075|🌈 All in color!
+1076|cleared!
+1077|not cleared
+1078|The city is in color at
+1080|%: you need at least 50%
+1081|🌈 <b>Outbreak cleared!</b>
+1082|got its colors back. +20 karma
+1083|💥 <b>The Grey took
+1084|: time's up
+1086|you're here! help whoever you find
+1087|new outbreaks: look at the numbers
+1088|A new outbreak
+1089|🌈 No outbreaks: the town is doing fine!
+1091|🔧 <b>The car is in bad shape</b> (
+1092|% damage): follow the wrench 🔧 on the compass to the <b>mechanic</b>.
+1094|⛽ <b>Low fuel.</b> The nearest gas station is flashing on the compass: you decide whether to go.
+1098|😗 You whistle... but there's no taxi around. Look for a yellow one 🚕 on the street.
+1099|🚕 <b>The taxi saw you!</b> It's pulling over and will wait 30 seconds: walk up to it, and when the <b>TAXI button turns yellow</b> press <b>Get in</b>.
+1100|🚕 Off we go! Destination
+1101|. The taxi stops at traffic lights like everyone else.
+1102|⚡ Fast ride
+1103|ON
+1104|the driver speeds and overtakes · tap to go back to normal
+1105|you pay double: faster and with overtaking
+1107|outbreak!
+1108|you're here
+1109|free 🎁
+1110|🚕 Where to?
+1111|The first ride is on the town 🎁 · Careful: the taxi queues and stops at traffic lights, the outbreak won't wait!
+1112|You have 🪃
+1113|karma · the taxi queues and stops at traffic lights: you might arrive late!
+1114|⚡ <b>Fast ride!</b> Hold tight: the driver speeds and overtakes whenever possible.
+1120|. Enjoy the tour of the town.
+1121|🚕 To
+1122|🚕 <b>Arrived
+1123|!</b> Thanks for riding.
+1124|The outbreak is right here: get to work! 💪
+1125|😗 Whistle
+1126|Coming… ✖ cancel
+1127|Let me out
+1128|Pulling over…
+1129|🚕 Call canceled.
+1130|🚕 The driver pulls over as soon as possible… (the ride is already paid)
+1131|😮‍💨 You're out of stamina: no sprinting for now.
+1132|You're next to them: choose what to do 👉 🍬 😄 👂 🌬️ 🗣️
+1140|🚗 Free Roam<small>no Grey, no timer, unlimited karma and fuel: go wherever you like</small>
+1141|🎯 Level
+1142|☕ Welcome back! The break did you good: your stamina got longer.
+1143|⚡ For <b>1 minute in a match</b> your stamina comes back <b>twice as fast</b>.
+1144|🍬 +1 candy
+1145|💪 1 protein shake
+1146|🎖️ <b>Your level bonus:</b>
+1147|🛁 The relax effect is over.
+1148|😮‍💨 <b>Out of breath!</b> For a while you can only walk. Pacing yourself is a strategy.
+1149|🧭 <b>You're back in the city.</b>
+1150|You're off the map<small>Go back to the city, or we'll bring you back</small>
+1151|You're
+1152|in Milanopolis
+1153|the town
+1154|the countryside
+1155|in town
+1156|in the countryside
+1157|📱 Full screen on iPhone<small>iPhone browsers don't allow web pages to go full screen: add the game to your Home Screen like an app (free, 10 seconds).</small>
+1158|Tap <b>Share</b>
+1159|(next to the address, at the bottom or top; if you don't see it tap <b>⋯</b> first)
+1160|Choose <b>Add to Home Screen</b> ➕
+1161|Tap <b>Add</b>, then open <b>Karmapolis</b> from its icon: you'll play full screen, without browser bars
+1162|Got it
+1163|📱 Full screen isn't allowed here: turn your phone to <b>landscape</b>, the game adapts by itself.
+1170|🌦️ CARDS RESHUFFLED!
+1171|🌩️ <b>Dark clouds coming…</b> It's about to rain: the city gets gloomy and the roads slippery.
+1172|🌧️ <b>It's raining!</b> For 30 seconds everyone is sad and kindness doesn't spread. When driving: brake early and watch the puddles 💦
+1173|🌧️ It's raining!<small>For 30 seconds kindness doesn't spread · when driving, brake early</small>
+1174|🌦️ <b>The rain stopped…</b> and it reshuffled the cards!
+1175|is now
+1176|. Change cure!
+1177|🌦️ <b>The rain stopped.</b> The sun is back, and so is the good mood.
+1178|🚧 You can't turn back at the toll gate
+1179|🛣️ Toll gate: <b>−5 karma</b>
+1180|No entry</b><small>This is an exit: turn back
+1181|This is an entrance: continue to the next exit
+1182|This is an exit: enter from the toll gate next to it
+1183|🚧 Turn back!<small>Milanopolis ends here</small>
+1184|No name
+1185|· level
+1186|I can't create the code: check your internet and try again.
+1187|The code has 8 characters, like 7F4K-92QX.
+1188|This code doesn't work: it's expired, already used or mistyped.
+1189|The server is busy: try again shortly, the code stays valid.
+1190|This save can't be read.
+1191|I can't connect: check your internet and try again.
+1193|This file isn't a Karmapolis save.
+1195|📤 Take it to another device
+1196|Open the link there, or type this code:
+1197|📨 Send the link
+1198|Valid for <b>24 hours</b> and <b>only once</b>. It's a copy: from then on the two devices go their separate ways.
+1199|⏳ Preparing the code…
+1200|◀ Back
+1201|📥 Bring your character here
+1202|On the other device: 📱 phone → ⚙️ Options → <b>Your character elsewhere</b>.
+1204|⏳ Searching…
+1205|Load
+1206|🎉 Found it!
+1207|It becomes an extra card:
+1208|stays in the deck.
+1209|There's already
+1210|here. If you continue, it gets replaced.
+1211|⬇️ Download a copy first
+1212|✔️ Play with this one
+1213|Cancel
+1214|🎉 Welcome back!
+1215|Reopening the game with your character…
+1216|💾 Your character elsewhere
+1217|Character, levels, karma, homes, car and pets: everything.
+1218|📤 From here to another device
+1219|📥 From another device to here
+1220|⬇️ Download a copy
+1221|📂 Open a copy
+1222|Close
+1224|My Karmapolis character
+1225|✔️ Link copied: open it there
+1226|Copy the link:
+1227|💾 I already have a character
+1230|👆 Tick the two boxes first
+1231|I'm <b>at least 14 years old</b> and I know that by signing in <b>I join the Uno Come Voi blog</b> and my characters are saved online
+1232|I've read the <b>privacy policy</b> of the blog and of the game
+1233|🔏 The blog's
+1234|🎮 The game's
+1235|The server isn't responding: try again shortly.
+1236|You already have 8 cards: remove one to make room for your current character.
+1237|I can't save your current character: try again shortly.
+1238|This card no longer exists.
+1239|Something went wrong: try again shortly.
+1243|Temporary
+1244|IDENTITY CARD
+1245|Name
+1246|· Good citizen</b><i>Residence
+1247|Everywhere
+1248|Only here
+1249|Uno come Voi<small>✔ REAL CITIZEN</small>
+1251|&lt;&lt;SPREAD&lt;THE&lt;GOOD&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
+1252|min ago
+1253|hours
+1254|ago
+1256|<u>Continue with </u>Google
+1258|<u>With my </u>email
+1259|Get your card! 🪪
+1260|Your character follows you on <b>every phone and PC</b>, and you never lose it again.
+1261|Later
+1262|The newsletter is separate: you don't subscribe here. You can always find the card on your home PC.
+1263|Welcome back! 👋
+1264|Sign in and find your character again.
+1265|🔢 I have a code or a copy
+1266|Back
+1267|What the game saves 🔏
+1268|<b>Your account</b> is the Uno Come Voi blog one: your name and email stay with the blog. The game doesn't receive them and never sees your password.
+1269|<b>Your characters</b>: name, look, home and progress, on a Cloudflare server, so you find them on every device.
+1270|<b>For as long as you want</b>: in "Your card" the "Delete everything" button removes them from the server right away. The blog account is deleted from the blog.
+1271|<b>Online</b> players' devices connect to each other: to do so they exchange internet addresses. With voice chat on, your team can hear you.
+1272|<b>Newsletter</b>: only if you subscribe, separately.
+1273|🎮 Game privacy policy
+1274|🔏 Blog privacy policy
+1275|I'll wait here ⏳
+1276|Sign in from the window that just opened: when you're done, the card gets stamped by itself.
+1277|↗️ Reopen the window
+1278|Never mind
+1279|Stamping your card… ✍️
+1280|Just a moment.
+1281|Almost done
+1282|↻ Try again
+1283|Welcome to the city! 🎉
+1284|From now on the game saves by itself. Sign in from any device and you're you again.
+1285|🍬 <b>Welcome gift:</b> one extra candy in your next match.
+1286|▶ Let's play!
+1287|Card stamped! 🎉
+1288|The game saves by itself. Sign in from any device and you're you again.
+1289|✔ You're using this one
+1290|▶ Play with this one
+1291|saved
+1292|not saved yet
+1293|Sure? It's deleted forever
+1294|· <u>Remove</u>
+1295|I kept both of them 🪪🪪
+1296|Your cards 🪪
+1297|⏳ Saving and switching character…
+1298|This card was also played elsewhere: now there are two. Choose which one to continue with.
+1299|Each card is a character. Tap the one you want to play with.
+1300|Sure? Tap again
+1301|New character
+1302|starts from scratch
+1303|Who will you be?
+1304|Welcome back! 🎉
+1305|Reopening the game with this character…
+1306|New card! ✨
+1307|Preparing the house for your new character…
+1308|Your card 🪪
+1309|The game saves by itself.<br>Last save:
+1310|▶ Back to the game
+1311|🪪 My cards
+1312|Sign out here
+1313|Delete everything
+1314|ℹ️ What the game saves and privacy
+1315|Finish the match first, or go home.
+1316|🪪 Cards deleted from the server. The character stays on this device.
+1317|🪪 Your card
+1318|The game saves by itself.<br>Last:
+1319|It's temporary: it only lives here.
+1320|Open
+1321|Make it real
+1327|❤ Tap to donate
+1331|NEWS
+1332|new version!
+1333|UPDATES
+1334|read here
+1335|SOON
+1336|team play
+1338|📌 NOTICEBOARD
+1339|tap to read
+1340|WELCOME
+1341|📰 Game news
+1342|📰 News
+1343|Karmapolis is in testing (beta): something new arrives every day. You'll always find all the updates here.
+1344|Coming soon: bot players for team matches, then multiplayer with friends.
+1345|📖 The blog
+1346|and 📺 the
+1347|YouTube channel
+1348|🛠️ Game updates
+1349|All previous versions
+1350|✔ Close
+1351|📺 Watch the tutorial
+1352|🏃 Train on the treadmill
+1353|👕 Change clothes
+1354|🪞 Create your character
+1355|🚿 Take a shower
+1356|🛏️ Rest
+1357|☕ Have breakfast
+1358|⛽ Go refuel
+1359|🚪 Go out and play
+1360|🚗 Leave from the garage
+1361|❤️ Do some real good
+1362|📖 Noticeboard: the Game Guide
+1364|Engine
+1365|· drive
+1366|Speed
+1368|Acceleration
+1369|Braking
+1370|Grip
+1371|Toughness
+1373|🔧 You need
+1374|karma<small>you have
+1375|: play a match and come back
+1376|Off to the mechanic…
+1377|🚪 Go back to your home
+1378|🚪 Go out
+1379|🚗 Go out by car
+1380|· the match goes on
+1381|· match paused
+1382|📺 The match, live
+1383|🚪 Close the glass door
+1384|🚪 Open the glass door
+1385|⛽ Fuel
+1386|% · refuel
+1387|🏃 Treadmill (cardio
+1388|· stamina +
+1389|🔧 Get the car repaired
+1390|damage
+1391|🔧 No damage to the car
+1392|🫧 <b>So relaxing!</b> Full stamina.
+1393|🫧 Warm bubbles, elbows on the edge…
+1394|Budget B · 1960s building with a small garden
+1395|Mid-range B · Loft in a former factory
+1396|Luxury B · Penthouse in a Porta Nuovissima tower
+1397|Villa B · Modern villa with pool, sauna and hot tub
+1398|Studio flat with a small garden
+1399|near the Station
+1400|candy pantry and quick nap
+1401|Loft in a former factory
+1402|near the Darsena
+1403|Penthouse in the glass tower
+1404|a stone's throw from the Duomo
+1405|gym, breakfast and a dip in the pool
+1406|Modern villa with pool
+1407|on the edge of the city
+1408|hot tub (full routine) and sauna
+1409|🚪 Leave the house
+1410|🛏️ Rest (quick nap)
+1411|👕 Wardrobe: change clothes
+1412|🪞 Mirror: change your look
+1413|🚗 Courtyard garage: leave by car
+1414|💻 Turn on the PC: the blog
+1415|🚗 To the shed: leave by car
+1416|🛗 Take the elevator and leave
+1417|🛏️ Rest under the stars
+1418|🛗 Down to the garage: leave by car
+1419|🏊 Jump in the pool
+1420|🫧 Hot tub on the terrace
+1421|🚗 Get in the car and leave the garage
+1422|🛁 Hot tub: full routine
+1424|📺 Watch TV
+1425|📚 Recommended books
+1426|🛋️ Sit on the couch
+1427|🪑 Sit down
+1428|🚿 Hot water… wonderful.
+1429|☕ You already had coffee: the next one in
+1430|hours.
+1431|☕ Coffee and a croissant, nice and slow…
+1432|🧍 Stand up
+1433|🛋️ Comfy! Move or press <b>Stand up</b> to get up.
+1434|🥤 <b>Ahh, refreshing!</b> A bit more stamina.
+1435|🛁 Get out of the tub
+1436|(move · 🎮 B · Esc)
+1437|🏊 <b>What a swim!</b>
+1438|🏊 Cool water in your own garden…
+1439|🏊 Cool water on the terrace, the city down below…
+1440|🛁 You did your routine recently: it's back in
+1441|minutes of play.
+1442|🛁 <b>Full routine in one go!</b> When you leave you get the bonus for <b>3 minutes</b>: 🚿✅ ☕✅ 🛏️✅
+1443|🛁 Warm bubbles, muscles melting…
+1444|🧖 Heat, wood, slow breathing…
+1445|🧖 <b>Sauna done!</b>
+1446|Go to:
+1447|🏘️ Go to your Borgo Karma home
+1448|🚶 Go out to the street
+1449|🚗 Go to the garage
+1450|and leave by car
+1451|🚗 You're in the garage: walk up to the car to leave.
+1452|🚪 Where to?
+1453|%</b> from the workshop's fuel can · −
+1454|🔧 Repair the car (
+1455|% damage) · half price
+1456|🔧 The car is fine
+1457|✨ Good as new!<small>Repaired in the loft workshop · −
+1458|🔧 Loft workshop
+1459|🔧 Your garage
+1460|Fuel like in the garage · repairs at half price · you have 🪃
+1461|LIVE · MILANOPOLIS
+1462|US
+1463|THEM
+1464|you and your team against the Grey
+1465|📺 <b>Live:</b>
+1466|· THEM
+1467|. Outside, the match goes on!
+1468|🍬 <b>Pantry:</b> candies at maximum!
+1469|the match <b>goes on</b>: you can watch it live on TV.
+1470|Rest on the bed, then leave through the door.
+1471|🛏️ <b>Power nap!</b>
+1472|🛏️ <b>What a good rest!</b>
+1473|Your stamina is back to full length.
+1474|🚪 You left the house.
+1475|Hurry, the match went on!
+1476|Have fun!
+1477|🚗 Out of the garage, by car.
+1478|The match went on!
+1479|Back to the match!
+1480|🚗 You're on the road: you drive!
+1481|🚗 The door goes up: the car drives itself out to the street…
+1482|🚗 The door goes up: take the driveway and you're on the road.
+1483|🚗 Car in the garage. You're home:
+1484|the match goes on,
+1485|enter through the door on the left.
+1486|🚪 Enter the house
+1487|🔑 Buy the house
+1488|(free: developer)
+1489|🔑 <b>It's yours!</b>
+1490|. With 🏠 "Go home" you can come here, and you'll find it on the compass with the 🏠.
+1491|It's your house ·
+1492|🏠 Homes in Milanopolis
+1493|✅ it's yours
+1495|📍 Marked
+1496|📍 Compass
+1497|You buy them with karma, no minimum level. Walk up to the house: a bubble appears. With 📍 the house shows on the compass in Milanopolis.
+1498|🏠 <b>Home:</b> move like in town (stick, arrows or click). Walk up to objects and press the button that appears (or <b>E</b>): 📺 TV tutorial · 💻 PC with the blog · 🏃 treadmill · 👕 wardrobe · 🚿 shower · ☕ breakfast · 🛏️ bed (☀️ do all three before leaving: bonus at the start of the match) · ⛽ garage (walk up to the car to see its name and specs) · 🚪 door = go out and play.
+1499|Go back to the match or stay home
+1500|🚪 <b>The match
+1501|goes on
+1502|is paused
+1503|▶ Back to the match
+1504|🏠 Stay home
+1505|Leave the match: the others keep playing
+1506|Leave the match
+1507|🏠 <b>Staying home.</b> You left the match: whenever you want to play another one, use the door.
+1508|⛽ You don't have enough fuel to go by car: you're going back to the match by train.
+1509|🏠 <b>You're home!</b> Look around the rooms: every object does something. When you're ready, go out through the <b>door</b> to play.
+1510|🏠 <b>Home again.</b>
+1511|Rest, train or fill up the tank.
+1512|The match goes on
+1513|The match is paused
+1514|: from the door you can <b>go back to the match</b> or <b>stay home</b>.
+1515|🚗 <b>Leaving by car</b> from the north parking lot. Watch your fuel: ⛽
+1516|🚪 You pick up where you left off. Go!
+1517|🚪 <b>Let's play!</b> The Grey is already rising somewhere: check the compass at the top.
+1518|Yes, to my Milanopolis home (
+1519|🏡 To my Borgo Karma home
+1520|🏠 Yes, take me home
+1521|The match is paused: you pick it up when you leave the house.
+1522|The training ends here.
+1523|The match goes on without you: you go back when you leave the house.
+1524|The Grey 🩶
+1525|The Grey takes the colors away from the town: you give them back.
+1526|The right cure
+1527|😄 nervous · 👂 lonely · 🌬️ anxious · 🗣️ gossips
+1528|Kindness is contagious ✨
+1529|🍬 for those feeling fine: they become kindness carriers.
+1530|The outbreak ⏱
+1531|Hear the bells? Check the compass and run there.
+1532|Help and dangers
+1533|🍬 candies at the stalls · 😗 whistle for a taxi · watch out for traffic
+1534|Stamina and home ⚡
+1535|Running is tiring: at home you rest and train.
+1536|<b>The Grey</b> is an invisible sadness roaming the town. Wherever it goes, colors vanish and people become <b>nervous, lonely, anxious or gossipy</b>.<br>Your job is to <b>bring the color back</b>: go to the grey people and help them. When time runs out you win if at least <b>half the town</b> is in color: ⭐ 50% · ⭐⭐ 70% · ⭐⭐⭐ 90%.
+1537|Every bad mood has <b>its own cure</b>. Look at the color above the head of whoever is feeling bad:<br>🔴 <b>Nervousness</b> → 😄 a joke · 🔵 <b>Loneliness</b> → 👂 listening · 🟣 <b>Anxiety</b> → 🌬️ breathing together · 🟢 <b>Gossip</b> → 🗣️ the truth.<br>The right cure is <b>worth more</b>; the wrong one helps little and wastes a charge. Each cure has few charges, which <b>come back by themselves</b> over time: use them well.
+1538|With the right cure the person <b>is healed</b>, but <b>only them</b>.<br>To start the contagion of kindness you need the <b>🍬 candy</b>: give it to someone <b>already feeling fine</b> (just healed or never grey) and they become a <b>kindness carrier ✨</b>, who walks around town healing whoever they meet. Whoever they heal does the same: it's a chain.<br>Candies are few: give them to people <b>in the middle of a crowd</b> (square, intersections, stalls).
+1539|Every now and then the Grey rises strongly in one spot: that's an <b>outbreak</b>. The <b>bells</b> ring and a message appears in the center.<br>The <b>compass</b> at the top tells you where to go and how much time is left. Get there before it expires and heal the people around, or the whole district turns grey. When the music gets <b>tense</b>, time is running out.
+1540|🍬 <b>Candies</b> are rare and precious: you buy them at the <b>stalls</b> with karma. They don't heal: they turn someone already feeling fine into a kindness carrier.<br>😗 <b>Whistle for a taxi</b> to get far; kick scooters and your car get you there faster (the car uses fuel).<br>⚠️ If you speed or hit someone the <b>police</b> come: a karma fine or jail. Don't go slowly on a scooter or kick scooter: if an officer reaches you they use the <b>taser ⚡</b> and you end up on the ground. And watch the traffic!<br>🧭 If you leave the map you have <b>10 seconds</b> to come back, then you return to the city automatically.<br>😠 From level 10 comes <b>Leo</b>, who makes the people you healed nervous again: call <b>😄 Carlo</b> from the 📱 phone (60 karma, once per match).
+1541|Running uses up the <b>green bar ⚡</b> (stamina): when it's empty you go slowly. When you're not running it recharges.<br>The longer you play without breaks, the <b>shorter</b> the bar gets, and if you get <b>run over</b> you lose a chunk of it 🩹: go home and <b>rest on the bed</b> to recover it. The <b>treadmill</b> trains you and makes it longer forever.<br>💪 <b>Antony</b>, in the alleys, sells protein shakes: a minute of running without getting tired. He only has <b>10 per match for everyone</b>, friends and opponents: whoever has more karma can take them all, but then teammates get none either.
+1543|🔴 OUTBREAK!
+1545|Teo's channel: Giù il Cappello and all the videos
+1546|Press "Open the channel" · once a day: 🍬 +1
+1547|▶️ <b>Thanks for visiting the channel!</b> You'll have an extra candy next time you go out. 🍬
+1548|📺 Tutorial finished! Whenever you like, go out through the door to play.
+1549|Personal growth,
+1550|from one like you.
+1551|📺 The TV
+1552|Here you start the <b>training</b> in town: you learn to heal people, drive and handle the police. You can do it again whenever you like.
+1553|👕 The wardrobe
+1554|Here you change <b>clothes</b> and hat. With the <b>mirror</b> 🪞 next to it you change face, body and <b>name</b>.
+1555|📱 The phone
+1556|👉 Here it is, the arrow shows you.
+1557|<br>The <b>📱</b> button
+1558|(gamepad: <b>View</b>)
+1559|(keyboard: <b>P</b>)
+1560|opens levels, friends, clan and options, <b>even during a match</b>.
+1561|🚗 The garage
+1562|Here you get <b>fuel</b>, repair the car and, at the <b>workbench</b>, fit the parts you unlock by leveling up.
+1563|🚪 The door
+1564|Choose the <b>mode</b> and go! Want to know everything? Check the <b>📖 Guide</b> on the noticeboard.
+1565|Healing people
+1566|What game is this? A heal-'em-up! 💛
+1567|It's not a shooter: here <b>whoever makes others feel better wins</b>.
+1568|Look at the icon above their head
+1569|💢 <b>nervous</b> → 😄 a joke<br>💧 <b>lonely</b> → 👂 listen, standing still<br>❗ <b>anxious</b> → 🌬️ breathe together<br>💬 <b>gossip</b> → 🗣️ tell them the truth
+1570|Two icons, two cures
+1571|Stubborn people need more cures: you have to do them all.
+1572|The chain of kindness
+1573|Give a 🍬 <b>candy</b> to someone feeling fine: they go and heal others, and whoever gets healed does the same.
+1574|The Grey and outbreaks
+1575|What is the Grey
+1576|It takes the colors away from the city and makes people sick. Sick people spread it, healed people stop it.
+1577|They're the spots where the Grey is strongest: you can see them from afar, with a <b>number</b> and a <b>countdown</b>. If it runs out, the Grey expands.
+1578|Finding them
+1579|Follow the <b>compass</b> at the top and the <b>arrow</b> on the ground, or open the <b>🗺️ map</b> and tap one.
+1580|Stars
+1581|What counts is the color when time runs out: ⭐
+1582|Controls
+1583|🎮 Gamepad
+1584|Left stick: move · right: turn the view · <b>A</b>: action<br><b>X</b> 😄 · <b>Y</b> 👂 · <b>B</b> 🌬️ · <b>RB</b> 🗣️ · <b>LB</b> 🍬<br>In the car: <b>RT</b> gas, <b>LT</b> brake and reverse · <b>View</b>: phone
+1585|👆 Touch screen
+1586|On the left the <b>stick</b>: push it all the way to run. Drag on the right to turn the view, use two fingers to zoom.<br>Near a person the bubble with the <b>cures</b> opens.
+1587|🚗 In the car
+1588|<b>◀ ▶</b> to steer, <b>Gas</b> and <b>Brake</b> on the right. Hold the brake while stopped: <b>reverse</b>. Double tap: <b>handbrake</b>.
+1589|⌨️ Keyboard
+1590|<b>W A S D</b>: move and drive · <b>E</b>: get in and out<br><b>1</b>…<b>4</b>: cures · <b>C</b>: candy · <b>P</b>: phone · <b>G</b>: gesture
+1591|Stamina and routine
+1592|Stamina
+1593|The ⚡ bar goes down when you run and comes back when you stop. The <b>treadmill</b> at home makes it longer little by little.
+1594|The morning routine
+1595|Before going out: 🚿 <b>shower</b>, ☕ <b>breakfast</b>, 🛏️ <b>bed</b>. Each helps you for the first minute of the match, all three for two minutes.
+1596|Antony's protein shakes 💪
+1597|They cost
+1598|karma</b> and let you run without getting tired. There are 10 per match for everyone, opponents included.
+1599|If you get run over 🩹
+1600|You lose a chunk of stamina: it comes back by resting in bed.
+1601|Game modes
+1602|🤝 Co-op
+1603|You and your team against the Grey: color the city before time runs out.
+1604|⚔️ Challenge
+1605|Blue against Red, 4 vs 4 or 8 vs 8. Every cleared outbreak is worth
+1606|points</b>, split by how much each team healed, plus one for whoever gives the last cure.
+1607|🗺️ All Grey
+1608|The city starts all grey. The district you free takes your color, but the Grey tries again: <b>defend it</b>. Whoever covers more map wins.
+1609|🌍 Free Roam
+1610|No timer and no score: explore the city and get to know it.
+1611|Karma
+1612|How to earn it
+1613|By healing people, clearing outbreaks and winning matches.
+1614|What it's for
+1615|🍬 candies (
+1616|), 💪 protein shakes, ⛽ fuel, 🔧 repairs, 🚕 rides, 🏠 homes.
+1617|How you lose it
+1618|A heavy crash costs you
+1619|karma</b>, and in the Challenge also <b>
+1620|points</b>.
+1621|A teammate has none? Send them some from the phone.
+1622|Cars and vehicles
+1623|Traffic follows the clock
+1624|<b>Noon</b> is rush hour and the streets are full. Early morning and evening have fewer cars, at <b>night</b> the streets are almost empty.
+1625|Your car
+1626|It uses <b>fuel</b> and gets damaged when you crash: the more broken it is, the more you pay the <b>mechanic</b> 🔧. Up to 3 teammates can ride with you.
+1627|🔦 Lights can break
+1628|A hard crash turns them off: <b>headlights</b> in front, <b>taillights</b> behind. At night you can barely see the road, and online friends see your lights off too. The <b>mechanic</b> 🔧 fixes them.
+1629|The workbench
+1630|In the garage choose <b>engine</b> and <b>drive</b>: you unlock them by leveling up.
+1631|🛴 🛵 Rentals
+1632|Kick scooter:
+1633|karma. Scooter:
+1634|karma, from level
+1635|🚕 🚋 ⛵ Getting a ride
+1636|You call a <b>taxi</b> by whistling. In Milanopolis there's also the <b>tram</b> (
+1637|karma) and the <b>boat</b> (
+1638|The golden rule
+1639|<b>Never run people over.</b> Whoever you hit leaves the match, whoever sees it gets sick, and the police come. It goes for <b>motorcyclists</b> too: if you hit them hard they fall, and it's a star.
+1640|Wanted stars
+1641|Every other mistake is one more star and one more police car. At four there are <b>roadblocks</b>, at five the <b>helicopter</b>.
+1642|How to lose them
+1643|Get away and stay far for a while, or go to the <b>body shop</b> 🎨 and change color. You lose the <b>helicopter</b> if it can't see you for 15 seconds.
+1644|If they catch you
+1645|You pay the <b>fine</b> or go to <b>jail</b>: in a team you stay there
+1646|seconds, alone you lose the level.
+1647|⛓️ Life sentence
+1648|With <b>five stars</b> you stay in jail <b>until the match ends</b>. You only get out if your teammates pay the bail:
+1649|karma</b>, even a bit each. To help a friend tap the button at the top, or open <b>PayKarma</b> on the phone.
+1650|How much the fine costs
+1651|It depends on the stars:
+1652|The taser ⚡
+1653|On foot, or going slowly on a scooter or kick scooter, the officer can put you on the ground.
+1654|How to get there
+1655|With the <b>passport</b> 🛂: you need 12 ⭐ earned in Borgo Karma.
+1656|The ring road
+1657|It goes around the city: fast, but at each <b>toll gate</b> you pay 5 karma. Enter from the right side: watch the no-entry signs.
+1658|The districts
+1659|Outbreaks rise all over the city, often far away: better take the car. A cleared district doesn't light up again.
+1660|Off the map
+1661|You have <b>10 seconds</b> to come back, then you return to the city automatically. It works in Borgo Karma too.
+1662|Your homes
+1663|🏠 Invite your friends
+1664|Phone 📱 → <b>Friends</b> → <b>Invite friends to your home</b>: send the link or the code, or tap Invite next to an online friend. Visitors can look around, talk and <b>pet your animals</b>. Only you can touch furniture, clothes and karma.
+1665|The rooms
+1666|🛏️ bed for stamina · 📺 TV for training · 💻 PC and 📚 bookshelf for the blog, with a free candy every day · 👕 wardrobe and 🪞 mirror to change face, clothes, glasses and earrings: <b>you see it on you right away</b>, and on T-shirts you can <b>write whatever you want</b> · ❤️ pictures to donate to four real charities.
+1667|☕ The Monday Morning Coffee
+1668|It's the blog's newsletter (in Italian): subscribe from the <b>kitchen</b> and every week you'll find a different <b>gift</b> on the table.
+1669|The homes in Milanopolis
+1670|You buy them with karma. Studio 🍬 pantry · loft 🔧 workshop · penthouse 🏃 gym and ☕ breakfast · villa 🛁 hot tub and 🧖 sauna.
+1671|🪪 The identity card
+1672|You make it real from your home PC: the character follows you on every phone and PC. It's the <b>Uno Come Voi</b> blog account, so first read the policy and tick two boxes. "Delete everything" removes your saves from the server.
+1673|During a match
+1674|You go back to rest and catch your breath, but <b>time keeps running</b>.
+1675|🐈 🐕 Pets
+1676|The cat arrives at level 7, the dog at 12. You can cuddle them!
+1677|Friends, clan and voice
+1678|🔌 If the connection drops
+1679|The game retries by itself and a bot keeps your place. If the one who created the match drops, the <b>lead</b> 👑 passes to someone else and you keep playing. Players in the match can tap <b>📨 Call back</b>. Whoever leaves on purpose isn't called back.
+1680|🌍 Find players
+1681|Front door → choose the mode → <b>Find players</b>: the game looks for other people and puts you in the same room, no codes. In <b>Free Roam</b> the room opens with <b>With others</b>. It starts by itself <b>30 seconds</b> after the first arrival. It works in every mode.
+1682|Playing with friends
+1683|In the <b>waiting room</b> invite them with the 4-digit code or the link: the room fills up, and <b>bots</b> take the empty spots. There's <b>only one world</b>: traffic, passers-by, leaves, pigeons and the ball are the same for everyone.
+1684|🛡️ The clan
+1685|You found it from the phone: name, tag and logo. Up to 8 friends.
+1686|🎙️ Voice
+1687|In online matches the 🔇 button appears at the bottom right: one tap turns the microphone on or off, and only your team hears you (opponents don't). In the <b>waiting room</b> everyone hears everyone: try it there before starting. While you speak the button pulses: <b>green</b> your voice gets through, <b>orange</b> nobody hears you. Whoever is speaking has a <b>speaker</b> next to their name. On PC it's <b>N</b>, on gamepad <b>R3</b>. The 🎙️ <b>Team</b> button is for giving orders to bots (<b>V</b> on PC, <b>X</b> on gamepad).
+1688|Giving orders to bots
+1689|Tap their name on the 🗺️ map and choose what they should do.
+1690|Levels and rewards
+1691|How to level up
+1692|Every match gives <b>experience points</b>, even if you lose, as long as you healed someone. Levels never end.
+1693|🚗 In the car together
+1694|Online, walk up to a teammate's stopped car and tap <b>Ride with…</b>: you travel as a passenger, only the owner drives. It also works for a taxi a teammate just took. To get out: <b>Let me out</b>.
+1695|Sign in with <b>Google</b> or your <b>email</b> (it's the same account as the blog) and the game saves by itself: you find your character on every phone and PC. Get it whenever you like from your <b>home PC</b> or from 📱 phone → ⚙️ Options.
+1696|🪪🪪 More cards
+1697|You can have up to <b>8 characters</b>, one per card: open <b>My cards</b> and tap the one you want to play with, on any device. The previous one is saved automatically.
+1698|💾 Switching devices without an account
+1699|📱 phone → ⚙️ Options → <b>Your character elsewhere</b>. You get a code or a link: open it on the other phone or PC and find everything. Valid for 24 hours and only once. You can also download a copy.
+1700|What you unlock
+1702|Graphics and smoothness
+1703|The game chooses it
+1704|At the start it checks your device, then measures how smoothly it runs. If needed it changes the details, but only <b>once the match is over</b>.
+1705|The 4 levels
+1706|What you need to play
+1707|🤖 Android with at least 8 GB of RAM<br>🍎 a recent iPhone<br>💻 PC with Chrome or Edge
+1708|Want to choose it yourself?
+1709|Phone 📱 → ⚙️ Options → 🎨 Graphics. At every level, outbreaks, people to heal and police look the same.
+1710|He arrives from <b>level 10</b> and makes the people you healed nervous again.
+1712|He's the only one who can stop him. You call him from the phone:
+1713|karma</b>, once per match.
+1714|When Leo is out of action you can give him a second chance: it costs a lot, but from then on he heals people <b>for you</b>.
+1715|The Karmapolis Guide
+1716|◀ Chapters
+1717|📖 The Karmapolis Guide
+1719|<i>📰</i>Game news
+1720|👆 Show me how
+1721|Tap the <b>📱 phone</b>.
+1722|These are the <b>apps</b>: levels, progress, friends, clan, ranking, options and help. Each opens with a tap.
+1723|Open the <b>📱 phone</b>.
+1724|Tap <b>🎖️ Progress</b>.
+1725|This bar fills up with the <b>experience points</b> from every match. Full = <b>new level</b> and something to unlock: at 7 a <b>cat</b> at home, at 12 a <b>dog</b>.
+1726|Further down there's the <b>🛂 passport</b>: the stars of each city open the next one.
+1727|Tap <b>🛡️ Clan</b>.
+1728|Type your clan's <b>name</b> (at least 3 letters).
+1729|On gamepad: press <b>🎲</b> for a random name and tag (you can change them with the keyboard anytime).
+1730|Now the <b>tag</b>: 2 to 4 letters. It will appear above your head.
+1731|Choose the logo's <b>shape</b>: shield, circle, hexagon or star. Below are the <b>two colors</b>.
+1732|And the <b>symbol</b>: tap the one that represents you.
+1733|All set: tap <b>🛡️ Found the clan</b>!
+1734|From here you <b>invite friends</b> who are online (green dot), up to 8. The founder 👑 can change the logo and remove members.
+1735|Tap <b>👥 Friends</b>.
+1736|With <b>Create a match</b> you get a 4-digit code to give your friends. They type it and join.
+1737|During a match, at the bottom right next to full screen, the <b>🔇</b> button appears: tap to <b>talk to your team</b> (on PC also the <b>N</b> key, on gamepad <b>click the right stick, R3</b>). Opponents can't hear you. Above the button you see who's talking.
+1738|Here are the <b>homes in Milanopolis</b> with their price in karma. <b>📍 Compass</b> marks one: in Milanopolis you'll find it on the compass with the 🏠.
+1739|In Milanopolis walk up to the gate: a bubble appears to <b>buy</b> or <b>enter</b>. Inside, buttons appear near the furniture, the match goes on and at the door you choose <b>where to go</b>.
+1740|🔇 <b>Voice chat</b>: tap here to turn the microphone on and off (on PC <b>N</b>, on gamepad <b>R3</b>). Only your teammates hear you: while you speak the button pulses <b>green</b> if your voice gets through. The 🎙️ <b>Team</b> button is still for giving orders to bots.
+1741|🏠 <b>You're in your home</b>, and outside the match goes on. Walk up to the furniture: a button appears to use it (bed, TV, kitchen…). At the <b>door</b> choose whether to go back to the match or stay home.
+1742|Press <b>View ⧉</b>
+1743|Choose with the D-pad and press <b>A</b>
+1744|Got it ✓
+1745|Next ▶
+1746|Skip
+1747|Engine 2
+1748|+12% pickup
+1749|Engine 3
+1750|+25% pickup
+1751|drifts with the handbrake
+1752|grips in rain and on grass
+1753|Later
+1754|now
+1755|unlocks at level
+1756|✔ Installed
+1757|Install
+1758|🔧 Workbench<small>Here you install the parts you unlock by leveling up.</small>
+1759|standard
+1760|Drive
+1761|standard, balanced
+1762|🎁 <b>You unlocked:
+1763|drive
+1764|!</b> Go to the <b>workbench</b>, in the garage: follow the arrow.
+1765|👉 Follow the yellow arrow.
+1766|🎓 Training
+1767|I'll do it later
+1768|Skip the tour
+1769|🏠 <b>House tour</b>: follow the arrow.
+1770|✔ <b>Here we are!</b>
+1771|🔧 Workbench
+1772|💻 Go to the Uno come Voi blog
+1773|📚 Bookshelf: the blog's book reviews
+1774|✅ Today's reader reward already taken. Come back tomorrow!
+1775|🎁 <b>Reader reward:</b> open the blog, an article or the community and in your next match you start with <b>one extra candy</b> (once a day).
+1776|📖 <b>Thanks for visiting the blog!</b> You'll have an extra candy next time you go out. 🍬
+1777|✅ Reader reward taken! Enjoy your read.
+1778|🚛 The tow truck is coming…
+1779|🚛 <b>Tow truck:</b> the car goes back to the garage
+1780|. From here you continue on foot.
+1781|🚛 Tow truck (
+1782|👥 As a team
+1783|with bot teammates · more outbreaks
+1784|⚔️ Team Challenge
+1785|you and your teammates against 3 bot opponents · you start from opposite ends · whoever heals more wins · only in Milanopolis
+1786|🧍 Alone
+1787|one outbreak at a time · only in Milanopolis
+1788|🚗 Free Roam
+1789|no goals · unlimited karma and fuel (beta)
+1790|🎮 How do you want to play?
+1797|⚔️ Classic Challenge
+1798|Blue against Red
+1800|Find the outbreak
+1801|Heal the sick
+1802|Most points wins
+1804|Choose the challenge
+1805|Friends join in
+1806|May the best team win
+1807|The city is all grey
+1808|Heal people there
+1809|The district is yours!
+1810|Most map wins
+1811|🤝 Together
+1812|All on one team
+1813|The Grey expands
+1814|Clear the outbreaks
+1815|Color comes back!
+1816|No rush
+1817|Drive what you like
+1818|Homes and shops
+1820|Free fuel
+1821|This is a beta: levels, karma and items are reset when the full game comes out. Everyone starts again from zero.
+1822|A cat at home
+1823|Level 7
+1824|A dog that later goes out with you
+1825|Levels 12 and 50
+1826|Scooter rental
+1827|Level 8
+1828|New engines, drift and 4x4
+1829|From level 15
+1830|New cars to drive
+1831|Levels 50 and 75
+1832|Gestures, to do in front of everyone
+1833|Levels 3 and 35
+1834|Hats and styles
+1835|From level 3
+1836|Other cities?
+1837|If the project grows
+1838|What's coming
+1839|🔒 What's coming
+1840|In the beta these rewards are locked. You'll unlock them by playing, <b>in the full game</b>.
+1844|↩️ Resume
+1845|the current match
+1846|🚉 Station
+1847|where the train arrives
+1848|your home
+1849|Previous
+1850|Start from
+1851|Next
+1852|Next match
+1853|Waiting room
+1854|Which challenge?
+1855|Where to play?
+1856|Stay home
+1857|👥 With others
+1858|✕ Wait!
+1859|⏳ The host decides
+1860|▶ GO!
+1861|Free
+1862|Here we go!
+1863|Starting in
+1864|Roaming together
+1865|Team
+1869|👑 Host
+1870|👤 Player
+1871|waiting…
+1873|· lv.
+1874|You're in the room
+1875|Code to give your friends
+1876|📨 Send the invite
+1877|🔁 Switch team
+1878|Type your friend's code
+1879|Join
+1880|👥 Invite friends
+1881|🔢 I have a code
+1882|🎙️ They hear you
+1883|🔇 Turn on voice
+1884|I can't look for players: check your internet and try again
+1885|You are
+1886|You're in!
+1887|Starting soon
+1888|Looking for players…
+1889|You can also start alone
+1890|You can start right away with bots
+1891|✕ Stop
+1892|Found some! Joining…
+1894|🌍 No rules
+1895|Karma and fuel
+1896|Unlimited for everyone
+1897|No timer
+1898|Stay as long as you like
+1899|In the car together
+1900|Ride with whoever drives
+1901|The ball
+1902|In the Milanopolis park
+1903|🌫️ The Grey
+1904|A joke calms it
+1905|Needs someone to listen
+1906|Needs a breath
+1907|The truth stops it
+1908|Come try the Karmapolis beta with me! Open the page, start the game, take the phone, tap Friends and type the code
+1909|Come play Karmapolis with me! Code
+1910|📋 Invite copied: paste it in a chat
+1911|👥 Joining room
+1912|↩️ Resume the match
+1913|🆕 New match
+1914|The match is still on: go out
+1915|by car
+1916|on foot
+1917|and pick up where you were.
+1918|🔒 passport:
+1919|· trip −
+1920|· not enough
+1921|4 vs 4
+1922|8 vs 8
+1923|⛽ The car needs fuel: stop by the garage
+1924|🏠 <b>Starting from your home!</b> Check the compass: the Grey is already around.
+1925|🧍 Body
+1926|Sex
+1927|Man
+1928|Woman
+1929|Skin
+1930|Height
+1931|Build
+1932|🙂 Face
+1933|Shape
+1934|Eyes
+1935|Eye color
+1936|Eyebrows
+1937|Nose
+1938|Mouth
+1939|Lashes
+1940|yes
+1941|Freckles
+1942|Rosy cheeks
+1943|💇 Hair
+1944|Cut
+1945|Color
+1946|🧔 Beard
+1947|Beard
+1948|🧢 Accessories
+1949|Hat
+1950|Earrings
+1951|👕 Clothes
+1952|Top
+1953|Bottom
+1954|Shoes
+1955|Face and hair
+1956|Hair color
+1957|Wrinkles
+1958|Bald
+1959|yes, fully
+1960|Beard color
+1961|Mustache
+1963|Bandana color
+1964|Hat color
+1965|Glasses
+1966|Glasses color
+1967|Tattoos
+1968|Tattoo color
+1969|Second color
+1970|Text
+1971|Where
+1972|front and back
+1973|Text color
+1974|Body
+1975|Face
+1976|Hair
+1977|short wavy
+1978|side quiff
+1979|short + mustache
+1980|short straight
+1981|spiky
+1982|wavy + beard
+1983|long + beard
+1984|shaved sides
+1985|bald on top
+1986|brush cut
+1987|side bob
+1988|side buns
+1989|Style
+1990|Frame
+1991|both
+1992|✏️ Write whatever you want
+1998|: you can only look at it
+1999|💇 Your haircut covers your ears: earrings show with short or tied-up hair
+2000|🔒 Special, coming to the shop: you can only look at it
+2001|Character code
+2002|📋 Copy
+2003|📥 Use this code
+2004|🔍 Face
+2005|✏️ Text
+2006|Only on T-shirts: choose Casual, Hoodie or Beach
+2007|Write whatever you want
+2008|Send me this code: I'll recreate the exact character (Anthony, for example).
+2009|Write on your T-shirt…
+2010|✕ Cancel
+2011|space
+2012|↵ new line
+2013|✔ Done
+2014|✔ Copied!
+2015|👕 <b>Character saved!</b> You'll find it next time too.
+2016|🔒 The hat "
+2017|" isn't one of yours, so I didn't put it on.
+2018|. (In the full game there will be the complete editor and clothes bought with karma credits.)
+2019|🚿 <b>Fresh as a daisy!</b> Full stamina.
+2021|🛏️ <b>What a good rest!</b> Your stamina is back to full length. <i>Take your time.</i>
+2022|☀️ Morning routine:
+2023|· <b>complete: 2-minute bonus!</b>
+2024|· 1-minute bonus
+2025|, do the rest too for 2
+2026|☀️ <b>You started off on the right foot!</b> Full routine: 2-minute bonus.
+2027|☀️ <b>Morning routine:</b> 1-minute bonus.
+2028|☕ The moka pot is bubbling: coffee and a croissant… a good start.
+2030|🍬 one extra candy
+2031|💪 one of Antony's protein shakes
+2032|☕ double coffee: +1 minute of routine
+2033|☕ Moka pot empty: ready again in
+2035|📩 Monday Coffee: subscribe
+2036|📩 <b>Thank you!</b> Every Monday morning a cup of awareness in your inbox (in Italian). Come back here: every week the Coffee leaves you a <b>gift</b>. 🎁
+2037|🎁 Gift taken: come back on Monday
+2038|🎁 The Coffee's gift:
+2039|🎁 <b>The Monday Coffee's gift:</b>
+2040|!<br>Next week it'll be a different gift. ☕
+2041|☕ The breakfast table
+2042|Thanks for reading the Monday Morning Coffee ❤️
+2043|Breakfast for your routine, or Teo's newsletter every Monday (in Italian)
+2044|☕ <b>Breakfast done!</b> Your energy is kicking in.
+2046|⛽ The tank is already full!
+2047|⛽ Fuel costs
+2048|karma per 1%</b> and you have
+2049|. Come back after spreading a little good!
+2050|Off to the gas station…
+2051|At the mechanic: repairing…
+2052|At the station: the attendant is filling up…
+2053|🔧 The mechanic is repairing…
+2054|Good as new! Heading home.
+2055|The attendant is filling up… 🪃
+2056|Tank full! Heading home.
+2057|🔧 <b>Good as new!</b> Repaired by the mechanic · −
+2058|✨ Good as new!<small>Repaired by the mechanic · −
+2059|⛽ <b>Tank full!</b> The car is ready.
+2060|⛽ You filled up to
+2061|%</b>: you ran out of karma.
+2062|🏃 <b>Keep your heart rate in the green zone</b> by adjusting the speed with <b>−</b> and <b>+</b> (or ← →). Too fast and you fly off the treadmill!
+2063|😵 <b>Too fast!</b> You flew off the treadmill…
+2066|cardio zone!
+2067|slow down!
+2068|· speed up
+2069|😅 You fell! Half points:
+2070|💪 <b>Workout done!</b>
+2072|(total
+2073|) → in a match your stamina lasts <b>+
+2074|Honey
+2075|Patch
+2076|Wolf
+2077|Red
+2078|Tabby
+2079|Tuxedo
+2082|knows you won and is celebrating!
+2083|sits next to you. It'll go better next time.
+2084|curled up in your lap.
+2085|wags its tail happily.
+2086|is purring.
+2087|Pet
+2088|🐾 Adopt a friend
+2089|Adopt a
+2091|Dog
+2092|Cat
+2093|Your
+2094|Choose the coat and give it a name.
+2096|All good
+2097|🐾 Take it home
+2098|is home! Walk up to pet it: it's as good as a shower.
+2099|🐾 Pets
+2100|is waiting for you at home
+2101|Change
+2102|Adopt
+2103|🐾 <b>There's a new pet bed!</b> Walk up to it to adopt a friend.
+2106|"Hey champ, I'm all out! Come back tomorrow… or next match. I dunno, whatever."
+2107|"Champ, still here? None left, zero, nada. Next match, come on."
+2108|"They took them all! Dunno, try running without, it's good for you."
+2109|💪 <b>Antony is out of protein shakes!</b> The last one went to
+2110|💪 Antony only has <b>3 protein shakes</b> left
+2111|took the last protein shake: <b>Antony is out!</b>
+2112|💪 No more protein shakes!<small>The last one went to

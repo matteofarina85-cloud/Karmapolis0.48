@@ -1,2 +1,4 @@
 server/.wrangler
 server/node_modules
+strumenti/lingue/node_modules
+strumenti/lingue/mancano.txt

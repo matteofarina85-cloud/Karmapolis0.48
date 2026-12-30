@@ -1,0 +1,833 @@
+2114|"Hey champ! With these you run for <b>1 minute</b> without ever getting tired. Keep them and drink them <b>whenever you want</b>, even in the car."
+2115|You already have
+2116|in your pocket.
+2117|karma</b> · you have <b>
+2118|⚠️ That's not enough: come back once you've done some good.
+2119|💪 Buy ·
+2120|💪 Buy (not enough karma)
+2121|💪 Antony: "Suit yourself, I'm right here."
+2126|💪 You're already pumped: wait until the effect wears off.
+2127|💪 <b>Protein!</b> For 1 minute you can sprint as much as you want: the bar glows.
+2129|💪 Antony: "The shake costs
+2130|karma</b>, come back once you've done some good."
+2131|💪 <b>Shake in your pocket!</b> Drink it whenever you want with the 💪 button (even in the car): 1 minute of endless sprint.
+2134|⚡ incoming…
+2135|Friend
+2136|Sorry about before, really.
+2137|My mom would be proud of me!
+2139|😇 To convert Leo you need
+2140|karma</b> and you have
+2141|😇 Leo is on our side!
+2142|😇 The other team converted Leo
+2143|📞 Carlo costs
+2144|. Spread a bit more kindness!
+2145|📞 You called <b>Carlo</b>: he's on his way!
+2146|📞 Carlo is on his way!
+2147|My mom raised me with two hands!
+2148|😠 Leo is coming!
+2149|makes the people you healed nervous again
+2151|texts you: "If Leo bothers you, call me!"
+2153|texts you: "Will you give me a second chance?"
+2154|Holy moly!
+2155|Hey, listen, get off my ba…
+2156|😠 Leo made someone nervous
+2157|😄 Carlo stopped Leo!
+2158|😄 Everyone is calm again!
+2159|How awesome!
+2167|Hi boss! We're ready.
+2168|Present! We're all ears.
+2169|We hear you loud and clear!
+2170|Here we are! Where do we start?
+2171|Tell me everything!
+2172|Here I am!
+2173|I hear you loud and clear!
+2174|Present! What's the plan?
+2175|We're a team! 💛
+2176|Thanks boss, keep it up!
+2177|Everyone's effort!
+2178|A thank you always feels good 🪃
+2179|Don't mention it, my pleasure! 💛
+2180|Thank you!
+2181|I do what I can 😄
+2182|I'm on board with you
+2183|I'm coming to get in
+2184|I'm in the car with you
+2185|I'm right behind you
+2186|I'm waiting where you told me
+2187|I'm going to the outbreak
+2188|I'm healing around here
+2189|There are no active outbreaks: let's stick around!
+2190|Everything's quiet right now, no need to split up.
+2191|There's no active outbreak nearby.
+2192|Everything's quiet around here!
+2193|🤖 "No outbreaks right now: let's stay ready!"
+2194|🤖 "I can't see your car
+2195|(there's no room there)
+2196|: get your car and call us!"
+2197|We're getting in!
+2198|All aboard!
+2199|Shotgun!
+2200|I'm getting in!
+2201|Coming aboard!
+2202|Finally a ride!
+2203|You're wanted: at our own risk, now the police are after
+2204|There's no more room in the car!
+2205|We're getting out
+2206|Everybody out,
+2207|I'm getting out
+2208|Thanks for the ride, I'm getting out
+2209|as soon as you stop!
+2210|We're already on foot!
+2211|I'm already on foot!
+2212|We're going
+2213|We're running
+2214|We've got this! Going
+2215|I'm going
+2216|I'm running
+2217|I've got this! Going
+2218|to outbreak
+2219|(it's quiet there for now)
+2220|We're following you!
+2221|We're right behind you!
+2222|We're coming!
+2223|With you all the way!
+2224|Lead the way!
+2225|I'm following you!
+2226|I'm right behind you!
+2227|Coming!
+2228|I'm sticking with you!
+2229|We'll wait here.
+2230|We're not moving.
+2231|We'll keep watch.
+2232|I'll wait here.
+2233|I'm not moving.
+2234|I'll keep watch.
+2235|Ok, we'll handle the outbreaks!
+2236|We're on it!
+2237|Let's get to work!
+2238|Leave it to us!
+2239|Ok, I'll handle the outbreaks!
+2240|I'm on it!
+2241|Leave it to me!
+2242|(we'll get out as soon as you stop)
+2243|👥 The whole team
+2244|🔥 Outbreak…
+2245|✋ Wait here
+2246|🤖 Your call
+2247|Only
+2248|Applies to everyone
+2249|✕ Stop following
+2250|🧭 Take me there
+2251|🧭 Compass
+2252|No active outbreaks right now
+2253|was stopped by the police: 10 seconds and a fine of
+2254|karma for the team
+2255|: "I'm too far away, I'll catch up on foot!"
+2256|🤖 "We're coming with you!" 🚕
+2257|We're coming with you!
+2258|I'm coming with you!
+2259|) is all good! I'm going back to help where I'm needed."
+2260|💸 <b>PayKarma</b>: no teammate to ask right now.
+2261|💸 <b>PayKarma</b>: your previous request is still pending…
+2262|💸 <b>PayKarma</b>: you asked your team for
+2263|karma</b>…
+2265|sent you <b>+
+2266|💸 <b>PayKarma</b>: the team
+2267|only had
+2268|karma to give you
+2269|has no karma right now
+2270|. Heal people, and they'll have some again!
+2271|💸 <b>PayKarma</b>: you have no karma to send.
+2272|💸 <b>PayKarma</b>: you sent
+2273|karma</b> to
+2274|. "Thanks! 💛"
+2283|📱 Procrastination bonus!<small>Combo of
+2284|cures · use it when an opponent is in your outbreak
+2285|Procrastination
+2286|Procrastination (Q, gamepad D-pad ➡️)
+2287|📱 Procrastination!<small>Opponents in your outbreak stare at their phones for 5 s</small>
+2288|📱 Enter an outbreak<small>Procrastination hits the opponents who are there with you</small>
+2289|opponents
+2290|opponent
+2291|on the phone!
+2292|📱 Wasted: no opponents
+2293|📱 On the phone while driving!
+2294|distracted you: you slow down for 5 s
+2295|📱 Procrastination!
+2296|glued you to your phone for 5 s
+2297|uses <b>Procrastination</b>: the opponents at
+2298|are staring at their phones!
+2299|on a streak: <b>5 cures!</b>
+2300|The funniest
+2301|made
+2302|nervous people laugh
+2303|nervous person laugh
+2304|The most empathetic
+2305|listened to
+2306|lonely people
+2307|lonely person
+2308|The most zen
+2309|breathed with
+2310|anxious people
+2311|anxious person
+2312|The most honest
+2313|took down
+2314|rumors
+2315|rumor
+2316|The outbreak crusher
+2317|helped clear
+2318|outbreaks
+2319|outbreak
+2320|The candy maker
+2321|gave away
+2322|The reckless driver
+2323|ran over
+2324|pedestrians
+2325|pedestrian
+2326|(oops!)
+2327|The bungler
+2328|got
+2329|cure
+2330| wrong, but with their heart in it
+2331|The tourist
+2332|enjoyed a nice tour of the city
+2333|The thinker
+2334|watched a lot and did little
+2335|The careful one
+2336|took things very calmly
+2337|The photographer
+2338|was there for the views
+2341|(you)
+2342|Player
+2343|Cures
+2344|Outbreaks
+2345|Mistakes
+2347|person healed
+2348|people healed
+2349|No cures in this match:<br>the MVP will have to wait for the next one!
+2350|DRAW
+2351|VICTORY
+2352|DEFEAT
+2353|Winner:
+2354|healed more people (
+2355|to
+2356|earned more outbreak bonuses (+
+2357|to +
+2358|scored the points that mattered most
+2359|Same points for both teams
+2360|Team
+2361|colored more of the city:
+2362|% to
+2363|Same share of the city for both teams
+2364|<b>Every person healed = 1 point</b> for the team (more in ×2 and ×3 outbreaks). When an outbreak is cleared you get <b>10 bonus points</b>, split by how many cures each team did there, plus <b>1</b> for whoever gives the last cure.
+2365|<b>Whoever covers more map wins</b>: each district is worth its size. A captured one can turn grey again and switch teams.
+2366|THE GREY WON
+2367|The city is back in color
+2368|Want to try again?
+2370|of the city in color with
+2371|As a team you win all together: what counts is how much of the city is back in color.
+2372|<b>The reward goes to those who take part:</b> if you don't heal anyone, no victory karma and no experience.
+2374|How to win
+2375|Continue ▶
+2376|The <b>MVP</b> is whoever heals the most and clears the most outbreaks, with the fewest mistakes. Tap a player to see their profile.
+2377|⭐ That's you!
+2378|🤖 It's a game character
+2379|✓ You're already friends
+2380|📨 Request sent…
+2381|➕ Add friend
+2382|· 🎖️ level
+2383|❤️ healed
+2384|🔥 outbreaks
+2385|🍬 candies
+2386|is no longer connected: requests only work while you're in the same match.
+2387|accepted: you're friends now!
+2388|wants to be your friend.
+2389|✓ Accept
+2390|Decline
+2392|📨 Invite sent to
+2393|invites you to their home!
+2394|invites you to their match!
+2395|▶ Join
+2396|Not now
+2401|🛡️ The clan name must have at least 3 letters.
+2402|🛡️ The tag must have 2 to 4 letters.
+2404|] is ready! Invite friends from the 🛡️ Clan app.
+2405|🛡️ The clan is full (
+2406|members).
+2407|📨 Clan invite sent to
+2408|🚪 You left the clan
+2409|invites you to the clan
+2410|You'll leave the clan
+2411|✓ Join
+2412|Welcome to the clan
+2413|🛡️ You're no longer in the clan
+2414|Clan name
+2416|The Wolves of Milanopolis
+2417|Tag (2-4)
+2418|WOLF
+2419|🎲 Random name and tag
+2421|💾 Save the clan
+2422|🛡️ Found the clan
+2423|🛡️ Found your clan
+2424|Choose a name, tag and logo. Then invite your friends (up to
+2425|). If a friend invites you to their clan, you'll get a message.
+2426|members
+2427|👥 Members
+2430|Sure?
+2431|📨 Invite a friend
+2432|All your friends are already in the clan.
+2433|Make friends first: after a match tap a player in the ranking.
+2434|📨 Sent
+2435|📨 Invite
+2436|✏️ Change name and logo
+2437|Sure? Tap again to leave
+2438|🚪 Leave the clan
+2439|The Wolves
+2440|The Eagles
+2441|The Foxes
+2442|The Lions
+2443|The Bears
+2444|The Hawks
+2445|The Tigers
+2446|The Owls
+2447|The Dolphins
+2448|The Dragons
+2449|of Milanopolis
+2450|of the Borgo
+2451|of Karma
+2452|of the Night
+2453|of the Duomo
+2454|of the Navigli
+2455|⭐ Your friends
+2456|None yet. After a match tap a player's portrait in the ranking and send them a friend request.
+2457|🏠 Invite
+2458|🗺️ Drag to move · 🔍 to zoom · tap an outbreak, or a teammate to give orders
+2459|· 🎮 stick: move · LB/RB: outbreak · ◀ ▶: character · A: select · Y: back to you · B: close
+2460|📍 Back to me
+2461|on the boat
+2462|on the tram
+2463|waiting for the boat
+2464|waiting for the tram
+2466|changing spot
+2467|selling protein shakes
+2468|Good Leo
+2469|healing
+2470|going to heal
+2471|looking for someone to heal
+2472|knocked down
+2473|off to spread trouble
+2474|looking for trouble
+2475|chasing Leo
+2476|healing people
+2477|greeting everyone
+2478|Team A
+2479|your clan
+2480|your team
+2481|Team B
+2482|to heal
+2483|⭐ You
+2484|YOU
+2485|🎯 Follow
+2486|m · the arrow and compass take you there
+2487|➡️ Let's go
+2488|Outbreak
+2489|to heal ·
+2490|us
+2491|them
+2492|· ⭐ points ×
+2493|✔ It's your target
+2500|· sick at
+2501|🎯 You're in outbreak
+2502|⭐ points <b>×
+2503|· nearest at
+2504|no sick people in sight: look for the icons
+2506|you
+2511|leading ·
+2512|takes the lead!
+2513|enters <b>🔥
+2514|cleared <b>🔥
+2515|cleared<small>🔥
+2516|Us
+2517|Them
+2518|⚔️ Challenge: Us
+2519|Them.
+2520|Your team won!
+2522|Draw!
+2523|The other team won.
+2540|I didn't hear anything
+2541|🤖 Bot teammates are only there when you play <b>👥 As a team</b>.
+2542|🤖 I didn't get that. Try: "<b>Ale, outbreak 2</b>", "<b>Giuly, go to
+2543|", "<b>everyone, follow me</b>", "<b>get in</b>", "<b>split up</b>".
+2544|🤖 Outbreak
+2545|doesn't exist: numbers go from 1 to
+2546|🤖 Ousman only plays in Milanopolis: here you have Ale and Giuly.
+2547|🎙️ <b>Voice commands</b>: tap 🎙️
+2548|(or the <b>V</b> key)
+2549|, speak and <b>tap again</b>: "<b>Ale, outbreak 2</b>" or "<b>Giuly, go
+2550|to Brera
+2551|Send
+2552|One moment
+2553|Listening…
+2554|tap again to send
+2555|"Ale, outbreak 2" · "everyone, follow me" · "get in!"<br><b>then tap again to send</b>
+2556|🎙️ This browser can't recognize speech: use Chrome (Android or PC) or Safari.
+2557|🎙️ The microphone is blocked: allow it in your browser (lock icon next to the address).
+2558|🎙️ The microphone is blocked: allow it in your browser.
+2559|🎙️ Speech recognition needs internet.
+2560|🎙️ No microphone found.
+2561|🎙️ I didn't hear anything: <b>tap</b>, speak, then <b>tap again</b>.
+2562|Tap, talk to your teammates, then tap again (V key)
+2563|Position
+2564|Send your position to the team (V key)
+2565|💪 Antony's protein shakes
+2566|· sold out
+2567|· left:
+2568|"Run for 1 minute without getting tired, drink them whenever you want"
+2569|· one stock for <b>all</b> players
+2570|· in your pocket:
+2571|💪 Sold out!
+2572|💪 One bottle
+2573|💪 The protein effect is over.
+2574|🛠️ Developer mode <b>on</b>
+2575|🛠️ Developer mode off
+2577|Levels
+2578|Progress
+2579|Friends
+2580|News
+2582|Ranking
+2583|Help
+2584|Options
+2585|🧪 <b>Only in the test version (beta):</b> you can choose any level up to
+2586|and reset your progress whenever you like. In the final game, levels unlock by winning.
+2588|Selected
+2589|Play
+2590|Sure? Tap again to reset EVERYTHING
+2591|🛠️ Reset everything: levels, 🎖️ level, passport (developer)
+2592|"I've calmed down. Will you give me a <b>second chance</b>?"
+2593|He comes back <b>dressed in light clothes</b> and for the rest of the match <b>heals people for you</b>. He's slow, but nobody can stop him anymore.
+2594|The price <b>goes up every minute</b> · you have
+2596|😇 Convert him ·
+2597|😇 Leo is already good
+2598|He's going around the city healing people.
+2599|You can only convert him when he's <b>out of action</b>: call Carlo first.
+2600|😄 Call Carlo
+2601|Carlo, the always cheerful colleague, lives downtown and arrives on his <b>souped-up 40 km/h kick scooter</b> (you have to wait a bit), <b>pushes Leo to the ground</b> and takes him out. Then he puts everyone Leo upset back in a good mood, <b>one by one</b>.
+2602|Costs
+2603|karma · you can call him once per match · you have
+2604|📞 Call Carlo ·
+2605|😄 Carlo is on his way!
+2606|Wait for him: he's going straight for Leo.
+2607|You can call him when <b>😠 Leo</b> shows up (from level 10).
+2608|🏆 Your records
+2609|lv.
+2610|No finished matches yet: play a level and your score will appear here.
+2611|The score rewards <b>skill</b>: how much of the town you save, stars, cleared outbreaks, right cures (wrong ones cost points) and the chain of kindness. The higher the level, the more it's worth. For now the ranking is on your device: the one between players and teams will come with multiplayer.
+2613|Controls
+2614|📖 Open the Game Guide
+2615|📱 Phone: 📱 button, P key, View on gamepad.
+2616|🎮 Gamepad: left stick = move · right stick = turn the view, up/down = zoom · D-pad ⬆️⬇️ = zoom · near a person the D-pad chooses the cure in the bubble and <b>A</b> uses it (or X 😄 · Y 👂 · B 🌬️ · RB 🗣️ · LB 🍬).
+2617|🪪 Your identity card
+2618|the game saves by itself
+2619|your character follows you on every device
+2620|Get it
+2621|with a code or a copy, no account
+2623|what data the game uses
+2624|Read
+2625|❤️ Credits
+2626|who made the models, sounds and fonts
+2627|🎨 Graphics
+2628|The game chooses it by measuring how smoothly it runs: now
+2629|✨ Automatic
+2630|🔊 Sounds
+2631|Yes
+2632|No
+2633|🎵 Music
+2634|⛶ Full screen
+2635|📳 Vibration
+2636|🚁 Drone mode
+2637|only in the city, not at home
+2638|fly over the city
+2640|🎞️ FPS limit
+2641|⏱️ Counter for Claude
+2642|turn it on only when asked
+2643|🌗 Real-time shadows
+2644|off while minimum graphics are on
+2645|from headlights too, at night · if it stutters, turn them off
+2646|🌫️ Atmosphere
+2647|sunset sky, reflections on glass, low fog, streetlight glow · if it stutters, turn it off
+2648|🌇 Colors that change with the time of day
+2649|day, sunset and night with their own mood
+2650|Sure? Tap again: I'll delete EVERYTHING from this browser
+2651|🧹 Start from scratch (creator)
+2652|like the first launch, with tutorials
+2653|· test version
+2654|real fps, longest hitch
+2657|PayKarma</b><small>karma between friends
+2658|🪃 Your karma
+2659|Here you can ask your team for karma, or send some to a teammate. It works during a match, playing <b>👥 As a team</b> or in a <b>⚔️ Team Challenge</b>.
+2660|🙋 Ask the team
+2661|By voice too: tap 🎙️, say "<b>I need 20 karma</b>" and tap again.
+2662|💛 Send to a teammate
+2663|Close the phone
+2664|(you)
+2665|selected: go out to play it.
+2666|: starting from here!
+2667|🛠️ Everything reset: levels, player level and passport.
+2668|📨 Call sent.
+2669|🏠 Go home first, then open the door to your friends.
+2672|invites you to play! (test)
+2673|Blue
+2674|Red
+2675|Host
+2676|📍 <b>Position sent to your team</b> (they see it for 30 seconds).
+2677|sent you their position
+2678|🎯 The one you were following is no longer around
+2679|🥤 You reached <b>Antony</b>
+2680|I can't download the online module: check your internet
+2681|🎙️ Voice chat works in matches with friends (👥 Friends app).
+2682|🎙️ I can't turn on the microphone: check your browser's permission.
+2683|The browser won't give me the microphone: check the permission
+2684|🎙️ <b>Microphone on</b>, but in the Challenge only your <b>teammates</b> hear you, and all the other players are opponents.
+2685|🎙️ <b>Microphone on</b>: your teammates can hear you.
+2686|🔇 Microphone off: you can still hear your team.
+2687|No teammate can hear you: they're all opponents
+2688|Your voice isn't getting through yet
+2689|Waiting for everyone to load
+2690|ready
+2691|Whoever isn't here within
+2692|s leaves the match
+2693|is out: took too long to join
+2694|🐢 <b>The match didn't start.</b><br>The one who created it took too long to load. Try again: you can create it yourself.
+2695|🏠 Go home
+2696|Here we go!<br>The host is loading the city…
+2697|Ready!
+2698|Creating the match…
+2699|Match created
+2700|Changing the lead…
+2701|Connection lost: retrying…
+2702|🏠 Your visit to
+2703|is over: you're back in your home.
+2704|👥 <b>The match with friends is over:</b> the one who created it left.
+2705|You're offline.<br>Retrying automatically…
+2706|The host
+2707|lost the connection. 👑 The match is now led by
+2708|someone else
+2709|👑 The match is now led by
+2710|🔌 <b>You lost the connection</b><br>The others' match goes on: when the network is back you can rejoin.
+2711|▶ Rejoin the match
+2712|🔌 Looking for your match…
+2713|😕 That match is gone: it's over.
+2714|🔌 I can't connect: check your internet and try again from the door.
+2715|Rejoining the match…
+2716|😕 I couldn't rejoin: the match may be over.
+2717|lost the connection: a bot keeps the place
+2718|📨 Called…
+2719|📨 Call back
+2720|A teammate
+2721|is calling you back to the match: your place is still there!
+2722|▶ Rejoin
+2723|🔌 You had lost the connection, but <b>your match is still going</b>.
+2724|Stay home
+2725|🏠 <b>Your home is open</b>: whoever you invite comes in through the door
+2726|Come visit me at my home in Karmapolis!
+2727|Open the game, take the phone, tap Friends and type the code
+2728|Code
+2729|a friend
+2730|🏠 You're at the home of
+2731|! Look around
+2732|, pet the animals
+2733|and talk with the microphone 🎙️. To go back to your home use the door.
+2734|🏠 You're back in your home. You can return to the home of
+2735|whenever you're invited.
+2736|is here!
+2737|invites you all home!
+2738|🏠 Ringing the doorbell…
+2739|The code has 4 digits
+2740|Connecting…
+2741|I can't find match
+2742|: check the code (and that the one who created it has the phone open)
+2743|Connected
+2744|I can't find that match: check the code
+2745|I can't connect: check your internet
+2746|This browser doesn't support online play (try an up-to-date Chrome or Safari)
+2747|Connection error (
+2748|decided to stay home
+2749|left the match.
+2750|is back in the match!
+2751|joined the match!
+2752|left the match
+2753|left: your device took too long to load
+2754|is popping home
+2756|👥 You're in the match of
+2757|. When they leave home, you will too!
+2758|You have two different versions of the game: both of you reload the page
+2759|The match is full (maximum 4 players)
+2760|. The match with friends ends here
+2761|🐢 <b>You've been removed</b><br>You took too long to join: the others waited for you for
+2762|went home: the match is paused.
+2763|👥 Off to <b>Milanopolis</b> with your friends
+2764|by car 🚗
+2765|on foot 🚶
+2766|👥 Your friends are playing in
+2767|: go home (🏠) and I'll take you there.
+2768|is getting in with you
+2769|🚗 There's no room, or it's about to leave.
+2770|wants to get out: pull over!
+2771|🚗 <b>You're in the car with
+2772|🚕 <b>You're in the taxi with
+2773|Only they drive:
+2774|They decide the ride:
+2775|to get out tap "Let me out".
+2776|🙋 I asked
+2777|to pull over: get out as soon as it stops.
+2778|🚕 Get out as soon as the taxi stops.
+2779|ran into you!
+2781|👥 Play with friends
+2782|One person creates the match and reads the code to the others; the others type it here. Friends take the bots' places. Want to play with whoever is around? Front door → choose the mode → <b>🌍 Find players</b>.
+2783|🏠 Invite friends to your home
+2784|➕ Create a match
+2785|OR JOIN WITH THE CODE
+2786|CODE OF THIS HOME
+2787|YOUR HOME'S CODE
+2788|MATCH CODE
+2789|📨 Send the invite to your home
+2790|YOUR TEAM
+2791|HOW YOU GET TO THE CITY
+2792|🚶 On foot
+2793|⛽ Fuel:
+2794|· not enough for Milanopolis: you'll go on foot there
+2795|HOST
+2796|HOMEOWNER
+2797|VISITING
+2798|JOINED
+2799|Say bye
+2800|⚔️ Split teams: you play the <b>Challenge</b> in Milanopolis, humans against humans (bots take the empty spots). In Borgo Karma you always play all together.
+2801|🏠 Invite everyone to your home
+2802|You're at the home of
+2803|. If they go out to play, you go along. To go back to your home use the door.
+2804|Whoever arrives comes in through the door. If <b>you go out to play</b>, your visitors come with you.
+2805|When everyone's here, <b>leave the house</b>: your friends follow you to the same city.
+2806|Read the code to your friends: they type it in the 👥 Friends app.
+2807|Wait for the host to leave the house: you'll go too, to the same city.
+2808|🚪 Close the house and say bye to everyone
+2809|🏠 Go back to your home
+2810|✕ Leave the match
+2812|draws ·
+2814|animated
+2815|Are you still there?
+2816|Your team is waiting for you!
+2817|If you stay idle you leave the match, without rewards.
+2818|Press a gamepad button
+2819|Tap the screen
+2820|to continue
+2821|💤 <b>You left the match</b>: you were idle for over a minute. No rewards, but you can start again anytime from your front door.
+2823|Basic
+2824|Light
+2825|High
+2826|Maximum
+2827|pure low poly, flat colors: the smoothest
+2828|simple shadows, lively city
+2829|real shadows and headlights
+2830|🎨 Restarting the game with graphics:
+2831|: you'll see it next time you start the game.
+2832|so it stays smooth.
+2833|your device can handle it!
+2835|fixed
+2836|⚙️ Back to <b>60 fps</b>.
+2837|⚙️ This device is a bit tired: playing at a <b>fixed 30 fps</b> to stay smooth (I retry 60 now and then).
+2838|⚙️ Phone struggling: switching to <b>minimum graphics</b> (no outlines, lighter shadows) to stay smooth.
+2839|in Porta Nuova
+2840|in Porta Venezia
+2841|in San Babila
+2842|in Porta Romana
+2843|the Navigli
+2844|on the Navigli
+2845|in Magenta
+2846|The Towers
+2847|at the Towers
+2848|Towers
+2849|the Station
+2850|at the Station
+2851|Station
+2852|the Dealership
+2853|at the Dealership
+2854|Dealership
+2855|University
+2856|Piazza del Duomo
+2857|in Piazza del Duomo
+2858|Parco Semplicione
+2859|in Parco Semplicione
+2861|Park
+2862|Milanopolis game ready in
+2863|ms · passers-by
+2864|· walking nodes
+2865|🚪 <b>You're playing in Milanopolis!</b> The Grey is rising in some district: check the compass.
+2866|TIME
+2869|👆 tap
+2870|active outbreaks:
+2871|choose with LB and RB
+2872|tap the one you want to go to
+2873|The outbreak is active
+2874|active outbreaks
+2875|: look at the columns of light and choose where to go
+2876|. The colored arrows will take you there.
+2877|Almost ready
+2878|🏁 <b>Go!</b>
+2879|GO!
+2880|Waiting for the others…
+2881|🚁 The drone only works in the city, not at home.
+2882|🚁 <b>Drone mode</b>: the stick (or arrows) makes you fly, <b>+ and −</b> go down and up, drag to turn. Tap the yellow button at the top to go back to your character.
+2883|🚁 Drone off: back to your character.
+2884|📯 <b>Beeep!</b>
+2885|Vehicles move aside.
+2886|Pedestrians move aside.
+2887|Hand<br>brake
+2889|Reverse
+2890|Brake
+2891|2× = handbrake
+2893|🎥 <b>Third person!</b> The camera is behind you: forward and back to walk or drive, right and left (or drag) to turn. Zoom in more (＋) for first person, zoom out (−) to go back to the top view.
+2894|👁️ <b>First person!</b> Forward and back to walk, right and left (or drag) to look around, drag up and down to look up and down. Zoom out (−) to go back.
+2895|🌫️ <b>Fog is rising</b> from the Navigli… Low visibility: watch the intersections and the compass.
+2896|🌤️ The fog has lifted: you can see far again.
+2897|⚠️ <b>Your browser isn't using the graphics card</b> (graphics run on the processor: the game stutters). Chrome → Settings → System → turn on "Use graphics acceleration when available" and restart the browser.
+2898|⚠️ <b>New people not loaded</b> (
+2899|): send me a screenshot of this message.
+2900|WASD or arrows to move. Near the car or scooter press <b>E</b>. When driving: <b>↑ gas, ↓ brake and reverse, ← → steer</b>. Mouse wheel to zoom. Drag with the mouse to turn the view. Workshop 🔧 and body shop 🎨 out of town, west side. <b>Karmapolis:</b> near a passer-by <b>C</b> candy, <b>1</b> joke (nervous), <b>2</b> listen (lonely), <b>3</b> breathe (anxious), <b>4</b> the truth (gossips); <b>R</b> uses bells, fountain and benches. Click to walk, <b>double click to sprint</b> (uses stamina ⚡).
+2901|🤠 <b>Hi creator!</b> This device is yours: cowboy hat and controls unlocked.
+2902|Loading error:
+2903|🛠️ FULL RESET (developer)
+2904|⚠️ Tap again: I'll delete car, karma, cardio, level, everything
+2905|Horn (H)
+2906|3D town seen from above, cartoon style
+2907|Turn your phone sideways<br>to play Karmapolis
+2908|On iPhone check that rotation lock is off
+2909|⛶ Press here: full screen!
+2910|Leave the training
+2911|Solidarity pictures
+2912|❤️ Solidarity pictures<small>Four organizations that really do good. The button opens their official website: donations go straight to them.</small>
+2913|How much fuel?
+2914|⛽ How much fuel?
+2915|Go home?
+2916|🏠 Do you want to go home?
+2917|🏙️ To my Milanopolis home
+2918|✕ No, I'm staying here
+2919|Antony's protein shakes
+2920|💪 Antony's protein shakes
+2921|💪 Buy
+2922|✕ No, thanks
+2923|House tour
+2924|🏠 Shall we take a tour of the house?<small>Only 5 quick stops, then I'll take you to training in town. You'll find the rest whenever you like on the noticeboard, in the Game Guide.</small>
+2925|▶ Yes, show me
+2926|No, thanks
+2927|Training
+2928|🎓 Training<small>Lots of short chapters: I show you where to tap, and you do it.</small>
+2929|▶ Continue where you left off
+2930|🏠 Do the house tour again
+2931|📺 Watch the cards on TV
+2932|✕ Not now
+2933|📺 Tap the TV: training!
+2934|Building Karmapolis…
+2935|tap to skip
+2936|What's new in this version
+2937|📋 What's new
+2938|Karmapolis is in testing (beta): here's what changed.
+2939|▶ Play
+2941|You got run over: your stamina comes back by resting at home
+2942|The longer you play without breaks, the shorter the bar gets
+2943|Compass pointing to the outbreak
+2944|Wanted level
+2945|Health
+2950|Teo's personal growth blog (in Italian). <b>Karmapolis is made of its articles</b>: every skill you use in a match comes from a real article, and every new article becomes a new skill.
+2951|🎮 The articles the game was born from <small>click here to see them all</small>
+2952|💬 Got a strategy, an idea for a new skill, or found a problem? <b>Write it in the Karmapolis community: Teo reads everything.</b>
+2953|🌐 Open the blog
+2955|🎮 From the blog to the game
+2956|Everything you do in Karmapolis comes from a real article (in Italian). Tap the title to read it.
+2957|🙌 The actions you use
+2958|🍬 Candy
+2960|😄 Joke
+2962|👂 Listening
+2964|🌬️ Breathing
+2966|🗣️ The truth
+2968|😈 The outbreak troubles
+2969|💢 Nervousness
+2971|💧 Loneliness
+2973|❗ Anxiety
+2975|💬 Gossip
+2977|⚡ The bonuses
+2978|📱 Procrastination
+2980|🏠 Home and city
+2981|☀️ Morning routine
+2983|🏃 Treadmill
+2985|🛏️ The bed
+2987|🪑 The benches
+2989|⚽ The pitch
+2991|🛴 Kick scooters and bikes
+2993|🚓 Losing the police
+2995|🌧️ The rain that changes troubles
+2997|⚙️ The rules of the game
+2998|🪃 Karma
+3000|🌈 The Grey and moods
+3002|✕ Close
+3004|▶️ Open the channel
+3005|− Slower
+3006|+ Faster
+3007|Stop
+3008|Buy candies
+3009|🍬 How many do you want to buy?
+3010|Choose where to go by taxi
+3011|I'll get out here
+3012|👋 <b>Welcome to Karmapolis!</b> Create your character and choose your player name.
+3013|🏷️ Name
+3014|your player name
+3015|Choose a name with at least 3 characters 🙂
+3016|Random
+3017|🎲 Random
+3018|📋 Code
+3019|👮 Stopped by the police!
+3020|💸 Pay the fine
+3021|🏃 I refuse to pay <small>5 seconds to run · only works once: if they catch you again you go to jail</small>
+3022|🔒 I'll go to jail <small>when you play alone nobody can pay your bail: level lost</small>
+3024|🏠 Go home
+3025|↻ Restart
+3026|Next match ▶
+3028|❔ Controls
+3029|Joystick (or arrows/WASD) to move. Near the car or scooter press <b>Get in</b> (E key): when driving push the joystick where you want to go (up close: up = gas, sides = steer). Drag to rotate the city, pinch to zoom. Near passers-by: the right cure (😄 nervous, 👂 lonely, 🌬️ anxious, 🗣️ gossips); give the 🍬 candy to someone already feeling fine and they become a kindness carrier ✨. Try the bells, fountain and benches in the square too. Tap to walk, <b>double tap or push the stick all the way to sprint</b>.
+3030|Welcome to town!
+3031|Movement joystick
+3032|👍 Yes
+3034|Candy (C)
+3035|Give a candy
+3036|Joke: against nervousness (1)
+3037|Tell a joke
+3038|Listen: against loneliness (2)
+3039|Listen
+3040|Breathe together: against anxiety (3)
+3041|Breathe together
+3042|The truth: against gossip (4)
+3043|Tell the truth
+3044|Kick: hold to charge
+3045|<b>⚽</b>Kick
+3046|Antony's protein shake (B)
+3047|Drink Antony's protein shake
+3048|Horn
+3049|📯 Horn
+3050|🚁 Drone · tap here to go back to your character
+3051|🚛 Tow truck
+3052|🔧 Repair
+3053|🍬 Buy candies
+3054|💪 Antony's shakes · 40
+3055|😗 Whistle for a taxi
+3056|🚗 Exit
+3057|Shoot
+3058|🔫 Shoot
+3059|Phone
+3060|Go home
+3061|Voice chat with your team
+3062|Voice chat (N key)
+3063|Full screen landscape
+3064|Zoom in
+3065|Zoom out
+3066|Sounds
+3067|Music
+3068|👕 Change look
