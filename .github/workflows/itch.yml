@@ -12,7 +12,7 @@ jobs:
       - name: Prepara la cartella del gioco
         run: |
           mkdir -p build
-          rsync -a --exclude '.git' --exclude '.github' --exclude 'strumenti' --exclude 'build' ./ build/
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'strumenti' --exclude 'server' --exclude 'build' ./ build/
           VER=$(grep -o 'Karmapolis [0-9.]*</h1>' index.html | head -1 | sed 's/Karmapolis //; s/<\/h1>//')
           echo "VER=$VER" >> $GITHUB_ENV
       - name: Scarica butler
