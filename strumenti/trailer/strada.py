@@ -1,0 +1,26 @@
+# scene in strada: auto, amici, taxi, tram, polizia
+INI_AUTO=open('/home/claude/trailer/auto1.py').read().split("passi(5); ev(pg")[0].split("attrezzi.py').read())")[1]
+CAMD="const v=__ev('window.__V'), s=Math.sin(v.yaw), k=Math.cos(v.yaw);"
+def s_auto():
+    exec(INI_AUTO,globals()); passi(3); ev(pg,"{ window.__fuoco=null; __pulA(); window.__notram=true; window.__via=null; __metti(56,0.25); __guida(0); { const v=window.__V, A=Math.atan2(v.z+250,v.x-1400)*180/Math.PI; TRANSIT.list.filter(t=>t.kind==='tram').forEach((t,i)=>{ t.a=A+120+i*35; t.dwell=0; }); } } 0"); camjs(CAMD+"c.fov=(60-T*2)*F; c.position.set(v.x-s*7.0+k*1.3,1.45+T*0.2,v.z-k*7.0-s*1.3); c.lookAt(v.x+s*3+k*0.3,1.2,v.z+k*3-s*0.3);"); scalda(5); passi(40); ev(pg,"{ __guida(17); const g=window.__tec; window.__tec=(t,dt)=>{ if(t>2.5&&!window.__sprint){ window.__sprint=1; __guida(27); const h=window.__tec; window.__tec=h; } g(t,t>2.5?dt*1.6:dt); }; window.__sprint=1; } 0"); T0(); passi(4); T0()
+SC['auto']=(s_auto,6.1)
+def s_polizia():
+    exec(INI_AUTO,globals()); passi(3); ev(pg,"{ window.__fuoco=null; __pulA(); window.__notram=true; __metti(70,0.3); __guida(0); { const v=window.__V, A=Math.atan2(v.z+250,v.x-1400)*180/Math.PI; TRANSIT.list.filter(t=>t.kind==='tram').forEach((t,i)=>{ t.a=A+120+i*35; t.dwell=0; }); } } 0"); camjs(CAMD+"c.fov=56*F; const a=T*0.2; c.position.set(v.x+s*(7.4-a)+k*(0.9+a),1.0+T*0.16,v.z+k*(7.4-a)-s*(0.9+a)); c.lookAt(v.x-s*5,1.15,v.z-k*5);"); scalda(5)
+    ev(pg,"""{ for(const c of [...POLICE]) removeCop(c); window.__G=[]; for(const [d,l] of [[8.5,-1.4],[11.5,1.9],[17,-0.3]]){ const v=window.__V; const c=spawnCop(v.x-Math.sin(v.yaw)*d,v.z-Math.cos(v.yaw)*d,v.yaw)||POLICE[POLICE.length-1]; c.state='chase'; __G.push([c,d,l]); } __guida(0); const g=window.__tec; window.__gp=vel=>{ __guida(vel); const h=window.__tec; window.__tec=(t,dt)=>{ h(t,dt); const v=window.__V; for(const [c,d,l] of __G){ const e=window.__E, u=window.__U-d/e.L, p=mEdgePos(e,u), y=Math.atan2(p.hx,p.hz), w=Math.sin(t*2.6+d)*0.35; c.x=p.x+Math.cos(y)*(l*0.5+w); c.z=p.z-Math.sin(y)*(l*0.5+w); c.yaw=y+Math.cos(t*2.6+d)*0.05; c.speed=vel; c.state='chase'; const g=c.g||c.group||c.m; if(g){ g.visible=true; g.position.x=c.x; g.position.z=c.z; g.rotation.y=c.yaw; } } }; }; } 0"""); passi(30); ev(pg,"{ __gp(19); } 0"); passi(5)
+SC['polizia']=(s_polizia,6.6)
+
+def s_amici():
+    exec(INI_AUTO,globals()); passi(3); ev(pg,"""{ window.__fuoco=null; __pulA(); window.__notram=true; __metti(44,0.45); __guida(0); const v=window.__V, s=Math.sin(v.yaw), k=Math.cos(v.yaw); [[2.6,0.6],[2.9,-1.6],[-2.7,-1.2]].forEach(([l,d],i)=>{ const b=BOTS.list[i]; if(!b) return; const x=v.x+k*l+s*d, z=v.z-s*l+k*d; b.h.g.position.set(x,0.15,z); b.x=x; b.z=z; b.car={v,seat:i,stage:'go'}; b.path=null; }); } 0""")
+    camjs(CAMD+"c.fov=46*F; const a=T*0.25; c.position.set(v.x+k*(6.4-a*.5)-s*(3.4-a),1.7,v.z-s*(6.4-a*.5)-k*(3.4-a)); c.lookAt(v.x+k*0.4,1.05,v.z-s*0.4);"); scalda(5)
+    ev(pg,"""{ const v=window.__V, s=Math.sin(v.yaw), k=Math.cos(v.yaw); [[2.6,0.9],[2.9,-1.9],[-2.7,-1.2]].forEach(([l,d],i)=>{ const b=BOTS.list[i]; if(!b) return; const x=v.x+k*l+s*d, z=v.z-s*l+k*d; if(b.h.g.parent!==scene) scene.add(b.h.g); b.h.g.position.set(x,0.15,z); b.h.g.visible=true; b.x=x; b.z=z; b.car={v,seat:i,stage:'go'}; b.path=null; }); } 0"""); passi(4); pg.evaluate("()=>{ if(!window.__spr){ window.__spr=1; const g=window.__pul; window.__pul=()=>{ g(); if(window.__nospr) __ev('{ scene.traverse(o=>{ if(o.isSprite) o.visible=false; }); } 0'); }; } window.__nospr=1; }")
+SC['amici']=(s_amici,3.4)
+def s_taxi():
+    ev(pg,"{ window.__fuoco=null; __pulA(); if(player.veh){ try{ exit(); }catch(e){ console.warn(e); } } window.__V=null; window.__E=null; window.__notram=true; window.__hold=undefined; G.karma=300; for(const b of BOTS.list) b.car=null; const c=TAXIS().filter(c=>c.s>0.25&&c.s<0.75)[0]||TAXIS()[0]; window.__TX=c; window.__tx0=[c.x,c.z,c.yaw]; const s=Math.sin(c.yaw), k=Math.cos(c.yaw); player.pos.set(c.x-k*-3.2,0.15,c.z+s*-3.2); holder.visible=true; c.hail={t:30}; taxiHailed=c; try{ txKit(c); }catch(e){ console.warn(e); } } 0")
+    camjs("const v=__ev('window.__TX'), s=Math.sin(v.yaw), k=Math.cos(v.yaw); c.fov=48*F; c.position.set(v.x-k*6.4+s*3.4,1.6,v.z+s*6.4+k*3.4); c.lookAt(v.x-k*0.7,1.0,v.z+s*0.7);"); scalda(5)
+    print(ev(pg,"[TAXIS().length,__TX.speed,__TX.x,__TX.z,__TX.s,player.pos.x,player.pos.z,!!player.veh]"))
+    ev(pg,"{ const c=window.__TX, s=Math.sin(c.yaw), k=Math.cos(c.yaw); c.speed=0; player.pos.set(c.x-k*3.2+s*0.6,0.15,c.z+s*3.2+k*0.6); player.yaw=c.yaw+Math.PI/2; holder.position.copy(player.pos); boardTaxi(c); } 0"); passi(3)
+SC['taxi']=(s_taxi,4)
+def s_tram():
+    ev(pg,"{ window.__fuoco=null; __pulA(); if(player.taxi){ try{ leaveTaxi(); }catch(e){} } window.__V=null; window.__E=null; window.__notram=false; window.__hold=false; const t=TRANSIT.list.filter(t=>t.kind==='tram')[2]; window.__TR=t; player.pos.set(t.x+6,0.15,t.z); } 0")
+    camjs("const v=__ev('window.__TR'), d=Math.hypot(v.x-1400,v.z+250), ux=(v.x-1400)/d, uz=(v.z+250)/d, s=Math.sin(v.yaw), k=Math.cos(v.yaw); c.fov=54*F; c.position.set(v.x-ux*9+s*(13-T*1.5),1.5,v.z-uz*9+k*(13-T*1.5)); c.lookAt(v.x+s*1,2.3,v.z+k*1);"); scalda(6); print(ev(pg,"[__TR.speed,__TR.dwell,__TR.x,__TR.z]")); passi(3)
+SC['tram']=(s_tram,3)
