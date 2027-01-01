@@ -75,6 +75,7 @@ for k in range(28):
         for x in C: n('lento',x+12,T,1.95,.45)
         for e in range(8): n('uke',C[(0,2,3,1)[e%4]]+12,T+e*.25,.3,.72,.003); n('taiko',50,T+e*.25,.2,.22)
         n('cb',b if b>=36 else b+12,T,1.9,.55); continue
+    if 17<=k<20: continue
     f=.56+.22*min(k,8)/8 if k<9 else .72+.28*(k-11)/16
     ost(T,a,f,k>=6)
     if k>=1: tam(T,f*.95,1 if k>=18 else 0)
@@ -110,6 +111,17 @@ for st,xs in (('tromboni',(38,45,50,57)),('corni',(62,66,69)),('tromba',(69,74))
 for x in (38,45,50): GU.append((80,x,2.6,1))
 rullo(80.05,82,.9,.35)
 for x in (62,66,69,74): n('uke',x,83.6+(x-62)*.012,1.1,.75,.001)
+# presentazioni (46-55): tre colpi da 3 secondi, poi tutto il resto slitta di 3 s
+EV[:]=[(t+3 if t>=51.97 else t,a,b) for t,a,b in EV]; GU[:]=[(t+3 if t>=51.97 else t,x,d,v) for t,x,d,v in GU]
+for q,a in enumerate(('Dm','F','Bb')):
+    T=46+q*3; f=.86+.05*q; b,C=A[a]; colpo(T,.8+.08*q); lo=b if b>=36 else b+12
+    for x in (lo,lo+7,lo+12): GU.append((T,x,2.5,f))
+    for x in C[:3]: n('tromboni',x,T,1.3,.8*f)
+    for x in C[1:]: n('corni',x,T,1.6,.75*f); n('coro',x+12,T,2.7,.7*f)
+    for x in C: n('lento',x+12,T+.1,2.8,.6*f)
+    for e in range(4,20): n('vc',C[(0,0,2,0,3,0,2,1)[e%8]],T+e*.125,.11,(.8 if e%4==0 else .5)*f)
+    n('tromba',C[3]+(0 if q<2 else 5),T+.75,.45,.8*f); n('tromba',C[3]+(5 if q<2 else 7),T+1.25,1.2,.9*f)
+    n('timp',38,T,1.5,f); rullo(T+2.2,T+2.97,.15,.8*f); rullo(T+2.45,T+2.97,.1,.7*f,'bat',38)
 def fai(nome):
     m=mido.MidiFile(ticks_per_beat=TPB); t=mido.MidiTrack(); m.tracks.append(t); t.append(mido.MetaMessage('set_tempo',tempo=500000))
     E=[(0,-2,mido.Message('program_change',channel=CH[k],program=p)) for k,(p,_,_) in ST.items()]+[(0,-2,mido.Message('control_change',channel=CH[k],control=c,value=v)) for k,(p,pa,vo) in ST.items() for c,v in ((10,pa),(7,vo),(91,72),(11,127))]+[(0,-2,mido.Message('control_change',channel=9,control=91,value=70)),(0,-2,mido.Message('control_change',channel=9,control=7,value=96))]
@@ -118,7 +130,7 @@ def fai(nome):
     m.save(nome+'.mid')
     subprocess.run(['fluidsynth','-ni','-g','0.35','-r','44100','-o','synth.polyphony=1024','-o','synth.reverb.active=1','-o','synth.reverb.room-size=0.86','-o','synth.reverb.width=0.9','-o','synth.reverb.level=0.55','-o','synth.reverb.damp=0.25','-o','synth.chorus.active=0','-F',nome+'-secca.wav','/usr/share/sounds/sf2/FluidR3_GM.sf2',nome+'.mid'],check=True,stdout=subprocess.DEVNULL)
     # un po' di peso e aria, colla leggera, livello da social (-14 LUFS)
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',nome+'-secca.wav','-af','highpass=28,equalizer=f=70:t=q:w=1:g=2.5,equalizer=f=320:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1:g=1.5,treble=g=2.5:f=9000,acompressor=threshold=-16dB:ratio=2:attack=25:release=220:makeup=2,volume=2dB,alimiter=limit=0.89:level=0,atrim=0:86,afade=t=out:st=85:d=1',nome+'.wav'],check=True)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',nome+'-secca.wav','-af','highpass=28,equalizer=f=70:t=q:w=1:g=2.5,equalizer=f=320:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1:g=1.5,treble=g=2.5:f=9000,acompressor=threshold=-16dB:ratio=2:attack=25:release=220:makeup=2,volume=2dB,alimiter=limit=0.89:level=0,atrim=0:89,afade=t=out:st=88:d=1',nome+'.wav'],check=True)
 def chitarra(nome,prog,seme):
     r=random.Random(seme); m=mido.MidiFile(ticks_per_beat=TPB); t=mido.MidiTrack(); m.tracks.append(t); t.append(mido.MetaMessage('set_tempo',tempo=500000)); E=[(0,-2,mido.Message('program_change',program=prog)),(0,-2,mido.Message('control_change',control=7,value=120)),(0,-2,mido.Message('control_change',control=91,value=0))]
     for T,x,d,v in GU:
@@ -129,4 +141,4 @@ def chitarra(nome,prog,seme):
 AMP="highpass=f=110,volume=15dB,asoftclip=type=tanh:oversample=4,highpass=f=95,equalizer=f=140:t=q:w=1:g=3,equalizer=f=450:t=q:w=1:g=-3,equalizer=f=2200:t=q:w=1:g=2,lowpass=f=3900,lowpass=f=4500,lowpass=f=5200"
 if __name__=='__main__':
     fai('orch90'); chitarra('ch-sx',27,11); chitarra('ch-dx',29,23)
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','orch90.wav','-i','ch-sx.wav','-i','ch-dx.wav','-filter_complex',f"[1]{AMP},volume=-20dB,pan=stereo|c0=0.95*c0+0.95*c1|c1=0.18*c0+0.18*c1,apad[a];[2]{AMP},volume=-20dB,adelay=11|11,pan=stereo|c0=0.18*c0+0.18*c1|c1=0.95*c0+0.95*c1,apad[b];[0][a][b]amix=inputs=3:normalize=0:duration=first,acompressor=threshold=-9dB:ratio=1.6:attack=15:release=160,alimiter=limit=0.89:level=0,afade=t=out:st=85:d=1",'orchestra90.wav'],check=True)
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','orch90.wav','-i','ch-sx.wav','-i','ch-dx.wav','-filter_complex',f"[1]{AMP},volume=-20dB,pan=stereo|c0=0.95*c0+0.95*c1|c1=0.18*c0+0.18*c1,apad[a];[2]{AMP},volume=-20dB,adelay=11|11,pan=stereo|c0=0.18*c0+0.18*c1|c1=0.95*c0+0.95*c1,apad[b];[0][a][b]amix=inputs=3:normalize=0:duration=first,acompressor=threshold=-9dB:ratio=1.6:attack=15:release=160,alimiter=limit=0.89:level=0,afade=t=out:st=88:d=1",'orchestra90.wav'],check=True)

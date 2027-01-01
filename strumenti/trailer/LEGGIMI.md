@@ -6,4 +6,5 @@ Serve un server locale sulla cartella del gioco (porta 8765), Chrome, ffmpeg, fl
 4. Scene da cinema in `duomo.py`, `strada.py`, `altre.py`, `aerea.py`. Controllo veloce: `foglio.sh uscita.jpg clip nome1 nome2`.
 5. `scritte2.py` = scritte; `monta2.py v|o [da a uscita]` = montaggio; `orchestra90.py` = musica da 86 s con chitarre.
 6. `pulisci.sh voce.m4a uscita.wav` = pulizia della voce (DeepFilterNet).
+Prima del montaggio: `sfarfallio.py clip/*.mp4 vero/*.mp4` trova le scene che tremano o scattano. Serve la memoria di riserva: `swapon /swapfile` (8 GB).
 Regole: un solo set acceso alla volta (memoria); mai i test del gioco insieme al set; controllare ogni scena prima del montaggio (zone rosa dei focolai, tram che attraversano, ombre finte).
