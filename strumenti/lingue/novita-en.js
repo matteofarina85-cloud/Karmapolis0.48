@@ -1,4 +1,5 @@
 [
+ {v:'0.305.6',d:'1 Jan',t:['⛶ <b>On phones the game starts in full screen</b>: the tap on “Tap to start” is enough. And if you leave it, the ⛶ button is now in the tutorial box too','🌐 <b>Coming from Instagram or another app?</b> The game offers to open in your browser right away, before you start']},
  {v:'0.305.5',d:'1 Jan',t:['🙂 <b>The new face at home on more phones</b>: players on Basic graphics still saw the old one with square eyes. Now they get the blinking eyes too']},
  {v:'0.305.4',d:'31 Dec',t:['🎩 <b>Hair and hats get along</b>: shaved sides and many women\'s haircuts left a gap under the hat, while mohawks, braids and the hood poked through it. Every haircut checked with every hat, and the bandana fixed too','👴 <b>Sharp wrinkles</b>: thin clean lines instead of blurry patches, at home and in the street']},
  {v:'0.305.3',d:'30 Dec',t:['💈 <b>Marines haircut remade</b>: shaved sides and a brush cut on top. The short brush cut and the bald-on-top look are new too: they had skin-coloured strands']},
