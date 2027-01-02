@@ -1,4 +1,5 @@
 [
+ {v:'0.306.7',d:'2 Jan',t:['📍 <b>You can tell when you have reached an outbreak</b>: its name at the top left turns yellow and flashes for a few seconds']},
  {v:'0.306.6',d:'2 Jan',t:['👥 <b>All grey: no more empty districts</b>. At the University, the Station and the Car Dealership the arrow led where there was nobody: now it takes you to the people who are unwell, and there are always enough of them around','➡️ When only a few are left far apart, the arrow moves towards them, in every Milanopolis mode','🏙️ Districts already won no longer stay deserted','🎁 At home, with the wardrobe open, the workbench notice no longer stays on top']},
  {v:'0.306.5',d:'2 Jan',t:['🏘️ <b>In Borgo Karma buildings no longer hide your car</b>: when they get in the way they turn truly see-through, roof and outlines included. On foot too']},
  {v:'0.306.4',d:'2 Jan',t:['🏠 <b>Even simpler home tour</b>: short texts and only one lit button at a time. The training in the village comes at the end','📱 The phone is explained calmly: one icon at a time, and you move on when you have read it']},
